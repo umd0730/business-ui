@@ -55,6 +55,7 @@ export const samples = {
   ],
   display: [
     { file: "grid", name: "Grid", use: "2項目以上を比べる一覧。Excelと同じ操作で、選ぶ、入力する、貼り付ける", wide: true },
+    { file: "grid-list", name: "Grid（見るだけの一覧）", use: "行のどこを押しても開く。印は、遅れなどの例外だけに付ける", wide: true },
     { file: "grid-states", name: "Grid の読み込み、失敗、0件", use: "見出しは残し、行の場所に状態を出す", wide: true },
     { file: "timeline", name: "Timeline / useTimeView", use: "状態の移り変わり。並んだ行が同じ時間軸を共有する" },
     { file: "signal-chart", name: "SignalChart", use: "測定値と管理値の関係。緑の面の中にあれば正常" },

@@ -91,6 +91,8 @@ const complaint = { number: "数値で入力してください", date: "3/5 や 
  */
 export function Grid<T>(p: Props<T>) {
   const { columns, rowKey, selected, onSelected, onPatch } = p
+  // 見るだけの一覧では、行のどこを押しても開く。編集できる表では、押したセルを選ぶ
+  const wholeRow = !!p.onOpen && !columns.some((c) => c.editable)
   const [widths, setWidths] = usePersistentState<Record<string, number>>(`grid:${p.id}`, {})
   const [sort, setSort] = usePersistentState<Sort>(`gridsort:${p.id}`, null)
   const [closed, setClosed] = useState<Set<string>>(new Set())
@@ -427,14 +429,14 @@ export function Grid<T>(p: Props<T>) {
                     return (
                       <div
                         key={c.key} role="gridcell" data-cell={`${i}-${j}`} aria-invalid={bad ? true : undefined}
-                        onPointerDown={press(i, j)} onDoubleClick={() => (edit ? begin(show(c, r)) : p.onOpen?.(r))}
+                        onPointerDown={press(i, j)} onDoubleClick={() => (edit ? begin(show(c, r)) : p.onOpen?.(r))} onClick={(e) => { if (wholeRow && !e.shiftKey && !many) p.onOpen!(r) }}
                         style={c.main ? { left: GUTTER } : undefined}
-                        className={cn("relative flex h-row min-w-0 cursor-default select-none items-center gap-2 px-2", c.type === "number" && "justify-end", c.main && cn("sticky z-pin", inRange(i, j) ? "bg-selected" : tone, p.flash?.has(key) && "animate-flash"), inRange(i, j) && "bg-selected", bad && "bg-danger-subtle text-danger", !edit && c.editable && "text-text-disabled")}
+                        className={cn("relative flex h-row min-w-0 select-none items-center gap-2 px-2", wholeRow ? "cursor-pointer" : "cursor-default", c.type === "number" && "justify-end", c.main && cn("sticky z-pin", inRange(i, j) ? "bg-selected" : tone, p.flash?.has(key) && "animate-flash"), inRange(i, j) && "bg-selected", bad && "bg-danger-subtle text-danger", !edit && c.editable && "text-text-disabled")}
                       >
                         {c.type === "check" ? <CheckMark checked={!!c.value(r)} />
                           : c.render ? c.render(r) : <span className="truncate" title={show(c, r)}>{show(c, r)}</span>}
                         {c.changed?.(r) && <span aria-label="未保存" className={cn("absolute top-0 size-2 bg-warning", c.type === "number" ? "right-0 rounded-bl-mark" : "left-0 rounded-br-mark")} />}
-                        {c.main && p.onOpen && (
+                        {c.main && p.onOpen && !wholeRow && (
                           <button type="button" tabIndex={-1} aria-label={`${p.rowName(r)}の詳細`} onPointerDown={(e) => e.stopPropagation()} onClick={() => p.onOpen!(r)} className="press ml-auto flex h-6 shrink-0 items-center gap-1 rounded-control border border-border-strong bg-surface px-2 text-text-muted opacity-0 shadow-control hover:text-text group-hover/row:opacity-100"><PanelRight className="size-3" aria-hidden />開く</button>
                         )}
                       </div>
