@@ -1,7 +1,7 @@
 import { ChevronDown, ChevronUp, X } from "lucide-react"
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react"
 import { startDrag } from "@ui/lib/drag"
-import { usePersistentState, useThumb } from "@ui/lib/hooks"
+import { restoreFocus, usePersistentState, useThumb } from "@ui/lib/hooks"
 import { cn } from "@ui/lib/utils"
 import { IconButton } from "../button"
 
@@ -71,7 +71,7 @@ export function Inspector({ title, onClose, onStep, children }: { title: string;
     return () => {
       if (!el?.contains(document.activeElement)) return
       const to = back.current
-      requestAnimationFrame(() => (to?.isConnected ? to : opener)?.focus({ preventScroll: true }))
+      requestAnimationFrame(() => restoreFocus(to?.isConnected ? to : opener))
     }
   }, [])
   return (

@@ -1,5 +1,5 @@
 // AIによる画面の審査。画面を撮り、作ったAIとは別のAIが見た結果を記録し、古くなった記録を見つける
-//   npm run review            審査が要る画面を撮り、審査の進め方を示す
+//   npm run review            審査が要る画面を撮り、審査の進め方を示す。画面を選ぶときは npm run review -- shots 画面のid
 //   npm run review:record     審査役が書いた回答を調べて記録する
 //   npm run review:check      すべての画面に、今のコードに対する記録があるかを調べる
 //   npm run review:accept -- 画面のid 理由   残った不適合を、人が認める
@@ -89,6 +89,7 @@ async function shoot(list) {
 }
 
 const [command = "shots", ...args] = process.argv.slice(2)
+if (!["shots", "record", "check", "accept"].includes(command)) { console.log(`NG  知らない命令: ${command}。画面を選んで撮るときは npm run review -- shots 画面のid`); process.exit(1) }
 if (!items.length) { console.log("NG  design/AUDIT_CHECKLIST.md に審査の項目が見つからない"); process.exit(1) }
 
 if (command === "shots") {

@@ -9,6 +9,7 @@ import { FLOOR, percent } from "./rate"
 
 const R = 48, T = 40, B = 32
 interface Box { x: number; y: number; w: number; h: number }
+interface Label extends Box { text: string; far: boolean }
 const overlap = (a: Box, b: Box) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y))
 const textWidth = (t: string) => [...t].reduce((w, c) => w + (c.charCodeAt(0) < 256 ? 8.5 : 14), 0)
 const LINE = 20, NEAR = 10
@@ -32,6 +33,9 @@ export function ProjectMap({ projects, all, open, onOpen }: { projects: Project[
   const L = Math.max(48, ...scale.values.map((v) => `${formatFixed(v, 0)}%`.length * 8 + 16))
   const x = linear([from, to], [L, width - R]), y = linear([scale.values[0], top], [height - B, T])
   const months = Array.from({ length: to - from + 1 }, (_, i) => fromDay(from + i)).filter((d) => d.endsWith("/01"))
+  // 月の名前は、隣と重ならない間隔に間引く
+  const every = [1, 2, 3, 6, 12, 24].find((n) => (x(30 * n) - x(0)) >= 64) ?? 48
+  const named = months.filter((d) => (Number(d.slice(0, 4)) * 12 + Number(d.slice(5, 7)) - 1) % every === 0)
   const radius = (p: Project) => Math.sqrt(p.amount) * 2.4
   const list = [...projects].sort((a, b) => b.amount - a.amount)
   const focus = projects.find((p) => p.id === hover)
@@ -43,18 +47,20 @@ export function ProjectMap({ projects, all, open, onOpen }: { projects: Project[
     const cx = x(toDay(p.due)), a = y(shownRate(p)), b = y(margin(p, "plan")), r = radius(p)
     return [{ id: p.id, weight: 1, x: cx - r, y: a - r, w: r * 2, h: r * 2 }, { id: p.id, weight: 0.2, x: cx - 6, y: Math.min(a, b), w: 12, h: Math.abs(a - b) }]
   })
-  const names: Box[] = []
   const labels = new Map(list.map((p) => {
     const cx = x(toDay(p.due)), cy = y(shownRate(p)), r = radius(p)
     // 図が狭く、名前まで入れるとほかの円にかかるときは、案件番号だけにする
     const texts = margin(p, "forecast") < FLOOR ? [`${p.id} ${percent(margin(p, "forecast"))}%`] : gap(p) <= ALERT ? [`${p.id} ${p.name.length > 7 ? `${p.name.slice(0, 6)}…` : p.name}`, p.id] : [p.id]
-    const around = (text: string, w = textWidth(text)): (Box & { text: string })[] => [{ x: cx + r + 6, y: cy - LINE / 2 }, { x: cx - r - 6 - w, y: cy - LINE / 2 }, { x: cx + r * 0.7, y: cy + r * 0.7 + 4 }, { x: cx - w / 2, y: cy + r + 4 }, { x: cx - w / 2, y: cy - r - 4 - LINE }, { x: cx + r * 0.7, y: cy - r * 0.7 - 4 - LINE }, { x: cx - r * 0.7 - w, y: cy - r * 0.7 - 4 - LINE }, { x: cx - r * 0.7 - w, y: cy + r * 0.7 + 4 }].map((b) => ({ ...b, w, h: LINE, text }))
-    const cost = (b: Box) => taken.reduce((n, t) => n + overlap(b, t.id === p.id || t.weight < 1 ? t : { x: t.x - NEAR, y: t.y - NEAR, w: t.w + NEAR * 2, h: t.h + NEAR * 2 }) * t.weight, 0) + (b.x < L || b.x + b.w > width - 16 || b.y + LINE > height - B ? 1e6 : 0)
-    const places = texts.flatMap((t) => around(t)).map((b, side) => ({ ...b, side })), first = places.reduce((a, b) => (cost(b) < cost(a) ? b : a))
-    // 詳細を開いて値を動かす間は、大きく重ならない限り、名前を同じ側に置いたままにする。名前どうしは少しでも重なれば動かす
+    // 近くに空きがなければ、離して置き、線で結ぶ
+    const around = (text: string, w = textWidth(text)): Label[] => [{ x: cx + r + 6, y: cy - LINE / 2 }, { x: cx - r - 6 - w, y: cy - LINE / 2 }, { x: cx + r * 0.7, y: cy + r * 0.7 + 4 }, { x: cx - w / 2, y: cy + r + 4 }, { x: cx - w / 2, y: cy - r - 4 - LINE }, { x: cx + r * 0.7, y: cy - r * 0.7 - 4 - LINE }, { x: cx - r * 0.7 - w, y: cy - r * 0.7 - 4 - LINE }, { x: cx - r * 0.7 - w, y: cy + r * 0.7 + 4 }].map((b) => ({ ...b, w, h: LINE, text, far: false }))
+    const away = (text: string, w = textWidth(text)): Label[] => [24, 48, 72, 96].flatMap((d) => [[0, -1], [0, 1], [0.7, -0.7], [-0.7, -0.7], [0.7, 0.7], [-0.7, 0.7]].map(([dx, dy]) => ({ x: cx + dx * (r + d) - (dx > 0 ? 0 : dx < 0 ? w : w / 2), y: cy + dy * (r + d) - LINE / 2, w, h: LINE, text, far: true })))
+    const blocked = (b: Box) => taken.some((t) => t.id !== p.id && t.weight === 1 && overlap(b, t))
+    const cost = (b: Label) => (b.far ? 500 : 0) + (blocked(b) ? 1500 : 0) + taken.reduce((n, t) => n + overlap(b, t.id === p.id || t.weight < 1 ? t : { x: t.x - NEAR, y: t.y - NEAR, w: t.w + NEAR * 2, h: t.h + NEAR * 2 }) * t.weight, 0) + (b.x < L || b.x + b.w > width - 16 || b.y < T - 16 || b.y + LINE > height - B ? 1e6 : 0)
+    const places = [...texts.flatMap((t) => around(t)), ...away(texts.at(-1)!)].map((b, side) => ({ ...b, side })), first = places.reduce((a, b) => (cost(b) < cost(a) ? b : a))
+    // 詳細を開いて値を動かす間は、大きく重ならない限り、名前を同じ側に置いたままにする。ほかの円か名前に少しでも重なれば動かす
     const before = open && sides.current.size === size ? places[sides.current.side.get(p.id) ?? -1] : undefined
-    const best = before && !names.some((n) => overlap(before, n)) && cost(before) < cost(first) + 800 ? before : first
-    taken.push({ ...best, id: p.id, weight: 1 }); names.push(best)
+    const best = before && !blocked(before) && !(before.far && !first.far) && cost(before) < cost(first) + 800 ? before : first
+    taken.push({ ...best, id: p.id, weight: 1 })
     return [p.id, best] as const
   }))
   useEffect(() => { sides.current = { size, side: new Map([...labels].map(([id, b]) => [id, b.side])) } })
@@ -71,7 +77,7 @@ export function ProjectMap({ projects, all, open, onOpen }: { projects: Project[
         <>
           <svg width={width} height={height} role="group" aria-label="納期と粗利率の分布" className="morph block">
             {scale.values.map((v) => <g key={v}><line x1={L} x2={width - 16} y1={y(v)} y2={y(v)} className={v === 0 ? "stroke-border-control" : "stroke-border"} /><text x={L - 8} y={y(v)} dy="0.35em" textAnchor="end" className="fill-text-muted text-axis">{formatFixed(v, 0)}%</text></g>)}
-            {months.map((d) => <g key={d}><line x1={x(toDay(d))} x2={x(toDay(d))} y1={T} y2={height - B} className="stroke-border" /><text x={x(toDay(d)) + 4} y={height - 12} className="fill-text-muted text-axis">{d.slice(0, 7)}</text></g>)}
+            {named.map((d) => <g key={d}><line x1={x(toDay(d))} x2={x(toDay(d))} y1={T} y2={height - B} className="stroke-border" />{x(toDay(d)) + 56 <= width && <text x={x(toDay(d)) + 4} y={height - 12} className="fill-text-muted text-axis">{d.slice(0, 7)}</text>}</g>)}
             <text x="8" y="20" className="fill-text-muted text-axis">粗利率</text>
             <text x={width - 16} y="20" textAnchor="end" className="fill-text-muted text-axis">円の面積は受注額、横位置は納期</text>
             {list.map((p) => {
@@ -86,6 +92,7 @@ export function ProjectMap({ projects, all, open, onOpen }: { projects: Project[
                 >
                   <circle cx={cx} cy={y(shownRate(p))} r={r} fillOpacity="0.24" strokeWidth={on ? 3 : 1.5} className={low ? "fill-danger stroke-danger" : on ? "fill-brand stroke-brand" : "fill-text-muted stroke-text-muted"} />
                   <path d={`M${cx - 6} ${y(margin(p, "plan"))}h12M${cx} ${y(margin(p, "plan"))}V${y(shownRate(p))}`} strokeWidth="2" className={low ? "stroke-danger" : "stroke-text-muted"} />
+                  {label.far && <line x1={cx} y1={y(shownRate(p)) + Math.sign(label.y - y(shownRate(p))) * r} x2={Math.min(label.x + label.w, Math.max(label.x, cx))} y2={label.y < y(shownRate(p)) ? label.y + LINE : label.y} className="stroke-border-control" />}
                   <text x={label.x} y={label.y + LINE / 2} dy="0.35em" paintOrder="stroke" strokeWidth="4" className={cn("stroke-surface text-body", on ? "fill-text font-bold" : "fill-text")}>{label.text}</text>
                                   </g>
               )

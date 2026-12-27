@@ -521,7 +521,7 @@ export function Grid<T>(p: Props<T>) {
             <div style={boxes.cursor ?? { visibility: "hidden" }} className={cn("absolute", pinned ? "z-cursor" : "z-cell", !editing && "pointer-events-none")}>
               <input
                 ref={input}
-                data-idle={editing ? undefined : ""} data-opened={p.openKey != null && rowKey(row) === p.openKey ? "" : undefined}
+                data-cursor data-idle={editing ? undefined : ""} data-opened={p.openKey != null && rowKey(row) === p.openKey ? "" : undefined}
                 aria-label={`${p.rowName(row)} ${col.header} ${show(col, row)}`}
                 aria-invalid={problem || error ? true : undefined}
                 autoComplete="off" spellCheck={false} inputMode={col.type === "number" ? "decimal" : undefined}

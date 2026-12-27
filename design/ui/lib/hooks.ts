@@ -131,6 +131,41 @@ export const isEditing = (target: EventTarget | null) =>
 export const focusFirstError = (root: HTMLElement | null) =>
   requestAnimationFrame(() => root?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus({ focusVisible: true } as FocusOptions))
 
+/** フォーカスを to に戻す。もう画面になければ、開いている対象、表のカーソル、図の最初の点、画面の先頭の順に移す */
+export function restoreFocus(to?: Element | null) {
+  const next = to?.isConnected && to !== document.body ? to : ["[data-opened]", "main [data-cursor]", "main svg [tabindex='0']"].reduce<Element | null>((e, q) => e ?? document.querySelector(q), null)
+  if (next) return (next as HTMLElement | SVGElement).focus({ preventScroll: true })
+  // 画面の先頭。次の Tab が、ナビからではなく画面の中の最初の操作へ進む
+  const main = document.querySelector("main")
+  if (main) { main.tabIndex = -1; main.style.outline = "none"; main.focus({ preventScroll: true }) }
+}
+
+/** 開くボタンを持たないダイアログで使う。閉じたとき、開く直前にいた場所へフォーカスを戻す。戻り値を onCloseAutoFocus に渡す */
+export function useReturnFocus(open: boolean) {
+  const from = useRef<Element | null>(null), was = useRef(false)
+  if (open && !was.current) from.current = document.activeElement
+  was.current = open
+  return (e: Event) => {
+    e.preventDefault()
+    const now = document.activeElement
+    if (!now || now === document.body || (e.currentTarget as Element | null)?.contains(now)) restoreFocus(from.current)
+  }
+}
+
+/** フォーカスのある要素が画面から消えたとき、行き先を失わないようにする。同じ役割と名前の要素（描き直したタブなど）があればそこへ、なければ restoreFocus の順に移す。Root が使う */
+export function useKeepFocus() {
+  useEffect(() => {
+    let last: Element | null = null, sign = ""
+    const signOf = (e: Element) => `${e.tagName} ${e.getAttribute("role") ?? ""} ${e.getAttribute("aria-label") ?? e.textContent?.trim()}`
+    const onFocus = (e: FocusEvent) => { if (!(e.target instanceof Element)) return; last = e.target; sign = signOf(last) }
+    const lost = () => !!last && !last.isConnected && (!document.activeElement || document.activeElement === document.body)
+    const o = new MutationObserver(() => { if (lost()) requestAnimationFrame(() => { if (!lost()) return; const tag = last!.tagName; last = null; restoreFocus([...document.querySelectorAll(tag)].find((e) => signOf(e) === sign)) }) })
+    addEventListener("focusin", onFocus)
+    o.observe(document.body, { childList: true, subtree: true })
+    return () => { removeEventListener("focusin", onFocus); o.disconnect() }
+  }, [])
+}
+
 /** 画面全体のショートカット。入力中とダイアログの表示中は動かさない。combo は "f"、"mod+s"、"mod+shift+z" の形 */
 export function useShortcut(combo: string, run: () => void, { whileEditing = false, enabled = true } = {}) {
   const latest = useRef(run)

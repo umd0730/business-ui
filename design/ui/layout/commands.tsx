@@ -1,7 +1,7 @@
 import { Search } from "lucide-react"
 import { Dialog as D } from "radix-ui"
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react"
-import { usePersistentState } from "@ui/lib/hooks"
+import { usePersistentState, useReturnFocus } from "@ui/lib/hooks"
 import { isComposing, toHalfWidth } from "@ui/lib/input"
 import { cn } from "@ui/lib/utils"
 import { Kbd } from "../kbd"
@@ -33,13 +33,13 @@ const normal = (s: string) => toHalfWidth(s).toLowerCase()
 
 /** 画面、対象、操作を名前で探して実行する。何も入力しなければ、この画面の操作と最近使ったものを出す */
 export function CommandPalette({ open, onOpenChange, commands }: { open: boolean; onOpenChange: (o: boolean) => void; commands: Command[] }) {
-  const { actions } = useContext(Registry)
+  const { actions } = useContext(Registry), onCloseAutoFocus = useReturnFocus(open)
   return (
     <D.Root open={open} onOpenChange={onOpenChange}>
       <D.Portal>
         <D.Overlay className="fixed inset-0 z-dialog animate-open bg-scrim data-[state=closed]:animate-close" />
         <div className="pointer-events-none fixed inset-0 z-dialog flex items-start justify-center p-12">
-          <D.Content data-modal aria-describedby={undefined} className="pointer-events-auto flex w-palette max-w-full animate-open flex-col overflow-hidden rounded-overlay border border-border-strong bg-raised shadow-overlay data-[state=closed]:animate-close">
+          <D.Content onCloseAutoFocus={onCloseAutoFocus} data-modal aria-describedby={undefined} className="pointer-events-auto flex w-palette max-w-full animate-open flex-col overflow-hidden rounded-overlay border border-border-strong bg-raised shadow-overlay data-[state=closed]:animate-close">
             <D.Title className="sr-only">検索</D.Title>
             <Palette commands={[...actions, ...commands]} onDone={() => onOpenChange(false)} />
           </D.Content>
