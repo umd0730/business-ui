@@ -33,12 +33,20 @@ export function useMediaQuery(query: string) {
 /** tokens.css の --breakpoint-md と同じ値 */
 export const useIsWide = () => useMediaQuery("(min-width: 75rem)")
 
+/** 内側の余白を除いた寸法。ResizeObserver の contentRect と同じ範囲 */
+const inner = (e: HTMLElement) => {
+  const s = getComputedStyle(e), n = parseFloat
+  return { width: Math.floor(e.clientWidth - n(s.paddingLeft) - n(s.paddingRight)), height: Math.floor(e.clientHeight - n(s.paddingTop) - n(s.paddingBottom)) }
+}
+
 /** 要素の幅。グラフを描画領域に合わせるために使う */
 export function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null)
   const [width, setWidth] = useState(0)
-  useEffect(() => {
+  // 最初の描画より前に測る。後から測ると、出た直後に図が動く
+  useLayoutEffect(() => {
     if (!ref.current) return
+    setWidth(inner(ref.current).width)
     const o = new ResizeObserver(([e]) => setWidth(Math.floor(e.contentRect.width)))
     o.observe(ref.current)
     return () => o.disconnect()
@@ -50,8 +58,9 @@ export function useWidth<T extends HTMLElement>() {
 export function useSize<T extends HTMLElement>() {
   const ref = useRef<T>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!ref.current) return
+    setSize(inner(ref.current))
     const o = new ResizeObserver(([e]) => setSize({ width: Math.floor(e.contentRect.width), height: Math.floor(e.contentRect.height) }))
     o.observe(ref.current)
     return () => o.disconnect()
