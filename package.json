@@ -4,12 +4,19 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/setup-hooks.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "audit:ui": "node scripts/audit-ui.mjs",
     "audit:slop": "node scripts/audit-slop.mjs",
     "check": "npm run build && npm run audit:ui && npm run audit:slop",
+    "review": "node scripts/review.mjs",
+    "review:record": "node scripts/review.mjs record",
+    "review:check": "node scripts/review.mjs check",
+    "review:accept": "node scripts/review.mjs accept",
+    "verify": "npm run check && npm run review:check",
+    "prepare": "node scripts/setup-hooks.mjs",
     "new": "node scripts/new-app.mjs"
   },
   "dependencies": {

@@ -1,0 +1,74 @@
+{
+  "reviewer": "Claude Code（claude-opus-5-6）",
+  "round": 3,
+  "own": "e65f501adf6d84f8",
+  "shared": "621bbe94f92014f3",
+  "images": {
+    "明.png": "2632c8be754c0aa3",
+    "暗.png": "d2b31d6995146f62",
+    "狭い.png": "209f756031d4b1c9",
+    "詳細を開く.png": "a910ebabfa8b5126"
+  },
+  "items": [
+    {
+      "name": "主役",
+      "verdict": "適合",
+      "evidence": "明.png",
+      "note": "左に動く注文の一覧、右にそのコードがあり、写す人が見たい2つが画面を分け合っている"
+    },
+    {
+      "name": "直接操作",
+      "verdict": "適合",
+      "evidence": "src/samples/list-page.tsx:62",
+      "note": "前回の不適合は直った。追加のたびに新しい番号を使うので、Ctrl+Z で消した後や削除した後に追加しても、足した行の品名の入力から始まる"
+    },
+    {
+      "name": "取り消し",
+      "verdict": "適合",
+      "evidence": "src/components/ui/toast.tsx:19",
+      "note": "削除の通知は次の編集をすると閉じ、「元に戻す」が別の操作を戻さない。追加も編集も Ctrl+Z で1つずつ戻る"
+    },
+    {
+      "name": "連動",
+      "verdict": "適合",
+      "evidence": "src/samples/list-page.tsx:50",
+      "note": "納期や金額を直すと、右上の「納期が未定」の件数、下の合計と見積前の件数、開いた詳細が一緒に変わる"
+    },
+    {
+      "name": "静けさ",
+      "verdict": "適合",
+      "evidence": "明.png",
+      "note": "見出しは「注文」の1語で、案内の文がない。行の選択の丸と「開く」は、重ねた行にだけ出る"
+    },
+    {
+      "name": "色",
+      "verdict": "適合",
+      "evidence": "暗.png",
+      "note": "色が付くのは「納期が未定 2件」だけで、下線と字で押せる件数だとわかる。未定と見積前は灰色の字で示す"
+    },
+    {
+      "name": "安定",
+      "verdict": "適合",
+      "evidence": "詳細を開く.png",
+      "note": "詳細は右の列の場所に開き、品名と注文番号の列、行の高さは開く前と同じ位置にある"
+    },
+    {
+      "name": "実データ",
+      "verdict": "適合",
+      "evidence": "狭い.png",
+      "note": "960pxでは一覧とコードが上下に分かれ、7桁の金額も長い品名も列に収まる。見積前の行は合計に含まないと書かれる"
+    },
+    {
+      "name": "キーボード",
+      "verdict": "適合",
+      "evidence": "src/components/ui/grid.tsx:269",
+      "note": "矢印で移り、Enter で編集、/ で検索ができ、「注文を追加」の後は品名の欄へフォーカスが移る"
+    },
+    {
+      "name": "ことば",
+      "verdict": "適合",
+      "evidence": "明.png",
+      "note": "「注文を追加」「コードをコピー」「納期が未定 2件」と、読むだけで押した後が想像できる"
+    }
+  ]
+}

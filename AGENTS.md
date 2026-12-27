@@ -9,7 +9,18 @@
 - `src/apps/{plc,design,exec}` は、部品を組み合わせた参考例。部品は参考例に依存させない
 - `starter/` は新しいアプリに入るファイル。`npm run new` で作ったアプリの `npm run check` が通ることを確かめる
 - 画面を見て判断できることは文書へ、機械で判定できることは `scripts/audit-*.mjs` へ入れる。AIスロップの規則を変えたら、`scripts/slop-bad.html` と `slop-good.html` も直す
-- `npm run check` を通し、`AUDIT_CHECKLIST.md` の項目を画面で確かめてから終える
+
+## 終える前に
+
+画面を作った、直したときは、AI自身がここまで済ませてから終える。終えようとすると `scripts/stop-gate.mjs` が確かめ、残っていれば差し戻す。
+
+1. `npm run check` を通す
+2. `npm run review` で画面を撮る。開いて初めて見える面（詳細、ダイアログ、メニュー）を足したら、開き方を `review.config.mjs` に書く
+3. 審査役 `ui-reviewer` を呼び、表示された画面の id だけを渡す。自分では採点せず、意図も説明しない
+4. `npm run review:record` で記録する。不適合は直し、2 へ戻る。3回で残ったものは、画像を見せて利用者に判断を求める
+5. `npm run verify` が通ったら、審査の結果と、残した `ui-original` の理由を報告する
+
+`npm run review:accept` は、利用者が認めると言ったときだけ使う。`review/` の記録とフックの設定を、検査を通すために書き換えない。
 
 ## 約束
 

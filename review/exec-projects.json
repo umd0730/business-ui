@@ -1,0 +1,75 @@
+{
+  "reviewer": "Claude Code（claude-opus-5-6）",
+  "round": 3,
+  "own": "8c3e2114282bff1a",
+  "shared": "30f4184b9dfe7a0c",
+  "images": {
+    "明.png": "67c789a27a4e0e35",
+    "暗.png": "6c543761642b51dc",
+    "狭い.png": "466090c7983aa55e",
+    "詳細を開く.png": "8dcf07df7f7b505d",
+    "分布の表示.png": "093ae7d5dfbfbc2e"
+  },
+  "items": [
+    {
+      "name": "主役",
+      "verdict": "適合",
+      "evidence": "明.png",
+      "note": "案件の表が主役で、左へ長く伸びた赤い棒から、26-033 と 26-041 の採算が悪いことがすぐ目に入る"
+    },
+    {
+      "name": "直接操作",
+      "verdict": "適合",
+      "evidence": "詳細を開く.png",
+      "note": "行を押すと右に原価の内訳が開き、つまみか数値で見込みをその場で直せる。計画の縦線が目安になる"
+    },
+    {
+      "name": "取り消し",
+      "verdict": "適合",
+      "evidence": "src/components/ui/input.tsx:43",
+      "note": "原価の欄は Esc で入る前の値に戻り、離した後は Ctrl+Z で1回分ずつ戻る。画面を移っても順番が残る"
+    },
+    {
+      "name": "連動",
+      "verdict": "適合",
+      "evidence": "src/apps/exec/projects-page.tsx:88",
+      "note": "原価を変えると、詳細の粗利率、一覧の差と見込み、下の合計、分布の円が同じ値で変わる"
+    },
+    {
+      "name": "静けさ",
+      "verdict": "適合",
+      "evidence": "明.png",
+      "note": "色が付くのは5pt以上下がった4行だけで、残りは黒と灰色の数字のまま。説明の文もない"
+    },
+    {
+      "name": "色",
+      "verdict": "適合",
+      "evidence": "詳細を開く.png",
+      "note": "赤は計画を1割超えた原価と粗利率の低下に付く。+9 や −14.1 の符号と、縦線からのはみ出しでもわかる"
+    },
+    {
+      "name": "安定",
+      "verdict": "適合",
+      "evidence": "src/apps/exec/projects-page.tsx:28",
+      "note": "前回の不適合は直った。差の棒の目盛りは10pt刻みで、足りないときだけ広がる。1件の原価を動かしても、ほかの8行の棒と基準線は動かない"
+    },
+    {
+      "name": "実データ",
+      "verdict": "適合",
+      "evidence": "分布の表示.png",
+      "note": "前回の不適合は直った。26-038 の名前は自分の円の右下に移り、26-047 は自分の円のすぐ右にあるので取り違えない。26-041 の縦線に重なる字も、縁取りで読める"
+    },
+    {
+      "name": "キーボード",
+      "verdict": "適合",
+      "evidence": "src/apps/exec/project-map.tsx:62",
+      "note": "一覧は矢印と Enter、分布の円は Tab と Enter で開け、フォーカスした円はほかの円が薄くなって位置がわかる"
+    },
+    {
+      "name": "ことば",
+      "verdict": "適合",
+      "evidence": "分布の表示.png",
+      "note": "「粗利率」「円の面積は受注額、横位置は納期」「計画」「見込み」が図の中に書かれ、凡例を探さずに読める"
+    }
+  ]
+}

@@ -4,6 +4,8 @@
 npm install
 npm run dev     # 画面を開く
 npm run check   # 型、ビルド、デザインシステムとAIスロップの検査（Chrome か Edge を使う）
+npm run review  # 画面を撮り、別のAIによる審査を始める
+npm run verify  # 検査と、審査の記録がそろっているかを確かめる
 ```
 
 最初の画面は `src/apps/main/orders-page.tsx`。これを書き換えて始める。画面は `src/main.tsx` で登録する。

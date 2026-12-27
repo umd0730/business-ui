@@ -127,7 +127,7 @@
 3. 見本 `src/samples/list-page.tsx` を写して始め、`src/samples` にある部品で組む
 4. 主役を部品より良く伝えられるなら、自分で判断して作り変える。理由を `ui-original:` で1文残す（`COMPONENT_SPEC.md` の「部品から変えてよいとき」）
 5. 実物に近い値を入れる。30文字の名称、最大の桁、0件、欠けた値
-6. `npm run check` を通し、`AUDIT_CHECKLIST.md` で確かめる
+6. `npm run check` を通し、別のAIの審査を受ける（`AUDIT_CHECKLIST.md`）
 
 ```tsx
 <Page title="注文" actions={…} tools={<><SearchInput … /><FilterBar … /><CountLink … /></>}>
