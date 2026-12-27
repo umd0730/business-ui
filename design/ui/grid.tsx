@@ -107,7 +107,7 @@ export function Grid<T>(p: Props<T>) {
   const [focused, setFocused] = useState(false)
   const [draft, setDraft] = useState<string | null>(null)
   const [problem, setProblem] = useState("")
-  const [option, setOption] = useState(0)
+  const [moved, setMoved] = useState<number | null>(null)
   const [copied, setCopied] = useState<[Point, Point] | null>(null)
   const [fill, setFill] = useState<number | null>(null)
   const [drop, setDrop] = useState<{ group: string; before: string | null; top: number } | null>(null)
@@ -212,13 +212,15 @@ export function Grid<T>(p: Props<T>) {
     const hit = col.options!.filter((o) => toHalfWidth(o).toLowerCase().includes(q))
     return row && draft === show(col, row) ? col.options! : hit
   }, [editing, draft, col, row])
+  /** 印の付いた候補。↑↓ で動かすまでは、欄の文字と同じ候補。なければ先頭 */
+  const option = moved ?? Math.max(0, options.indexOf(draft ?? ""))
   const write = (el: string) => { if (input.current) input.current.value = el }
   const begin = (text: string) => {
     if (!row || !canEdit(col, row) || col.type === "check") return
     write(text)
     setDraft(text)
     setProblem("")
-    setOption(Math.max(0, col.options?.indexOf(text) ?? 0))
+    setMoved(null)
     focus()
     input.current?.select()
   }
@@ -239,9 +241,10 @@ export function Grid<T>(p: Props<T>) {
   }, [flat, p.added])
   const finish = () => { write(""); setDraft(null); setProblem("") }
   /** 確定。範囲を選んで Ctrl+Enter を押すと、範囲のすべてに同じ値を入れる */
-  const commit = (text = input.current?.value ?? "", all = false): boolean => {
+  const commit = (chosen?: string, all = false): boolean => {
     if (!row) return false
-    const picked = col.type === "select" && !col.options!.includes(text) ? options[option] ?? text : text
+    // 選択肢の列では、印の付いた候補を採る。↑↓ で選んでも、欄の文字は変わらない
+    const typed = input.current?.value ?? "", picked = chosen ?? (col.type === "select" ? options[option] ?? typed : typed)
     const value = parse(col, picked)
     if (value === undefined) { setProblem(complaint[col.type ?? "text"]); return false }
     const targets = all ? flat.slice(top, bottom + 1) : [row]
@@ -295,7 +298,7 @@ export function Grid<T>(p: Props<T>) {
       if (e.key === "Escape") { stop(); finish() }
       else if (e.key === "Enter") { stop(); if (commit(undefined, mod) && !mod) go(cursor.r + (e.shiftKey ? -1 : 1), cursor.c) }
       else if (e.key === "Tab") { stop(); if (commit()) go(cursor.r, cursor.c + (e.shiftKey ? -1 : 1)) }
-      else if (col.type === "select" && (e.key === "ArrowDown" || e.key === "ArrowUp") && options.length) { stop(); setOption((option + step![0] + options.length) % options.length) }
+      else if (col.type === "select" && (e.key === "ArrowDown" || e.key === "ArrowUp") && options.length) { stop(); setMoved((option + step![0] + options.length) % options.length) }
       return
     }
     if (!row) return
@@ -527,7 +530,7 @@ export function Grid<T>(p: Props<T>) {
                 autoComplete="off" spellCheck={false} inputMode={col.type === "number" ? "decimal" : undefined}
                 readOnly={!canEdit(col, row) || col.type === "check"}
                 onKeyDown={onKeyDown}
-                onInput={(e) => { setDraft(e.currentTarget.value); setOption(0); setProblem("") }}
+                onInput={(e) => { setDraft(e.currentTarget.value); setMoved(null); setProblem("") }}
                 onFocus={() => setFocused(true)}
                 onBlur={() => { if (editing && !commit()) finish(); setFocused(false) }}
                 onCopy={(e) => { if (editing) return; e.preventDefault(); e.clipboardData.setData("text/plain", toTsv(block(cursor, tail).map((r) => columns.slice(left, right + 1).map((c) => (c.type === "number" ? plain(c.value(r)) : show(c, r)))))); setCopied([{ r: top, c: left }, { r: bottom, c: right }]) }}
@@ -547,7 +550,7 @@ export function Grid<T>(p: Props<T>) {
               {picker && col.type === "select" && (
                 <ul role="listbox" aria-label={col.header} className="max-h-palette overflow-y-auto p-1">
                   {options.map((o, i) => (
-                    <li key={o} role="option" aria-selected={i === option} onPointerMove={() => setOption(i)} onPointerDown={(e) => { e.preventDefault(); commit(o); focus() }} className={cn("flex h-control items-center gap-2 whitespace-nowrap rounded-control px-2", i === option && "bg-hover")}>
+                    <li key={o} role="option" aria-selected={i === option} onPointerDown={(e) => { e.preventDefault(); commit(o); focus() }} className={cn("flex h-control items-center gap-2 whitespace-nowrap rounded-control px-2", i === option ? "bg-selected" : "hover:bg-hover")}>
                       <span className="w-4 shrink-0">{o === col.value(row) && <Check className="size-4" aria-hidden />}</span>{o}
                     </li>
                   ))}

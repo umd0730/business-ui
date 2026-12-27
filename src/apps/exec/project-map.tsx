@@ -87,7 +87,7 @@ export function ProjectMap({ projects, all, open, onOpen }: { projects: Project[
                 <g
                   key={p.id} role="button" tabIndex={0} aria-pressed={on} data-opened={on ? "" : undefined} aria-label={`${p.name} 粗利率の見込み${percent(margin(p, "forecast"))}%`}
                   onClick={() => onOpen(p.id)} onKeyDown={(e) => { if (!isComposing(e) && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); onOpen(p.id) } }}
-                  onPointerEnter={() => setHover(p.id)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(p.id)} onBlur={() => setHover(null)}
+                  onPointerEnter={() => setHover(p.id)} onPointerLeave={() => setHover(null)} onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) setHover(p.id) }} onBlur={() => setHover(null)}
                   className={cn("cursor-pointer transition-opacity", hover && hover !== p.id && "opacity-40")}
                 >
                   <circle cx={cx} cy={y(shownRate(p))} r={r} fillOpacity="0.24" strokeWidth={on ? 3 : 1.5} className={low ? "fill-danger stroke-danger" : on ? "fill-brand stroke-brand" : "fill-text-muted stroke-text-muted"} />
