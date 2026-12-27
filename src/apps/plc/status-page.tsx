@@ -1,4 +1,4 @@
-import { ChevronRight, LoaderCircle, RefreshCw } from "lucide-react"
+import { ChevronRight, RefreshCw } from "lucide-react"
 import { memo, useCallback, useEffect, useMemo, useState } from "react"
 import type { AndonKind } from "@/components/andon/andon"
 import { SIGNAL_HEIGHT, SignalChart } from "@/components/chart/signal"
@@ -135,9 +135,7 @@ function Axis({ clock, spans, notes, setNote, tabs }: Shared) {
                         <ChevronRight className={cn("size-4 shrink-0 text-text-muted transition-transform", open && "rotate-90")} aria-hidden />
                         <span className="truncate" title={m.name}>{m.name}</span>
                       </button>
-                      {signals[m.id].kind === "lost" && cursor === null && (trying === m.id
-                        ? <span role="status" className="flex w-control justify-center"><LoaderCircle className="size-4 animate-spin" aria-hidden /><span className="sr-only">再接続しています</span></span>
-                        : <IconButton label="再接続" onClick={() => reconnect(m)}><RefreshCw aria-hidden /></IconButton>)}
+                      {signals[m.id].kind === "lost" && cursor === null && <IconButton label="再接続" loading={trying === m.id} onClick={() => reconnect(m)}><RefreshCw aria-hidden /></IconButton>}
                       <span className={cn("flex shrink-0 items-center gap-2 whitespace-nowrap pr-3", now && (now.kind === "run" || now.kind === "off") && "text-text-muted")}>
                         {now ? <>{andonWord[now.kind]}{now.kind !== "run" && now.kind !== "off" && ` ${duration((now.to ?? clock) - now.from)}`}</> : "−"}
                       </span>

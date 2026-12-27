@@ -16,6 +16,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run audit:slop -- --self-test
       - run: npm run check
       # デザインシステム側だけで動く。ここから作ったアプリも検査に通ることを確かめる
       - if: hashFiles('starter/main.tsx') != ''

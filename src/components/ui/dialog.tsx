@@ -1,12 +1,16 @@
 import { X } from "lucide-react"
 import { Dialog as D } from "radix-ui"
-import type { ReactNode } from "react"
+import { createContext, useContext, type ReactNode } from "react"
 import { IconButton } from "./button"
 
 interface Props { open: boolean; onOpenChange: (open: boolean) => void; title: string; children: ReactNode; footer?: ReactNode }
 
-/** 確認と短い入力に使う。中から別のダイアログを開かない。主ボタンは footer の右端 */
+const Inside = createContext(false)
+
+/** 確認と短い入力に使う。中から別のダイアログを開かない（開発中は警告を出す）。主ボタンは footer の右端 */
 export function Dialog({ open, onOpenChange, title, children, footer }: Props) {
+  const inside = useContext(Inside)
+  if (import.meta.env.DEV && inside && open) console.error(`ダイアログの中から「${title}」を開いている。同じ面の中で続けるか、画面にする`)
   return (
     <D.Root open={open} onOpenChange={onOpenChange}>
       <D.Portal>
@@ -21,7 +25,7 @@ export function Dialog({ open, onOpenChange, title, children, footer }: Props) {
               <D.Title className="text-heading font-bold">{title}</D.Title>
               <D.Close asChild><IconButton label="閉じる"><X aria-hidden /></IconButton></D.Close>
             </header>
-            <div className="min-h-0 overflow-y-auto px-6 pb-6 pt-1">{children}</div>
+            <div className="min-h-0 overflow-y-auto px-6 pb-6 pt-1"><Inside value>{children}</Inside></div>
             {footer && <footer className="flex justify-end gap-2 border-t border-border px-6 py-3">{footer}</footer>}
           </D.Content>
         </div>

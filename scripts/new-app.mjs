@@ -12,7 +12,7 @@ if (existsSync(target) && readdirSync(target).length) { console.error(`空のフ
 
 const copy = (from, to = from) => cpSync(join(root, from), join(target, to), { recursive: true })
 const shared = [
-  "src/components", "src/lib", "src/styles", "src/samples", "src/apps/catalog", "scripts/audit-ui.mjs", ".github/workflows/check.yml",
+  "src/components", "src/lib", "src/styles", "src/samples", "src/apps/catalog", "scripts/audit-ui.mjs", "scripts/audit-slop.mjs", "scripts/slop-words.mjs", "scripts/slop-bad.html", "scripts/slop-good.html", ".github/workflows/check.yml",
   "DESIGN.md", "COMPONENT_SPEC.md", "ANDON_SPEC.md", "AUDIT_CHECKLIST.md", "CLAUDE.md",
   "components.json", "index.html", "package.json", "package-lock.json", "tsconfig.json", "vite.config.ts", ".gitignore", ".gitattributes",
 ]

@@ -6,7 +6,8 @@
 2. `COMPONENT_SPEC.md` の表で、したいことから部品を探す
 3. `src/samples` の見本を写して始める。一覧の画面は `list-page.tsx`、現場に掲示する画面は `ANDON_SPEC.md` と `andon-screen.tsx` から
 4. 主役を部品より良く伝えられるなら、承認を待たず自分で判断して作り変える。理由を `ui-original:` で1文残す
-5. `npm run check` を通し、`AUDIT_CHECKLIST.md` の項目を画面で確かめてから終える
+5. 一度見直し、隠しても仕事が進む言葉、囲み、色を外す（`DESIGN.md` の「引き算」）
+6. `npm run check` を通し、`AUDIT_CHECKLIST.md` の項目を画面で確かめてから終える
 
 ## 約束
 

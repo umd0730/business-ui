@@ -21,7 +21,7 @@ npm run new -- ../在庫管理/frontend   # 空のフォルダか、まだない
 
 ```bash
 npm run dev     # 部品見本と参考例のアプリを開く
-npm run check   # 型、ビルド、色と文言、部品の使用を調べる
+npm run check   # 型、ビルド、色と文言、部品の使用、AIスロップを調べる（Chrome か Edge を使う）
 ```
 
 ## 中身

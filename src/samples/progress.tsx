@@ -18,7 +18,7 @@ export default function ProgressSample() {
   return (
     <div className="flex w-dialog max-w-full items-end gap-4">
       <div className="min-w-0 flex-1"><Progress label="取得値をExcelに出力" value={count} max={TOTAL} onCancel={running ? cancel : undefined} /></div>
-      <Button disabled={running} onClick={start}>出力</Button>
+      <Button disabled={running} onClick={start}>Excelに出力</Button>
     </div>
   )
 }

@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "audit:ui": "node scripts/audit-ui.mjs",
-    "check": "npm run build && npm run audit:ui",
+    "audit:slop": "node scripts/audit-slop.mjs",
+    "check": "npm run build && npm run audit:ui && npm run audit:slop",
     "new": "node scripts/new-app.mjs"
   },
   "dependencies": {
@@ -28,6 +29,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"

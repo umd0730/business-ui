@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { join, relative } from "node:path"
 import { fileURLToPath } from "node:url"
+import { buttonWords, wordRules } from "./slop-words.mjs"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
 let failures = 0
@@ -63,7 +64,11 @@ const rules = [
   [/\bz-\d+\b/, "数値の重なり順。z-sticky などを使う"],
   [/(?<![\w-])(?:bg|text|border|ring|fill|stroke)-(?:background|foreground|card|popover|secondary|muted|accent|destructive|input|ring)(?![\w-])/, "shadcnの色名。tokens.css の名前へ置き換える"],
   [/["'>](?:Submit|Cancel|Save|Delete|Edit|Close|Search|Loading|No data|Error|OK)(?:\.{3}|…)?["'<]/, "英語のUI文言"],
-  [/[\u{1F300}-\u{1FAFF}\u{2728}\u{2705}\u{274C}]/u, "絵文字"],
+  ...wordRules.map(([, re, message]) => [re, message]),
+  [new RegExp(`>\\s*(?:${buttonWords})\\s*</(?:Button|button|AndonButton)>`), "ボタンの文言。押すと何が起きるかを書く"],
+  [/\bborder-[ls]-(?:4|8)\b/, "カードの左端の色線"],
+  [/(?<!repeating-)(?:linear|radial|conic)-gradient\(/, "グラデーション。1色の面にする"],
+  [/from "(?:react-icons|@heroicons|@tabler\/icons|@phosphor-icons|@mui\/icons|@fortawesome)/, "アイコンは lucide-react にそろえる"],
   [/[０-９Ａ-Ｚａ-ｚ！]/, "全角英数字または感嘆符"],
   [/が効|を効か|効いて|担保|俯瞰|可視化|一気通貫|シームレス|直感的|洗練|パワフル|次世代|最適化|ハブ|司令塔/, "空虚な語"],
   [/正本|整合性|冪等|粒度|差分吸収|フォールバック|ハンドリング|トリガー|スコープ|ペイロード|エンティティ|オブジェクト|アイテム/, "設計用語"],
@@ -89,6 +94,11 @@ for (const file of files) {
       if (hit) fail(`${relative(root, file)}:${i + 1}`, `${message}: ${hit[0]}`)
     }
   })
+  const name = relative(root, file)
+  // 読み込みの見せ方は部品が持つ。画面ごとに作ると、形と出るまでの時間がばらばらになる
+  if (/^src\/(?:apps|samples)\//.test(name) && /LoaderCircle|animate-spin|Skeleton/.test(source)) fail(name, "読み込みの表示を画面で作っている。Button の loading、Grid の loading、LoadingMessage を使う")
+  let depth = 0
+  for (const [tag, close] of source.matchAll(/<(\/)?Dialog\b(?:[^>]|=>)*>/g)) { depth += close ? -1 : tag.endsWith("/>") ? 0 : 1; if (depth > 1) { fail(name, "ダイアログの中にダイアログがある"); break } }
   // Enterを扱うファイルは、IME変換中の判定を必ず通す
   if (/(?:key|code) [!=]== ["']Enter["']/.test(source) && !/isComposing\(/.test(source))
     fail(relative(root, file), "Enterの処理に isComposing() の判定がない")

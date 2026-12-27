@@ -6,7 +6,8 @@
 @custom-variant active (&:is(:active, [data-preview="active"]));
 
 @layer base {
-  :root { color-scheme: light dark; }
+  /* スクロールバーも画面の色に合わせ、溝を見せない */
+  :root { color-scheme: light dark; scrollbar-color: var(--color-border-control) transparent; }
   :root[data-theme="light"] { color-scheme: light; }
   :root[data-theme="dark"] { color-scheme: dark; }
 

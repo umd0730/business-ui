@@ -162,7 +162,7 @@ function QuoteDialog({ parts, onClose, onSend }: { parts: Part[]; onClose: () =>
     setTimeout(() => onSend(supplier), 800)
   }
   return (
-    <Dialog open onOpenChange={(o) => !o && !sending && onClose()} title="見積を依頼" footer={<><Button onClick={onClose} disabled={sending}>キャンセル</Button><Button variant="primary" loading={sending} onClick={send}>依頼</Button></>}>
+    <Dialog open onOpenChange={(o) => !o && !sending && onClose()} title="見積を依頼" footer={<><Button onClick={onClose} disabled={sending}>キャンセル</Button><Button variant="primary" loading={sending} onClick={send}>見積を依頼</Button></>}>
       <div ref={form} className="flex flex-col gap-4">
         <ul className="border-t border-border">
           {parts.map((p) => <li key={p.id} className="flex justify-between gap-4 border-b border-border py-1"><span>{p.name}</span><span className="shrink-0">{p.qty}</span></li>)}
