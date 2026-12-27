@@ -56,8 +56,11 @@ interface Props<T> {
   onPatch?: (patches: Patch[]) => void
   selected?: Set<string>
   onSelected?: (s: Set<string>) => void
+  /** 詳細を開いている行。開いている間は、値を直しても並び順を変えない */
   openKey?: string | null
   onOpen?: (r: T) => void
+  /** 見えている順の行。詳細の「次へ」「前へ」を、並べ替えた後の順で進めるために使う */
+  onOrder?: (keys: string[]) => void
   onMove?: (keys: string[], group: string, before: string | null) => void
   onAdd?: (group: string) => void
   onRemove?: (keys: string[]) => void
@@ -116,9 +119,11 @@ export function Grid<T>(p: Props<T>) {
   const GUTTER = onSelected || p.onMove ? 48 : 16
 
   /* ---------- 並びとグループ ---------- */
+  // 詳細を開いた時の並び。閉じるか、見出しを押し直すか、知らない行が増えるまで保つ
+  const held = useRef<{ sort: Sort; order: Map<string, number> } | null>(null), opened = p.openKey != null
   const groups = useMemo(() => {
-    const by = sort && columns.find((c) => c.key === sort.key)
-    const list = by ? [...p.rows].sort((a, b) => {
+    const by = sort && columns.find((c) => c.key === sort.key), keep = opened && held.current?.sort === sort ? held.current.order : null
+    const list = by && keep && p.rows.every((r) => keep.has(rowKey(r))) ? [...p.rows].sort((a, b) => keep.get(rowKey(a))! - keep.get(rowKey(b))!) : by ? [...p.rows].sort((a, b) => {
       const [x, y] = [by.value(a), by.value(b)]
       if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1 // 値がない行は常に最後
       const n = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "ja", { numeric: true })
@@ -127,9 +132,15 @@ export function Grid<T>(p: Props<T>) {
     if (!p.groupBy) return [{ name: null as string | null, rows: list }]
     const names = p.groups ?? [...new Set(p.rows.map(p.groupBy))]
     return names.map((name) => ({ name: name as string | null, rows: list.filter((r) => p.groupBy!(r) === name) }))
-  }, [p.rows, p.groupBy, p.groups, sort, columns])
+  }, [p.rows, p.groupBy, p.groups, sort, columns, opened, rowKey])
   const flat = useMemo(() => groups.flatMap((g) => (g.name !== null && closed.has(g.name) ? [] : g.rows)), [groups, closed])
   const index = useMemo(() => new Map(flat.map((r, i) => [rowKey(r), i])), [flat, rowKey])
+  useLayoutEffect(() => {
+    const now = held.current, keys = groups.flatMap((g) => g.rows.map(rowKey))
+    if (!opened) held.current = null
+    else if (now?.sort !== sort || !keys.every((k) => now.order.has(k))) held.current = { sort, order: new Map(keys.map((k, i) => [k, i])) }
+  }, [groups, opened, sort, rowKey])
+  useEffect(() => p.onOrder?.(flat.map(rowKey)), [flat, rowKey, p.onOrder])
 
   const cursor = { r: Math.min(at.r, flat.length - 1), c: Math.min(at.c, columns.length - 1) }
   const tail = { r: Math.min(end.r, flat.length - 1), c: Math.min(end.c, columns.length - 1) }
@@ -185,6 +196,14 @@ export function Grid<T>(p: Props<T>) {
     if (!extend && p.openKey != null && p.onOpen && flat[next.r] && rowKey(flat[next.r]) !== p.openKey) p.onOpen(flat[next.r])
   }
   const focus = () => input.current?.focus({ preventScroll: true })
+  // カーソルを、詳細で開いている行に合わせる。閉じて並べ直した後も、同じ行に置く
+  const lastOpen = useRef<string | null>(null)
+  const openAt = index.get(p.openKey ?? lastOpen.current ?? "")
+  useLayoutEffect(() => {
+    lastOpen.current = p.openKey ?? null
+    if (openAt === undefined || openAt === at.r) return
+    setAt((x) => ({ ...x, r: openAt })); setEnd({ c: at.c, r: openAt }); reveal(openAt, at.c)
+  }, [p.openKey, openAt])
 
   /* ---------- 編集 ---------- */
   const options = useMemo(() => {
@@ -464,7 +483,7 @@ export function Grid<T>(p: Props<T>) {
                           : c.render ? c.render(r) : <span className="truncate" title={show(c, r)}>{show(c, r)}</span>}
                         {c.changed?.(r) && <span aria-label="未保存" className={cn("absolute top-0 size-2 bg-warning", c.type === "number" ? "right-0 rounded-bl-mark" : "left-0 rounded-br-mark")} />}
                         {c.main && p.onOpen && !wholeRow && (
-                          <button type="button" tabIndex={-1} aria-label={`${p.rowName(r)}の詳細`} onPointerDown={(e) => e.stopPropagation()} onClick={() => p.onOpen!(r)} className="press ml-auto flex h-6 shrink-0 items-center gap-1 rounded-control border border-border-strong bg-surface px-2 text-text-muted opacity-0 shadow-control hover:text-text group-hover/row:opacity-100"><PanelRight className="size-3" aria-hidden />開く</button>
+                          <button type="button" tabIndex={-1} aria-label={`${p.rowName(r)}の詳細`} onPointerDown={(e) => e.stopPropagation()} onClick={() => { setAt({ r: i, c: j }); setEnd({ r: i, c: j }); p.onOpen!(r); focus() }} className="press ml-auto flex h-6 shrink-0 items-center gap-1 rounded-control border border-border-strong bg-surface px-2 text-text-muted opacity-0 shadow-control hover:text-text group-hover/row:opacity-100"><PanelRight className="size-3" aria-hidden />開く</button>
                         )}
                       </div>
                     )
@@ -502,7 +521,7 @@ export function Grid<T>(p: Props<T>) {
             <div style={boxes.cursor ?? { visibility: "hidden" }} className={cn("absolute", pinned ? "z-cursor" : "z-cell", !editing && "pointer-events-none")}>
               <input
                 ref={input}
-                data-idle={editing ? undefined : ""}
+                data-idle={editing ? undefined : ""} data-opened={p.openKey != null && rowKey(row) === p.openKey ? "" : undefined}
                 aria-label={`${p.rowName(row)} ${col.header} ${show(col, row)}`}
                 aria-invalid={problem || error ? true : undefined}
                 autoComplete="off" spellCheck={false} inputMode={col.type === "number" ? "decimal" : undefined}

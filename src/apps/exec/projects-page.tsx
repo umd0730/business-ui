@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { ProjectMap } from "./project-map"
 import { useActions } from "@ui/layout/commands"
 import { Inspector, Page, Section, Tabs } from "@ui/layout/page"
@@ -17,10 +17,11 @@ import { matches } from "@ui/lib/input"
 import { linear, ticks } from "@ui/lib/scale"
 import { cn } from "@ui/lib/utils"
 import { ALERT, gap, margin, projects as initial, sum, type Project } from "./data"
+import { FLOOR, percent, signed } from "./rate"
 
 const owners = [...new Set(initial.map((p) => p.owner))]
-/** 差の棒の目盛り。10pt刻み。読み込んだ時の値が収まる幅を下限にし、収まらない間だけ広げる。1件を動かしても、ほかの行の棒は変わらない */
-const scaleOf = (l: Project[]) => { const gaps = l.map(gap); return [Math.min(0, Math.floor(Math.min(...gaps) / 10) * 10), Math.max(0, Math.ceil(Math.max(...gaps) / 10) * 10)] }
+/** 差の棒の目盛り。10pt刻み。読み込んだ時の値が収まる幅を下限にし、収まらない間だけ、−100ptまで広げる。1件を動かしても、ほかの行の棒は変わらない */
+const scaleOf = (l: Project[]) => { const gaps = l.map(gap); return [Math.max(FLOOR, Math.min(0, Math.floor(Math.min(...gaps) / 10) * 10)), Math.max(0, Math.ceil(Math.max(...gaps) / 10) * 10)] }
 
 export function ProjectsPage() {
   const h = useHistory<Project[]>(initial, { keep: "projects" })
@@ -50,8 +51,8 @@ export function ProjectsPage() {
   const columns = useMemo<Column<Project>[]>(() => [
     { key: "name", header: "案件", width: 288, main: true, value: (p) => p.name },
     { key: "id", header: "案件番号", width: 80, value: (p) => p.id },
-    { key: "gap", header: "粗利率の差", unit: "pt", width: 144, type: "number", value: gap, text: (p) => formatSigned(gap(p), 1), render: (p) => <Gap value={gap(p)} low={low} high={high} /> },
-    { key: "forecast", header: "見込み", unit: "%", width: 80, type: "number", value: (p) => margin(p, "forecast"), text: (p) => formatFixed(margin(p, "forecast"), 1), total: (l) => formatFixed(rate(l, "forecast"), 1) },
+    { key: "gap", header: "粗利率の差", unit: "pt", width: 160, type: "number", value: gap, text: (p) => signed(gap(p)), render: (p) => <Gap value={gap(p)} low={low} high={high} /> },
+    { key: "forecast", header: "見込み", unit: "%", width: 88, type: "number", value: (p) => margin(p, "forecast"), text: (p) => percent(margin(p, "forecast")), total: (l) => percent(rate(l, "forecast")) },
     { key: "plan", header: "計画", unit: "%", width: 72, type: "number", value: (p) => margin(p, "plan"), text: (p) => formatFixed(margin(p, "plan"), 1), total: (l) => formatFixed(rate(l, "plan"), 1) },
     { key: "amount", header: "受注額", unit: "百万円", width: 112, type: "number", value: (p) => p.amount, total: (l) => formatInt(l.reduce((s, p) => s + p.amount, 0)) },
     { key: "due", header: "納期", width: 104, type: "date", editable: true, value: (p) => p.due },
@@ -59,7 +60,14 @@ export function ProjectsPage() {
     { key: "customer", header: "顧客", width: 200, value: (p) => p.customer },
   ], [low, high])
   const open = projects.find((p) => p.id === openKey)
-  const step = (d: 1 | -1) => { const i = shown.findIndex((p) => p.id === openKey); const next = shown[Math.max(0, Math.min(shown.length - 1, i + d))]; if (next) setOpen(next.id) }
+  // 「次へ」「前へ」は、見えている順に進める。一覧は並べ替えた後の順、分布は左からの納期の順
+  const order = useRef<string[]>([])
+  const onOrder = useCallback((keys: string[]) => { order.current = keys }, [])
+  const step = (d: 1 | -1) => {
+    const keys = tab === "list" ? order.current : [...shown].sort((a, b) => a.due.localeCompare(b.due)).map((p) => p.id)
+    const next = keys[Math.max(0, Math.min(keys.length - 1, keys.indexOf(openKey ?? "") + d))]
+    if (next) setOpen(next)
+  }
   useActions([
     { id: "projects-list", name: "一覧で見る", run: () => setTab("list") },
     { id: "projects-map", name: "納期と粗利率の分布で見る", run: () => setTab("map") },
@@ -81,7 +89,7 @@ export function ProjectsPage() {
       <div className="flex min-w-0 flex-1 flex-col">
         {!shown.length ? empty : tab === "list" ? (
           <Grid
-            id="projects" label="案件別採算" columns={columns} rows={shown} rowKey={(p) => p.id} rowName={(p) => p.name} onPatch={patch} openKey={openKey} onOpen={(p) => setOpen(p.id)}
+            id="projects" label="案件別採算" columns={columns} rows={shown} rowKey={(p) => p.id} rowName={(p) => p.name} onPatch={patch} openKey={openKey} onOpen={(p) => setOpen(p.id)} onOrder={onOrder}
             footer={`${shown.length}件`} empty={empty}
           />
         ) : <ProjectMap projects={shown} all={[...initial, ...projects]} open={openKey} onOpen={setOpen} />}
@@ -100,11 +108,11 @@ const rate = (l: Project[], k: "plan" | "forecast") => { const a = l.reduce((s, 
 
 /** 差の棒。全案件が収まる1つの目盛りを使い、長さをそのまま比べられるようにする */
 function Gap({ value, low, high }: { value: number; low: number; high: number }) {
-  const bad = value <= ALERT, x = linear([low, high], [0, 72])
+  const bad = value <= ALERT, x = linear([low, high], [0, 72]), end = x(Math.max(low, value))
   return (
     <>
-      <svg width="72" height="16" aria-hidden className="morph mr-auto shrink-0"><line x1={x(0)} x2={x(0)} y1="0" y2="16" className="stroke-border-control" /><rect x={Math.min(x(0), x(value))} width={Math.abs(x(value) - x(0))} y="4" height="8" className={bad ? "fill-danger" : "fill-border-control"} /></svg>
-      <span className={cn(bad && "font-bold text-danger")}>{formatSigned(value, 1)}</span>
+      <svg width="72" height="16" aria-hidden className="morph mr-auto shrink-0"><line x1={x(0)} x2={x(0)} y1="0" y2="16" className="stroke-border-control" /><rect x={Math.min(x(0), end)} width={Math.abs(end - x(0))} y="4" height="8" className={bad ? "fill-danger" : "fill-border-control"} /></svg>
+      <span className={cn(bad && "font-bold text-danger")}>{signed(value)}</span>
     </>
   )
 }
@@ -125,8 +133,8 @@ function Detail({ p, change, seal }: { p: Project; change: (f: (p: Project) => P
     <div className="flex flex-col gap-8 p-4 pb-8">
       <div>
         <dl className="flex items-end justify-between gap-4">
-          <div><dt className="text-text-muted">粗利率の見込み</dt><dd className={cn("flex items-baseline text-figure font-bold", low && "text-danger")}><RollingNumber>{formatFixed(margin(p, "forecast"), 1)}</RollingNumber><span className="text-heading">%</span></dd></div>
-          <div className="text-right"><dt className="text-text-muted">計画 {formatFixed(margin(p, "plan"), 1)}%</dt><dd className={cn(low && "font-bold text-danger")}>{formatSigned(gap(p), 1)}pt</dd></div>
+          <div><dt className="text-text-muted">粗利率の見込み</dt><dd className={cn("flex items-baseline text-figure font-bold", low && "text-danger")}><RollingNumber>{percent(margin(p, "forecast"))}</RollingNumber><span className="text-heading">%</span></dd></div>
+          <div className="text-right"><dt className="text-text-muted">計画 {formatFixed(margin(p, "plan"), 1)}%</dt><dd className={cn(low && "font-bold text-danger")}>{signed(gap(p))}pt</dd></div>
           <div className="text-right"><dt className="text-text-muted">受注額</dt><dd>{formatInt(p.amount)}百万円</dd></div>
         </dl>
       </div>

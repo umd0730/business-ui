@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronUp, X } from "lucide-react"
-import { useEffect, type ReactNode } from "react"
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react"
 import { startDrag } from "@ui/lib/drag"
 import { usePersistentState, useThumb } from "@ui/lib/hooks"
 import { cn } from "@ui/lib/utils"
@@ -51,16 +51,31 @@ export function Tabs<T extends string>({ label, value, onChange, options }: { la
 /**
  * 右側の詳細。一覧を見たまま、開いたまま次の行へ移れる。左端をドラッグして幅を変える。
  * Esc で閉じ、上下のボタンか一覧の ↑↓ で前後の対象へ移る。
+ * 閉じると、開いていた対象へフォーカスが戻る。Grid は自分で受け取る。図などは、開いている対象の要素に data-opened を付ける。
  */
 export function Inspector({ title, onClose, onStep, children }: { title: string; onClose: () => void; onStep?: (d: 1 | -1) => void; children: ReactNode }) {
   const [width, setWidth] = usePersistentState("inspector", 400)
+  const aside = useRef<HTMLElement>(null), back = useRef<HTMLElement | SVGElement | null>(null)
+  // 開いたまま一覧と図を切り替えることがあるので、戻り先は閉じる直前にも探し直す
+  const find = () => { back.current = document.querySelector<HTMLElement | SVGElement>("[data-opened]") ?? back.current }
+  const close = () => { find(); onClose() }
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector('[role="dialog"]')) onClose() }
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector('[role="dialog"]')) close() }
     addEventListener("keydown", onKey)
     return () => removeEventListener("keydown", onKey)
   }, [onClose])
+  useLayoutEffect(find)
+  useLayoutEffect(() => {
+    const el = aside.current, opener = document.activeElement as HTMLElement | null
+    back.current ??= opener
+    return () => {
+      if (!el?.contains(document.activeElement)) return
+      const to = back.current
+      requestAnimationFrame(() => (to?.isConnected ? to : opener)?.focus({ preventScroll: true }))
+    }
+  }, [])
   return (
-    <aside aria-label={title} style={{ width }} className="absolute inset-y-0 right-0 z-drawer flex max-w-full shrink-0 animate-slide-right flex-col border-l border-border bg-surface shadow-overlay md:relative md:shadow-none">
+    <aside ref={aside} aria-label={title} style={{ width }} className="absolute inset-y-0 right-0 z-drawer flex max-w-full shrink-0 animate-slide-right flex-col border-l border-border bg-surface shadow-overlay md:relative md:shadow-none">
       <span
         role="separator" aria-orientation="vertical" aria-label="詳細の幅" aria-valuenow={width} aria-valuemin={320} aria-valuemax={640} tabIndex={0}
         onPointerDown={(e) => { const from = width; startDrag(e, { onMove: ({ dx }) => setWidth(Math.min(640, Math.max(320, from - dx))) }) }}
@@ -70,7 +85,7 @@ export function Inspector({ title, onClose, onStep, children }: { title: string;
       <header className="flex min-h-bar shrink-0 items-center gap-1 border-b border-border py-2 pl-4 pr-2">
         <h2 className="min-w-0 flex-1 font-bold">{title}</h2>
         {onStep && <><IconButton label="前へ" onClick={() => onStep(-1)}><ChevronUp aria-hidden /></IconButton><IconButton label="次へ" onClick={() => onStep(1)}><ChevronDown aria-hidden /></IconButton></>}
-        <IconButton label="閉じる" keys="esc" onClick={onClose}><X aria-hidden /></IconButton>
+        <IconButton label="閉じる" keys="esc" onClick={close}><X aria-hidden /></IconButton>
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
     </aside>

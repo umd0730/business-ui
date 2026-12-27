@@ -17,7 +17,7 @@ export function ActivityList({ label, items, onAdd, keep }: { label: string; kee
     <div className="w-full">
       {onAdd && (
         <form className="flex gap-2 pb-3" onSubmit={(e) => { e.preventDefault(); submit() }}>
-          <Input aria-label={`${label}を記入`} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && isComposing(e)) e.preventDefault() }} />
+          <Input aria-label={`${label}を記入`} data-idle={text ? undefined : ""} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && isComposing(e)) e.preventDefault() }} />
           <Button type="submit" disabled={!text.trim()}>追加</Button>
         </form>
       )}
