@@ -14,7 +14,8 @@ import { undo, useToast } from "@/components/ui/toast"
 import { formatFixed } from "@/lib/format"
 import { useHistory, useShortcut } from "@/lib/hooks"
 import { matches, toHalfWidth } from "@/lib/input"
-import { initialMachines, useClock, valueAt } from "./data"
+import { initialMachines, reading, useClock } from "./data"
+import { andonWord, useSignals, type Signal } from "./live"
 
 interface Row { id: string; machine: string; record: boolean; name: string; device: string; type: string; scale: number | null; unit: string; low: number | null; high: number | null }
 type Key = Exclude<keyof Row, "id" | "machine">
@@ -47,7 +48,9 @@ const text = (v: Value) => (v === null || v === "" ? "空欄" : v === true ? "�
 export function PlcTagsPage() {
   const clock = useClock()
   const toast = useToast()
-  const h = useHistory<Row[]>(() => stored)
+  const signals = useSignals()
+  // 保存前の変更は、ほかの画面を見て戻っても残す
+  const h = useHistory<Row[]>(() => stored, { keep: "plc-tags" })
   const rows = h.value
   const [saved, setSaved] = useState(stored)
   const [saving, setSaving] = useState(false)
@@ -120,13 +123,13 @@ export function PlcTagsPage() {
       { ...base("device"), width: 112, clean: (s: string) => toHalfWidth(s).toUpperCase() },
       { ...base("type"), width: 112, type: "select" as const, options: types },
       { ...base("scale"), width: 88, type: "number" as const },
-      { key: "now", header: "現在値", width: 112, type: "number", value: () => 0, text: (r) => now(r, clock), render: (r) => <span className="text-text-muted">{now(r, clock)}</span> },
+      { key: "now", header: "現在値", width: 112, type: "number", value: () => 0, text: (r) => now(r, signals, clock), render: (r) => <span className="text-text-muted">{now(r, signals, clock)}</span> },
       { ...base("unit"), width: 80 },
       { ...base("low"), width: 88, type: "number" as const },
       { ...base("high"), width: 88, type: "number" as const },
       { ...base("record"), width: 72, type: "check" as const },
     ]
-  }, [errors, before, clock])
+  }, [errors, before, signals, clock])
 
   useActions([
     { id: "tags-save", name: "変更を保存", keys: "mod+s", run: save },
@@ -139,18 +142,16 @@ export function PlcTagsPage() {
       actions={
         <>
           <HistoryButtons history={h} />
-          {changes.length > 0 && (
-            <Popover align="end" trigger={<Button>変更 {changes.length}件</Button>}>
-              <ul className="max-h-palette w-dialog overflow-y-auto p-2">
-                {changes.map((c) => (
-                  <li key={`${c.id}-${c.key}`} className="flex items-center gap-3 border-b border-border py-2 pl-2 last:border-b-0">
-                    <span className="min-w-0 flex-1"><span className="font-bold">{c.name}</span> <span className="text-text-muted">{c.machine}</span><br />{c.detail}</span>
-                    <Button variant="quiet" onClick={() => revert(c.id, c.key)}>戻す</Button>
-                  </li>
-                ))}
-              </ul>
-            </Popover>
-          )}
+          <Popover align="end" trigger={<Button disabled={!changes.length} className="w-field-sm">変更 {changes.length}件</Button>}>
+            <ul className="max-h-palette w-dialog overflow-y-auto p-2">
+              {changes.map((c) => (
+                <li key={`${c.id}-${c.key}`} className="flex items-center gap-3 border-b border-border py-2 pl-2 last:border-b-0">
+                  <span className="min-w-0 flex-1"><span className="font-bold">{c.name}</span> <span className="text-text-muted">{c.machine}</span><br />{c.detail}</span>
+                  <Button variant="quiet" onClick={() => revert(c.id, c.key)}>戻す</Button>
+                </li>
+              ))}
+            </ul>
+          </Popover>
           <Button variant="primary" loading={saving} onClick={save} disabledReason={wrong ? `エラーが${wrong}件あります` : undefined} disabled={!changes.length}><Save aria-hidden />保存</Button>
         </>
       }
@@ -181,9 +182,11 @@ const byMachine = (r: Row) => r.machine
 const allMachines = initialMachines.map((m) => m.name)
 const addressOf = (name?: string) => initialMachines.find((m) => m.name === name)?.address
 /** 係数をかけた後の値。デバイスを直すとすぐ変わるので、正しい番地かその場でわかる */
-function now(r: Row, clock: number) {
+function now(r: Row, signals: Record<string, Signal>, clock: number) {
   const m = initialMachines.find((x) => x.name === r.machine)!, tag = m.tags.find((t) => t.device === r.device)
-  if (!tag || r.scale === null) return "−"
-  const raw = Math.round(valueAt(m, tag, Math.floor(clock / 1000) * 1000) * 10 ** tag.digits)
+  if (signals[m.id].kind === "lost") return andonWord.lost
+  const v = tag && reading(m, tag, signals[m.id].kind, Math.floor(clock / 1000) * 1000)
+  if (!tag || v == null || r.scale === null) return "−"
+  const raw = Math.round(v * 10 ** tag.digits)
   return formatFixed(raw * r.scale, Math.max(0, Math.min(4, Math.round(-Math.log10(Math.abs(r.scale) || 1)))))
 }

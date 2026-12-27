@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Inspector, Page } from "@/components/layout/page"
 import { BulkBar } from "@/components/ui/bulk-bar"
 import { Button } from "@/components/ui/button"
@@ -25,11 +25,11 @@ const suppliers = ["東和機工", "三葉制御", "北斗電機"]
 const total = (rows: Order[]) => formatInt(rows.reduce((sum, r) => sum + (r.price ?? 0), 0))
 
 const columns: Column<Order>[] = [
-  { key: "name", header: "品名", width: 240, main: true, editable: true, value: (o) => o.name },
+  { key: "name", header: "品名", width: 240, main: true, editable: true, value: (o) => o.name, error: (o) => (o.name ? undefined : "品名を入力してください") },
   { key: "id", header: "注文番号", width: 104, value: (o) => o.id },
   { key: "supplier", header: "手配先", width: 144, type: "select", options: suppliers, editable: true, value: (o) => o.supplier },
-  { key: "due", header: "納期", width: 120, type: "date", editable: true, value: (o) => o.due },
-  { key: "price", header: "金額", unit: "円", width: 120, type: "number", editable: true, value: (o) => o.price, total },
+  { key: "due", header: "納期", width: 120, type: "date", editable: true, value: (o) => o.due, text: (o) => o.due ?? "未定", render: (o) => o.due ?? <span className="text-text-muted">未定</span> },
+  { key: "price", header: "金額", unit: "円", width: 120, type: "number", editable: true, value: (o) => o.price, total, render: (o) => (o.price === null ? <span className="text-text-muted">見積前</span> : formatInt(o.price)) },
 ]
 const defs: FilterDef<Order>[] = [
   { key: "supplier", name: "手配先", value: (o) => o.supplier, order: suppliers },
@@ -42,10 +42,15 @@ export default function ListPageSample() {
   const [query, setQuery] = useState("")
   const [selected, setSelected] = useState<Set<string>>(new Set())
   const [openKey, setOpenKey] = useState<string | null>(null)
+  const serial = useRef(2045) // 取り消した番号も使い回さない
+  const [added, setAdded] = useState<string | null>(null)
   const { filters, setFilters, shown: filtered } = useFilter("sample-orders", defs, h.value)
   const shown = filtered.filter((o) => matches(query, o.id, o.name, o.supplier))
   const open = h.value.find((o) => o.id === openKey)
   const undecided = h.value.filter((o) => !o.due).length
+
+  const reset = () => { setQuery(""); setFilters({}) }
+  const unpriced = shown.filter((o) => o.price === null).length
 
   const patch = (patches: Patch[]) => h.set((rows) => rows.map((r) => patches.filter((p) => p.row === r.id).reduce((x, p) => ({ ...x, [p.key]: p.value }), r)))
   const remove = () => {
@@ -54,9 +59,10 @@ export default function ListPageSample() {
     toast(`注文${selected.size}件を削除しました`, undo(h.undo))
   }
   const add = () => {
-    const id = `K-${2041 + h.value.length}-N`
+    const id = `K-${++serial.current}`
     h.set((rows) => [{ id, name: "", supplier: suppliers[0], due: null, price: null }, ...rows])
-    setOpenKey(id)
+    reset() // 絞り込みで、足した行が隠れないようにする
+    setAdded(id)
   }
   const step = (d: 1 | -1) => setOpenKey((key) => shown[shown.findIndex((o) => o.id === key) + d]?.id ?? key)
 
@@ -72,9 +78,10 @@ export default function ListPageSample() {
       }
     >
       <Grid
-        id="sample-orders" label="注文" columns={columns} rows={shown} rowKey={(o) => o.id} rowName={(o) => o.name}
+        id="sample-orders" label="注文" columns={columns} rows={shown} rowKey={(o) => o.id} rowName={(o) => o.name || o.id} added={added}
         onPatch={patch} selected={selected} onSelected={setSelected} openKey={openKey} onOpen={(o) => setOpenKey(o.id)}
-        empty={<EmptyMessage action={<Button onClick={() => { setQuery(""); setFilters({}) }}>絞り込みを解除</Button>}>条件に合う注文がありません</EmptyMessage>}
+        footer={<>{shown.length}件{unpriced > 0 && <span className="text-text-muted">見積前の{unpriced}件は合計に含まない</span>}</>}
+        empty={<EmptyMessage action={<Button onClick={reset}>絞り込みを解除</Button>}>条件に合う注文がありません</EmptyMessage>}
       />
       <BulkBar count={selected.size} onClear={() => setSelected(new Set())}>
         <Button variant="quiet" className="text-danger" onClick={remove}>削除</Button>

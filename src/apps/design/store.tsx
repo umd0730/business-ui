@@ -1,11 +1,14 @@
-import { createContext, useCallback, useContext, useState, type ReactNode } from "react"
-import { useHistory } from "@/lib/hooks"
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react"
+import { useHistory, useShortcut } from "@/lib/hooks"
 import { toDay } from "@/lib/scale"
+import type { Conditions } from "./cylinder"
 
-export interface Part { id: string; unit: string; drawing: string; name: string; model: string; supplier: string; qty: number; price: number; due: string | null; quoted: boolean }
+export const quotes = ["見積前", "回答待ち", "済み"] as const
+export type Quote = (typeof quotes)[number]
+export interface Part { id: string; unit: string; drawing: string; name: string; model: string; supplier: string; qty: number; price: number; due: string | null; /** 見積の進み具合 */ quote: Quote }
 
 // モック用の架空データ。型式、手配先、単価は実在しない
-const p = (id: string, unit: string, drawing: string, name: string, model: string, supplier: string, qty: number, price: number, due: string | null, quoted: boolean): Part => ({ id, unit, drawing, name, model, supplier, qty, price, due, quoted })
+const p = (id: string, unit: string, drawing: string, name: string, model: string, supplier: string, qty: number, price: number, due: string | null, quoted: boolean): Part => ({ id, unit, drawing, name, model, supplier, qty, price, due, quote: quoted ? "済み" : "見積前" })
 const parts: Part[] = [
   p("1", "ワーク搬入ユニット", "KT-1101", "直動ガイド", "LGX25-2R-640", "東和機工", 2, 28400, "2027/01/22", true),
   p("2", "ワーク搬入ユニット", "KT-1102", "ギヤードモータ 0.4kW 減速比1/20", "GMS04-20-B", "北斗電機", 1, 46800, "2027/02/19", true),
@@ -26,18 +29,32 @@ export const suppliers = ["東和機工", "北斗電機", "三葉制御", "み�
 /** 組立開始に何日遅れるか */
 export const lateDays = (p: Part, start: string) => (p.due ? Math.max(0, toDay(p.due) - toDay(start)) : 0)
 
-/** 部品表と組立開始日。どちらの変更も、同じ順番で元に戻せる */
-interface Bom { parts: Part[]; start: string }
+export interface Cylinder { c: Conditions; /** 選んだ内径。null は条件に合う最小の内径 */ picked: number | null }
+export const cylinderDefaults: Cylinder = { c: { mass: 45, stroke: 400, time: 1.2, pressure: 0.5, friction: 0.2, limit: 50, vertical: true }, picked: null }
+
+type Page = "design-cylinder" | "design-parts"
+/** 1つの設備の設計。どの画面で変えても履歴は1本で、行った順に戻る */
+interface Design { cylinder: Cylinder; parts: Part[]; start: string; /** 最後に変えた画面 */ from: Page }
 interface Store {
-  history: ReturnType<typeof useHistory<Bom>>
-  parts: Part[]; start: string
+  history: ReturnType<typeof useHistory<Design>>
+  cylinder: Cylinder; parts: Part[]; start: string
+  setCylinder: (f: (v: Cylinder) => Cylinder, tag?: string) => void
+  setStart: (v: string, tag?: string) => void
   update: (f: (l: Part[]) => Part[], tag?: string) => void
+  /** シリンダ選定から、部品表へ追加する */
   add: (p: Omit<Part, "id" | "drawing">) => void
   /** 直前に追加した部品 */
   added: string | null; clearAdded: () => void
 }
 const Context = createContext<Store>(null!)
-export const useParts = () => useContext(Context)
+export const useDesign = () => useContext(Context)
+/** 画面ごとに1回呼ぶ。設計の履歴に Ctrl+Z を割り当てる */
+export function useDesignKeys() {
+  const { undo, redo } = useDesign().history
+  useShortcut("mod+z", undo)
+  useShortcut("mod+shift+z", redo)
+  useShortcut("mod+y", redo)
+}
 
 let serial = 0
 /** ユニットの末尾に、続きの図番で追加する */
@@ -49,11 +66,25 @@ export function append(l: Part[], part: Omit<Part, "id" | "drawing">, id = `n${+
   return at < 0 ? [...l, next] : [...l.slice(0, at + 1), next, ...l.slice(at + 1)]
 }
 
-export function PartsProvider({ children }: { children: ReactNode }) {
-  const history = useHistory<Bom>({ parts, start: "2027/02/15" }, { shortcuts: false })
+export function DesignProvider({ children }: { children: ReactNode }) {
+  const h = useHistory<Design>({ cylinder: cylinderDefaults, parts, start: "2027/02/15", from: "design-parts" }, { shortcuts: false })
   const [added, setAdded] = useState<string | null>(null)
   const clearAdded = useCallback(() => setAdded(null), [])
-  const update = useCallback<Store["update"]>((f, tag) => history.set((b) => ({ ...b, parts: f(b.parts) }), tag), [history.set])
-  const add: Store["add"] = (part) => { const id = `n${++serial}`; update((l) => append(l, part, id)); setAdded(id) }
-  return <Context.Provider value={{ history, parts: history.value.parts, start: history.value.start, update, add, added, clearAdded }}>{children}</Context.Provider>
+  const now = h.value, before = useRef(now), moved = useRef<"undo" | "redo" | null>(null)
+  // Excelのシートと同じで、ほかの画面で行った変更を戻したときは、変わった場所が見える画面へ移る
+  useEffect(() => {
+    const old = before.current, way = moved.current
+    before.current = now; moved.current = null
+    if (!way || old === now) return
+    const page = location.hash.slice(1).split(".")[0], origin = (way === "undo" ? old : now).from
+    if (page !== origin && !(page === "design-parts" && (old.parts !== now.parts || old.start !== now.start))) location.hash = origin
+  }, [now])
+  const undo = useCallback(() => { moved.current = "undo"; setAdded(null); h.undo() }, [h.undo])
+  const redo = useCallback(() => { moved.current = "redo"; h.redo() }, [h.redo])
+  const change = useCallback((from: Page, f: (d: Design) => Partial<Design>, tag?: string) => { moved.current = null; h.set((d) => ({ ...d, ...f(d), from }), tag) }, [h.set])
+  const update = useCallback<Store["update"]>((f, tag) => change("design-parts", (d) => ({ parts: f(d.parts) }), tag), [change])
+  const setStart = useCallback<Store["setStart"]>((start, tag) => change("design-parts", () => ({ start }), tag), [change])
+  const setCylinder = useCallback<Store["setCylinder"]>((f, tag) => change("design-cylinder", (d) => ({ cylinder: f(d.cylinder) }), tag), [change])
+  const add: Store["add"] = (part) => { const id = `n${++serial}`; change("design-cylinder", (d) => ({ parts: append(d.parts, part, id) })); setAdded(id) }
+  return <Context.Provider value={{ history: { ...h, undo, redo }, cylinder: now.cylinder, parts: now.parts, start: now.start, setCylinder, setStart, update, add, added, clearAdded }}>{children}</Context.Provider>
 }

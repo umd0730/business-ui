@@ -155,22 +155,32 @@ export function useShortcut(combo: string, run: () => void, { whileEditing = fal
 
 interface History<T> { past: T[]; now: T; future: T[]; tag: string | null }
 const DEPTH = 100
+/** 画面を離れても残す履歴 */
+const keptHistory = new Map<string, unknown>()
+const watchers = new Set<() => void>()
+const changed = () => watchers.forEach((w) => w())
+/** どれかの履歴が変わったとき。通知の「元に戻す」が、後から行った別の操作を戻さないようにするために使う */
+export const onHistoryChange = (w: () => void) => { watchers.add(w); return () => { watchers.delete(w) } }
 /**
  * 取り消しとやり直しができる状態。Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y。
  * tag が同じ連続した変更（ドラッグ中の値など）は1回分にまとめる。操作の終わりに seal を呼ぶ。
+ * 社外へ送った記録のように、取り消しても事実が変わらないものは rewrite で書く。Ctrl+Z の後も残る。
+ * keep に名前を渡すと、ほかの画面へ移って戻っても、入力と取り消しの順番が残る。
  */
-export function useHistory<T>(initial: T | (() => T), { shortcuts = true } = {}) {
-  const [h, setH] = useState<History<T>>(() => ({ past: [], now: typeof initial === "function" ? (initial as () => T)() : initial, future: [], tag: null }))
-  const set = useCallback((next: T | ((v: T) => T), tag: string | null = null) => setH((x) => {
+export function useHistory<T>(initial: T | (() => T), { shortcuts = true, keep }: { shortcuts?: boolean; keep?: string } = {}) {
+  const [h, setH] = useState<History<T>>(() => (keep && (keptHistory.get(keep) as History<T> | undefined)) || ({ past: [], now: typeof initial === "function" ? (initial as () => T)() : initial, future: [], tag: null }))
+  useEffect(() => { if (keep) keptHistory.set(keep, h) }, [keep, h])
+  const set = useCallback((next: T | ((v: T) => T), tag: string | null = null) => { changed(); setH((x) => {
     const now = typeof next === "function" ? (next as (v: T) => T)(x.now) : next
     if (Object.is(now, x.now)) return x
     return { past: tag !== null && tag === x.tag ? x.past : [...x.past.slice(-DEPTH), x.now], now, future: [], tag }
-  }), [])
+  }) }, [])
   const seal = useCallback(() => setH((x) => ({ ...x, tag: null })), [])
-  const undo = useCallback(() => setH((x) => (x.past.length ? { past: x.past.slice(0, -1), now: x.past.at(-1)!, future: [x.now, ...x.future], tag: null } : x)), [])
-  const redo = useCallback(() => setH((x) => (x.future.length ? { past: [...x.past, x.now], now: x.future[0], future: x.future.slice(1), tag: null } : x)), [])
+  const rewrite = useCallback((f: (v: T) => T) => setH((x) => ({ ...x, past: x.past.map(f), now: f(x.now), future: x.future.map(f) })), [])
+  const undo = useCallback(() => { changed(); setH((x) => (x.past.length ? { past: x.past.slice(0, -1), now: x.past.at(-1)!, future: [x.now, ...x.future], tag: null } : x)) }, [])
+  const redo = useCallback(() => { changed(); setH((x) => (x.future.length ? { past: [...x.past, x.now], now: x.future[0], future: x.future.slice(1), tag: null } : x)) }, [])
   useShortcut("mod+z", undo, { enabled: shortcuts })
   useShortcut("mod+shift+z", redo, { enabled: shortcuts })
   useShortcut("mod+y", redo, { enabled: shortcuts })
-  return { value: h.now, set, seal, undo, redo, canUndo: h.past.length > 0, canRedo: h.future.length > 0 }
+  return { value: h.now, set, rewrite, seal, undo, redo, canUndo: h.past.length > 0, canRedo: h.future.length > 0 }
 }

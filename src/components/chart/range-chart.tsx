@@ -11,7 +11,7 @@ const HEIGHT = 240, TOP = 28, BOTTOM = 28
 
 /**
  * 月ごとの実績（棒）と比較対象（横線）。押すとその月、横にドラッグすると期間を選ぶ。
- * 値は棒の上に書き、縦の目盛りは置かない。
+ * 値は棒の先の内側に書き、縦の目盛りは置かない。比較対象の名前は、最初の線の上に書く。
  */
 export function RangeChart({ label, targetName, data, range, onRange, onHover }: { label: string; targetName: string; data: Bar[]; range: Range; onRange: (r: Range) => void; onHover: (i: number | null) => void }) {
   const [ref, width] = useWidth<HTMLDivElement>()
@@ -51,14 +51,22 @@ export function RangeChart({ label, targetName, data, range, onRange, onHover }:
                 {a !== null && <rect x={cx - bar / 2} width={bar} y={Math.min(y(0), y(a))} height={Math.max(1, Math.abs(y(a) - y(0)))} className={on ? "fill-brand" : hover === i ? "fill-border-control" : "fill-border-strong"} />}
                 <line x1={cx - bar / 2 - 6} x2={cx + bar / 2 + 6} y1={y(d.target)} y2={y(d.target)} strokeWidth="4" className={on ? "stroke-selected" : "stroke-surface"} />
                 <line x1={cx - bar / 2 - 6} x2={cx + bar / 2 + 6} y1={y(d.target)} y2={y(d.target)} strokeWidth="2" className={a === null ? "stroke-border-control" : "stroke-text"} />
-                {a !== null && step > 44 && <text x={cx} y={y(Math.max(a, d.target)) - 8} textAnchor="middle" className={cn("text-body fill-text", on && "font-bold")}>{formatInt(a)}</text>}
+                {i === 0 && <text x={cx} y={y(Math.max(d.target, a ?? 0)) - 8} textAnchor="middle" className="fill-text text-body">{targetName}</text>}
+                {a !== null && step > 44 && <Value x={cx} y={y(a)} target={y(d.target)} base={y(0)} on={on}>{formatInt(a)}</Value>}
                 <text x={cx} y={HEIGHT - 8} textAnchor="middle" className={cn("text-body", on ? "fill-text font-bold" : hover === i ? "fill-text" : "fill-text-muted")}>{d.label}</text>
               </g>
             )
           })}
-          <title>{`横線は${targetName}`}</title>
         </svg>
       )}
     </div>
   )
+}
+
+/** 棒の値。棒の先の内側に書き、比較対象の線と重なるときは線の下へずらす。棒が短ければ、外に書く */
+function Value({ x, y, target, base, on, children }: { x: number; y: number; target: number; base: number; on: boolean; children: string }) {
+  const down = y <= base, line = target > y - 4 && target < y + 24 ? target : y
+  const inside = Math.abs(base - line) > 28
+  const at = inside ? (down ? line + 20 : line - 8) : down ? Math.min(y, target) - 8 : Math.max(y, target) + 20
+  return <text x={x} y={at} textAnchor="middle" className={cn("text-body", inside && on ? "fill-surface font-bold" : "fill-text", on && "font-bold")}>{children}</text>
 }

@@ -1,11 +1,11 @@
 import { ChevronRight, RefreshCw } from "lucide-react"
-import { memo, useCallback, useEffect, useMemo, useState } from "react"
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import type { AndonKind } from "@/components/andon/andon"
 import { SIGNAL_HEIGHT, SignalChart } from "@/components/chart/signal"
 import { Timeline, useTimeView, type TimeView } from "@/components/chart/timeline"
 import { useActions } from "@/components/layout/commands"
 import { Page, Tabs } from "@/components/layout/page"
-import { Button, DrawnCheck, IconButton } from "@/components/ui/button"
+import { Button, buttonVariants, DrawnCheck, HoldButton, IconButton } from "@/components/ui/button"
 import { CountLink, FilterBar, useFilter, type FilterDef } from "@/components/ui/filter"
 import { Grid, type Column } from "@/components/ui/grid"
 import { HistoryButtons } from "@/components/ui/history"
@@ -18,11 +18,11 @@ import { formatFixed, formatTime } from "@/lib/format"
 import { useHistory, usePersistentState, useRoute, useWidth } from "@/lib/hooks"
 import { linear } from "@/lib/scale"
 import { cn } from "@/lib/utils"
-import { initialMachines, onlyRunning, useClock, valueAt, type Machine, type TagDef } from "./data"
-import { DAY_START, HOUR, notes as savedNotes, reasons, saveNotes, spanAt, spanKey, uptime, useSpans, type Note, type Notes, type Span } from "./events"
+import { initialMachines, reading, useClock, type Machine, type TagDef } from "./data"
+import { DAY_START, HOUR, notes as savedNotes, reasons, spanAt, spanKey, uptime, useSpans, type Note, type Notes, type Span } from "./events"
 import { andonWord, setSignal, useSignals } from "./live"
 
-const face: Record<AndonKind, string> = { run: "bg-state-run", stop: "bg-state-stop text-on-stop", call: "bg-state-call text-on-call", setup: "bg-state-setup", off: "bg-state-off", lost: "hatch" }
+const face: Record<AndonKind, string> = { run: "bg-state-run", stop: "bg-state-stop text-on-stop", call: "bg-state-call text-on-call", setup: "ticks bg-state-setup", off: "bg-state-off", lost: "hatch" }
 const order: AndonKind[] = ["stop", "call", "setup", "lost", "run", "off"]
 const LEFT = 320, RIGHT = 96
 const none: Note = { reason: "", memo: "" }
@@ -35,8 +35,7 @@ export function PlcStatusPage() {
   const clock = useClock()
   const spans = useSpans()
   const [tab, setTab] = usePersistentState<"axis" | "log">("plc-tab", "axis")
-  const notes = useHistory<Notes>(() => savedNotes)
-  useEffect(() => saveNotes(notes.value), [notes.value])
+  const notes = useHistory<Notes>(() => savedNotes, { keep: "plc-notes" })
   const setNote = useCallback((key: string, patch: Partial<Note>, tag?: string) => notes.set((n) => ({ ...n, [key]: { ...none, ...n[key], ...patch } }), tag), [notes.set])
   const tabs = <Tabs label="表示" value={tab} onChange={setTab} options={[{ value: "axis", label: "時間軸" }, { value: "log", label: "停止の記録" }]} />
   useActions([
@@ -86,6 +85,7 @@ function Axis({ clock, spans, notes, setNote, tabs }: Shared) {
     { id: "axis-now", name: "現在に戻る", keys: "0", run: () => view.follow(8 * HOUR) },
     { id: "axis-open", name: "すべての測定値を開く", run: () => setOpened(initialMachines.map((m) => m.id)) },
     { id: "axis-close", name: "すべての測定値を閉じる", run: () => setOpened([]) },
+    ...initialMachines.filter((m) => signals[m.id].kind !== "run" && signals[m.id].kind !== "off").map((m) => ({ id: `span-${m.id}`, name: `${m.name}の${andonWord[signals[m.id].kind]}を開く`, run: () => { setFilters({}); view.follow(); setPicked(spanKey(spans[m.id].at(-1)!)) } })),
     ...initialMachines.filter((m) => signals[m.id].kind === "lost").map((m) => ({ id: `re-${m.id}`, name: `${m.name}を再接続`, run: () => reconnect(m) })),
   ])
   const spanName = [1, 8, 24].find((h) => Math.abs(view.span - h * HOUR) < 60_000)
@@ -95,8 +95,9 @@ function Axis({ clock, spans, notes, setNote, tabs }: Shared) {
       title="稼働状況" tabs={tabs}
       actions={
         <>
-          <HistoryButtons history={notes} />
+          {/* 出入りするボタンは左端に置き、ほかのボタンを動かさない */}
           {!view.following && <Button onClick={() => view.follow()}>現在に戻る</Button>}
+          <HistoryButtons history={notes} />
           <Segmented label="表示する時間" value={String(spanName ?? "")} onChange={(h) => view.follow(Math.min(Number(h) * HOUR, clock - DAY_START))} options={[1, 8, 24].map((h) => ({ value: String(h), label: `${h}時間` }))} />
         </>
       }
@@ -105,11 +106,11 @@ function Axis({ clock, spans, notes, setNote, tabs }: Shared) {
           <FilterBar defs={defs} rows={initialMachines} filters={filters} onChange={setFilters} />
           <div className="ml-auto flex flex-wrap">
             {order.map((k) => {
-              const word = andonWord[k], on = !!filters.state?.includes(word), n = initialMachines.filter((m) => signals[m.id].kind === k).length
+              const word = andonWord[k], on = !!filters.state?.includes(word), n = initialMachines.filter((m) => (cursor === null ? signals[m.id].kind : spanAt(spans[m.id], cursor)?.kind) === k).length
               return (
                 // ui-original: 帯の色の凡例を兼ねる。色と名前と台数を1つにし、凡例を別に置かない
                 <button key={k} type="button" aria-pressed={on} onClick={() => setFilters({ ...filters, state: on ? filters.state.filter((v) => v !== word) : [...(filters.state ?? []), word] })} className={cn("press flex h-control items-center gap-2 whitespace-nowrap rounded-control px-2 hover:bg-hover", on && "bg-hover", !n && "text-text-muted")}>
-                  <span aria-hidden className={cn("size-3 rounded-mark border border-border-strong", face[k])} />{word}<span className={cn(n && "font-bold")}>{n}</span>
+                  <span aria-hidden className={cn("size-3 rounded-mark border border-border-strong", face[k])} />{word}<span style={{ minWidth: "1.5em" }} className={cn("text-right", n && "font-bold")}>{n}</span>
                 </button>
               )
             })}
@@ -119,7 +120,7 @@ function Axis({ clock, spans, notes, setNote, tabs }: Shared) {
     >
       <div className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
         <div ref={ref}>
-          <Timeline view={view} home={8 * HOUR} left={LEFT} right={RIGHT} width={width} cursor={cursor} onCursor={setCursor} rightHead="稼働率">
+          <Timeline view={view} home={8 * HOUR} left={LEFT} right={RIGHT} width={width} cursor={cursor} onCursor={setCursor} corner={<span className="flex w-full justify-between pl-6"><span>設備</span><span className={cn(cursor !== null && "font-bold text-text")}>{cursor === null ? "現在" : formatTime(new Date(cursor))}</span></span>} rightHead="稼働率">
             {shown.map((m) => {
               const list = spans[m.id], open = opened.includes(m.id), now = spanAt(list, cursor ?? clock), up = uptime(list, view.from, view.to)
               return (
@@ -158,6 +159,8 @@ function Axis({ clock, spans, notes, setNote, tabs }: Shared) {
 /** 1台分の状態の帯。文字は、収まるときだけ帯の中に書く */
 const Strip = memo(function Strip({ list, from, to, width, clock, notes, setNote, picked, onPick, handled }: { list: Span[]; from: number; to: number; width: number; clock: number; notes: Notes; setNote: Shared["setNote"]; picked: string | null; onPick: (k: string | null) => void; handled: boolean }) {
   const x = linear([from, to], [0, width])
+  const memo = useRef("") // 開いた時のメモ。Esc で戻す
+  const open = (key: string) => (o: boolean) => { if (o) memo.current = notes[key]?.memo ?? ""; onPick(o ? key : null) }
   return (
     <div style={{ width }} className="relative shrink-0 overflow-hidden">
       {list.map((s) => {
@@ -172,11 +175,11 @@ const Strip = memo(function Strip({ list, from, to, width, clock, notes, setNote
         if (quiet) return <span key={key} aria-hidden style={box} className={cn(look, "text-text-muted")} />
         return (
           <Popover
-            key={key} open={picked === key} onOpenChange={(o) => onPick(o ? key : null)}
+            key={key} open={picked === key} onOpenChange={open(key)} onCancel={() => { if ((notes[key]?.memo ?? "") !== memo.current) setNote(key, { memo: memo.current }, `memo-${s.from}`) }}
             trigger={
-              // ui-original: 停止の帯そのものを押して理由を付ける。幅が時間の長さを表す
-              <button type="button" tabIndex={-1} aria-label={`${formatTime(new Date(s.from))} ${label} ${reason || "理由は未入力"}`} style={box} className={cn(look, "inset-y-1 hover:outline-2 hover:outline-text", picked === key && "z-cell outline-2 outline-text")}>
-                {shown && <span className={cn("px-2", s.kind === "lost" && "bg-surface")}>{shown}</span>}
+              // ui-original: 停止の帯そのものを押して理由を付ける。幅が時間の長さを表す。続いている帯には Tab で移れる
+              <button type="button" tabIndex={s.to === null ? 0 : -1} aria-label={`${formatTime(new Date(s.from))} ${label} ${reason || "理由は未入力"}`} style={box} className={cn(look, "focus-inset inset-y-1 hover:outline-2 hover:outline-text", picked === key && "z-cell outline-2 outline-text")}>
+                {shown && <span className={cn("px-2", s.kind === "lost" ? "bg-surface" : s.kind === "setup" && "bg-state-setup")}>{shown}</span>}
               </button>
             }
           >
@@ -190,6 +193,12 @@ const Strip = memo(function Strip({ list, from, to, width, clock, notes, setNote
 
 /** 帯を押すと開く。その場で理由を選べば記録が終わる */
 function SpanCard({ s, label, note, setNote, onDone, handled }: { s: Span; label: string; note: Note; setNote: (p: Partial<Note>, tag?: string) => void; onDone: () => void; handled: boolean }) {
+  // 運転に戻すと帯は終わるが、結果を見せる間はボタンを残す
+  const [settling, setSettling] = useState(false)
+  // 押した直後の1秒は次の押下を受け付けず、続けて2度押しても取り消しにならないようにする。フォーカスは残す
+  const [resting, setResting] = useState(false)
+  useEffect(() => { if (!resting) return; const id = setTimeout(() => setResting(false), 1000); return () => clearTimeout(id) }, [resting])
+  const calling = s.kind === "stop" || s.kind === "call"
   return (
     <div className="w-pane">
       <div className="flex items-center justify-between gap-2 border-b border-border py-2 pl-4 pr-3">
@@ -204,20 +213,22 @@ function SpanCard({ s, label, note, setNote, onDone, handled }: { s: Span; label
           </button>
         ))}
       </div>
-      <div className="flex gap-2 border-t border-border p-2">
+      <div className="border-t border-border p-2">
         <Input aria-label="メモ" placeholder="メモ" value={note.memo} onChange={(e) => setNote({ memo: e.target.value }, `memo-${s.from}`)} />
-        {s.to === null && s.kind !== "lost" && (!handled ? <Button onClick={() => { setSignal(s.machine, { handled: true }); onDone() }}>対応を開始</Button> : <Button onClick={() => { setSignal(s.machine, { kind: "run", since: Date.now(), handled: false }); onDone() }}>運転に戻す</Button>)}
       </div>
+      {(settling || (s.to === null && s.kind !== "lost")) && (
+        <div className="flex justify-end gap-2 border-t border-border p-2">
+          {calling && !settling && <Button onClick={() => { if (resting) return; setSignal(s.machine, { handled: !handled }); setResting(true) }}>{handled ? "対応を取り消す" : "対応を開始"}</Button>}
+          {/* 現場の表示も消えるので、呼び出しの画面と同じ長押しにする */}
+          <HoldButton onConfirm={() => { setSettling(true); setSignal(s.machine, { kind: "run", since: Date.now(), handled: false }) }} onSettled={onDone} done="運転に戻しました" className={buttonVariants()}>長押しで運転に戻す</HoldButton>
+        </div>
+      )}
     </div>
   )
 }
 
 function SignalRow({ m, tag, list, view, width, t }: { m: Machine; tag: TagDef; list: Span[]; view: TimeView; width: number; t: number }) {
-  // 通信断と計画外の間は値がない。荷重や電流は、運転中だけ値がある
-  const sample = useCallback((ms: number) => {
-    const k = spanAt(list, ms)?.kind
-    return !k || k === "lost" || k === "off" || (k !== "run" && onlyRunning(tag)) ? null : valueAt(m, tag, ms)
-  }, [m, tag, list])
+  const sample = useCallback((ms: number) => reading(m, tag, spanAt(list, ms)?.kind, ms), [m, tag, list])
   const v = sample(t), out = v !== null && ((tag.high !== null && v > tag.high) || (tag.low !== null && v < tag.low))
   return (
     <div style={{ height: SIGNAL_HEIGHT }} className="flex border-t border-border">

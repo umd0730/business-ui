@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { ProjectMap } from "./project-map"
 import { useActions } from "@/components/layout/commands"
 import { Inspector, Page, Section, Tabs } from "@/components/layout/page"
@@ -14,16 +14,19 @@ import { Slider } from "@/components/ui/slider"
 import { formatDate, formatFixed, formatInt, formatSigned } from "@/lib/format"
 import { useHistory, usePersistentState, useRoute } from "@/lib/hooks"
 import { matches } from "@/lib/input"
+import { linear } from "@/lib/scale"
 import { cn } from "@/lib/utils"
 import { ALERT, gap, margin, projects as initial, sum, type Project } from "./data"
 
-let kept = initial
 const owners = [...new Set(initial.map((p) => p.owner))]
 
 export function ProjectsPage() {
-  const h = useHistory<Project[]>(() => kept)
+  const h = useHistory<Project[]>(initial, { keep: "projects" })
   const projects = h.value
-  kept = projects
+  // 差の棒の目盛り。10pt刻みで、足りなくなったときだけ広げる。1件を動かしても、ほかの行の棒は変わらない
+  const scale = useRef([0, 0]), gaps = projects.map(gap)
+  scale.current = [Math.min(scale.current[0], Math.floor(Math.min(...gaps) / 10) * 10), Math.max(scale.current[1], Math.ceil(Math.max(...gaps) / 10) * 10)]
+  const [low, high] = scale.current
   const [tab, setTab] = usePersistentState<"list" | "map">("projects-tab", "list")
   const [query, setQuery] = useState("")
   const [, target] = useRoute()
@@ -44,14 +47,14 @@ export function ProjectsPage() {
   const columns = useMemo<Column<Project>[]>(() => [
     { key: "name", header: "案件", width: 288, main: true, value: (p) => p.name },
     { key: "id", header: "案件番号", width: 80, value: (p) => p.id },
-    { key: "gap", header: "粗利率の差", unit: "pt", width: 144, type: "number", value: gap, text: (p) => formatSigned(gap(p), 1), render: (p) => <Gap value={gap(p)} /> },
+    { key: "gap", header: "粗利率の差", unit: "pt", width: 144, type: "number", value: gap, text: (p) => formatSigned(gap(p), 1), render: (p) => <Gap value={gap(p)} low={low} high={high} /> },
     { key: "forecast", header: "見込み", unit: "%", width: 80, type: "number", value: (p) => margin(p, "forecast"), text: (p) => formatFixed(margin(p, "forecast"), 1), total: (l) => formatFixed(rate(l, "forecast"), 1) },
     { key: "plan", header: "計画", unit: "%", width: 72, type: "number", value: (p) => margin(p, "plan"), text: (p) => formatFixed(margin(p, "plan"), 1), total: (l) => formatFixed(rate(l, "plan"), 1) },
     { key: "amount", header: "受注額", unit: "百万円", width: 112, type: "number", value: (p) => p.amount, total: (l) => formatInt(l.reduce((s, p) => s + p.amount, 0)) },
     { key: "due", header: "納期", width: 104, type: "date", editable: true, value: (p) => p.due },
     { key: "owner", header: "担当", width: 88, type: "select", options: owners, editable: true, value: (p) => p.owner },
     { key: "customer", header: "顧客", width: 200, value: (p) => p.customer },
-  ], [])
+  ], [low, high])
   const open = projects.find((p) => p.id === openKey)
   const step = (d: 1 | -1) => { const i = shown.findIndex((p) => p.id === openKey); const next = shown[Math.max(0, Math.min(shown.length - 1, i + d))]; if (next) setOpen(next.id) }
   useActions([
@@ -92,12 +95,13 @@ export function ProjectsPage() {
 /** 合計の受注額と原価から求める。案件ごとの率の平均ではない */
 const rate = (l: Project[], k: "plan" | "forecast") => { const a = l.reduce((s, p) => s + p.amount, 0); return a ? ((a - l.reduce((s, p) => s + sum(p, k), 0)) / a) * 100 : 0 }
 
-function Gap({ value }: { value: number }) {
-  const low = value <= ALERT, w = Math.min(56, Math.abs(value) * 3)
+/** 差の棒。全案件が収まる1つの目盛りを使い、長さをそのまま比べられるようにする */
+function Gap({ value, low, high }: { value: number; low: number; high: number }) {
+  const bad = value <= ALERT, x = linear([low, high], [0, 72])
   return (
     <>
-      <svg width="72" height="16" aria-hidden className="morph mr-auto shrink-0"><line x1="60" x2="60" y1="0" y2="16" className="stroke-border-control" /><rect x={value < 0 ? 60 - w : 60} width={Math.min(value < 0 ? w : 12, w)} y="4" height="8" className={low ? "fill-danger" : "fill-border-control"} /></svg>
-      <span className={cn(low && "font-bold text-danger")}>{formatSigned(value, 1)}</span>
+      <svg width="72" height="16" aria-hidden className="morph mr-auto shrink-0"><line x1={x(0)} x2={x(0)} y1="0" y2="16" className="stroke-border-control" /><rect x={Math.min(x(0), x(value))} width={Math.abs(x(value) - x(0))} y="4" height="8" className={bad ? "fill-danger" : "fill-border-control"} /></svg>
+      <span className={cn(bad && "font-bold text-danger")}>{formatSigned(value, 1)}</span>
     </>
   )
 }

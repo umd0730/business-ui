@@ -1,10 +1,10 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { startDrag } from "@/lib/drag"
 import { formatDate } from "@/lib/format"
 import { useWidth } from "@/lib/hooks"
 import { fromDay, linear, toDay, weekday } from "@/lib/scale"
 import { cn } from "@/lib/utils"
-import { lateDays, units, useParts, type Part } from "./store"
+import { lateDays, units, useDesign, type Part } from "./store"
 
 const LEFT = 400
 const month = (d: number) => fromDay(d).slice(0, 7)
@@ -15,31 +15,35 @@ const short = (d: number) => { const [, m, day] = fromDay(d).split("/").map(Numb
  * 納期の端をつかむと、その部品の納期を変えられる。未定の行は、日付の位置を押すと決まる。
  */
 export function Schedule({ parts }: { parts: Part[] }) {
-  const { history: h, start, update, parts: all } = useParts()
+  const { history: h, start, setStart: changeStart, update, parts: all } = useDesign()
   const [ref, full] = useWidth<HTMLDivElement>()
   const [hover, setHover] = useState<{ id: string; day: number } | null>(null)
   const [held, setHeld] = useState<{ from: number; to: number } | null>(null)
   const today = toDay(formatDate(new Date())), first = toDay(start)
-  const last = Math.max(first, ...all.map((p) => (p.due ? toDay(p.due) : 0)))
+  const dues = all.flatMap((p) => (p.due ? [toDay(p.due)] : []))
+  const last = Math.max(first, ...dues)
   // ドラッグ中に軸を伸び縮みさせると、つかんだ点がずれる
-  const domain = held ?? { from: today - 5, to: last + 24 }
+  const domain = held ?? { from: Math.min(today - 5, ...dues.map((d) => d - 3)), to: last + 24 }
   const width = Math.max(200, full - LEFT), x = linear([domain.from, domain.to], [0, width]), unit = x(domain.from + 1)
   const days = Array.from({ length: domain.to - domain.from + 1 }, (_, i) => domain.from + i)
-  const clamp = (d: number) => Math.min(domain.to, Math.max(today, Math.round(d)))
+  // 新しく決めるのは今日以降。もともと今日より前の納期は、動かしても元の日付まで戻せる
+  const floors = useRef(new Map<string, number>())
+  for (const p of all) if (p.due) floors.current.set(p.id, Math.min(today, toDay(p.due), floors.current.get(p.id) ?? today))
+  const clamp = (d: number, floor = today) => Math.min(domain.to, Math.max(floor, Math.round(d)))
   const setDue = (id: string, day: number, tag?: string) => update((l) => l.map((p) => (p.id === id ? { ...p, due: fromDay(day) } : p)), tag)
 
-  const pull = (e: React.PointerEvent<HTMLElement>, from: number, apply: (day: number) => void) => {
+  const pull = (e: React.PointerEvent<HTMLElement>, from: number, apply: (day: number) => void, floor = today) => {
     e.preventDefault(); e.stopPropagation()
     e.currentTarget.focus()
     setHeld(domain)
     const end = () => { setHeld(null); h.seal() }
-    startDrag(e, { onMove: ({ dx }) => apply(clamp(from + dx / unit)), onEnd: end, onCancel: () => { apply(from); end() } })
+    startDrag(e, { onMove: ({ dx }) => apply(clamp(from + dx / unit, floor)), onEnd: end, onCancel: () => { apply(from); end() } })
   }
-  const nudge = (from: number, apply: (day: number) => void) => (e: React.KeyboardEvent) => {
+  const nudge = (from: number, apply: (day: number) => void, floor = today) => (e: React.KeyboardEvent) => {
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
-    if (d) { e.preventDefault(); apply(Math.max(today, from + d * (e.shiftKey ? 7 : 1))) }
+    if (d) { e.preventDefault(); apply(Math.max(floor, from + d * (e.shiftKey ? 7 : 1))) }
   }
-  const setStart = (day: number) => h.set((b) => ({ ...b, start: fromDay(day) }), "start")
+  const setStart = (day: number) => changeStart(fromDay(day), "start")
   return (
     <div className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
       <div ref={ref} className="relative">
@@ -78,12 +82,12 @@ export function Schedule({ parts }: { parts: Part[] }) {
                       >
                         {due !== null && (
                           <>
-                            <span aria-hidden style={{ left: x(today), width: Math.max(2, x(due + 1) - x(today)) }} className="absolute inset-y-2 rounded-mark bg-border-strong" />
+                            <span aria-hidden style={{ left: x(Math.min(today, due)), width: x(due + 1) - x(Math.min(today, due)) }} className="absolute inset-y-2 rounded-mark bg-border-strong" />
                             {late > 0 && <span aria-hidden style={{ left: x(first), width: x(due + 1) - x(first) }} className="absolute inset-y-2 rounded-r-mark bg-state-call" />}
                             {/* ui-original: 日程の棒の端をつかんで、納期を動かす */}
                             <button
-                              type="button" role="slider" aria-label={`${p.name}の納期`} aria-valuenow={due} aria-valuemin={today} aria-valuemax={domain.to} aria-valuetext={`${p.due}${late ? ` ${late}日超過` : ""}`}
-                              style={{ left: x(due + 1) - 8 }} onPointerDown={(e) => pull(e, due, (d) => setDue(p.id, d, `due-${p.id}`))} onKeyDown={nudge(due, (d) => setDue(p.id, d, `due-${p.id}`))}
+                              type="button" role="slider" aria-label={`${p.name}の納期`} aria-valuenow={due} aria-valuemin={floors.current.get(p.id)} aria-valuemax={domain.to} aria-valuetext={`${p.due}${late ? ` ${late}日超過` : ""}`}
+                              style={{ left: x(due + 1) - 8 }} onPointerDown={(e) => pull(e, due, (d) => setDue(p.id, d, `due-${p.id}`), floors.current.get(p.id))} onKeyDown={nudge(due, (d) => setDue(p.id, d, `due-${p.id}`), floors.current.get(p.id))}
                               className="group/end absolute inset-y-1 flex w-3 cursor-ew-resize touch-none items-center justify-center rounded-mark"
                             ><span className="h-full border-l-2 border-text-muted transition-colors group-hover/end:border-brand group-focus-visible/end:border-brand" /></button>
                             <span style={{ left: x(due + 1) + 8 }} className={cn("pointer-events-none absolute inset-y-0 flex items-center whitespace-nowrap", late && "font-bold text-warning")}>{short(due)}{late > 0 && ` ${late}日超過`}</span>

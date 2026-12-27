@@ -22,7 +22,7 @@ function random(seed: number) {
   return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
 }
 
-export let notes: Notes = {}
+export const notes: Notes = {}
 const past: Record<string, Span[]> = {}
 for (const m of initialMachines) {
   const r = random(seedOf(m.id + m.name)), between = (a: number, b: number) => Math.round(a + r() * (b - a)) * MIN
@@ -67,7 +67,6 @@ onSignals(() => {
   listeners.forEach((l) => l())
 })
 export const useSpans = () => useSyncExternalStore((l) => { listeners.add(l); return () => { listeners.delete(l) } }, () => spans)
-export const saveNotes = (n: Notes) => { notes = n }
 
 /** その時刻の状態。区間は古い順に隙間なく並んでいるので、二分して探す */
 export function spanAt(list: Span[], t: number) {

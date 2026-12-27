@@ -6,7 +6,12 @@ import { fromDay, linear, ticks, toDay } from "@/lib/scale"
 import { cn } from "@/lib/utils"
 import { ALERT, gap, margin, type Project } from "./data"
 
-const L = 48, R = 48, T = 32, B = 32
+const L = 48, R = 48, T = 40, B = 32
+interface Box { x: number; y: number; w: number; h: number }
+const overlap = (a: Box, b: Box) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y))
+const textWidth = (t: string) => [...t].reduce((w, c) => w + (c.charCodeAt(0) < 256 ? 8.5 : 14), 0)
+const LINE = 20, NEAR = 10
+
 /**
  * 納期と粗利率の分布。円の面積が受注額、縦の線が計画からの動き。
  * 納期が近く、大きく、下がっている案件が、左下の大きな円として見つかる。
@@ -22,6 +27,23 @@ export function ProjectMap({ projects, open, onOpen }: { projects: Project[]; op
   const radius = (p: Project) => Math.sqrt(p.amount) * 2.4
   const list = [...projects].sort((a, b) => b.amount - a.amount)
   const focus = projects.find((p) => p.id === hover)
+  // 円と線の意味は、見込みと計画がいちばん離れた案件に書く
+  const key = [...projects].sort((a, b) => gap(a) - gap(b))[0]
+  // 名前は右、左、右下、下、上の順に試し、ほかの円、線、名前といちばん重ならない側に置く。
+  // ほかの円のそばは、その円の名前に見えるので避ける。細い線は、文字の縁取りで読めるので少し重なってよい
+  const taken: (Box & { id: string; weight: number })[] = projects.flatMap((p) => {
+    const cx = x(toDay(p.due)), a = y(margin(p, "forecast")), b = y(margin(p, "plan")), r = radius(p)
+    return [{ id: p.id, weight: 1, x: cx - r, y: a - r, w: r * 2, h: r * 2 }, { id: p.id, weight: 0.2, x: cx - 6, y: Math.min(a, b), w: 12, h: Math.abs(a - b) }]
+  })
+  const labels = new Map(list.map((p) => {
+    const text = gap(p) <= ALERT ? `${p.id} ${p.name.length > 7 ? `${p.name.slice(0, 6)}…` : p.name}` : p.id
+    const cx = x(toDay(p.due)), cy = y(margin(p, "forecast")), r = radius(p), w = textWidth(text)
+    const sides: Box[] = [{ x: cx + r + 6, y: cy - LINE / 2 }, { x: cx - r - 6 - w, y: cy - LINE / 2 }, { x: cx + r * 0.7, y: cy + r * 0.7 + 4 }, { x: cx - w / 2, y: cy + r + 4 }, { x: cx - w / 2, y: cy - r - 4 - LINE }].map((b) => ({ ...b, w, h: LINE }))
+    const cost = (b: Box) => taken.reduce((n, t) => n + overlap(b, t.id === p.id || t.weight < 1 ? t : { x: t.x - NEAR, y: t.y - NEAR, w: t.w + NEAR * 2, h: t.h + NEAR * 2 }) * t.weight, 0) + (b.x < L || b.x + w > width || b.y + LINE > height - B ? 1e6 : 0)
+    const best = sides.reduce((a, b) => (cost(b) < cost(a) ? b : a))
+    taken.push({ ...best, id: p.id, weight: 1 })
+    return [p.id, { text, ...best }] as const
+  }))
   return (
     <div ref={ref} className="relative min-h-0 flex-1 overflow-hidden">
       {width > 0 && height > 0 && (
@@ -29,8 +51,10 @@ export function ProjectMap({ projects, open, onOpen }: { projects: Project[]; op
           <svg width={width} height={height} role="group" aria-label="納期と粗利率の分布" className="morph block">
             {scale.values.map((v) => <g key={v}><line x1={L} x2={width - 16} y1={y(v)} y2={y(v)} className={v === 0 ? "stroke-border-control" : "stroke-border"} /><text x={L - 8} y={y(v)} dy="0.35em" textAnchor="end" className="fill-text-muted text-axis">{formatFixed(v, 0)}%</text></g>)}
             {months.map((d) => <g key={d}><line x1={x(toDay(d))} x2={x(toDay(d))} y1={T} y2={height - B} className="stroke-border" /><text x={x(toDay(d)) + 4} y={height - 12} className="fill-text-muted text-axis">{d.slice(0, 7)}</text></g>)}
+            <text x="8" y="20" className="fill-text-muted text-axis">粗利率</text>
+            <text x={width - 16} y="20" textAnchor="end" className="fill-text-muted text-axis">円の面積は受注額、横位置は納期</text>
             {list.map((p) => {
-              const cx = x(toDay(p.due)), low = gap(p) <= ALERT, on = p.id === open, r = radius(p)
+              const cx = x(toDay(p.due)), low = gap(p) <= ALERT, on = p.id === open, r = radius(p), label = labels.get(p.id)!
               return (
                 // ui-original: 分布図の点。位置が納期と粗利率、大きさが受注額を表す
                 <g
@@ -41,7 +65,8 @@ export function ProjectMap({ projects, open, onOpen }: { projects: Project[]; op
                 >
                   <circle cx={cx} cy={y(margin(p, "forecast"))} r={r} fillOpacity="0.24" strokeWidth={on ? 3 : 1.5} className={low ? "fill-danger stroke-danger" : on ? "fill-brand stroke-brand" : "fill-text-muted stroke-text-muted"} />
                   <path d={`M${cx - 6} ${y(margin(p, "plan"))}h12M${cx} ${y(margin(p, "plan"))}V${y(margin(p, "forecast"))}`} strokeWidth="2" className={low ? "stroke-danger" : "stroke-text-muted"} />
-                  <text x={cx + r + 6} y={y(margin(p, "forecast"))} dy="0.35em" className={cn("text-body", on ? "fill-text font-bold" : "fill-text")}>{p.id}</text>
+                  <text x={label.x} y={label.y + LINE / 2} dy="0.35em" paintOrder="stroke" strokeWidth="4" className={cn("stroke-surface text-body", on ? "fill-text font-bold" : "fill-text")}>{label.text}</text>
+                  {p === key && gap(p) < 0 && <><text x={cx + 12} y={y(margin(p, "plan"))} dy="0.35em" className="fill-text-muted text-axis">計画</text><text x={cx} y={y(margin(p, "forecast")) + r + 16} textAnchor="middle" className="fill-text-muted text-axis">見込み</text></>}
                 </g>
               )
             })}

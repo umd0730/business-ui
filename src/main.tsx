@@ -9,7 +9,7 @@ import { createRoot } from "react-dom/client"
 import { AndonCatalogPage, AndonSamplePage, ControlsPage, DisplayPage, InfoPage, InputsPage, TemplatePage } from "./apps/catalog/catalog-page"
 import { CylinderPage } from "./apps/design/cylinder-page"
 import { PartsPage } from "./apps/design/parts-page"
-import { PartsProvider, useParts } from "./apps/design/store"
+import { DesignProvider, useDesign } from "./apps/design/store"
 import { projects } from "./apps/exec/data"
 import { ProjectsPage } from "./apps/exec/projects-page"
 import { ResultsPage } from "./apps/exec/results-page"
@@ -52,7 +52,7 @@ const apps: AppDef[] = [
 ]
 
 function App() {
-  const { parts } = useParts()
+  const { parts } = useDesign()
   const records = [
     ...initialMachines.map((m) => ({ hash: `plc-status.${m.id}`, name: m.name, kind: "設備", icon: <Factory aria-hidden />, keywords: `${m.short} ${m.address}` })),
     ...projects.map((p) => ({ hash: `exec-projects.${p.id}`, name: p.name, kind: "案件", icon: <TrendingUp aria-hidden />, keywords: `${p.id} ${p.customer} ${p.owner}` })),
@@ -66,9 +66,9 @@ createRoot(document.getElementById("root")!).render(
     <TooltipProvider>
       <ToastProvider>
         <CommandProvider>
-          <PartsProvider>
+          <DesignProvider>
             <App />
-          </PartsProvider>
+          </DesignProvider>
         </CommandProvider>
       </ToastProvider>
     </TooltipProvider>

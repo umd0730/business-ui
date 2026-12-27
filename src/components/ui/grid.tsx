@@ -7,7 +7,7 @@ import { fromTsv, isComposing, parseDate, parseNumber, toHalfWidth, toTsv } from
 import { cn } from "@/lib/utils"
 import { IconButton } from "./button"
 import { Calendar } from "./calendar"
-import { Checkbox, CheckMark } from "./checkbox"
+import { Checkbox } from "./checkbox"
 import { ErrorMessage } from "./message"
 
 export type Value = string | number | boolean | null
@@ -60,6 +60,8 @@ interface Props<T> {
   onMove?: (keys: string[], group: string, before: string | null) => void
   onAdd?: (group: string) => void
   onRemove?: (keys: string[]) => void
+  /** 画面側のボタンで足した行。渡すと、その行の名前をすぐ入力できるようにする */
+  added?: string | null
   flash?: Set<string>
   footer?: ReactNode
   empty: ReactNode
@@ -202,16 +204,19 @@ export function Grid<T>(p: Props<T>) {
   }
   // 行を追加したら、その行の名前をすぐ入力できるようにする
   const known = useRef<Set<string> | null>(null)
+  const greeted = useRef<string | null>(null)
   const add = (group: string) => { known.current = new Set(p.rows.map(rowKey)); p.onAdd!(group) }
   useEffect(() => {
-    const r = known.current ? flat.findIndex((x) => !known.current!.has(rowKey(x))) : -1
+    const fresh = p.added && p.added !== greeted.current ? index.get(p.added) : undefined
+    const r = fresh ?? (known.current ? flat.findIndex((x) => !known.current!.has(rowKey(x))) : -1)
     if (r < 0) return
     known.current = null
+    greeted.current = p.added ?? null
     go(r, Math.max(0, columns.findIndex((c) => c.main)))
     write("")
     setDraft("")
     focus()
-  }, [flat])
+  }, [flat, p.added])
   const finish = () => { write(""); setDraft(null); setProblem("") }
   /** 確定。範囲を選んで Ctrl+Enter を押すと、範囲のすべてに同じ値を入れる */
   const commit = (text = input.current?.value ?? "", all = false): boolean => {
@@ -274,6 +279,7 @@ export function Grid<T>(p: Props<T>) {
       return
     }
     if (!row) return
+    if (step && e.altKey) { stop(); if (step[0] && p.onMove && !sort) shift(step[0]); return }
     if (step) {
       stop()
       const from = e.shiftKey ? tail : cursor
@@ -306,6 +312,26 @@ export function Grid<T>(p: Props<T>) {
     lastChecked.current = key
     onSelected(next)
   }
+  /** Alt+↑↓。選んだ行を1つずつ動かす。端まで来たら、隣のグループへ移る */
+  const carried = useRef<string | null>(null)
+  const shift = (d: number) => {
+    const here = rowKey(row!), keys = selected?.has(here) ? flat.map(rowKey).filter((k) => selected.has(k)) : [here]
+    const edge = d < 0 ? keys[0] : keys.at(-1)!, g = groups.findIndex((x) => x.rows.some((r) => rowKey(r) === edge))
+    const list = groups[g].rows.map(rowKey), i = list.indexOf(edge) + d
+    const next = list[i] !== undefined ? g : g + d
+    if (!groups[next]) return
+    const rest = groups[next].rows.map(rowKey)
+    const before = next !== g ? (d < 0 ? null : rest[0] ?? null) : d < 0 ? list[i] : list[i + 1] ?? null
+    setClosed((s) => { const n = new Set(s); n.delete(groups[next].name ?? ""); return n })
+    carried.current = here
+    p.onMove!(keys, groups[next].name ?? "", before)
+  }
+  useEffect(() => {
+    const r = carried.current !== null ? index.get(carried.current) : undefined
+    if (r === undefined) return
+    carried.current = null
+    go(r, cursor.c)
+  }, [index])
   const grab = (key: string) => (e: PointerEvent<HTMLElement>) => {
     e.stopPropagation()
     const keys = selected?.has(key) ? flat.map(rowKey).filter((k) => selected.has(k)) : [key]
@@ -421,7 +447,7 @@ export function Grid<T>(p: Props<T>) {
               return (
                 <div key={key} role="row" data-line={key} data-group={g.name ?? ""} data-row={key} aria-selected={on || open} className={cn("grid grid-cols-(--cols) border-b border-border", !many && "group/row", tone, !(on || open || many) && "hover:bg-hover", p.flash?.has(key) && "animate-flash")}>
                   <div role="gridcell" className={cn("group/gutter sticky left-0 z-pin flex h-row items-center justify-end gap-1 pr-2", tone, p.flash?.has(key) && "animate-flash")}>
-                    {p.onMove && !sort && <span aria-hidden onPointerDown={grab(key)} className="flex h-row cursor-grab touch-none items-center text-text-muted opacity-0 transition-opacity group-hover/gutter:opacity-100 group-hover/row:opacity-100"><GripVertical className="size-4" /></span>}
+                    {p.onMove && !sort && <span aria-hidden title="引いて移動。キーボードでは Alt+↑↓" onPointerDown={grab(key)} className="flex h-row cursor-grab touch-none items-center text-text-muted opacity-0 transition-opacity group-hover/gutter:opacity-100 group-hover/row:opacity-100"><GripVertical className="size-4" /></span>}
                     {onSelected && <Checkbox aria-label={`${p.rowName(r)}を選択`} checked={on} onClick={(e) => check(key, e.shiftKey)} className={cn("transition-opacity", !on && !selected!.size && "opacity-0 focus-visible:opacity-100 group-hover/gutter:opacity-100 group-hover/row:opacity-100")} />}
                   </div>
                   {columns.map((c, j) => {
@@ -431,9 +457,9 @@ export function Grid<T>(p: Props<T>) {
                         key={c.key} role="gridcell" data-cell={`${i}-${j}`} aria-invalid={bad ? true : undefined}
                         onPointerDown={press(i, j)} onDoubleClick={() => (edit ? begin(show(c, r)) : p.onOpen?.(r))} onClick={(e) => { if (wholeRow && !e.shiftKey && !many) p.onOpen!(r) }}
                         style={c.main ? { left: GUTTER } : undefined}
-                        className={cn("relative flex h-row min-w-0 select-none items-center gap-2 px-2", wholeRow ? "cursor-pointer" : "cursor-default", c.type === "number" && "justify-end", c.main && cn("sticky z-pin", inRange(i, j) ? "bg-selected" : tone, p.flash?.has(key) && "animate-flash"), inRange(i, j) && "bg-selected", bad && "bg-danger-subtle text-danger", !edit && c.editable && "text-text-disabled")}
+                        className={cn("relative flex h-row min-w-0 select-none items-center gap-2 whitespace-nowrap px-2", wholeRow ? "cursor-pointer" : "cursor-default", c.type === "number" && "justify-end", c.main && cn("sticky z-pin", inRange(i, j) ? "bg-selected" : tone, p.flash?.has(key) && "animate-flash"), inRange(i, j) && "bg-selected", bad && "bg-danger-subtle text-danger", !edit && c.editable && "text-text-disabled")}
                       >
-                        {c.type === "check" ? <CheckMark checked={!!c.value(r)} />
+                        {c.type === "check" ? (c.value(r) ? <Check className="size-4 text-text-muted" aria-label="する" /> : <span>しない</span>)
                           : c.render ? c.render(r) : <span className="truncate" title={show(c, r)}>{show(c, r)}</span>}
                         {c.changed?.(r) && <span aria-label="未保存" className={cn("absolute top-0 size-2 bg-warning", c.type === "number" ? "right-0 rounded-bl-mark" : "left-0 rounded-br-mark")} />}
                         {c.main && p.onOpen && !wholeRow && (

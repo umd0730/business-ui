@@ -7,29 +7,24 @@ import { Field, FieldGrid } from "@/components/ui/field"
 import { HistoryButtons } from "@/components/ui/history"
 import { NumberInput, scrub, stepBy } from "@/components/ui/input"
 import { Segmented } from "@/components/ui/segmented"
-import { useToast } from "@/components/ui/toast"
+import { undo, useToast } from "@/components/ui/toast"
 import { startDrag } from "@/lib/drag"
 import { formatFixed, formatInt } from "@/lib/format"
-import { useHistory, useIsWide, useWidth } from "@/lib/hooks"
+import { useIsWide, useWidth } from "@/lib/hooks"
 import { linear } from "@/lib/scale"
 import { cn } from "@/lib/utils"
 import { calculate, rangeError, ranges, type Candidate, type Conditions, type NumericKey } from "./cylinder"
 import { CylinderDrawing } from "./drawing"
-import { useParts } from "./store"
+import { cylinderDefaults, useDesign, useDesignKeys } from "./store"
 
-interface State { c: Conditions; /** 選んだ内径。null は条件に合う最小の内径 */ picked: number | null }
-const defaults: State = { c: { mass: 45, stroke: 400, time: 1.2, pressure: 0.5, friction: 0.2, limit: 50, vertical: true }, picked: null }
-let kept = defaults
 const keys = Object.keys(ranges) as NumericKey[]
 
 export function CylinderPage() {
-  const { add } = useParts()
+  const { history: h, cylinder: { c, picked }, setCylinder, add } = useDesign()
+  useDesignKeys()
   const wide = useIsWide()
   const toast = useToast()
-  const h = useHistory<State>(() => kept)
-  const { c, picked } = h.value
-  useEffect(() => { kept = h.value }, [h.value])
-  const set = (patch: Partial<Conditions>, tag?: string) => h.set((s) => ({ ...s, c: { ...s.c, ...patch } }), tag)
+  const set = (patch: Partial<Conditions>, tag?: string) => setCylinder((s) => ({ ...s, c: { ...s.c, ...patch } }), tag)
   const [focus, setFocus] = useState<NumericKey | null>(null)
   const form = useRef<HTMLFormElement>(null)
 
@@ -64,19 +59,19 @@ export function CylinderPage() {
   const position = t === null ? 1 : (t / duration) ** 2
 
   const field = (k: NumericKey) => (
-    <Field key={k} label={ranges[k].label} error={errors[k]} labelProps={scrub(c[k], (x) => set({ [k]: x }, k), ranges[k])}>
+    <Field key={k} label={ranges[k].label} error={errors[k]} labelProps={scrub(c[k], (x) => set({ [k]: x }, k), ranges[k], h.seal)}>
       {(p) => <NumberInput {...p} data-field={k} unit={ranges[k].unit} limits={ranges[k]} value={c[k]} onChange={(x) => set({ [k]: x }, k)} onFocus={() => { stop(); setFocus(k) }} onBlur={() => { setFocus(null); h.seal() }} />}
     </Field>
   )
   const addPart = () => {
-    add({ unit: "ワーク搬入ユニット", name: `エアシリンダ 内径${selected.bore} ストローク${v.stroke}`, model: `ACX${selected.bore}-${v.stroke}`, supplier: "東和機工", qty: 1, price: 8200 + selected.bore * 140 + v.stroke! * 6, due: "2027/01/29", quoted: false })
-    toast(`内径${selected.bore}を部品表に追加しました`, { label: "部品表を開く", onClick: () => { location.hash = "design-parts" } })
+    add({ unit: "ワーク搬入ユニット", name: `エアシリンダ 内径${selected.bore} ストローク${v.stroke}`, model: `ACX${selected.bore}-${v.stroke}`, supplier: "東和機工", qty: 1, price: 8200 + selected.bore * 140 + v.stroke! * 6, due: "2027/01/29", quote: "見積前" })
+    toast(`内径${selected.bore}を部品表に追加しました`, undo(h.undo), { label: "部品表を開く", onClick: () => { location.hash = "design-parts" } })
   }
   useActions([
     { id: "cyl-play", name: "動きを再生", run: () => setPlaying(true) },
     { id: "cyl-turn", name: c.vertical ? "取付方向を水平にする" : "取付方向を垂直にする", run: () => set({ vertical: !c.vertical }) },
-    { id: "cyl-auto", name: "条件に合う最小の内径を選ぶ", run: () => h.set((s) => ({ ...s, picked: null })) },
-    { id: "cyl-reset", name: "条件を初期値に戻す", run: () => h.set(defaults) },
+    { id: "cyl-auto", name: "条件に合う最小の内径を選ぶ", run: () => setCylinder((s) => ({ ...s, picked: null })) },
+    { id: "cyl-reset", name: "条件を初期値に戻す", run: () => setCylinder(() => cylinderDefaults) },
   ])
 
   const steps: [string, string, string][] = [
@@ -104,7 +99,7 @@ export function CylinderPage() {
           />
         </div>
         <div style={wide ? { flex: "3 1 0" } : undefined} className="flex min-w-0 flex-col gap-8 border-border p-6 md:overflow-y-auto md:border-r">
-          <Candidates list={r.candidates} limit={v.limit!} selected={selected.bore} onPick={(bore) => h.set((s) => ({ ...s, picked: bore }))} onLimit={(x) => set({ limit: x }, "limit")} onLimitEnd={h.seal} />
+          <Candidates list={r.candidates} limit={v.limit!} selected={selected.bore} onPick={(bore) => setCylinder((s) => ({ ...s, picked: bore }))} onLimit={(x) => set({ limit: x }, "limit")} onLimitEnd={h.seal} />
           <Speed duration={duration} peak={peak} stroke={v.stroke!} mass={v.mass!} t={t} onT={(x) => { setPlaying(false); setT(x) }} />
         </div>
         <form ref={form} className="flex shrink-0 flex-col gap-8 p-6 md:w-pane md:overflow-y-auto" onSubmit={(e) => e.preventDefault()}>
@@ -175,14 +170,17 @@ function Candidates({ list, limit, selected, onPick, onLimit, onLimitEnd }: { li
   )
 }
 
-/** 速度の変化。なぞると、図のワークがその時刻の位置へ動く */
+const above = (v: number, list: number[]) => list.find((x) => v <= x) ?? v
+/** 速度の変化。なぞると、図のワークがその時刻の位置へ動く。目盛りは段階で決め、条件を変えたときの傾きの違いが形に出るようにする */
 function Speed({ duration, peak, stroke, mass, t, onT }: { duration: number; peak: number; stroke: number; mass: number; t: number | null; onT: (t: number | null) => void }) {
   const [ref, width] = useWidth<HTMLDivElement>()
-  const H = 120, x = linear([0, duration], [4, width - 6]), y = linear([0, peak], [H - 1, 12])
+  const H = 152, BASE = H - 20, L = 80
+  const longest = above(duration, [0.5, 1, 2, 5, 10, 20, 60]), fastest = above(peak, [200, 500, 1000, 2000, 5000, 10000])
+  const x = linear([0, longest], [L, width - 8]), y = linear([0, fastest], [BASE, 8])
   const at = t ?? duration
   return (
     <div className="pt-6">
-      <dl className="flex justify-between gap-4 pb-2">
+      <dl className="grid grid-cols-4 gap-4 pb-2">
         {([["時刻", formatFixed(at, 2), "s"], ["位置", formatInt(stroke * (at / duration) ** 2), "mm"], ["速度", formatInt((peak * at) / duration), "mm/s"], ["運動エネルギー", formatFixed(0.5 * mass * ((peak * at) / duration / 1000) ** 2, 1), "J"]] as const).map(([name, value, unit]) => (
           <div key={name} className="whitespace-nowrap"><dt className="text-text-muted">{name}</dt><dd><span className="text-heading font-bold">{value}</span> {unit}</dd></div>
         ))}
@@ -190,12 +188,15 @@ function Speed({ duration, peak, stroke, mass, t, onT }: { duration: number; pea
       <div ref={ref}>
         {width > 0 && (
           <svg
-            width={width} height={H} role="img" aria-label={`速度の変化。終端で${formatInt(peak)} mm/s`} className="block cursor-crosshair touch-none border-b border-border-control"
+            width={width} height={H} role="img" aria-label={`速度の変化。終端で${formatInt(peak)} mm/s`} className="block cursor-crosshair touch-none"
             onPointerMove={(e) => onT(Math.min(duration, Math.max(0, x.invert(e.clientX - e.currentTarget.getBoundingClientRect().left))))} onPointerLeave={() => onT(null)}
           >
-            <path d={`M4 ${H}V${y(0)}L${width - 6} ${y(peak)}V${H}Z`} className="fill-selected" />
-            <path d={`M4 ${y(0)}L${width - 6} ${y(peak)}`} strokeWidth="2" className="stroke-brand" />
-            <line x1={x(at)} x2={x(at)} y1="0" y2={H} className="stroke-text" />
+            {[fastest, fastest / 2, 0].map((v) => <g key={v}><line x1={L} x2={width - 8} y1={y(v)} y2={y(v)} className={v ? "stroke-border" : "stroke-border-control"} /><text x={L - 8} y={y(v)} dy="0.35em" textAnchor="end" className="fill-text-muted text-axis">{v === fastest ? `${formatInt(v)} mm/s` : formatInt(v)}</text></g>)}
+            {[0, longest / 2, longest].map((v, i) => <text key={v} x={x(v)} y={H - 4} textAnchor={(["start", "middle", "end"] as const)[i]} className="fill-text-muted text-axis">{v}{i === 2 && " s"}</text>)}
+            <path d={`M${x(0)} ${BASE}L${x(duration)} ${y(peak)}V${BASE}Z`} className="fill-selected" />
+            <path d={`M${x(0)} ${BASE}L${x(duration)} ${y(peak)}`} strokeWidth="2" className="stroke-brand" />
+            <text x={(x(0) + x(duration)) / 2 - 12} y={y(peak / 2) - 8} textAnchor="end" className="fill-brand text-body font-bold">速度</text>
+            <line x1={x(at)} x2={x(at)} y1="0" y2={BASE} className="stroke-text" />
             <circle cx={x(at)} cy={y((peak * at) / duration)} r="4" strokeWidth="2" className="fill-brand stroke-surface" />
           </svg>
         )}

@@ -59,7 +59,11 @@ export function valueAt(m: Machine, tag: TagDef, ms: number) {
   return tag.base + tag.swing * (0.5 * Math.sin(s / 2900 + seed) + 0.2 * Math.sin(s / 47 + seed) + 0.2 * Math.sin(s / 13 + seed * 2) + 0.1 * Math.sin(s / 5.1 + seed * 3))
 }
 /** 設備が動いている間だけ値がある項目。温度などは止まっていても取得できる */
-export const onlyRunning = (tag: TagDef) => /^(?:kN|s|m\/min|A|kW)$/.test(tag.unit)
+const onlyRunning = (tag: TagDef) => /^(?:kN|s|m\/min|A|kW)$/.test(tag.unit)
+
+/** 画面に出す値。通信断と計画外の間は値がない */
+export const reading = (m: Machine, tag: TagDef, kind: string | undefined, ms: number) =>
+  !kind || kind === "lost" || kind === "off" || (kind !== "run" && onlyRunning(tag)) ? null : valueAt(m, tag, ms)
 
 export function useClock() {
   const [clock, setClock] = useState(() => Date.now())

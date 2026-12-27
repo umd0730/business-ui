@@ -17,29 +17,28 @@ import { Menu, Popover } from "@/components/ui/popover"
 import { Select } from "@/components/ui/select"
 import { undo, useToast } from "@/components/ui/toast"
 import { formatInt } from "@/lib/format"
-import { focusFirstError, usePersistentState, useRoute, useShortcut } from "@/lib/hooks"
+import { focusFirstError, usePersistentState, useRoute } from "@/lib/hooks"
 import { matches, toHalfWidth } from "@/lib/input"
+import { cn } from "@/lib/utils"
 import { Schedule } from "./schedule"
-import { append, lateDays, suppliers, units, useParts, type Part } from "./store"
+import { append, lateDays, quotes, suppliers, units, useDesign, useDesignKeys, type Part } from "./store"
 
 const byUnit = (p: Part) => p.unit
 const sum = (l: Part[]) => l.reduce((s, p) => s + p.qty * p.price, 0)
 
 export function PartsPage() {
-  const { history: h, parts, start, update, added, clearAdded } = useParts()
+  const { history: h, parts, start, setStart, update, added, clearAdded } = useDesign()
+  useDesignKeys()
   const toast = useToast()
   const [tab, setTab] = usePersistentState<"table" | "schedule">("parts-tab", "table")
   const [query, setQuery] = useState("")
   const [selected, setSelected] = useState<Set<string>>(new Set())
   const [dialog, setDialog] = useState(false)
   const [picking, setPicking] = useState(false)
-  useShortcut("mod+z", h.undo)
-  useShortcut("mod+shift+z", h.redo)
-  useShortcut("mod+y", h.redo)
 
   const defs = useMemo<FilterDef<Part>[]>(() => [
     { key: "due", name: "納期", value: (p) => (!p.due ? "未定" : lateDays(p, start) ? "間に合わない" : "間に合う"), order: ["間に合わない", "間に合う", "未定"] },
-    { key: "quoted", name: "見積", value: (p) => (p.quoted ? "済み" : "まだ"), order: ["まだ", "済み"] },
+    { key: "quoted", name: "見積", value: (p) => p.quote, order: [...quotes] },
     { key: "supplier", name: "手配先", value: (p) => p.supplier || "未定", order: [...suppliers, "未定"] },
     { key: "unit", name: "ユニット", value: byUnit, order: units },
   ], [start])
@@ -62,11 +61,11 @@ export function PartsPage() {
     const mine = ps.filter((x) => x.row === p.id)
     if (!mine.length) return p
     const next = { ...p, ...Object.fromEntries(mine.map((x) => [x.key, x.key === "price" || x.key === "qty" ? x.value ?? 0 : x.value])) }
-    return mine.some((x) => x.key === "price" && x.value) ? { ...next, quoted: true } : next
+    return mine.some((x) => x.key === "price" && x.value) ? { ...next, quote: "済み" as const } : next
   })), [update])
   const each = (f: (p: Part) => Part) => update((l) => l.map((p) => (selected.has(p.id) ? f(p) : p)))
   const remove = (ids: string[]) => { update((l) => l.filter((p) => !ids.includes(p.id))); setSelected(new Set()); toast(`${ids.length}件を削除しました`, undo(h.undo)) }
-  const add = (unit: string) => update((l) => append(l, { unit, name: "", model: "", supplier: "", qty: 1, price: 0, due: null, quoted: false }))
+  const add = (unit: string) => update((l) => append(l, { unit, name: "", model: "", supplier: "", qty: 1, price: 0, due: null, quote: "見積前" }))
   const move = (ids: string[], unit: string, before: string | null) => update((l) => {
     const moving = ids.map((id) => ({ ...l.find((p) => p.id === id)!, unit })), rest = l.filter((p) => !ids.includes(p.id))
     const next = before !== null ? rest.findIndex((p) => p.id === before) : -1
@@ -83,17 +82,17 @@ export function PartsPage() {
       const late = lateDays(p, start)
       return p.due ? <span className={late ? "font-bold text-warning" : undefined}>{p.due}{late > 0 && ` ${late}日超過`}</span> : <span className="text-text-muted">未定</span>
     } },
-    { key: "price", header: "単価", unit: "円", width: 104, type: "number", editable: true, value: (p) => p.price || null, render: (p) => (p.price ? formatInt(p.price) : <span className="text-text-muted">見積前</span>) },
+    { key: "price", header: "単価", unit: "円", width: 168, type: "number", editable: true, value: (p) => p.price || null, render: (p) => <>{p.quote !== "済み" && <span className={cn(p.price > 0 && "mr-auto", p.quote === "見積前" && "text-text-muted")}>{p.quote}</span>}{p.price > 0 && formatInt(p.price)}</> },
     { key: "qty", header: "数量", width: 72, type: "number", editable: true, value: (p) => p.qty },
     { key: "amount", header: "金額", unit: "円", width: 120, type: "number", value: (p) => p.qty * p.price || null, total: (l) => formatInt(sum(l)) },
   ], [start])
 
-  const targets = parts.filter((p) => selected.has(p.id)), late = parts.filter((p) => lateDays(p, start)).length, open = shown.filter((p) => !p.price).length
+  const targets = parts.filter((p) => selected.has(p.id)), late = parts.filter((p) => lateDays(p, start)).length, unpriced = shown.filter((p) => !p.price).length
   useActions([
     { id: "parts-table", name: "表で見る", run: () => setTab("table") },
     { id: "parts-schedule", name: "納期を時間軸で見る", run: () => setTab("schedule") },
     { id: "parts-late", name: "組立開始に間に合わない部品だけ表示", run: () => setFilters({ due: ["間に合わない"] }) },
-    { id: "parts-unquoted", name: "見積前の部品を選択", run: () => { reset(); setTab("table"); setSelected(new Set(parts.filter((p) => !p.quoted).map((p) => p.id))) } },
+    { id: "parts-unquoted", name: "見積前の部品を選択", run: () => { reset(); setTab("table"); setSelected(new Set(parts.filter((p) => p.quote === "見積前").map((p) => p.id))) } },
   ])
   const empty = <EmptyMessage action={<Button onClick={reset}>絞り込みを解除</Button>}>条件に合う部品がありません</EmptyMessage>
 
@@ -105,7 +104,7 @@ export function PartsPage() {
         <>
           <HistoryButtons history={h} />
           <Popover align="end" open={picking} onOpenChange={setPicking} trigger={<Button><CalendarDays aria-hidden />組立開始 {start}</Button>}>
-            <Calendar value={start} onPick={(v) => { h.set((b) => ({ ...b, start: v })); setPicking(false) }} />
+            <Calendar value={start} onPick={(v) => { setStart(v); setPicking(false) }} />
           </Popover>
         </>
       }
@@ -122,7 +121,7 @@ export function PartsPage() {
           id="parts" label="部品表" columns={columns} rows={shown} rowKey={(p) => p.id} rowName={(p) => p.name || p.drawing}
           groupBy={byUnit} groups={active || query.trim() ? units.filter((u) => shown.some((p) => p.unit === u)) : units}
           onPatch={patch} selected={selected} onSelected={setSelected} onMove={move} onAdd={add} onRemove={remove} flash={flash}
-          footer={<>{shown.length}件{open > 0 && <span className="text-text-muted">見積前の{open}件は合計に含まない</span>}</>}
+          footer={<>{shown.length}件{unpriced > 0 && <span className="text-text-muted">単価のない{unpriced}件は合計に含まない</span>}</>}
           empty={empty}
         />
       ) : shown.length ? <Schedule parts={shown} /> : <div className="flex-1">{empty}</div>}
@@ -138,7 +137,8 @@ export function PartsPage() {
         <QuoteDialog
           parts={targets} onClose={() => setDialog(false)}
           onSend={(supplier) => {
-            each((p) => ({ ...p, supplier: p.supplier || supplier, quoted: true }))
+            // 送った依頼は取り消せない。Ctrl+Z で「見積前」に戻らないように、履歴のすべてに書く
+            h.rewrite((b) => ({ ...b, parts: b.parts.map((p) => (selected.has(p.id) ? { ...p, supplier: p.supplier || supplier, quote: "回答待ち" } : p)) }))
             setSelected(new Set()); setDialog(false)
             toast(`${supplier}に${targets.length}件の見積を依頼しました`)
           }}
@@ -165,7 +165,7 @@ function QuoteDialog({ parts, onClose, onSend }: { parts: Part[]; onClose: () =>
     <Dialog open onOpenChange={(o) => !o && !sending && onClose()} title="見積を依頼" footer={<><Button onClick={onClose} disabled={sending}>キャンセル</Button><Button variant="primary" loading={sending} onClick={send}>見積を依頼</Button></>}>
       <div ref={form} className="flex flex-col gap-4">
         <ul className="border-t border-border">
-          {parts.map((p) => <li key={p.id} className="flex justify-between gap-4 border-b border-border py-1"><span>{p.name}</span><span className="shrink-0">{p.qty}</span></li>)}
+          {parts.map((p) => <li key={p.id} className="flex justify-between gap-4 border-b border-border py-1"><span>{p.name}{p.quote === "回答待ち" && <span className="pl-2 text-warning">回答待ち</span>}</span><span className="shrink-0">{p.qty}</span></li>)}
         </ul>
         <FieldGrid>
         <Field label="依頼先" error={tried ? errors.supplier : undefined}>{(f) => <Select {...f} value={supplier} onChange={setSupplier} options={suppliers.map((s) => ({ value: s, label: s }))} />}</Field>

@@ -1,17 +1,18 @@
 import { Check } from "lucide-react"
 import { DropdownMenu as M, Popover as P } from "radix-ui"
-import type { ReactNode } from "react"
+import type { ReactNode, SyntheticEvent } from "react"
 import { cn } from "@/lib/utils"
 import { Kbd } from "./kbd"
 
 const face = "z-menu animate-open rounded-overlay border border-border-strong bg-raised shadow-overlay outline-none data-[state=closed]:animate-close"
 
-/** ボタンのすぐ下に開く小さな面。入力や選択に使う。閉じるとボタンへフォーカスが戻る */
-export function Popover({ trigger, open, onOpenChange, align = "start", className, children }: { trigger: ReactNode; open?: boolean; onOpenChange?: (o: boolean) => void; align?: "start" | "end"; className?: string; children: ReactNode }) {
+const stay = (e: SyntheticEvent) => e.stopPropagation()
+/** ボタンのすぐ下に開く小さな面。中の操作は、開いた元の図や表には伝わらない。入力や選択に使う。閉じるとボタンへフォーカスが戻る。打つそばから反映する欄を置くときは、onCancel で開く前の値に戻す */
+export function Popover({ trigger, open, onOpenChange, onCancel, align = "start", className, children }: { trigger: ReactNode; open?: boolean; onOpenChange?: (o: boolean) => void; /** Esc で閉じるとき */ onCancel?: () => void; align?: "start" | "end"; className?: string; children: ReactNode }) {
   return (
     <P.Root open={open} onOpenChange={onOpenChange}>
       <P.Trigger asChild>{trigger}</P.Trigger>
-      <P.Portal><P.Content align={align} sideOffset={4} collisionPadding={8} className={cn(face, "origin-(--radix-popover-content-transform-origin)", className)}>{children}</P.Content></P.Portal>
+      <P.Portal><P.Content align={align} sideOffset={4} collisionPadding={8} onPointerDown={stay} onPointerMove={stay} onDoubleClick={stay} onEscapeKeyDown={(e) => (e.isComposing || e.keyCode === 229 ? e.preventDefault() : onCancel?.())} className={cn(face, "origin-(--radix-popover-content-transform-origin)", className)}>{children}</P.Content></P.Portal>
     </P.Root>
   )
 }

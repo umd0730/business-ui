@@ -1,5 +1,6 @@
 import { Minus, Plus, Search, X } from "lucide-react"
-import { useEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ChangeEvent, type ComponentProps, type CompositionEvent, type FocusEvent, type KeyboardEvent, type PointerEvent, type ReactNode } from "react"
+import { startDrag } from "@/lib/drag"
 import { isEditing } from "@/lib/hooks"
 import { isComposing, parseDate, parseNumber, parseTime } from "@/lib/input"
 import { cn } from "@/lib/utils"
@@ -16,26 +17,37 @@ export function Input({ className, ...props }: InputProps) {
 
 type CommitProps<T> = Omit<InputProps, "value" | "onChange"> & { value: T; onChange: (v: T) => void }
 
-/** 入力途中の文字列を保持し、確定時に整形する。変換中は値を親へ渡さない */
-function useDraft<T>(value: T, format: (v: T) => string, parse: (s: string) => T | undefined, onChange: (v: T) => void) {
+/** 入力途中の文字列を保持し、確定時に整形する。変換中は値を親へ渡さない。Esc で、欄に入った時の値に戻す */
+function useDraft<T>(value: T, format: (v: T) => string, parse: (s: string) => T | undefined, onChange: (v: T) => void, own: Pick<InputProps, "onFocus" | "onBlur" | "onKeyDown">) {
   const [draft, setDraft] = useState<string | null>(null)
-  const composing = useRef(false)
+  const composing = useRef(false), before = useRef(value)
   const push = (s: string) => {
     const v = parse(s)
     if (v !== undefined && v !== value) onChange(v)
   }
   return {
     value: draft ?? format(value),
-    onChange: (e: { target: { value: string } }) => {
+    onChange: (e: ChangeEvent<HTMLInputElement>) => {
       setDraft(e.target.value)
       if (!composing.current) push(e.target.value)
     },
     onCompositionStart: () => { composing.current = true },
-    onCompositionEnd: (e: { currentTarget: { value: string } }) => {
+    onCompositionEnd: (e: CompositionEvent<HTMLInputElement>) => {
       composing.current = false
       push(e.currentTarget.value)
     },
-    onBlur: () => setDraft(null),
+    onFocus: (e: FocusEvent<HTMLInputElement>) => { before.current = value; own.onFocus?.(e) },
+    onBlur: (e: FocusEvent<HTMLInputElement>) => { setDraft(null); own.onBlur?.(e) },
+    onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => {
+      // 何も変えていないときの Esc は、詳細やダイアログを閉じる操作としてそのまま渡す
+      if (e.key === "Escape" && !isComposing(e) && (draft !== null || before.current !== value)) {
+        e.preventDefault(); e.stopPropagation()
+        setDraft(null)
+        if (before.current !== value) onChange(before.current)
+        return
+      }
+      own.onKeyDown?.(e)
+    },
     reset: () => setDraft(null),
   }
 }
@@ -46,25 +58,24 @@ export const stepBy = (value: number | null, count: number, { step, min, max }: 
   Number(Math.min(max, Math.max(min, Math.round((value ?? min) / step + count) * step)).toFixed(6))
 
 /**
- * 項目名を左右にドラッグして値を変える。キーボードでは欄の中の ↑↓ が同じ操作になる。
- * Field の labelProps に渡す。
+ * 項目名を左右にドラッグして値を変える。Esc で始める前の値に戻す。キーボードでは欄の中の ↑↓ が同じ操作になる。
+ * Field の labelProps に渡す。履歴をまとめているときは、onEnd で seal を呼ぶ。
  */
-export function scrub(value: number | null, onChange: (v: number) => void, limits: Step): ComponentProps<"label"> {
+export function scrub<T extends number | null>(value: T, onChange: (v: T | number) => void, limits: Step, onEnd?: () => void): ComponentProps<"label"> {
   return {
     className: "cursor-ew-resize touch-none select-none",
     onPointerDown: (e: PointerEvent<HTMLLabelElement>) => {
-      if (e.button !== 0) return
-      const el = e.currentTarget, from = e.clientX
       let last = 0
-      el.setPointerCapture(e.pointerId)
-      const move = (m: globalThis.PointerEvent) => {
-        const count = Math.trunc((m.clientX - from) / 6)
-        if (count === last) return
-        last = count
-        onChange(stepBy(value, count, limits))
-      }
-      el.addEventListener("pointermove", move)
-      el.addEventListener("lostpointercapture", () => el.removeEventListener("pointermove", move), { once: true })
+      startDrag(e, {
+        onMove: ({ dx }) => {
+          const count = Math.trunc(dx / 6)
+          if (count === last) return
+          last = count
+          onChange(stepBy(value, count, limits))
+        },
+        onEnd,
+        onCancel: () => { onChange(value); onEnd?.() },
+      })
     },
   }
 }
@@ -73,22 +84,24 @@ export function scrub(value: number | null, onChange: (v: number) => void, limit
 const unitWidth = (unit: string) => [...unit].reduce((w, c) => w + (c.charCodeAt(0) < 256 ? 0.65 : 1), 0)
 
 /** 数値。全角で入力しても半角にする。単位は欄の中に置く。limits を渡すと ↑↓ で増減し、Shift を押すと10倍で動く */
-export function NumberInput({ value, onChange, unit, digits, limits, className, style, onBlur, onKeyDown, ...props }: CommitProps<number | null> & { unit?: string; digits?: number; limits?: Step }) {
+export function NumberInput({ value, onChange, unit, digits, limits, className, style, onFocus, onBlur, onKeyDown, ...props }: CommitProps<number | null> & { unit?: string; digits?: number; limits?: Step }) {
   const { reset, ...draft } = useDraft<number | null>(
     value,
     (v) => (v === null ? "" : v.toLocaleString("ja-JP", { minimumFractionDigits: digits, maximumFractionDigits: digits ?? 6 })),
     parseNumber,
     onChange,
+    {
+      onFocus, onBlur,
+      onKeyDown: (e) => {
+        const up = { ArrowUp: 1, ArrowDown: -1 }[e.key]
+        if (limits && up && !isComposing(e)) { e.preventDefault(); reset(); onChange(stepBy(value, up * (e.shiftKey ? 10 : 1), limits)) }
+        onKeyDown?.(e)
+      },
+    },
   )
   return (
     <span className="relative flex w-full">
       <Input inputMode="decimal" {...props} {...draft}
-        onBlur={(e) => { draft.onBlur(); onBlur?.(e) }}
-        onKeyDown={(e) => {
-          const up = { ArrowUp: 1, ArrowDown: -1 }[e.key]
-          if (limits && up && !isComposing(e)) { e.preventDefault(); reset(); onChange(stepBy(value, up * (e.shiftKey ? 10 : 1), limits)) }
-          onKeyDown?.(e)
-        }}
         style={unit ? { paddingRight: `calc(${unitWidth(unit)}em + 1.25rem)`, ...style } : style} className={cn("text-right", className)} />
       {unit && <span aria-hidden className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-text-muted">{unit}</span>}
     </span>
@@ -121,14 +134,13 @@ export function Stepper({ value, onChange, unit, limits, disabled, ...props }: {
 
 /** 時刻。「930」「9時30分」も受け付け、確定時に HH:mm へ揃える */
 export function TimeInput({ value, onChange, ...props }: CommitProps<string | null>) {
-  const { reset: _, ...input } = useDraft<string | null>(value, (v) => v ?? "", parseTime, onChange)
+  const { reset: _, ...input } = useDraft<string | null>(value, (v) => v ?? "", parseTime, onChange, props)
   return <Input inputMode="numeric" {...props} {...input} />
 }
 
 /** 日付。「3/5」や「20270305」も受け付け、確定時に YYYY/MM/DD へ揃える */
 export function DateInput({ value, onChange, ...props }: CommitProps<string | null>) {
-  const draft = useDraft<string | null>(value, (v) => v ?? "", parseDate, onChange)
-  const { reset: _, ...input } = draft
+  const { reset: _, ...input } = useDraft<string | null>(value, (v) => v ?? "", parseDate, onChange, props)
   return <Input inputMode="numeric" {...props} {...input} />
 }
 

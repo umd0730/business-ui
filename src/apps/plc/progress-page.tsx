@@ -1,10 +1,10 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { AndonScreen, andonSurface, type AndonKind } from "@/components/andon/andon"
 import { RollingNumber } from "@/components/ui/rolling-number"
 import { formatInt, formatSigned } from "@/lib/format"
 import { cn } from "@/lib/utils"
 import { useClock } from "./data"
-import { useSignals } from "./live"
+import { andonWord, useSignals } from "./live"
 
 /** 計画からこの台数以上遅れたら黄にする */
 const LATE = 10
@@ -18,15 +18,18 @@ export function PlcProgressPage() {
   const [opened] = useState(clock)
   const sec = (clock - opened) / 1000
   const running = line.kind === "run"
+  // 実績は動いていた時間だけ増える。止まっても、それまでの数は減らない
+  const [ran, setRan] = useState(0), last = useRef(clock)
+  useEffect(() => { const passed = clock - last.current; last.current = clock; if (running) setRan((r) => r + passed / 1000) }, [clock])
   const plan = Math.min(GOAL, 1184 + Math.floor(sec / PLAN_SEC))
-  const actual = Math.min(GOAL, 1171 + (running ? Math.floor(sec / ACTUAL_SEC) : 0))
+  const actual = Math.min(GOAL, 1171 + Math.floor(ran / ACTUAL_SEC))
   const diff = actual - plan
   const kind: AndonKind = !running ? line.kind : diff <= -LATE ? "call" : "run"
 
   return (
     <AndonScreen title="生産進捗" back="plc-status">
       <div className={cn("flex h-full flex-col justify-between p-12 transition-colors", andonSurface[kind])}>
-        <h1 className="text-andon-name">プレス1</h1>
+        <h1 className="text-andon-name">プレス1{!running && <span className="pl-12">{andonWord[line.kind]}</span>}</h1>
         <p className="flex items-baseline justify-center text-andon-hero"><RollingNumber>{formatSigned(diff)}</RollingNumber></p>
         <div>
           <dl className="flex justify-between">

@@ -5,17 +5,18 @@ import { HoldButton, IconButton } from "@/components/ui/button"
 import { useRoute } from "@/lib/hooks"
 import { cn } from "@/lib/utils"
 import { initialMachines, useClock } from "./data"
-import { andonWord, isOverdue, minutesSince, setSignal, useSignals } from "./live"
+import { andonWord, isOverdue, minutesSince, setSignal, useSignals, type Signal } from "./live"
 
-const calls: { kind: AndonKind; label: string }[] = [
-  { kind: "stop", label: "止まった" },
-  { kind: "call", label: "来てほしい" },
-  { kind: "setup", label: "段取り" },
+const calls: { kind: AndonKind; label: string; result: string }[] = [
+  { kind: "stop", label: "止まった", result: "呼び出しました" },
+  { kind: "call", label: "来てほしい", result: "呼び出しました" },
+  { kind: "setup", label: "段取り", result: "段取りにしました" },
 ]
 
 /**
  * 設備のそばに置くタブレットの画面。手袋のまま押せる大きさにする。
- * 呼び出しは1回押すだけ。取り消しは周囲が見ている表示を消す操作なので、長押しにする。
+ * 呼び出しは1回押すだけ。運転に戻すのは周囲が見ている表示を消す操作なので、長押しにする。
+ * 押した直後の1.5秒は結果だけを出し、同じ場所に次のボタンを出さない。続けて2度押しても、次の操作にならない。
  */
 export function PlcCallPage() {
   const clock = useClock()
@@ -23,7 +24,10 @@ export function PlcCallPage() {
   const machine = initialMachines.find((m) => m.id === target) ?? initialMachines[0]
   const s = useSignals()[machine.id]
   useEffect(() => { document.title = "呼び出し" }, [])
-  // 長押しが終わっても、チェックを見せる間はボタンを残す。押していた指の下に、別のボタンが現れるのも防ぐ
+  const [sent, setSent] = useState("")
+  useEffect(() => { if (!sent) return; const id = setTimeout(() => setSent(""), 1500); return () => clearTimeout(id) }, [sent])
+  const act = (patch: Partial<Signal>, result: string) => { setSignal(machine.id, patch); setSent(result) }
+  // 長押しが終わっても、チェックを見せる間はボタンを残す
   const [settling, setSettling] = useState(false)
   const active = settling || calls.some((c) => c.kind === s.kind)
   const back = () => { setSettling(true); setSignal(machine.id, { kind: "run", since: Date.now(), handled: false }) }
@@ -40,16 +44,17 @@ export function PlcCallPage() {
         </span>
       </div>
       <div className="flex shrink-0 gap-2">
-        {active ? (
+        {sent ? <p role="status" className={cn(andonButton, "flex items-center justify-center bg-andon-off text-andon-light")}>{sent}</p> : active ? (
           <>
-            {!settling && !s.handled && s.kind !== "setup" && (
-              <AndonButton onClick={() => setSignal(machine.id, { handled: true })}>対応を開始</AndonButton>
+            {!settling && s.kind !== "setup" && (s.handled
+              ? <AndonButton onClick={() => act({ handled: false }, "対応を取り消しました")}>対応を取り消す</AndonButton>
+              : <AndonButton onClick={() => act({ handled: true }, "対応中にしました")}>対応を開始</AndonButton>
             )}
             <HoldButton onConfirm={back} onSettled={() => setSettling(false)} done="運転に戻しました" className={cn(andonButton, "bg-andon-off text-andon-light")}>長押しで運転に戻す</HoldButton>
           </>
         ) : (
           calls.map((c) => (
-            <AndonButton key={c.kind} kind={c.kind} onClick={() => setSignal(machine.id, { kind: c.kind, since: Date.now(), handled: false })}>{c.label}</AndonButton>
+            <AndonButton key={c.kind} kind={c.kind} onClick={() => act({ kind: c.kind, since: Date.now(), handled: false }, c.result)}>{c.label}</AndonButton>
           ))
         )}
       </div>

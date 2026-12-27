@@ -17,7 +17,7 @@ type Against = "budget" | "previous"
 const bad = (v: Triple, a: Against) => v.actual !== null && (v.actual / v[a]) * 100 < ALERT
 
 type Reasons = Record<string, string>
-let kept: Reasons = Object.fromEntries(byDivision.flatMap((d) => Object.entries(d.reasons).map(([m, text]) => [`${d.name}-${m}`, text!])))
+const initial: Reasons = Object.fromEntries(byDivision.flatMap((d) => Object.entries(d.reasons).map(([m, text]) => [`${d.name}-${m}`, text!])))
 
 export function ResultsPage() {
   const [metric, setMetric] = usePersistentState<Metric>("results-metric", "profit")
@@ -25,8 +25,7 @@ export function ResultsPage() {
   const [range, setRange] = useState<Range>([LATEST, LATEST])
   const [hover, setHover] = useState<number | null>(null)
   const [division, setDivision] = useState<string | null>(null)
-  const reasons = useHistory<Reasons>(() => kept)
-  kept = reasons.value
+  const reasons = useHistory<Reasons>(initial, { keep: "reasons" })
 
   const targetName = against === "budget" ? "予算" : "前年"
   const metricName = metrics.find((m) => m.key === metric)!.name
@@ -84,7 +83,7 @@ export function ResultsPage() {
           })}
         </div>
         <div className="px-6 pt-4"><RangeChart label={`${metricName}の月別推移と期間の選択`} targetName={targetName} data={data} range={range} onRange={setRange} onHover={setHover} /></div>
-        <Divisions metric={metric} against={against} targetName={targetName} range={shown} selected={division} onSelect={setDivision} reasons={reasons.value} onReason={(name, text) => reasons.set((r) => ({ ...r, [`${name}-${shown[1]}`]: text }))} />
+        <Divisions metric={metric} against={against} targetName={targetName} range={shown} month={range[1]} selected={division} onSelect={setDivision} reasons={reasons.value} onReason={(name, month, text) => reasons.set((r) => ({ ...r, [`${name}-${month}`]: text }))} />
       </div>
     </Page>
   )
@@ -94,7 +93,7 @@ export function ResultsPage() {
  * 予算から実績までの差を、部門ごとの増減に分けて1段ずつ積む。
  * どの部門が全社の差を作ったかを、棒の長さと位置で読む。
  */
-function Divisions({ metric, against, targetName, range, selected, onSelect, reasons, onReason }: { metric: Metric; against: Against; targetName: string; range: Range; selected: string | null; onSelect: (n: string | null) => void; reasons: Reasons; onReason: (name: string, text: string) => void }) {
+function Divisions({ metric, against, targetName, range, month, selected, onSelect, reasons, onReason }: { metric: Metric; against: Against; targetName: string; range: Range; /** 状況を書く月。グラフに重ねている間は変えない */ month: number; selected: string | null; onSelect: (n: string | null) => void; reasons: Reasons; onReason: (name: string, month: number, text: string) => void }) {
   const [ref, width] = useWidth<HTMLTableCellElement>()
   const rows = byDivision.map((d) => ({ name: d.name, v: aggregate(d.values[metric], range) })).map((r) => ({ ...r, diff: r.v.actual === null ? null : r.v.actual - r.v[against] }))
   const all = aggregate(total[metric], range)
@@ -119,14 +118,14 @@ function Divisions({ metric, against, targetName, range, selected, onSelect, rea
                 <span style={{ left: x(run) }} className="absolute bottom-0 flex h-row -translate-x-1/2 items-center font-bold text-text">実績</span>
               </span>
             </th>
-            <th scope="col" className={cn(head, "pl-4 text-left")}>{months[range[1]].label}の差の理由</th>
+            <th scope="col" className={cn(head, "pl-4 text-left")}>{months[month].label}の状況</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((r, i) => {
             const low = bad(r.v, against), [a, b] = steps[i], on = selected === r.name
             return (
-              <tr key={r.name} className={cn("transition-colors", on ? "bg-selected" : "hover:bg-hover")}>
+              <tr key={r.name} onClick={(e) => { if (!(e.target as Element).closest("button, textarea")) onSelect(on ? null : r.name) }} className={cn("cursor-pointer transition-colors", on ? "bg-selected" : "hover:bg-hover")}>
                 <th scope="row" className={cn(cell, "p-0 text-left font-normal")}><button /* ui-original: 行の見出しを押すと、画面全体がその部門に絞られる */ type="button" aria-pressed={on} onClick={() => onSelect(on ? null : r.name)} className="focus-inset w-full px-2 py-2 text-left">{r.name}</button></th>
                 <td className={cn(cell, "text-right text-text-muted")}>{formatInt(r.v[against])}</td>
                 <td className={cn(cell, "text-right")}>{r.v.actual === null ? "−" : formatInt(r.v.actual)}</td>
@@ -140,7 +139,7 @@ function Divisions({ metric, against, targetName, range, selected, onSelect, rea
                     {i > 0 && <line x1={x(a)} x2={x(a)} y1="0" y2="12" className="stroke-border-control" />}
                   </svg>
                 </td>
-                <td className={cn(cell, "py-1")}><InlineEdit label={`${r.name}の差の理由`} value={reasons[`${r.name}-${range[1]}`] ?? ""} onCommit={(t) => onReason(r.name, t)} /></td>
+                <td className={cn(cell, "py-1")}><InlineEdit label={`${r.name}の${months[month].label}の状況`} value={reasons[`${r.name}-${month}`] ?? ""} onCommit={(t) => onReason(r.name, month, t)} /></td>
               </tr>
             )
           })}
