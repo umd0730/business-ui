@@ -6,10 +6,10 @@
 import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join, relative } from "node:path"
-import { config, detect, launch, options, root, screens, serve } from "./browser.mjs"
+import { config, design, detect, launch, options, root, screens, serve } from "./browser.mjs"
 
 const LIMIT = 3 // 直して審査し直す回数。超えたら人が決める
-const work = join(root, ".review"), records = join(root, "review")
+const work = join(design, ".review"), records = join(design, "review")
 const read = (p) => readFileSync(p, "utf8").replaceAll("\r\n", "\n")
 const json = (p) => (existsSync(p) ? JSON.parse(read(p)) : null)
 const save = (p, v) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, `${JSON.stringify(v, null, 2)}\n`) }
@@ -17,8 +17,8 @@ const sha = (v) => createHash("sha256").update(v).digest("hex").slice(0, 16)
 const rel = (p) => relative(root, p).replaceAll("\\", "/")
 const recordOf = (id) => join(records, `${id}.json`)
 
-/** 審査する項目。AUDIT_CHECKLIST.md の番号付きの項目を、そのまま使う */
-const items = [...read(join(root, "AUDIT_CHECKLIST.md")).matchAll(/^\d+\. \*\*(.+?)\*\* (.+)$/gm)].map(([, name, text]) => ({ name, text }))
+/** 審査する項目。design/AUDIT_CHECKLIST.md の番号付きの項目を、そのまま使う */
+const items = [...read(join(design, "AUDIT_CHECKLIST.md")).matchAll(/^\d+\. \*\*(.+?)\*\* (.+)$/gm)].map(([, name, text]) => ({ name, text }))
 
 /* ---------- 画面とコードの対応 ---------- */
 const resolveFile = (from, spec) => {
@@ -47,7 +47,7 @@ const bad = (r) => r.items.filter((i) => i.verdict === "不適合")
 function judge(t) {
   // 開く面があるのに、開いた状態を撮っていなければ、中を誰も見ていないことになる
   const layers = t.files.some((f) => /<(?:Dialog|Popover|Inspector)\b/.test(read(f)))
-  if (layers && !Object.keys(t.states).length) return { ok: false, why: "開く面（Dialog、Popover、Inspector）があるのに、review.config.mjs の states に開き方がない" }
+  if (layers && !Object.keys(t.states).length) return { ok: false, why: "開く面（Dialog、Popover、Inspector）があるのに、design/review.config.mjs の states に開き方がない" }
   const r = current(t)
   if (!r) return { ok: false, why: existsSync(recordOf(t.id)) ? "記録の後にコードが変わった" : "まだ審査していない" }
   if (r.accepted) return { ok: true }
@@ -83,7 +83,7 @@ async function shoot(list) {
 }
 
 const [command = "shots", ...args] = process.argv.slice(2)
-if (!items.length) { console.log("NG  AUDIT_CHECKLIST.md に審査の項目が見つからない"); process.exit(1) }
+if (!items.length) { console.log("NG  design/AUDIT_CHECKLIST.md に審査の項目が見つからない"); process.exit(1) }
 
 if (command === "shots") {
   const all = await targets(), list = args.length ? all.filter((t) => args.includes(t.id)) : all.filter((t) => !current(t) || (bad(current(t)).length && !current(t).accepted))
@@ -99,12 +99,12 @@ if (command === "shots") {
   if (!rest.length) process.exit(problems.length ? 1 : 0)
   console.log(`
 審査が要る画面: ${rest.length}件
-${rest.map((t) => `  ${t.id}（${t.name}） 画像 .review/shots/${t.id}/  コード ${t.files.map(rel).join(" ")}`).join("\n")}
+${rest.map((t) => `  ${t.id}（${t.name}） 画像 design/.review/shots/${t.id}/  コード ${t.files.map(rel).join(" ")}`).join("\n")}
 
 次にすること
-1. 審査役（ui-reviewer）に、上の画面の id を渡す。作った側の説明や意図は渡さない。審査役は REVIEW.md に従う
-   審査役を呼び出せないときは、新しい会話か別のAIに「REVIEW.md に従って審査して」と頼む
-2. 審査役が .review/answers/<id>.json を書いたら、npm run review:record
+1. 審査役（ui-reviewer）に、上の画面の id を渡す。作った側の説明や意図は渡さない。審査役は design/REVIEW.md に従う
+   審査役を呼び出せないときは、新しい会話か別のAIに「design/REVIEW.md に従って審査して」と頼む
+2. 審査役が design/.review/answers/<id>.json を書いたら、npm run review:record
 3. 不適合があれば直し、npm run review からやり直す。${LIMIT}回で残ったものは、利用者に判断を求める`)
   process.exit(problems.length ? 1 : 0)
 }
@@ -112,7 +112,7 @@ ${rest.map((t) => `  ${t.id}（${t.name}） 画像 .review/shots/${t.id}/  コ�
 if (command === "record") {
   const dir = join(work, "answers"), all = await targets()
   const answers = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")) : []
-  if (!answers.length) { console.log("NG  .review/answers に回答がない"); process.exit(1) }
+  if (!answers.length) { console.log("NG  design/.review/answers に回答がない"); process.exit(1) }
   let failures = 0
   for (const f of answers) {
     const id = f.slice(0, -5), t = all.find((x) => x.id === id), errors = []
@@ -153,7 +153,7 @@ if (command === "record") {
 if (command === "check") {
   const all = await targets(), results = all.map((t) => ({ t, ...judge(t) })), ng = results.filter((r) => !r.ok)
   for (const r of ng) console.log(`NG  ${r.t.id}  ${r.why}`)
-  for (const f of existsSync(records) ? readdirSync(records) : []) if (!all.some((t) => `${t.id}.json` === f)) { ng.push({}); console.log(`NG  review/${f}  画面がなくなった記録。消す`) }
+  for (const f of existsSync(records) ? readdirSync(records) : []) if (!all.some((t) => `${t.id}.json` === f)) { ng.push({}); console.log(`NG  design/review/${f}  画面がなくなった記録。消す`) }
   for (const { t } of results) { const r = current(t); if (r?.accepted) console.log(`人が認めた不適合: ${t.id}  ${r.accepted}`) }
   if (ng.length && ng.every((r) => r.human)) console.log(`${LIMIT}回直しても残った。利用者に画像を見せ、直すか認めるかを決めてもらう。認めるときは npm run review:accept -- <id> <理由>`)
   else if (ng.length) console.log("npm run review を実行し、表示された手順で審査する")

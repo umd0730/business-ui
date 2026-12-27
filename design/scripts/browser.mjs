@@ -5,7 +5,9 @@ import { join } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { buttonWords, wordRules } from "./slop-words.mjs"
 
-export const root = fileURLToPath(new URL("..", import.meta.url))
+export const root = fileURLToPath(new URL("../..", import.meta.url))
+/** 文書、検査、審査の記録を置く場所 */
+export const design = join(root, "design")
 
 /** 画面の中で動く。見つけたものを [{ rule, message, where }] で返す */
 export function detect({ words, buttons }) {
@@ -126,8 +128,8 @@ export const options = { words: wordRules.map(([rule, re, message]) => [rule, re
 /** src/main.tsx に登録した画面。並び順もそのまま */
 export const screens = () => [...readFileSync(join(root, "src/main.tsx"), "utf8").matchAll(/\{ id: "([\w-]+)", name: "([^"]+)", icon: [^\n]*?component: (\w+)/g)].map(([, id, name, component]) => ({ id, name, component }))
 
-/** 開いた状態の撮り方など。review.config.mjs に書く */
-export const config = async () => (await import(pathToFileURL(join(root, "review.config.mjs")).href)).default
+/** 開いた状態の撮り方など。design/review.config.mjs に書く */
+export const config = async () => (await import(pathToFileURL(join(design, "review.config.mjs")).href)).default
 
 export async function serve() {
   const { createServer } = await import("vite")

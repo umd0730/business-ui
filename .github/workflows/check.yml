@@ -19,7 +19,7 @@ jobs:
       - run: npm run audit:slop -- --self-test
       - run: npm run verify
       # デザインシステム側だけで動く。ここから作ったアプリも検査に通ることを確かめる
-      - if: hashFiles('starter/main.tsx') != ''
+      - if: hashFiles('design/starter/main.tsx') != ''
         run: |
           npm run new -- "$RUNNER_TEMP/new-app"
           cd "$RUNNER_TEMP/new-app"

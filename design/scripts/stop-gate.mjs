@@ -7,7 +7,7 @@ import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const LIMIT = 3 // 続けて差し戻す回数。超えたら、残った不適合を添えて人に渡す
-const root = fileURLToPath(new URL("..", import.meta.url)), tool = process.argv[2]
+const root = fileURLToPath(new URL("../..", import.meta.url)), design = join(root, "design"), tool = process.argv[2]
 let input = {}
 try { input = JSON.parse(readFileSync(0, "utf8")) } catch { /* 入力がなくても検査はする */ }
 
@@ -15,18 +15,18 @@ const allow = (message) => { console.log(JSON.stringify(tool === "antigravity" ?
 const back = (reason) => { console.log(JSON.stringify({ decision: tool === "antigravity" ? "continue" : "block", reason })); process.exit(0) }
 
 if (!existsSync(join(root, "node_modules"))) allow()
-spawnSync(process.execPath, [join(root, "scripts/setup-hooks.mjs")], { stdio: "ignore" })
+spawnSync(process.execPath, [join(design, "scripts/setup-hooks.mjs")], { stdio: "ignore" })
 const walk = (dir) => (existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)])) : [])
-const files = [...walk(join(root, "src")), ...walk(join(root, "review")), join(root, "review.config.mjs"), join(root, "index.html")].filter(existsSync).sort()
+const files = [...walk(join(root, "src")), ...walk(join(design, "review")), join(design, "review.config.mjs"), join(root, "index.html")].filter(existsSync).sort()
 const hash = createHash("sha256").update(files.map((f) => f + readFileSync(f, "utf8")).join("\n")).digest("hex")
-const memo = join(root, ".review/gate.json")
+const memo = join(design, ".review/gate.json")
 const last = existsSync(memo) ? JSON.parse(readFileSync(memo, "utf8")) : {}
-const remember = (v) => { mkdirSync(join(root, ".review"), { recursive: true }); writeFileSync(memo, JSON.stringify({ hash, ...v })) }
+const remember = (v) => { mkdirSync(join(design, ".review"), { recursive: true }); writeFileSync(memo, JSON.stringify({ hash, ...v })) }
 const again = !!(input.stop_hook_active ?? input.continuationActive)
 
 // 画面に触れていない作業や、前に伝えたままの状態で質問に答えただけのときは、止めない
 if (last.hash === hash && (last.ok || !again)) allow()
-if (!last.hash) try { if (!execFileSync("git", ["status", "--porcelain", "--", "src", "review", "review.config.mjs", "index.html"], { cwd: root, encoding: "utf8" }).trim()) { remember({ ok: true }); allow() } } catch { /* git がなければ検査する */ }
+if (!last.hash) try { if (!execFileSync("git", ["status", "--porcelain", "--", "src", "design/review", "design/review.config.mjs", "index.html"], { cwd: root, encoding: "utf8" }).trim()) { remember({ ok: true }); allow() } } catch { /* git がなければ検査する */ }
 
 const run = (script) => spawnSync("npm", ["run", "--silent", script], { cwd: root, encoding: "utf8", shell: process.platform === "win32", maxBuffer: 1 << 26 })
 let result = run("check")

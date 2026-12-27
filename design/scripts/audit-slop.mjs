@@ -1,11 +1,11 @@
-// 実際の画面をブラウザで開き、AIが作ったように見える作りを探す。押す操作は、review.config.mjs に書いた「開いた状態」だけ
+// 実際の画面をブラウザで開き、AIが作ったように見える作りを探す。押す操作は、design/review.config.mjs に書いた「開いた状態」だけ
 // 使い方: npm run audit:slop            すべての画面
 //         npm run audit:slop -- orders   画面を選ぶ
 //         npm run audit:slop -- --self-test   検査そのものが働くかを確かめる
 // 意図した表現は、要素に data-ui-original="理由" を付けると適合になる
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import { config, detect, launch, options, root, screens, serve } from "./browser.mjs"
+import { config, design, detect, launch, options, root, screens, serve } from "./browser.mjs"
 
 /** 位置を持つ要素の場所。マウスを重ねる前後で比べる */
 const places = () => [...document.querySelectorAll("main *, aside *")].filter((e) => !(e instanceof SVGElement) && !["absolute", "fixed"].includes(getComputedStyle(e).position)).map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join() })
@@ -15,7 +15,7 @@ let failures = 0
 
 if (process.argv.includes("--self-test")) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
-  const read = (f) => readFileSync(join(root, "scripts", f), "utf8")
+  const read = (f) => readFileSync(join(design, "scripts", f), "utf8")
   await page.setContent(read("slop-bad.html"))
   const hit = new Set((await page.evaluate(detect, options)).found.map((f) => f.rule))
   const rules = ["左の色線", "光とグラデーション", "緑の点", "同じことの説明", "見出しの上の小ラベル", "スクロールバー", "行の押せる範囲", "ボタンの文言", "文言", "絵文字", "記号", "数字", "バッジ", "重なった面", "文字の大きさ", "アイコン", "操作の形"]
@@ -63,7 +63,7 @@ if (process.argv.includes("--self-test")) {
             if ((await page.evaluate(places)).join() === before.join()) report(id, "位置のずれ", "マウスを重ねると、周りの部品が動く", (await b.innerText()).slice(0, 24) || await b.getAttribute("aria-label") || "")
           }
         }
-      // 詳細、ダイアログ、メニューを開いた状態。開き方は review.config.mjs に書いたものだけを使う
+      // 詳細、ダイアログ、メニューを開いた状態。開き方は design/review.config.mjs に書いたものだけを使う
       for (const [name, open] of Object.entries(states[id] ?? {})) {
         await page.evaluate(() => { localStorage.clear(); sessionStorage.clear() }); await page.goto("about:blank"); await page.goto(`${url}#${id}`, { waitUntil: "load" }); await page.waitForTimeout(500)
         try { await open(page) } catch (e) { report(id, "開いた状態", `「${name}」を開けない: ${e.message.split("\n")[0].slice(0, 120)}`); continue }

@@ -5,7 +5,7 @@ import { join, relative } from "node:path"
 import { fileURLToPath } from "node:url"
 import { buttonWords, wordRules } from "./slop-words.mjs"
 
-const root = fileURLToPath(new URL("..", import.meta.url))
+const root = fileURLToPath(new URL("../..", import.meta.url))
 let failures = 0
 const fail = (where, message) => { failures++; console.log(`NG  ${where}  ${message}`) }
 
@@ -106,7 +106,7 @@ for (const file of files) {
 
 /* ---------- 3. 部品の使用 ---------- */
 // 画面にある素の要素を探し、使える部品を示す。意図して自作したものは、開始タグの中か直前の行に
-// 「ui-original: 理由」と書けば適合になる。理由は最後に一覧で出し、AUDIT_CHECKLIST.md の手順で見直す
+// 「ui-original: 理由」と書けば適合になる。理由は最後に一覧で出し、design/AUDIT_CHECKLIST.md の手順で見直す
 const instead = {
   button: ["Button、IconButton、CountLink、AndonButton", "button"], input: ["Input、NumberInput、SearchInput、Checkbox など", "input"], textarea: ["Textarea、InlineEdit", "input"], select: ["Select、Combobox", "input"],
   table: ["Grid", "grid"], dialog: ["Dialog", "dialog"], details: ["Disclosure", "disclosure"], progress: ["Progress", "progress"], main: ["Page、AndonScreen", "list-page"],
@@ -152,10 +152,10 @@ for (const file of screens) {
 const read = (p) => readFileSync(join(root, p), "utf8")
 const listed = [...read("src/samples/index.ts").matchAll(/\{ file: "([\w-]+)"/g)].map((m) => m[1])
 const existing = readdirSync(join(root, "src/samples")).filter((f) => f.endsWith(".tsx")).map((f) => f.slice(0, -4))
-const spec = read("COMPONENT_SPEC.md"), docs = spec + read("ANDON_SPEC.md") + read("DESIGN.md")
+const spec = read("design/COMPONENT_SPEC.md"), docs = spec + read("design/ANDON_SPEC.md") + read("design/DESIGN.md")
 for (const s of existing) {
   if (!listed.includes(s)) fail(`src/samples/${s}.tsx`, "src/samples/index.ts の一覧にない")
-  if (!spec.includes(`\`${s}\``)) fail(`src/samples/${s}.tsx`, "COMPONENT_SPEC.md の見本の欄にない")
+  if (!spec.includes(`\`${s}\``)) fail(`src/samples/${s}.tsx`, "design/COMPONENT_SPEC.md の見本の欄にない")
 }
 for (const s of listed) if (!existing.includes(s)) fail("src/samples/index.ts", `見本のファイルがない: ${s}.tsx`)
 const shared = files.filter((f) => /^src\/components\/.*\.tsx$/.test(relative(root, f))).map((f) => [relative(root, f), readFileSync(f, "utf8")])
@@ -164,7 +164,7 @@ for (const [file, source] of shared)
     // ほかの部品の材料と、アプリの入口で1回だけ使うものは、見本がなくてよい
     if (shared.some(([f, s]) => f !== file && new RegExp(`<${n}\\b`).test(s)) || new RegExp(`<${n}\\b`).test(read("src/main.tsx"))) continue
     if (![...(used.get(n) ?? [])].some((f) => f.startsWith("src/samples/"))) fail(file, `${n} の見本が src/samples にない`)
-    if (!docs.includes(n)) fail(file, `${n} が COMPONENT_SPEC.md にない`)
+    if (!docs.includes(n)) fail(file, `${n} が design/COMPONENT_SPEC.md にない`)
   }
 console.log(`部品: 画面で${uses}か所に使用、見本${existing.length}件`)
 if (originals.length) console.log(`意図して自作した部分: ${originals.length}か所\n${originals.map((o) => `    ${o}`).join("\n")}`)

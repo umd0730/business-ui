@@ -5,21 +5,23 @@ import { cpSync, existsSync, readFileSync, readdirSync, writeFileSync } from "no
 import { basename, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 
-const root = fileURLToPath(new URL("..", import.meta.url))
+const root = fileURLToPath(new URL("../..", import.meta.url))
 const target = process.argv[2] && resolve(process.env.INIT_CWD ?? ".", process.argv[2])
 if (!target) { console.error("作る場所を指定してください。例: npm run new -- ../在庫管理/frontend"); process.exit(1) }
 if (existsSync(target) && readdirSync(target).length) { console.error(`空のフォルダではありません: ${target}`); process.exit(1) }
 
-const copy = (from, to = from) => cpSync(join(root, from), join(target, to), { recursive: true, filter: (f) => !f.endsWith("settings.local.json") })
+const copy = (from, to = from) => cpSync(join(root, from), join(target, to), { recursive: true, filter: (f) => !/(?:settings\.local\.json|new-app\.mjs)$/.test(f) })
+// 一番上には、ツールがそこに置くことを求めるものだけを置く。文書、検査、審査の記録は design にまとめる
 const shared = [
-  "src/components", "src/lib", "src/styles", "src/samples", "src/apps/catalog", "scripts/audit-ui.mjs", "scripts/audit-slop.mjs", "scripts/slop-words.mjs", "scripts/slop-bad.html", "scripts/slop-good.html", "scripts/browser.mjs", "scripts/review.mjs", "scripts/stop-gate.mjs", "scripts/setup-hooks.mjs",
-  ".claude", ".codex", ".agents", ".githooks", "REVIEW.md", ".github/workflows/check.yml",
-  "DESIGN.md", "COMPONENT_SPEC.md", "ANDON_SPEC.md", "AUDIT_CHECKLIST.md", "CLAUDE.md",
-  "components.json", "index.html", "package.json", "package-lock.json", "tsconfig.json", "vite.config.ts", ".gitignore", ".gitattributes",
+  ".claude", ".codex", ".agents", ".github/workflows/check.yml", ".gitattributes", ".gitignore", "CLAUDE.md",
+  "components.json", "index.html", "package.json", "package-lock.json", "tsconfig.json", "vite.config.ts",
+  "src/components", "src/lib", "src/styles", "src/samples", "src/apps/catalog",
+  "design/DESIGN.md", "design/COMPONENT_SPEC.md", "design/ANDON_SPEC.md", "design/AUDIT_CHECKLIST.md", "design/REVIEW.md", "design/githooks", "design/scripts",
 ]
 for (const f of shared) copy(f)
-copy("starter/main.tsx", "src/main.tsx")
-for (const f of ["AGENTS.md", "README.md", "review.config.mjs"]) copy(`starter/${f}`, f)
+copy("design/starter/main.tsx", "src/main.tsx")
+copy("design/starter/review.config.mjs", "design/review.config.mjs")
+for (const f of ["AGENTS.md", "README.md"]) copy(`design/starter/${f}`, f)
 
 // 一覧の画面の見本を、最初の画面にする
 copy("src/samples/list-page.tsx", "src/apps/main/orders-page.tsx")
@@ -38,5 +40,5 @@ edit("package.json", (s) => {
 })
 edit("package-lock.json", (s) => { const p = JSON.parse(s); p.name = p.packages[""].name = name; return `${JSON.stringify(p, null, 2)}\n` })
 // 見本のままの最初の画面は、審査済みの見本と同じ。書き換えると記録が古くなり、審査が要る
-execFileSync(process.execPath, [join(target, "scripts/review.mjs"), "accept", "orders", "見本のままの画面"], { stdio: "ignore" })
+execFileSync(process.execPath, [join(target, "design/scripts/review.mjs"), "accept", "orders", "見本のままの画面"], { stdio: "ignore" })
 console.log(`作りました: ${target}\n次に実行: cd "${target}" && npm install && npm run dev`)
