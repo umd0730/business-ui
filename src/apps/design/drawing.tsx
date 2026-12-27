@@ -1,8 +1,8 @@
 import { useState, type CSSProperties, type ReactNode } from "react"
-import { stepBy } from "@/components/ui/input"
-import { startDrag } from "@/lib/drag"
-import { useSize } from "@/lib/hooks"
-import { cn } from "@/lib/utils"
+import { stepBy } from "@ui/input"
+import { startDrag } from "@ui/lib/drag"
+import { useSize } from "@ui/lib/hooks"
+import { cn } from "@ui/lib/utils"
 import { ranges, type Conditions, type NumericKey } from "./cylinder"
 
 const scales = [50, 100, 200, 500, 1000, 2000]
@@ -70,7 +70,7 @@ export function CylinderDrawing({ c, bore, focus, position, onStroke, onStrokeEn
               <path d={`M${front} ${-side / 2 - 4}V${-wide - 4}M${front + s} ${-side / 2 - 4}V${-wide - 4}`} className="stroke-border-control" />
               <path d={`M${front} ${-wide}H${front + s}m-6 -4 6 4 -6 4M${front + 6} ${-wide - 4}l-6 4 6 4`} strokeWidth={focus === "stroke" || dragging ? 2 : 1} className={dragging ? "stroke-brand" : line("stroke", "time")} />
               <path d={`M18 ${tube / 2 + 28}V${tube / 2 + 6}m-4 6 4 -6 4 6`} strokeWidth={focus === "pressure" ? 2 : 1} className={line("pressure")} />
-              {/* ui-original: 図の中の負荷をつかみ、動かした長さがストロークになる */}
+              {/* 図の中の負荷をつかみ、動かした長さがストロークになる */}
               <g
                 role="slider" tabIndex={0} aria-label="ストローク" aria-valuenow={stroke} aria-valuemin={ranges.stroke.min} aria-valuemax={ranges.stroke.max} aria-valuetext={`${stroke} mm`}
                 onPointerDown={grab}

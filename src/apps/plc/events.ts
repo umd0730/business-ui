@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react"
-import type { AndonKind } from "@/components/andon/andon"
+import type { AndonKind } from "@ui/andon/andon"
 import { initialMachines, seedOf } from "./data"
 import { getSignals, onSignals } from "./live"
 

@@ -1,9 +1,9 @@
 import { useState } from "react"
-import { formatFixed, formatInt } from "@/lib/format"
-import { useSize } from "@/lib/hooks"
-import { isComposing } from "@/lib/input"
-import { fromDay, linear, ticks, toDay } from "@/lib/scale"
-import { cn } from "@/lib/utils"
+import { formatFixed, formatInt } from "@ui/lib/format"
+import { useSize } from "@ui/lib/hooks"
+import { isComposing } from "@ui/lib/input"
+import { fromDay, linear, ticks, toDay } from "@ui/lib/scale"
+import { cn } from "@ui/lib/utils"
 import { ALERT, gap, margin, type Project } from "./data"
 
 const L = 48, R = 48, T = 40, B = 32

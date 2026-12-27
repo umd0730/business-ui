@@ -1,8 +1,8 @@
 {
   "reviewer": "Claude Code（claude-opus-5-6）",
   "round": 1,
-  "own": "a1f78899e22d24f6",
-  "shared": "7d141a9225523409",
+  "own": "248dabc71d8ae72a",
+  "shared": "fed21f2b6aa9068c",
   "images": {
     "明.png": "50d49eb862f2e6e4",
     "暗.png": "72878c62ac5bd2b7",
@@ -60,7 +60,7 @@
     {
       "name": "キーボード",
       "verdict": "適合",
-      "evidence": "src/components/andon/andon.tsx:41",
+      "evidence": "design/ui/andon/andon.tsx:41",
       "note": "キーを押すと全画面と閉じるが現れ、Tab で移れて、Esc で業務画面へ戻る"
     },
     {

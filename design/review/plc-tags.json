@@ -1,8 +1,8 @@
 {
   "reviewer": "Claude Code（claude-opus-5-6）",
   "round": 2,
-  "own": "4fdd29c07b3cbc30",
-  "shared": "fd25e73657cb2dda",
+  "own": "517da26194796568",
+  "shared": "7c4501bda72344f8",
   "images": {
     "明.png": "0492b3e483a720a0",
     "暗.png": "998242f525283f42",
@@ -62,7 +62,7 @@
     {
       "name": "キーボード",
       "verdict": "適合",
-      "evidence": "src/components/ui/grid.tsx:269",
+      "evidence": "design/ui/grid.tsx:269",
       "note": "矢印で移り、Enter で編集、Space で記録を切り替え、Ctrl+S で保存でき、選択中のセルの枠が常に見える"
     },
     {

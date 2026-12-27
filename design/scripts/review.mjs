@@ -5,7 +5,7 @@
 //   npm run review:accept -- 画面のid 理由   残った不適合を、人が認める
 import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
-import { dirname, join, relative } from "node:path"
+import { basename, dirname, join, relative } from "node:path"
 import { config, design, detect, launch, options, root, screens, serve } from "./browser.mjs"
 
 const LIMIT = 3 // 直して審査し直す回数。超えたら人が決める
@@ -22,19 +22,25 @@ const items = [...read(join(design, "AUDIT_CHECKLIST.md")).matchAll(/^\d+\. \*\*
 
 /* ---------- 画面とコードの対応 ---------- */
 const resolveFile = (from, spec) => {
-  const base = spec.startsWith("@/") ? join(root, "src", spec.slice(2)) : spec.startsWith(".") ? join(dirname(from), spec) : null
+  const base = spec.startsWith("@ui/") ? join(design, "ui", spec.slice(4)) : spec.startsWith("@/") ? join(root, "src", spec.slice(2)) : spec.startsWith(".") ? join(dirname(from), spec) : null
   return base && ["", ".tsx", ".ts", "/index.ts", "/index.tsx"].map((x) => base + x).find((p) => /\.(?:tsx?|css)$/.test(p) && existsSync(p))
 }
 const importsOf = (file) => [...read(file).matchAll(/(?:from|import) "([^"]+)"/g)].map((m) => resolveFile(file, m[1])).filter(Boolean)
+/** 置き場所、読み込み先、コメントは見た目と動きを変えないので、指紋に入れない */
+const plain = (s) => s.replace(/((?:from|import) )"[^"]+"/g, "$1").replace(/(?<![\w"'./])\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1").split("\n").map((l) => l.trimEnd()).filter(Boolean).join("\n")
+const reach = (queue) => { const seen = new Set(); while (queue.length) { const f = queue.pop(); if (f && !seen.has(f)) { seen.add(f); queue.push(...importsOf(f)) } } return [...seen] }
+const main = join(root, "src/main.tsx"), isApp = (f) => rel(f).startsWith("src/")
+/** 画面の部品を読み込んでいるファイル */
+const fileOf = (component) => { const m = [...read(main).matchAll(/import (?:(\w+),? ?)?(?:\{([^}]*)\} )?from "([^"]+)"/g)].find((m) => m[1] === component || m[2]?.split(",").some((n) => n.trim().split(" ").at(-1) === component)); return m && resolveFile(main, m[3]) }
 function fingerprint(component) {
-  const main = join(root, "src/main.tsx")
-  const line = [...read(main).matchAll(/import \{([^}]*)\} from "([^"]+)"/g)].find((m) => m[1].split(",").some((n) => n.trim().split(" ")[0] === component))
-  const seen = new Set(), queue = line ? [resolveFile(main, line[2])] : []
-  while (queue.length) { const f = queue.pop(); if (f && !seen.has(f)) { seen.add(f); queue.push(...importsOf(f)) } }
-  const styles = readdirSync(join(root, "src/styles")).map((f) => join(root, "src/styles", f))
-  const files = [...new Set([...seen, ...styles])].sort(), mine = (f) => /^src\/(?:apps|samples)\//.test(rel(f))
-  const hash = (list) => sha(list.map((f) => `${rel(f)}\n${read(f)}`).join("\n"))
-  return { own: hash(files.filter(mine)), shared: hash(files.filter((f) => !mine(f))), files: files.filter(mine) }
+  // 登録の行から追えなければ、入口からすべてを数える
+  const seen = reach([fileOf(component) ?? main]), all = screens().map((s) => fileOf(s.component))
+  // ナビなど、画面の外側で全画面に出るもの。変われば撮り直すが、画面を1つ足しただけでは数えない
+  const frame = reach(importsOf(main).filter((f) => isApp(f) && !all.includes(f))).filter((f) => !seen.includes(f))
+  const styles = readdirSync(join(design, "ui/styles")).map((f) => join(design, "ui/styles", f))
+  const own = seen.filter(isApp), shared = [...new Set([...seen.filter((f) => !isApp(f)), ...styles, ...frame])]
+  const hash = (list) => sha(list.map((f) => `${basename(f)}\n${plain(read(f))}`).sort().join("\n"))
+  return { own: hash(own), shared: hash(shared), files: own.sort() }
 }
 async function targets() {
   const { skip = {}, states = {} } = await config()
@@ -134,9 +140,9 @@ if (command === "record") {
         else if (notes.has(note)) errors.push(`「${name}」の note が、ほかの項目と同じ`)
         notes.add(note)
         // 根拠は、撮った画像か、実在するコードの行だけを認める
-        const code = String(i.evidence ?? "").match(/^(src\/[^:]+):(\d+)$/)
+        const code = String(i.evidence ?? "").match(/^((?:src|design)\/[^:]+):(\d+)$/)
         const real = shot.images[i.evidence] || (code && existsSync(join(root, code[1])) && read(join(root, code[1])).split("\n").length >= Number(code[2]))
-        if (!real) errors.push(`「${name}」の evidence は、画像の名前（${Object.keys(shot.images).join("、")}）か src/…:行`)
+        if (!real) errors.push(`「${name}」の evidence は、画像の名前（${Object.keys(shot.images).join("、")}）か、コードの場所（src/…:行、design/ui/…:行）`)
       }
     }
     if (errors.length) { failures++; console.log(`NG  ${id}\n${errors.map((e) => `      ${e}`).join("\n")}`); continue }

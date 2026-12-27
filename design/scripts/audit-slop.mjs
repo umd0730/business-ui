@@ -8,7 +8,7 @@ import { join } from "node:path"
 import { config, design, detect, launch, options, root, screens, serve } from "./browser.mjs"
 
 /** 位置を持つ要素の場所。マウスを重ねる前後で比べる */
-const places = () => [...document.querySelectorAll("main *, aside *")].filter((e) => !(e instanceof SVGElement) && !["absolute", "fixed"].includes(getComputedStyle(e).position)).map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join() })
+const places = () => [...document.querySelectorAll(document.querySelector("main") ? "main *, aside *" : "body *")].filter((e) => !(e instanceof SVGElement) && !["absolute", "fixed"].includes(getComputedStyle(e).position)).map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join() })
 
 const browser = await launch()
 let failures = 0
@@ -53,7 +53,7 @@ if (process.argv.includes("--self-test")) {
       if (shift > 0.05) report(id, "位置のずれ", `読み込みの途中で内容が動く（ずれの量 ${shift.toFixed(2)}、上限 0.05）`)
       // マウスを重ねても、周りの部品が動かないこと。時刻で値が変わる画面では、もう一度見て確かめる
       if (colorScheme === "light")
-        for (const b of (await page.locator("main button:visible").all()).slice(0, 10)) {
+        for (const b of (await page.locator(`${await page.locator("main").count() ? "main " : ""}button:visible`).all()).slice(0, 10)) {
           await page.mouse.move(2, 2); await page.waitForTimeout(60)
           const before = await page.evaluate(places)
           await b.hover({ timeout: 500 }).catch(() => {}); await page.waitForTimeout(180)

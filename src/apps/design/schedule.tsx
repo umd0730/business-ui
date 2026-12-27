@@ -1,9 +1,9 @@
 import { useRef, useState } from "react"
-import { startDrag } from "@/lib/drag"
-import { formatDate } from "@/lib/format"
-import { useWidth } from "@/lib/hooks"
-import { fromDay, linear, toDay, weekday } from "@/lib/scale"
-import { cn } from "@/lib/utils"
+import { startDrag } from "@ui/lib/drag"
+import { formatDate } from "@ui/lib/format"
+import { useWidth } from "@ui/lib/hooks"
+import { fromDay, linear, toDay, weekday } from "@ui/lib/scale"
+import { cn } from "@ui/lib/utils"
 import { lateDays, units, useDesign, type Part } from "./store"
 
 const LEFT = 400
@@ -84,7 +84,7 @@ export function Schedule({ parts }: { parts: Part[] }) {
                           <>
                             <span aria-hidden style={{ left: x(Math.min(today, due)), width: x(due + 1) - x(Math.min(today, due)) }} className="absolute inset-y-2 rounded-mark bg-border-strong" />
                             {late > 0 && <span aria-hidden style={{ left: x(first), width: x(due + 1) - x(first) }} className="absolute inset-y-2 rounded-r-mark bg-state-call" />}
-                            {/* ui-original: 日程の棒の端をつかんで、納期を動かす */}
+                            {/* 日程の棒の端をつかんで、納期を動かす */}
                             <button
                               type="button" role="slider" aria-label={`${p.name}の納期`} aria-valuenow={due} aria-valuemin={floors.current.get(p.id)} aria-valuemax={domain.to} aria-valuetext={`${p.due}${late ? ` ${late}日超過` : ""}`}
                               style={{ left: x(due + 1) - 8 }} onPointerDown={(e) => pull(e, due, (d) => setDue(p.id, d, `due-${p.id}`), floors.current.get(p.id))} onKeyDown={nudge(due, (d) => setDue(p.id, d, `due-${p.id}`), floors.current.get(p.id))}
@@ -103,7 +103,7 @@ export function Schedule({ parts }: { parts: Part[] }) {
               </section>
             )
           })}
-          {/* ui-original: 組立開始の線をつかんで動かす。間に合わない部品がその場で変わる */}
+          {/* 組立開始の線をつかんで動かす。間に合わない部品がその場で変わる */}
           <div
             role="slider" tabIndex={0} aria-label="組立開始" aria-valuenow={first} aria-valuemin={today} aria-valuemax={domain.to} aria-valuetext={start}
             style={{ left: LEFT + x(first) - 8 }} onPointerDown={(e) => pull(e, first, setStart)} onKeyDown={nudge(first, setStart)}

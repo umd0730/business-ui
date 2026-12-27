@@ -1,12 +1,10 @@
-import "@fontsource/inter/400.css"
-import "@fontsource/inter/700.css"
-import "@fontsource/biz-udpgothic/400.css"
-import "@fontsource/biz-udpgothic/700.css"
-import "./styles/globals.css"
-import { Activity, AppWindow, BellRing, ChartColumn, Component, Cpu, Cylinder, Factory, LayoutGrid, ListTree, Monitor, Package, PanelsTopLeft, Ruler, SlidersHorizontal, Table2, Target, TextCursorInput, TrendingUp } from "lucide-react"
+import "@ui/styles"
+import { Activity, BellRing, ChartColumn, Cpu, Cylinder, Factory, LayoutGrid, ListTree, Package, Ruler, Table2, Target, TrendingUp } from "lucide-react"
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
-import { AndonCatalogPage, AndonSamplePage, ControlsPage, DisplayPage, InfoPage, InputsPage, TemplatePage } from "./apps/catalog/catalog-page"
+import { Root } from "@ui/layout/root"
+import { Shell, type AppDef } from "@ui/layout/shell"
+import { catalog } from "../design/catalog/app"
 import { CylinderPage } from "./apps/design/cylinder-page"
 import { PartsPage } from "./apps/design/parts-page"
 import { DesignProvider, useDesign } from "./apps/design/store"
@@ -19,10 +17,6 @@ import { initialMachines } from "./apps/plc/data"
 import { PlcProgressPage } from "./apps/plc/progress-page"
 import { PlcStatusPage } from "./apps/plc/status-page"
 import { PlcTagsPage } from "./apps/plc/tags-page"
-import { CommandProvider } from "./components/layout/commands"
-import { Shell, type AppDef } from "./components/layout/shell"
-import { ToastProvider } from "./components/ui/toast"
-import { TooltipProvider } from "./components/ui/tooltip"
 
 const apps: AppDef[] = [
   { id: "plc", name: "PLCデータ取得", icon: <Cpu aria-hidden />, pages: [
@@ -40,15 +34,7 @@ const apps: AppDef[] = [
     { id: "exec-results", name: "業績", icon: <ChartColumn aria-hidden />, component: ResultsPage },
     { id: "exec-projects", name: "案件別採算", icon: <Table2 aria-hidden />, component: ProjectsPage },
   ] },
-  { id: "catalog", name: "部品見本", icon: <Component aria-hidden />, pages: [
-    { id: "catalog-controls", name: "ボタンと選択", icon: <SlidersHorizontal aria-hidden />, component: ControlsPage },
-    { id: "catalog-inputs", name: "入力", icon: <TextCursorInput aria-hidden />, component: InputsPage },
-    { id: "catalog-info", name: "情報の表示", icon: <PanelsTopLeft aria-hidden />, component: InfoPage },
-    { id: "catalog-display", name: "表と図", icon: <Table2 aria-hidden />, component: DisplayPage },
-    { id: "catalog-andon", name: "現場表示", icon: <Monitor aria-hidden />, component: AndonCatalogPage },
-    { id: "catalog-template", name: "画面のひな形", icon: <AppWindow aria-hidden />, component: TemplatePage },
-    { id: "catalog-screen", name: "現場の画面", icon: <LayoutGrid aria-hidden />, component: AndonSamplePage, field: true },
-  ] },
+  catalog,
 ]
 
 function App() {
@@ -63,14 +49,6 @@ function App() {
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <TooltipProvider>
-      <ToastProvider>
-        <CommandProvider>
-          <DesignProvider>
-            <App />
-          </DesignProvider>
-        </CommandProvider>
-      </ToastProvider>
-    </TooltipProvider>
+    <Root><DesignProvider><App /></DesignProvider></Root>
   </StrictMode>,
 )

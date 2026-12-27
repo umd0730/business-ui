@@ -15,18 +15,19 @@ const copy = (from, to = from) => cpSync(join(root, from), join(target, to), { r
 const shared = [
   ".claude", ".codex", ".agents", ".github/workflows/check.yml", ".gitattributes", ".gitignore", "CLAUDE.md",
   "components.json", "index.html", "package.json", "package-lock.json", "tsconfig.json", "vite.config.ts",
-  "src/components", "src/lib", "src/styles", "src/samples", "src/apps/catalog",
+  "design/ui", "design/catalog",
   "design/DESIGN.md", "design/COMPONENT_SPEC.md", "design/ANDON_SPEC.md", "design/AUDIT_CHECKLIST.md", "design/REVIEW.md", "design/githooks", "design/scripts",
 ]
 for (const f of shared) copy(f)
 copy("design/starter/main.tsx", "src/main.tsx")
+copy("design/starter/home.tsx", "src/home.tsx")
 copy("design/starter/review.config.mjs", "design/review.config.mjs")
 for (const f of ["AGENTS.md", "README.md"]) copy(`design/starter/${f}`, f)
 
-// 一覧の画面の見本を、最初の画面にする
-copy("src/samples/list-page.tsx", "src/apps/main/orders-page.tsx")
 const edit = (f, change) => writeFileSync(join(target, f), change(readFileSync(join(target, f), "utf8")))
-edit("src/apps/main/orders-page.tsx", (s) => s.replace("export default function ListPageSample", "export function OrdersPage").replaceAll("sample-orders", "orders"))
+// 画面の題名は、まずフォルダの名前にしておく
+edit("index.html", (s) => s.replace(/<title>.*<\/title>/, `<title>${basename(target).replace(/[&<>]/g, "")}</title>`))
+edit("src/home.tsx", (s) => s.replace("アプリ名", basename(target).replace(/[&<>{}]/g, "")))
 
 let revision = "不明"
 try { revision = execSync("git rev-parse --short HEAD", { cwd: root, stdio: ["ignore", "pipe", "ignore"] }).toString().trim() } catch { /* 履歴がなくても作れる */ }
@@ -39,6 +40,6 @@ edit("package.json", (s) => {
   return `${JSON.stringify({ ...p, name, businessUi: revision }, null, 2)}\n`
 })
 edit("package-lock.json", (s) => { const p = JSON.parse(s); p.name = p.packages[""].name = name; return `${JSON.stringify(p, null, 2)}\n` })
-// 見本のままの最初の画面は、審査済みの見本と同じ。書き換えると記録が古くなり、審査が要る
-execFileSync(process.execPath, [join(target, "design/scripts/review.mjs"), "accept", "orders", "見本のままの画面"], { stdio: "ignore" })
+// 最初の画面は空なので、審査するものがない。書き換えると記録が古くなり、審査が要る
+execFileSync(process.execPath, [join(target, "design/scripts/review.mjs"), "accept", "home", "まだ何も作っていない空の画面"], { stdio: "ignore" })
 console.log(`作りました: ${target}\n次に実行: cd "${target}" && npm install && npm run dev`)

@@ -1,8 +1,8 @@
 {
   "reviewer": "Claude Code（claude-opus-5-6）",
   "round": 2,
-  "own": "db0041fa59a776b6",
-  "shared": "7d141a9225523409",
+  "own": "493f85d91ae0f4fa",
+  "shared": "fed21f2b6aa9068c",
   "images": {
     "明.png": "3b91de6d793dc232",
     "暗.png": "18795413cb7d3479",
@@ -60,7 +60,7 @@
     {
       "name": "キーボード",
       "verdict": "適合",
-      "evidence": "src/components/ui/button.tsx:149",
+      "evidence": "design/ui/button.tsx:149",
       "note": "どのボタンも Tab で移れ、運転に戻す長押しは Enter か Space を押し続けて行える。押した後の1.5秒はボタンがなくなるが、手で触れる端末なので仕事は止まらない"
     },
     {

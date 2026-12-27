@@ -1,14 +1,14 @@
 import { useMemo, useState } from "react"
-import { RangeChart, type Range } from "@/components/chart/range-chart"
-import { useActions } from "@/components/layout/commands"
-import { Page } from "@/components/layout/page"
-import { HistoryButtons } from "@/components/ui/history"
-import { InlineEdit } from "@/components/ui/inline-edit"
-import { Segmented } from "@/components/ui/segmented"
-import { formatFixed, formatInt, formatSigned } from "@/lib/format"
-import { useHistory, usePersistentState, useWidth } from "@/lib/hooks"
-import { linear } from "@/lib/scale"
-import { cn } from "@/lib/utils"
+import { RangeChart, type Range } from "@ui/chart/range-chart"
+import { useActions } from "@ui/layout/commands"
+import { Page } from "@ui/layout/page"
+import { HistoryButtons } from "@ui/history"
+import { InlineEdit } from "@ui/inline-edit"
+import { Segmented } from "@ui/segmented"
+import { formatFixed, formatInt, formatSigned } from "@ui/lib/format"
+import { useHistory, usePersistentState, useWidth } from "@ui/lib/hooks"
+import { linear } from "@ui/lib/scale"
+import { cn } from "@ui/lib/utils"
 import { aggregate, byDivision, LATEST, metrics, months, total, type Metric, type Triple } from "./data"
 
 /** 達成率がこの値を下回ったときだけ色を付ける */
@@ -56,7 +56,7 @@ export function ResultsPage() {
           <p className="text-heading font-bold">{period}<span className="pl-4">{division ?? "全社"}</span></p>
           <span className="text-text-muted">百万円</span>
         </div>
-        {/* ui-original: 指標の数値そのものを押して、下のグラフを切り替える。数値の一覧と Tabs を1つにする */}
+        {/* 指標の数値そのものを押して、下のグラフを切り替える。数値の一覧と Tabs を1つにする */}
         <div role="tablist" aria-label="指標" className="grid grid-cols-4 border-b border-border px-3 pt-2">
           {metrics.map(({ key, name }) => {
             const v = aggregate(source[key], shown), on = key === metric, low = bad(v, against)
@@ -105,7 +105,7 @@ function Divisions({ metric, against, targetName, range, month, selected, onSele
   const head = "h-row whitespace-nowrap border-b border-border-strong px-2 font-normal text-text-muted"
   return (
     <div className="px-6 pb-6 pt-6">
-      {/* ui-original: 部門別の差を、表と図で同じ行に並べる。棒が行をまたいでつながるので Grid には載せない */}
+      {/* 部門別の差を、表と図で同じ行に並べる。棒が行をまたいでつながるので Grid には載せない */}
       <table className="w-full table-fixed border-separate border-spacing-0" aria-label="部門別の差">
         <colgroup>{[176, 72, 72, 72, "26%", undefined].map((w, i) => <col key={i} style={{ width: w }} />)}</colgroup>
         <thead>

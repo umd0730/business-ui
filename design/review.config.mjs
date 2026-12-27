@@ -31,9 +31,6 @@ export default {
       詳細を開く: (page) => page.evaluate(() => { location.hash = "exec-projects.26-041" }),
       分布の表示: (page) => page.getByRole("tab", { name: "分布" }).click(),
     },
-    "catalog-template": {
-      詳細を開く: async (page) => { await cell(page, "0-0").hover(); await page.getByRole("button", { name: "直動ガイドの詳細" }).click() },
-    },
   },
   /** 審査しない画面と、その理由 */
   skip: {

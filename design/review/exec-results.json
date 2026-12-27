@@ -1,8 +1,8 @@
 {
   "reviewer": "Claude Code（claude-opus-5-6）",
   "round": 2,
-  "own": "96904f40943fad2e",
-  "shared": "fc29f3b5a6668176",
+  "own": "47c2235d23a043fd",
+  "shared": "e7d9b4decf7bfb14",
   "images": {
     "明.png": "442334fd0286a83e",
     "暗.png": "79afde11028d222f",
@@ -60,7 +60,7 @@
     {
       "name": "キーボード",
       "verdict": "適合",
-      "evidence": "src/components/ui/inline-edit.tsx:16",
+      "evidence": "design/ui/inline-edit.tsx:16",
       "note": "前回の不適合は直った。Enter でも Esc でも元の文へフォーカスが戻る。月は ←→、期間は Shift+←→ で選べる"
     },
     {

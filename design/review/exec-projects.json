@@ -1,8 +1,8 @@
 {
   "reviewer": "Claude Code（claude-opus-5-6）",
   "round": 3,
-  "own": "8c3e2114282bff1a",
-  "shared": "30f4184b9dfe7a0c",
+  "own": "e746e19b64ac3d32",
+  "shared": "83bc51f088b8649c",
   "images": {
     "明.png": "67c789a27a4e0e35",
     "暗.png": "6c543761642b51dc",
@@ -26,7 +26,7 @@
     {
       "name": "取り消し",
       "verdict": "適合",
-      "evidence": "src/components/ui/input.tsx:43",
+      "evidence": "design/ui/input.tsx:43",
       "note": "原価の欄は Esc で入る前の値に戻り、離した後は Ctrl+Z で1回分ずつ戻る。画面を移っても順番が残る"
     },
     {

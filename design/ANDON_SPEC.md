@@ -1,7 +1,7 @@
 # ANDON_SPEC.md
 
 工場の現場に掲示する画面と、設備のそばで押す画面の仕様。机で使う画面は `DESIGN.md` に従う。
-実装は `src/components/andon/andon.tsx`、見本はモックの「部品見本 > 現場表示」。
+実装は `design/ui/andon/andon.tsx`、見本は `npm run catalog` の「現場表示」。
 
 ## 考え方
 

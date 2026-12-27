@@ -1,18 +1,18 @@
 import { Pause, Play } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
-import { useActions } from "@/components/layout/commands"
-import { Page, Section } from "@/components/layout/page"
-import { Button, IconButton } from "@/components/ui/button"
-import { Field, FieldGrid } from "@/components/ui/field"
-import { HistoryButtons } from "@/components/ui/history"
-import { NumberInput, scrub, stepBy } from "@/components/ui/input"
-import { Segmented } from "@/components/ui/segmented"
-import { undo, useToast } from "@/components/ui/toast"
-import { startDrag } from "@/lib/drag"
-import { formatFixed, formatInt } from "@/lib/format"
-import { useIsWide, useWidth } from "@/lib/hooks"
-import { linear } from "@/lib/scale"
-import { cn } from "@/lib/utils"
+import { useActions } from "@ui/layout/commands"
+import { Page, Section } from "@ui/layout/page"
+import { Button, IconButton } from "@ui/button"
+import { Field, FieldGrid } from "@ui/field"
+import { HistoryButtons } from "@ui/history"
+import { NumberInput, scrub, stepBy } from "@ui/input"
+import { Segmented } from "@ui/segmented"
+import { undo, useToast } from "@ui/toast"
+import { startDrag } from "@ui/lib/drag"
+import { formatFixed, formatInt } from "@ui/lib/format"
+import { useIsWide, useWidth } from "@ui/lib/hooks"
+import { linear } from "@ui/lib/scale"
+import { cn } from "@ui/lib/utils"
 import { calculate, rangeError, ranges, type Candidate, type Conditions, type NumericKey } from "./cylinder"
 import { CylinderDrawing } from "./drawing"
 import { cylinderDefaults, useDesign, useDesignKeys } from "./store"
@@ -134,7 +134,7 @@ function Candidates({ list, limit, selected, onPick, onLimit, onLimitEnd }: { li
         <span style={{ width: RATIO }} className="text-right">負荷率 %</span><span style={{ width: FORCE }} className="text-right">推力 N</span><span style={{ width: AIR }} className="pr-2 text-right">空気 L/往復</span>
       </div>
       <div className="relative">
-        {/* ui-original: 候補の選択と負荷率の図を1つにする。棒の行を押すと、その内径に決まる */}
+        {/* 候補の選択と負荷率の図を1つにする。棒の行を押すと、その内径に決まる */}
         <div role="radiogroup" aria-label="候補の内径">
           {list.map((c) => {
             const on = c.bore === selected
@@ -154,7 +154,7 @@ function Candidates({ list, limit, selected, onPick, onLimit, onLimitEnd }: { li
             )
           })}
         </div>
-        {/* ui-original: 図の中の上限線をつかんで動かす。すべての棒と見比べながら決める */}
+        {/* 図の中の上限線をつかんで動かす。すべての棒と見比べながら決める */}
         <span
           role="slider" tabIndex={0} aria-label="負荷率の上限" aria-valuenow={limit} aria-valuemin={ranges.limit.min} aria-valuemax={ranges.limit.max} aria-valuetext={`${limit}%`}
           style={{ left: NAME + x(limit) - 8 }}

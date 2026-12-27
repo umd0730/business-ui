@@ -2,10 +2,10 @@
 
 ## 画面を作る、直すとき
 
-1. `design/DESIGN.md` を読み、画面の主役と、その場で変えるものを決める
-2. `design/COMPONENT_SPEC.md` の表で、したいことから部品を探す
-3. `src/samples` の見本を写して始める。一覧の画面は `list-page.tsx`、現場に掲示する画面は `design/ANDON_SPEC.md` と `andon-screen.tsx` から
-4. 主役を部品より良く伝えられるなら、承認を待たず自分で判断して作り変える。理由を `ui-original:` で1文残す
+1. `design/DESIGN.md` を読み、利用者が最初に知りたいことと、その場で変えるものを書き出す
+2. 構成を2つ以上考えて選ぶ。枠も主役の形も自由に決めてよい。よくある管理画面の形から始めない。現場に掲示する画面は `design/ANDON_SPEC.md` に従う
+3. 主役を作り、周りの操作は `design/COMPONENT_SPEC.md` の表から部品を選んで、`design/catalog/samples` の見本を写す
+4. ボタンや入力欄などの基本の部品を自作するときも、承認は要らない。理由を `ui-original:` で1文残す
 5. 一度見直し、隠しても仕事が進む言葉、囲み、色を外す（`design/DESIGN.md` の「引き算」）
 
 ## 終える前に
@@ -23,5 +23,6 @@
 ## 約束
 
 - 画面の文言、説明、コミットメッセージは日本語。コードの識別子は英語
-- 色、余白、寸法は `src/styles/tokens.css` の名前を使う
-- 同じ作り方を2か所目で使うときは、`src/components` の部品にし、`src/samples` に見本を足す
+- 色、余白、寸法は `design/ui/styles/tokens.css` の名前を使う
+- 同じ作り方を2か所目で使うときは、`design/ui` の部品にし、`design/catalog/samples` に見本を足す
+- 画面は `src/` に作り、`src/main.tsx` の一覧に1行ずつ登録する

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react"
-import { AndonScreen, andonSurface, type AndonKind } from "@/components/andon/andon"
-import { RollingNumber } from "@/components/ui/rolling-number"
-import { formatInt, formatSigned } from "@/lib/format"
-import { cn } from "@/lib/utils"
+import { AndonScreen, andonSurface, type AndonKind } from "@ui/andon/andon"
+import { RollingNumber } from "@ui/rolling-number"
+import { formatInt, formatSigned } from "@ui/lib/format"
+import { cn } from "@ui/lib/utils"
 import { useClock } from "./data"
 import { andonWord, useSignals } from "./live"
 

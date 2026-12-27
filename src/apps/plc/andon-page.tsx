@@ -1,4 +1,4 @@
-import { AndonScreen, AndonTile } from "@/components/andon/andon"
+import { AndonScreen, AndonTile } from "@ui/andon/andon"
 import { initialMachines, useClock } from "./data"
 import { andonWord, isOverdue, minutesSince, useSignals } from "./live"
 

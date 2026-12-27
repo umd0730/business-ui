@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react"
-import type { AndonKind } from "@/components/andon/andon"
+import type { AndonKind } from "@ui/andon/andon"
 import { initialMachines } from "./data"
 
 // モック用。呼び出しの状態を、同じブラウザで開いた画面どうしで共有する。実際はサーバーで共有する

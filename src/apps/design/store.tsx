@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react"
-import { useHistory, useShortcut } from "@/lib/hooks"
-import { toDay } from "@/lib/scale"
+import { useHistory, useShortcut } from "@ui/lib/hooks"
+import { toDay } from "@ui/lib/scale"
 import type { Conditions } from "./cylinder"
 
 export const quotes = ["見積前", "回答待ち", "済み"] as const

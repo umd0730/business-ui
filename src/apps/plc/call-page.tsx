@@ -1,9 +1,9 @@
 import { X } from "lucide-react"
 import { useEffect, useState } from "react"
-import { AndonButton, andonButton, andonSurface, type AndonKind } from "@/components/andon/andon"
-import { HoldButton, IconButton } from "@/components/ui/button"
-import { useRoute } from "@/lib/hooks"
-import { cn } from "@/lib/utils"
+import { AndonButton, andonButton, andonSurface, type AndonKind } from "@ui/andon/andon"
+import { HoldButton, IconButton } from "@ui/button"
+import { useRoute } from "@ui/lib/hooks"
+import { cn } from "@ui/lib/utils"
 import { initialMachines, useClock } from "./data"
 import { andonWord, isOverdue, minutesSince, setSignal, useSignals, type Signal } from "./live"
 
@@ -33,7 +33,7 @@ export function PlcCallPage() {
   const back = () => { setSettling(true); setSignal(machine.id, { kind: "run", since: Date.now(), handled: false }) }
 
   return (
-    // ui-original: 設備のそばの端末。常に触れる画面なので、操作を隠す AndonScreen には載せない
+    // 設備のそばの端末。常に触れる画面なので、操作を隠す AndonScreen には載せない
     <main aria-label="呼び出し" className="@container-size flex h-dvh flex-col gap-2 overflow-hidden bg-andon-base">
       <div className={cn("relative flex min-h-0 flex-1 flex-col items-center justify-center font-bold transition-colors", andonSurface[s.kind], isOverdue(s, clock) && "animate-andon-blink")}>
         <h1 className="absolute left-6 top-6 text-touch">{machine.short}</h1>

@@ -125,8 +125,9 @@ export function detect({ words, buttons }) {
 }
 export const options = { words: wordRules.map(([rule, re, message]) => [rule, re.source, re.flags, message]), buttons: buttonWords }
 
-/** src/main.tsx に登録した画面。並び順もそのまま */
-export const screens = () => [...readFileSync(join(root, "src/main.tsx"), "utf8").matchAll(/\{ id: "([\w-]+)", name: "([^"]+)", icon: [^\n]*?component: (\w+)/g)].map(([, id, name, component]) => ({ id, name, component }))
+/** src/main.tsx に登録した画面。並び順もそのまま。1画面を1行で { id: "…", name: "…", component: … } と書く */
+const registered = () => { const main = readFileSync(join(root, "src/main.tsx"), "utf8"); return main.includes('design/catalog/app"') ? main + readFileSync(join(design, "catalog/app.tsx"), "utf8") : main }
+export const screens = () => [...registered().matchAll(/\{ id: "([\w-]+)", name: "([^"]+)",[^\n]*?\bcomponent: (\w+)/g)].map(([, id, name, component]) => ({ id, name, component }))
 
 /** 開いた状態の撮り方など。design/review.config.mjs に書く */
 export const config = async () => (await import(pathToFileURL(join(design, "review.config.mjs")).href)).default

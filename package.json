@@ -6,6 +6,7 @@
   "scripts": {
     "predev": "node design/scripts/setup-hooks.mjs",
     "dev": "vite",
+    "catalog": "vite --open /design/catalog/index.html",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "audit:ui": "node design/scripts/audit-ui.mjs",

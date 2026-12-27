@@ -10,7 +10,7 @@ let failures = 0
 const fail = (where, message) => { failures++; console.log(`NG  ${where}  ${message}`) }
 
 /* ---------- 1. コントラスト比 ---------- */
-const css = readFileSync(join(root, "src/styles/tokens.css"), "utf8")
+const css = readFileSync(join(root, "design/ui/styles/tokens.css"), "utf8")
 const parse = (s) => s.match(/oklch\(([\d.]+) ([\d.]+) ([\d.]+)/).slice(1).map(Number)
 const colors = {}
 for (const [, name, light, dark] of css.matchAll(/--color-([\w-]+): light-dark\((oklch\([^)]*\)), (oklch\([^)]*\))\)/g))
@@ -83,7 +83,9 @@ const walk = (dir) => {
     else if (/\.(tsx?|css)$/.test(e.name) && e.name !== "tokens.css") files.push(p)
   }
 }
-walk(join(root, "src"))
+for (const dir of ["src", "design/ui", "design/catalog"]) walk(join(root, dir))
+/** 画面のコード。部品（design/ui）と分けて調べる */
+const isScreen = (name) => /^(?:src|design\/catalog)\//.test(name)
 for (const file of files) {
   const source = readFileSync(file, "utf8")
   source.split("\n").forEach((raw, i) => {
@@ -96,7 +98,7 @@ for (const file of files) {
   })
   const name = relative(root, file)
   // 読み込みの見せ方は部品が持つ。画面ごとに作ると、形と出るまでの時間がばらばらになる
-  if (/^src\/(?:apps|samples)\//.test(name) && /LoaderCircle|animate-spin|Skeleton/.test(source)) fail(name, "読み込みの表示を画面で作っている。Button の loading、Grid の loading、LoadingMessage を使う")
+  if (isScreen(name) && /LoaderCircle|animate-spin|Skeleton/.test(source)) fail(name, "読み込みの表示を画面で作っている。Button の loading、Grid の loading、LoadingMessage を使う")
   let depth = 0
   for (const [tag, close] of source.matchAll(/<(\/)?Dialog\b(?:[^>]|=>)*>/g)) { depth += close ? -1 : tag.endsWith("/>") ? 0 : 1; if (depth > 1) { fail(name, "ダイアログの中にダイアログがある"); break } }
   // Enterを扱うファイルは、IME変換中の判定を必ず通す
@@ -105,15 +107,14 @@ for (const file of files) {
 }
 
 /* ---------- 3. 部品の使用 ---------- */
-// 画面にある素の要素を探し、使える部品を示す。意図して自作したものは、開始タグの中か直前の行に
+// どの画面でも同じに動いてほしい基本の部品だけを調べる。表、図、スライダー、タブなど、画面の主役になるものと画面の枠は自由に作ってよい
+// 素の要素を見つけたら、使える部品を示す。意図して自作したものは、開始タグの中か直前の行に
 // 「ui-original: 理由」と書けば適合になる。理由は最後に一覧で出し、design/AUDIT_CHECKLIST.md の手順で見直す
 const instead = {
   button: ["Button、IconButton、CountLink、AndonButton", "button"], input: ["Input、NumberInput、SearchInput、Checkbox など", "input"], textarea: ["Textarea、InlineEdit", "input"], select: ["Select、Combobox", "input"],
-  table: ["Grid", "grid"], dialog: ["Dialog", "dialog"], details: ["Disclosure", "disclosure"], progress: ["Progress", "progress"], main: ["Page、AndonScreen", "list-page"],
-  checkbox: ["Checkbox、CheckList", "check-list"], switch: ["Switch", "switch"], slider: ["Slider", "slider"], radiogroup: ["ChoiceList、Segmented", "choice-list"], tablist: ["Tabs", "segmented"],
-  listbox: ["Select、Combobox", "combobox"], combobox: ["Combobox", "combobox"], alertdialog: ["Dialog", "dialog"], menu: ["Menu", "menu"], tree: ["Tree", "tree"], grid: ["Grid", "grid"], progressbar: ["Progress", "progress"], meter: ["RangeMeter", "range-meter"], tooltip: ["Tooltip", "button"],
+  dialog: ["Dialog", "dialog"], alertdialog: ["Dialog", "dialog"], checkbox: ["Checkbox、CheckList", "check-list"], switch: ["Switch", "switch"],
+  listbox: ["Select、Combobox", "combobox"], combobox: ["Combobox", "combobox"], menu: ["Menu", "menu"], tooltip: ["Tooltip", "button"],
 }
-const parts = /^(?:radio|tab|option|menuitem|treeitem|row|gridcell)$/ // まとまりの側で判定する
 /** 開始タグの終わりまでを取り出す。属性の {} の中にある > は数えない */
 const openTag = (s, from) => {
   let depth = 0
@@ -126,7 +127,7 @@ const openTag = (s, from) => {
 }
 const originals = [], used = new Map()
 let uses = 0
-const screens = files.filter((f) => /^src\/(?:apps|samples)\//.test(relative(root, f)) && f.endsWith(".tsx"))
+const screens = files.filter((f) => isScreen(relative(root, f)) && f.endsWith(".tsx"))
 for (const file of screens) {
   const source = readFileSync(file, "utf8"), lines = source.split("\n"), name = relative(root, file)
   const check = (index, found, [use, sample], tag = "") => {
@@ -134,36 +135,37 @@ for (const file of screens) {
     const note = `${lines[line - 2] ?? ""}\n${tag || lines[line - 1]}`.match(/ui-original:?\s*([^\n]*?)\s*(?:\*\/|\n|$)/)
     if (note?.[1]) originals.push(`${name}:${line}  ${found}  ${note[1]}`)
     else if (note) fail(`${name}:${line}`, `${found}: ui-original に理由がない`)
-    else fail(`${name}:${line}`, `${found}: ${use} を使う（見本 src/samples/${sample}.${sample === "index" ? "ts" : "tsx"}）。意図した違いなら ui-original: 理由 を書く`)
+    else fail(`${name}:${line}`, `${found}: ${use} を使う（見本 design/catalog/samples/${sample}.${sample === "index" ? "ts" : "tsx"}）。意図した違いなら ui-original: 理由 を書く`)
   }
   for (const m of source.matchAll(/<([a-z]\w*)(?=[\s>])/g)) {
     const tag = openTag(source, m.index), role = tag.match(/\brole="(\w+)"/)?.[1]
-    if (parts.test(role)) continue
     if (instead[role]) check(m.index, `role="${role}"`, instead[role], tag)
-    else if (instead[m[1]]) check(m.index, `<${m[1]}>`, instead[m[1]], tag)
+    // 役割を付け替えた要素（つまみ、タブ、行など）は、主役の部品の材料とみなす
+    else if (instead[m[1]] && !role && !/\btype="range"/.test(tag)) check(m.index, `<${m[1]}>`, instead[m[1]], tag)
   }
-  for (const m of source.matchAll(/from "(?:radix-ui|@radix-ui\/[\w-]+)"/g)) check(m.index, "radix-ui の直接利用", ["src/components/ui の部品", "index"])
+  for (const m of source.matchAll(/from "(?:radix-ui|@radix-ui\/[\w-]+)"/g)) check(m.index, "radix-ui の直接利用", ["design/ui の部品", "index"])
   for (const m of source.matchAll(/\b(?:window\.)?(?:alert|confirm|prompt)\("/g)) check(m.index, m[0].slice(0, -2), ["Dialog、useToast", "dialog"])
-  for (const [, names] of source.matchAll(/import \{([^}]*)\} from "@\/components\//g))
-    for (const n of names.split(",").map((x) => x.trim())) if (/^[A-Z]/.test(n)) { used.set(n, (used.get(n) ?? new Set()).add(name)); uses += name.startsWith("src/apps/") ? source.split(new RegExp(`<${n}\\b`)).length - 1 : 0 }
+  for (const [, names] of source.matchAll(/import \{([^}]*)\} from "@ui\//g))
+    for (const n of names.split(",").map((x) => x.trim())) if (/^[A-Z]/.test(n)) { used.set(n, (used.get(n) ?? new Set()).add(name)); uses += name.startsWith("src/") ? source.split(new RegExp(`<${n}\\b`)).length - 1 : 0 }
 }
 
 // 部品、見本、一覧、文書がそろっているか
 const read = (p) => readFileSync(join(root, p), "utf8")
-const listed = [...read("src/samples/index.ts").matchAll(/\{ file: "([\w-]+)"/g)].map((m) => m[1])
-const existing = readdirSync(join(root, "src/samples")).filter((f) => f.endsWith(".tsx")).map((f) => f.slice(0, -4))
+const listed = [...read("design/catalog/samples/index.ts").matchAll(/\{ file: "([\w-]+)"/g)].map((m) => m[1])
+const existing = readdirSync(join(root, "design/catalog/samples")).filter((f) => f.endsWith(".tsx")).map((f) => f.slice(0, -4))
 const spec = read("design/COMPONENT_SPEC.md"), docs = spec + read("design/ANDON_SPEC.md") + read("design/DESIGN.md")
 for (const s of existing) {
-  if (!listed.includes(s)) fail(`src/samples/${s}.tsx`, "src/samples/index.ts の一覧にない")
-  if (!spec.includes(`\`${s}\``)) fail(`src/samples/${s}.tsx`, "design/COMPONENT_SPEC.md の見本の欄にない")
+  if (!listed.includes(s)) fail(`design/catalog/samples/${s}.tsx`, "design/catalog/samples/index.ts の一覧にない")
+  if (!spec.includes(`\`${s}\``)) fail(`design/catalog/samples/${s}.tsx`, "design/COMPONENT_SPEC.md の見本の欄にない")
 }
-for (const s of listed) if (!existing.includes(s)) fail("src/samples/index.ts", `見本のファイルがない: ${s}.tsx`)
-const shared = files.filter((f) => /^src\/components\/.*\.tsx$/.test(relative(root, f))).map((f) => [relative(root, f), readFileSync(f, "utf8")])
+for (const s of listed) if (!existing.includes(s)) fail("design/catalog/samples/index.ts", `見本のファイルがない: ${s}.tsx`)
+const entries = read("src/main.tsx") + read("design/catalog/main.tsx")
+const shared = files.filter((f) => /^design\/ui\/.*\.tsx$/.test(relative(root, f))).map((f) => [relative(root, f), readFileSync(f, "utf8")])
 for (const [file, source] of shared)
   for (const [, n] of source.matchAll(/^export (?:const|function) ([A-Z][a-z]\w*)/gm)) {
     // ほかの部品の材料と、アプリの入口で1回だけ使うものは、見本がなくてよい
-    if (shared.some(([f, s]) => f !== file && new RegExp(`<${n}\\b`).test(s)) || new RegExp(`<${n}\\b`).test(read("src/main.tsx"))) continue
-    if (![...(used.get(n) ?? [])].some((f) => f.startsWith("src/samples/"))) fail(file, `${n} の見本が src/samples にない`)
+    if (shared.some(([f, s]) => f !== file && new RegExp(`<${n}\\b`).test(s)) || new RegExp(`<${n}\\b`).test(entries)) continue
+    if (![...(used.get(n) ?? [])].some((f) => f.startsWith("design/catalog/"))) fail(file, `${n} の見本が design/catalog/samples にない`)
     if (!docs.includes(n)) fail(file, `${n} が design/COMPONENT_SPEC.md にない`)
   }
 console.log(`部品: 画面で${uses}か所に使用、見本${existing.length}件`)

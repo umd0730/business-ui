@@ -5,8 +5,9 @@
 ## このリポジトリを直すとき
 
 - 文書には、普遍的な考え方、構造、見本を書く。細かな禁止事項は `design/scripts/audit-ui.mjs` に入れて機械で調べる
-- 部品を足す、変えるときは、`src/samples` の見本と `design/COMPONENT_SPEC.md` の表も同時に直す
-- `src/apps/{plc,design,exec}` は、部品を組み合わせた参考例。部品は参考例に依存させない
+- 部品を足す、変えるときは、`design/catalog/samples` の見本と `design/COMPONENT_SPEC.md` の表も同時に直す
+- `src/apps/{plc,design,exec}` は、部品を組み合わせた参考例。部品は参考例に依存させず、参考例はアプリに入れない
+- `src/` はアプリの画面だけ。部品は `design/ui`、見本は `design/catalog`。画面まるごとの見本は置かない。どのアプリも同じ形になってしまうため
 - `design/starter/` は新しいアプリに入るファイル。`npm run new` で作ったアプリの `npm run check` が通ることを確かめる
 - 一番上には、ツールがそこに置くことを求めるファイルだけを置く。ほかは `design/` に入れる
 - 画面を見て判断できることは文書へ、機械で判定できることは `design/scripts/audit-*.mjs` へ入れる。AIスロップの規則を変えたら、`design/scripts/slop-bad.html` と `slop-good.html` も直す

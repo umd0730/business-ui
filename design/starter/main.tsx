@@ -1,44 +1,19 @@
-import "@fontsource/inter/400.css"
-import "@fontsource/inter/700.css"
-import "@fontsource/biz-udpgothic/400.css"
-import "@fontsource/biz-udpgothic/700.css"
-import "./styles/globals.css"
-import { AppWindow, Component, Monitor, PanelsTopLeft, SlidersHorizontal, Table2, TextCursorInput } from "lucide-react"
+import "@ui/styles"
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
-import { AndonCatalogPage, AndonSamplePage, ControlsPage, DisplayPage, InfoPage, InputsPage, TemplatePage } from "./apps/catalog/catalog-page"
-import { OrdersPage } from "./apps/main/orders-page"
-import { CommandProvider } from "./components/layout/commands"
-import { Shell, type AppDef } from "./components/layout/shell"
-import { ToastProvider } from "./components/ui/toast"
-import { TooltipProvider } from "./components/ui/tooltip"
+import { Root } from "@ui/layout/root"
+import { useRoute } from "@ui/lib/hooks"
+import { Home } from "./home"
 
-const main: AppDef = {
-  id: "main", name: "アプリ名", icon: <AppWindow aria-hidden />, pages: [
-    { id: "orders", name: "注文", icon: <Table2 aria-hidden />, component: OrdersPage },
-  ],
-}
-/** 開発中だけ出す */
-const catalog: AppDef = {
-  id: "catalog", name: "部品見本", icon: <Component aria-hidden />, pages: [
-    { id: "catalog-controls", name: "ボタンと選択", icon: <SlidersHorizontal aria-hidden />, component: ControlsPage },
-    { id: "catalog-inputs", name: "入力", icon: <TextCursorInput aria-hidden />, component: InputsPage },
-    { id: "catalog-info", name: "情報の表示", icon: <PanelsTopLeft aria-hidden />, component: InfoPage },
-    { id: "catalog-display", name: "表と図", icon: <Table2 aria-hidden />, component: DisplayPage },
-    { id: "catalog-andon", name: "現場表示", icon: <Monitor aria-hidden />, component: AndonCatalogPage },
-    { id: "catalog-template", name: "画面のひな形", icon: <AppWindow aria-hidden />, component: TemplatePage },
-    { id: "catalog-screen", name: "現場の画面", icon: <Monitor aria-hidden />, component: AndonSamplePage, field: true },
-  ],
+// 検査と審査は、ここに並べた画面を開く。1画面を1行で書く
+const screens = [
+  { id: "home", name: "最初の画面", component: Home },
+]
+
+function App() {
+  const [id] = useRoute()
+  const { component: Screen } = screens.find((s) => s.id === id) ?? screens[0]
+  return <Screen />
 }
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <TooltipProvider>
-      <ToastProvider>
-        <CommandProvider>
-          <Shell apps={import.meta.env.DEV ? [main, catalog] : [main]} records={[]} />
-        </CommandProvider>
-      </ToastProvider>
-    </TooltipProvider>
-  </StrictMode>,
-)
+createRoot(document.getElementById("root")!).render(<StrictMode><Root><App /></Root></StrictMode>)
