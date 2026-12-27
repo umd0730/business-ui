@@ -20,6 +20,7 @@ export interface Column<T> {
   /** 行の名前になる列。1つの表に1つ。余りがあれば少し広がり、横に動かしても左に残る。名前と数値を離さないため、画面いっぱいには広げない */
   main?: boolean
   type?: "text" | "number" | "select" | "date" | "check"
+  /** select の選択肢。空にしてよい列だけ "" を入れる */
   options?: string[]
   value: (r: T) => Value
   /** 表示とコピーに使う文字。省くと value から作る */
@@ -82,7 +83,7 @@ function parse<T>(c: Column<T>, s: string): Value | undefined {
   if (c.type === "date") return s.trim() === "" || s === "未定" ? null : parseDate(s)
   if (c.type === "check") return /^(?:する|true|1|○)$/i.test(s.trim()) ? true : /^(?:しない|false|0|)$/i.test(s.trim()) ? false : undefined
   const t = c.clean ? c.clean(s) : s.trim()
-  if (c.type === "select") return c.options!.find((o) => o === t) ?? (t === "" ? "" : undefined)
+  if (c.type === "select") return c.options!.find((o) => o === t)
   return t
 }
 const complaint = { number: "数値で入力してください", date: "3/5 や 2027/03/05 の形で入力してください", select: "一覧にある値を選んでください", text: "", check: "" }
@@ -235,7 +236,7 @@ export function Grid<T>(p: Props<T>) {
 
   const clear = () => {
     const patches: Patch[] = []
-    for (const r of block(cursor, tail)) for (const c of columns.slice(left, right + 1)) if (canEdit(c, r) && c.type !== "check") patches.push({ row: rowKey(r), key: c.key, value: c.type === "number" || c.type === "date" ? null : "" })
+    for (const r of block(cursor, tail)) for (const c of columns.slice(left, right + 1)) if (canEdit(c, r) && c.type !== "check" && (c.type !== "select" || c.options!.includes(""))) patches.push({ row: rowKey(r), key: c.key, value: c.type === "number" || c.type === "date" ? null : "" })
     if (patches.length) onPatch?.(patches)
   }
   /** 選んだ範囲を下へ写す。D100 のように数字で終わる値は1行だけ選んだときに番号を進める */

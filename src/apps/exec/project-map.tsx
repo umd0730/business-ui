@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { formatFixed, formatInt } from "@ui/lib/format"
 import { useSize } from "@ui/lib/hooks"
 import { isComposing } from "@ui/lib/input"
@@ -15,11 +15,13 @@ const LINE = 20, NEAR = 10
 /**
  * 納期と粗利率の分布。円の面積が受注額、縦の線が計画からの動き。
  * 納期が近く、大きく、下がっている案件が、左下の大きな円として見つかる。
+ * 目盛りは all（読み込んだ時と今の全案件）が収まる幅にする。1件を直しても、絞り込んでも、ほかの円は動かない。
  */
-export function ProjectMap({ projects, open, onOpen }: { projects: Project[]; open: string | null; onOpen: (id: string) => void }) {
+export function ProjectMap({ projects, all, open, onOpen }: { projects: Project[]; all: Project[]; open: string | null; onOpen: (id: string) => void }) {
   const [ref, { width, height }] = useSize<HTMLDivElement>()
   const [hover, setHover] = useState<string | null>(null)
-  const days = projects.map((p) => toDay(p.due)), rates = projects.flatMap((p) => [margin(p, "plan"), margin(p, "forecast")])
+  const size = `${width}x${height}`, sides = useRef({ size: "", side: new Map<string, number>() })
+  const days = all.map((p) => toDay(p.due)), rates = all.flatMap((p) => [margin(p, "plan"), margin(p, "forecast")])
   const from = Math.min(...days) - 12, to = Math.max(...days) + 12
   const scale = ticks(Math.min(0, ...rates), Math.max(...rates), 5), top = scale.values.at(-1)!
   const x = linear([from, to], [L, width - R]), y = linear([scale.values[0], top], [height - B, T])
@@ -36,14 +38,25 @@ export function ProjectMap({ projects, open, onOpen }: { projects: Project[]; op
     return [{ id: p.id, weight: 1, x: cx - r, y: a - r, w: r * 2, h: r * 2 }, { id: p.id, weight: 0.2, x: cx - 6, y: Math.min(a, b), w: 12, h: Math.abs(a - b) }]
   })
   const labels = new Map(list.map((p) => {
-    const text = gap(p) <= ALERT ? `${p.id} ${p.name.length > 7 ? `${p.name.slice(0, 6)}…` : p.name}` : p.id
-    const cx = x(toDay(p.due)), cy = y(margin(p, "forecast")), r = radius(p), w = textWidth(text)
-    const sides: Box[] = [{ x: cx + r + 6, y: cy - LINE / 2 }, { x: cx - r - 6 - w, y: cy - LINE / 2 }, { x: cx + r * 0.7, y: cy + r * 0.7 + 4 }, { x: cx - w / 2, y: cy + r + 4 }, { x: cx - w / 2, y: cy - r - 4 - LINE }].map((b) => ({ ...b, w, h: LINE }))
-    const cost = (b: Box) => taken.reduce((n, t) => n + overlap(b, t.id === p.id || t.weight < 1 ? t : { x: t.x - NEAR, y: t.y - NEAR, w: t.w + NEAR * 2, h: t.h + NEAR * 2 }) * t.weight, 0) + (b.x < L || b.x + w > width || b.y + LINE > height - B ? 1e6 : 0)
-    const best = sides.reduce((a, b) => (cost(b) < cost(a) ? b : a))
+    const cx = x(toDay(p.due)), cy = y(margin(p, "forecast")), r = radius(p)
+    // 図が狭く、名前まで入れるとほかの円にかかるときは、案件番号だけにする
+    const texts = gap(p) <= ALERT ? [`${p.id} ${p.name.length > 7 ? `${p.name.slice(0, 6)}…` : p.name}`, p.id] : [p.id]
+    const around = (text: string, w = textWidth(text)): (Box & { text: string })[] => [{ x: cx + r + 6, y: cy - LINE / 2 }, { x: cx - r - 6 - w, y: cy - LINE / 2 }, { x: cx + r * 0.7, y: cy + r * 0.7 + 4 }, { x: cx - w / 2, y: cy + r + 4 }, { x: cx - w / 2, y: cy - r - 4 - LINE }].map((b) => ({ ...b, w, h: LINE, text }))
+    const cost = (b: Box) => taken.reduce((n, t) => n + overlap(b, t.id === p.id || t.weight < 1 ? t : { x: t.x - NEAR, y: t.y - NEAR, w: t.w + NEAR * 2, h: t.h + NEAR * 2 }) * t.weight, 0) + (b.x < L || b.x + b.w > width - 16 || b.y + LINE > height - B ? 1e6 : 0)
+    const places = texts.flatMap((t) => around(t)).map((b, side) => ({ ...b, side })), first = places.reduce((a, b) => (cost(b) < cost(a) ? b : a))
+    // 詳細を開いて値を動かす間は、大きく重ならない限り、名前を同じ側に置いたままにする
+    const before = open && sides.current.size === size ? places[sides.current.side.get(p.id) ?? -1] : undefined
+    const best = before && cost(before) < cost(first) + 800 ? before : first
     taken.push({ ...best, id: p.id, weight: 1 })
-    return [p.id, { text, ...best }] as const
+    return [p.id, best] as const
   }))
+  useEffect(() => { sides.current = { size, side: new Map([...labels].map(([id, b]) => [id, b.side])) } })
+  // 線の端の意味も、ほかの線と名前に重ならない側に書く
+  const note = (text: string, at: [number, number][]) => {
+    const w = text.length * 12, cost = ([bx, by]: [number, number]) => taken.reduce((n, t) => n + overlap({ x: bx, y: by, w, h: 16 }, t), 0) + (bx < L || bx + w > width - 16 ? 1e6 : 0)
+    const [bx, by] = at.reduce((a, b) => (cost(b) < cost(a) ? b : a))
+    return <text x={bx} y={by + 8} dy="0.35em" paintOrder="stroke" strokeWidth="4" className="fill-text-muted stroke-surface text-axis">{text}</text>
+  }
   return (
     <div ref={ref} className="relative min-h-0 flex-1 overflow-hidden">
       {width > 0 && height > 0 && (
@@ -66,10 +79,13 @@ export function ProjectMap({ projects, open, onOpen }: { projects: Project[]; op
                   <circle cx={cx} cy={y(margin(p, "forecast"))} r={r} fillOpacity="0.24" strokeWidth={on ? 3 : 1.5} className={low ? "fill-danger stroke-danger" : on ? "fill-brand stroke-brand" : "fill-text-muted stroke-text-muted"} />
                   <path d={`M${cx - 6} ${y(margin(p, "plan"))}h12M${cx} ${y(margin(p, "plan"))}V${y(margin(p, "forecast"))}`} strokeWidth="2" className={low ? "stroke-danger" : "stroke-text-muted"} />
                   <text x={label.x} y={label.y + LINE / 2} dy="0.35em" paintOrder="stroke" strokeWidth="4" className={cn("stroke-surface text-body", on ? "fill-text font-bold" : "fill-text")}>{label.text}</text>
-                  {p === key && gap(p) < 0 && <><text x={cx + 12} y={y(margin(p, "plan"))} dy="0.35em" className="fill-text-muted text-axis">計画</text><text x={cx} y={y(margin(p, "forecast")) + r + 16} textAnchor="middle" className="fill-text-muted text-axis">見込み</text></>}
-                </g>
+                                  </g>
               )
             })}
+            {key && gap(key) < 0 && (() => {
+              const cx = x(toDay(key.due)), a = y(margin(key, "forecast")), b = y(margin(key, "plan")), r = radius(key)
+              return <g className="pointer-events-none">{note("計画", [[cx + 12, b - 8], [cx - 36, b - 8], [cx - 12, b - 24]])}{note("見込み", [[cx - 18, a + r + 8], [cx - 18, a - r - 24], [cx - r - 44, a - 8]])}</g>
+            })()}
           </svg>
           {focus && (
             <div role="status" style={{ top: Math.max(8, y(margin(focus, "forecast")) - 40), ...(x(toDay(focus.due)) > width / 2 ? { right: width - x(toDay(focus.due)) + radius(focus) + 12 } : { left: x(toDay(focus.due)) + radius(focus) + 56 }) }} className="pointer-events-none absolute max-w-field-lg rounded-overlay border border-border-strong bg-raised px-3 py-2 shadow-overlay">

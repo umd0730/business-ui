@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react"
+import { isComposing } from "./input"
 
 /** 表示設定（絞り込み、並び順、列幅、配色）を端末に記憶する。業務データの保存には使わない */
 export function usePersistentState<T>(key: string, initial: T) {
@@ -141,7 +142,7 @@ export function useShortcut(combo: string, run: () => void, { whileEditing = fal
     const onKey = (e: KeyboardEvent) => {
       if (e.isComposing || e.keyCode === 229 || e.key.toLowerCase() !== key || (e.ctrlKey || e.metaKey) !== mod || e.altKey) return
       if ((mod || /[a-z]/.test(key)) && e.shiftKey !== shift) return
-      // 表のカーソル（data-idle）は、文字を打つと編集が始まるので1文字のショートカットは使わず、Ctrlとの組み合わせだけ受け付ける
+      // 表のカーソルと、まだ何も打っていない入力欄（data-idle）は、文字を打つと編集が始まるので1文字のショートカットは使わず、Ctrlとの組み合わせだけ受け付ける
       const idle = mod && e.target instanceof HTMLElement && e.target.dataset.idle !== undefined
       if (!whileEditing && !idle && isEditing(e.target)) return
       if (document.querySelector('[role="dialog"][data-modal]')) return
@@ -151,6 +152,16 @@ export function useShortcut(combo: string, run: () => void, { whileEditing = fal
     addEventListener("keydown", onKey)
     return () => removeEventListener("keydown", onKey)
   }, [combo, whileEditing, enabled])
+}
+
+/** 中身が同じか。素のオブジェクトと配列だけをたどる */
+const same = (a: unknown, b: unknown): boolean => {
+  if (Object.is(a, b)) return true
+  if (!a || !b || typeof a !== "object" || typeof b !== "object") return false
+  const kind = Object.getPrototypeOf(a)
+  if (kind !== Object.getPrototypeOf(b) || (kind !== Object.prototype && kind !== Array.prototype)) return false
+  const x = a as Record<string, unknown>, y = b as Record<string, unknown>, keys = Object.keys(x)
+  return keys.length === Object.keys(y).length && keys.every((k) => same(x[k], y[k]))
 }
 
 interface History<T> { past: T[]; now: T; future: T[]; tag: string | null }
@@ -172,13 +183,21 @@ export function useHistory<T>(initial: T | (() => T), { shortcuts = true, keep }
   useEffect(() => { if (keep) keptHistory.set(keep, h) }, [keep, h])
   const set = useCallback((next: T | ((v: T) => T), tag: string | null = null) => { changed(); setH((x) => {
     const now = typeof next === "function" ? (next as (v: T) => T)(x.now) : next
-    if (Object.is(now, x.now)) return x
+    // 何も変わらない変更は積まない。続けた変更が始まる前の値に戻ったときは、その1回分をなくす
+    if (same(now, x.now)) return x
+    if (tag !== null && tag === x.tag && x.past.length && same(now, x.past.at(-1))) return { past: x.past.slice(0, -1), now: x.past.at(-1)!, future: [], tag: null }
     return { past: tag !== null && tag === x.tag ? x.past : [...x.past.slice(-DEPTH), x.now], now, future: [], tag }
   }) }, [])
   const seal = useCallback(() => setH((x) => ({ ...x, tag: null })), [])
   const rewrite = useCallback((f: (v: T) => T) => setH((x) => ({ ...x, past: x.past.map(f), now: f(x.now), future: x.future.map(f) })), [])
   const undo = useCallback(() => { changed(); setH((x) => (x.past.length ? { past: x.past.slice(0, -1), now: x.past.at(-1)!, future: [x.now, ...x.future], tag: null } : x)) }, [])
   const redo = useCallback(() => { changed(); setH((x) => (x.future.length ? { past: [...x.past, x.now], now: x.future[0], future: x.future.slice(1), tag: null } : x)) }, [])
+  // Enter は確定なので、その後の変更は別の1回分にする
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Enter" && !isComposing(e)) seal() }
+    addEventListener("keydown", onKey)
+    return () => removeEventListener("keydown", onKey)
+  }, [seal])
   useShortcut("mod+z", undo, { enabled: shortcuts })
   useShortcut("mod+shift+z", redo, { enabled: shortcuts })
   useShortcut("mod+y", redo, { enabled: shortcuts })

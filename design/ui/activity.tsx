@@ -5,9 +5,13 @@ import { Input } from "./input"
 
 export interface Activity { date: string; author: string; /** 書いた文 */ text?: string; /** 値の変化。自動で残る記録 */ change?: { name: string; from: string; to: string } }
 
-/** 1件についてのやり取りと変更の記録。新しいものを上に置く。onAdd を渡すと記入欄が付く */
-export function ActivityList({ label, items, onAdd }: { label: string; items: Activity[]; onAdd?: (text: string) => void }) {
-  const [text, setText] = useState("")
+/** 書きかけの文。ほかの対象や画面へ移って戻るまで残す */
+const drafts = new Map<string, string>()
+
+/** 1件についてのやり取りと変更の記録。新しいものを上に置く。onAdd を渡すと記入欄が付く。keep に対象の番号を渡すと、書きかけの文が対象ごとに残る */
+export function ActivityList({ label, items, onAdd, keep }: { label: string; keep?: string; items: Activity[]; onAdd?: (text: string) => void }) {
+  const [text, setDraft] = useState(() => (keep && drafts.get(keep)) || "")
+  const setText = (t: string) => { setDraft(t); if (keep) drafts.set(keep, t) }
   const submit = () => { const t = text.trim(); if (t) { onAdd!(t); setText("") } }
   return (
     <div className="w-full">

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { ProjectMap } from "./project-map"
 import { useActions } from "@ui/layout/commands"
 import { Inspector, Page, Section, Tabs } from "@ui/layout/page"
@@ -14,23 +14,25 @@ import { Slider } from "@ui/slider"
 import { formatDate, formatFixed, formatInt, formatSigned } from "@ui/lib/format"
 import { useHistory, usePersistentState, useRoute } from "@ui/lib/hooks"
 import { matches } from "@ui/lib/input"
-import { linear } from "@ui/lib/scale"
+import { linear, ticks } from "@ui/lib/scale"
 import { cn } from "@ui/lib/utils"
 import { ALERT, gap, margin, projects as initial, sum, type Project } from "./data"
 
 const owners = [...new Set(initial.map((p) => p.owner))]
+/** 差の棒の目盛り。10pt刻み。読み込んだ時の値が収まる幅を下限にし、収まらない間だけ広げる。1件を動かしても、ほかの行の棒は変わらない */
+const scaleOf = (l: Project[]) => { const gaps = l.map(gap); return [Math.min(0, Math.floor(Math.min(...gaps) / 10) * 10), Math.max(0, Math.ceil(Math.max(...gaps) / 10) * 10)] }
 
 export function ProjectsPage() {
   const h = useHistory<Project[]>(initial, { keep: "projects" })
   const projects = h.value
-  // 差の棒の目盛り。10pt刻みで、足りなくなったときだけ広げる。1件を動かしても、ほかの行の棒は変わらない
-  const scale = useRef([0, 0]), gaps = projects.map(gap)
-  scale.current = [Math.min(scale.current[0], Math.floor(Math.min(...gaps) / 10) * 10), Math.max(scale.current[1], Math.ceil(Math.max(...gaps) / 10) * 10)]
-  const [low, high] = scale.current
+  const [low, high] = scaleOf([...initial, ...projects])
   const [tab, setTab] = usePersistentState<"list" | "map">("projects-tab", "list")
   const [query, setQuery] = useState("")
   const [, target] = useRoute()
-  const [openKey, setOpen] = useState<string | null>(target)
+  const [openKey, setOpenKey] = useState<string | null>(target)
+  // 開いている案件は、直して条件から外れても、次へ移るか条件を変えるまで残す
+  const [kept, setKept] = useState<string | null>(null)
+  const setOpen = (id: string | null) => { setOpenKey(id); setKept(id) }
   const defs = useMemo<FilterDef<Project>[]>(() => [
     { key: "gap", name: "粗利率", value: (p) => (gap(p) <= ALERT ? "5pt以上低下" : gap(p) < 0 ? "低下" : "計画以上"), order: ["5pt以上低下", "低下", "計画以上"] },
     { key: "owner", name: "担当", value: (p) => p.owner },
@@ -38,9 +40,10 @@ export function ProjectsPage() {
     { key: "month", name: "納期", value: (p) => p.due.slice(0, 7) },
   ], [])
   const { filters, setFilters, shown: filtered } = useFilter("projects", defs, projects)
-  const shown = useMemo(() => filtered.filter((p) => matches(query, p.id, p.name, p.customer, p.owner)), [filtered, query])
-  const reset = () => { setQuery(""); setFilters({}) }
-  useEffect(() => { if (target) { setOpen(target); reset() } }, [target])
+  const shown = useMemo(() => { const hit = new Set(filtered); return projects.filter((p) => p.id === kept || (hit.has(p) && matches(query, p.id, p.name, p.customer, p.owner))) }, [projects, filtered, query, kept])
+  const search = (q: string) => { setKept(null); setQuery(q) }, narrow = (f: typeof filters) => { setKept(null); setFilters(f) }
+  const reset = () => { search(""); narrow({}) }
+  useEffect(() => { if (target) { reset(); setOpen(target) } }, [target])
 
   const change = useCallback((id: string, f: (p: Project) => Project, tag?: string) => h.set((l) => l.map((p) => (p.id === id ? f(p) : p)), tag), [h.set])
   const patch = useCallback((ps: Patch[]) => h.set((l) => l.map((p) => ({ ...p, ...Object.fromEntries(ps.filter((x) => x.row === p.id && x.value !== null).map((x) => [x.key, x.value])) }))), [h.set])
@@ -60,7 +63,7 @@ export function ProjectsPage() {
   useActions([
     { id: "projects-list", name: "一覧で見る", run: () => setTab("list") },
     { id: "projects-map", name: "納期と粗利率の分布で見る", run: () => setTab("map") },
-    { id: "projects-low", name: "粗利率が5pt以上低下した案件だけ表示", run: () => setFilters({ gap: ["5pt以上低下"] }) },
+    { id: "projects-low", name: "粗利率が5pt以上低下した案件だけ表示", run: () => narrow({ gap: ["5pt以上低下"] }) },
   ])
   const empty = <EmptyMessage action={<Button onClick={reset}>絞り込みを解除</Button>}>条件に合う案件がありません</EmptyMessage>
   return (
@@ -70,8 +73,8 @@ export function ProjectsPage() {
       actions={<HistoryButtons history={h} />}
       tools={
         <>
-          <SearchInput label="案件番号、案件、顧客、担当で検索" value={query} onChange={setQuery} className="w-field-md" />
-          <FilterBar defs={defs} rows={projects} filters={filters} onChange={setFilters} />
+          <SearchInput label="案件番号、案件、顧客、担当で検索" value={query} onChange={search} className="w-field-md" />
+          <FilterBar defs={defs} rows={projects} filters={filters} onChange={narrow} />
         </>
       }
     >
@@ -81,7 +84,7 @@ export function ProjectsPage() {
             id="projects" label="案件別採算" columns={columns} rows={shown} rowKey={(p) => p.id} rowName={(p) => p.name} onPatch={patch} openKey={openKey} onOpen={(p) => setOpen(p.id)}
             footer={`${shown.length}件`} empty={empty}
           />
-        ) : <ProjectMap projects={shown} open={openKey} onOpen={setOpen} />}
+        ) : <ProjectMap projects={shown} all={[...initial, ...projects]} open={openKey} onOpen={setOpen} />}
       </div>
       {open && (
         <Inspector title={open.name} onClose={() => setOpen(null)} onStep={step}>
@@ -106,10 +109,15 @@ function Gap({ value, low, high }: { value: number; low: number; high: number })
   )
 }
 
+/** 2割の余裕を持たせた、切りのよい最大値 */
+const roomFor = (v: number) => ticks(0, v * 1.2, 4).values.at(-1)!
+
 /** 原価の見込みを動かすと、粗利率がその場で変わる。一覧と分布にも同時に反映する */
 function Detail({ p, change, seal }: { p: Project; change: (f: (p: Project) => Project, tag?: string) => void; seal: () => void }) {
   const [held, setHeld] = useState<number | null>(null)
-  const max = held ?? Math.max(...p.costs.flatMap((c) => [c.plan, c.forecast])) * 1.25
+  // つまみの目盛り。読み込んだ時の原価が収まる幅を下限にし、収まらない値を打ったときだけ広げる。引いている間は変えない
+  const largest = (q: Project) => Math.max(...q.costs.flatMap((c) => [c.plan, c.forecast]))
+  const base = roomFor(largest(initial.find((q) => q.id === p.id) ?? p)), max = held ?? (largest(p) <= base ? base : roomFor(largest(p)))
   const limits = { step: 1, min: 0, max: 9999 }
   const setCost = (i: number, v: number) => change((q) => ({ ...q, costs: q.costs.map((c, j) => (j === i ? { ...c, forecast: v } : c)) }), `cost-${i}`)
   const low = gap(p) <= ALERT
@@ -130,7 +138,7 @@ function Detail({ p, change, seal }: { p: Project; change: (f: (p: Project) => P
               <div key={c.name} className="border-t border-border py-2">
                 <div className="flex items-center justify-between gap-2">
                   <span>{c.name}</span>
-                  <span className="flex items-center gap-2"><span className={cn("whitespace-nowrap", over ? "font-bold text-danger" : "text-text-muted")}>{c.forecast !== c.plan && formatSigned(c.forecast - c.plan)}</span><span style={{ width: 72 }}><NumberInput aria-label={`${c.name}の見込み`} limits={limits} value={c.forecast} onChange={(v) => setCost(i, v ?? 0)} onBlur={seal} /></span></span>
+                  <span className="flex items-center gap-2"><span className={cn("whitespace-nowrap", over ? "font-bold text-danger" : "text-text-muted")}>{c.forecast !== c.plan && formatSigned(c.forecast - c.plan)}</span><span style={{ width: 72 }}><NumberInput aria-label={`${c.name}の見込み`} limits={limits} strict value={c.forecast} onChange={(v) => v !== null && setCost(i, v)} onBlur={seal} /></span></span>
                 </div>
                 <Slider className="mt-1" label={`${c.name}の見込み`} text={`${c.forecast}百万円`} value={c.forecast} target={c.plan} max={max} limits={limits} danger={over} onChange={(v) => setCost(i, v)} onStart={() => setHeld(max)} onEnd={() => { setHeld(null); seal() }} />
               </div>
@@ -140,7 +148,7 @@ function Detail({ p, change, seal }: { p: Project; change: (f: (p: Project) => P
         </div>
       </Section>
       <Section title="経緯">
-        <ActivityList label="経緯" items={p.comments} onAdd={(text) => change((q) => ({ ...q, comments: [{ date: formatDate(new Date()), author: "自分", text }, ...q.comments] }))} />
+        <ActivityList keep={`project-${p.id}`} label="経緯" items={p.comments} onAdd={(text) => change((q) => ({ ...q, comments: [{ date: formatDate(new Date()), author: "自分", text }, ...q.comments] }))} />
       </Section>
     </div>
   )

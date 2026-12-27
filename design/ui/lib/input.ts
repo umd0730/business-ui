@@ -1,11 +1,11 @@
-import type { KeyboardEvent } from "react"
+import type { KeyboardEvent as ReactKeyboardEvent } from "react"
 
 /**
  * 日本語入力の変換中なら true。Enter や Tab で確定・送信する処理は、必ず最初にこれを確認する。
  * keyCode 229 は、変換確定のEnterで isComposing が false になるブラウザへの対策。
  */
-export function isComposing(e: KeyboardEvent) {
-  return e.nativeEvent.isComposing || e.keyCode === 229
+export function isComposing(e: ReactKeyboardEvent | KeyboardEvent) {
+  return ("nativeEvent" in e ? e.nativeEvent : e).isComposing || e.keyCode === 229
 }
 
 /** 全角英数字と記号を半角にする。数値、型番、アドレスの入力に使う */

@@ -34,6 +34,8 @@ export function Slider({ label, value, max, limits, target, danger, text, onChan
         const from = value, box = e.currentTarget.getBoundingClientRect()
         const to = (x: number) => onChange(stepBy(((x - box.left) / box.width) * max, 0, { ...limits, max: Math.min(limits.max, max) }))
         const end = () => { setHeld(false); onEnd?.() }
+        // 先に入力欄から離れる。後で離れると、欄の確定がドラッグの途中に入り、1回の操作が2回分に分かれる
+        e.currentTarget.focus({ focusVisible: false } as FocusOptions)
         setHeld(true); onStart?.(); to(e.clientX)
         startDrag(e, { threshold: 0, onMove: (d) => to(d.x), onEnd: end, onCancel: () => { onChange(from); end() } })
       }}

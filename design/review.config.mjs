@@ -30,6 +30,11 @@ export default {
     "exec-projects": {
       詳細を開く: (page) => page.evaluate(() => { location.hash = "exec-projects.26-041" }),
       分布の表示: (page) => page.getByRole("tab", { name: "分布" }).click(),
+      幅1280で分布と詳細: async (page) => {
+        await page.setViewportSize({ width: 1280, height: 720 })
+        await page.getByRole("tab", { name: "分布" }).click()
+        await page.evaluate(() => { location.hash = "exec-projects.26-041" })
+      },
     },
   },
   /** 審査しない画面と、その理由 */
