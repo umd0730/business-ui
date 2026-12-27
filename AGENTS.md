@@ -20,7 +20,7 @@
 2. `npm run review` で画面を撮る。開いて初めて見える面（詳細、ダイアログ、メニュー）を足したら、開き方を `design/review.config.mjs` に書く
 3. 審査役 `ui-reviewer` を呼び、表示された画面の id だけを渡す。自分では採点せず、意図も説明しない
 4. `npm run review:record` で記録する。不適合は直し、2 へ戻る。3回で残ったものは、画像を見せて利用者に判断を求める
-5. `npm run verify` が通ったら、審査の結果と、残した `ui-original` の理由を報告する
+5. `npm run verify` が通ったら、審査の結果、「次に直すこと」、残した `ui-original` の理由を報告する
 
 `npm run review:accept` は、利用者が認めると言ったときだけ使う。`design/review/` の記録とフックの設定を、検査を通すために書き換えない。
 

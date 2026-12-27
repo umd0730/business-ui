@@ -146,12 +146,15 @@ if (command === "record") {
         if (!real) errors.push(`「${name}」の evidence は、画像の名前（${Object.keys(shot.images).join("、")}）か、コードの場所（src/…:行、design/ui/…:行）`)
       }
     }
+    const next = a?.next ?? []
+    if (!Array.isArray(next) || next.some((n) => (n?.note ?? "").trim().length < 12)) errors.push("next（次に直すこと）は、note に場面と直し方を書いた一覧にする")
     if (errors.length) { failures++; console.log(`NG  ${id}\n${errors.map((e) => `      ${e}`).join("\n")}`); continue }
     const old = json(recordOf(id)), again = old && !old.accepted && bad(old).length
     const picked = items.map(({ name }) => { const i = a.items.find((x) => x.name === name); return { name, verdict: i.verdict, evidence: i.evidence, note: i.note.trim() } })
-    const r = { reviewer: a.reviewer.trim(), round: again ? old.round + 1 : 1, own: t.own, shared: t.shared, images: shot.images, items: picked }
+    const r = { reviewer: a.reviewer.trim(), round: again ? old.round + 1 : 1, own: t.own, shared: t.shared, images: shot.images, items: picked, ...(next.length && { next: next.map((n) => ({ evidence: n.evidence, note: n.note.trim() })) }) }
     save(recordOf(id), r); rmSync(join(dir, f))
     console.log(`${bad(r).length ? "NG" : "ok"}  ${id}  ${r.round}回目  不適合${bad(r).length}件${bad(r).map((i) => `\n      ${i.name}: ${i.note}（${i.evidence}）`).join("")}`)
+    for (const n of r.next ?? []) console.log(`      次に直すこと: ${n.note}（${n.evidence}）`)
     if (bad(r).length) failures++
   }
   process.exit(failures ? 1 : 0)
@@ -162,6 +165,8 @@ if (command === "check") {
   for (const r of ng) console.log(`NG  ${r.t.id}  ${r.why}`)
   for (const f of existsSync(records) ? readdirSync(records) : []) if (!all.some((t) => `${t.id}.json` === f)) { ng.push({}); console.log(`NG  design/review/${f}  画面がなくなった記録。消す`) }
   for (const { t } of results) { const r = current(t); if (r?.accepted) console.log(`人が認めた不適合: ${t.id}  ${r.accepted}`) }
+  const later = results.flatMap(({ t }) => (current(t)?.next ?? []).map((n) => `    ${t.id}  ${n.note}`))
+  if (later.length) console.log(`次に直すこと: ${later.length}件\n${later.join("\n")}`)
   if (ng.length && ng.every((r) => r.human)) console.log(`${LIMIT}回直しても残った。利用者に画像を見せ、直すか認めるかを決めてもらう。認めるときは npm run review:accept -- <id> <理由>`)
   else if (ng.length) console.log("npm run review を実行し、表示された手順で審査する")
   console.log(ng.length ? `\n審査: ${ng.length}件の不適合` : `審査: ${all.length}画面すべてに、今のコードに対する記録がある`)
