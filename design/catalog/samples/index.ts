@@ -17,6 +17,7 @@ export interface SampleInfo {
 export const samples = {
   controls: [
     { file: "button", name: "Button / IconButton", use: "操作を実行する。最も大事な1つだけを primary にする" },
+    { file: "app-color", name: "Root color", use: "アプリの色を6色から1つ選ぶ。主ボタン、選択、フォーカスがそろって変わる" },
     { file: "copy-button", name: "CopyButton", use: "コピーする。終わったことを、押したボタン自身で示す" },
     { file: "hold-button", name: "HoldButton", use: "周りに影響する操作を、長押しで確定する" },
     { file: "menu", name: "SplitButton / Menu", use: "いつもの操作を1回で。似た操作は矢印から選ぶ" },

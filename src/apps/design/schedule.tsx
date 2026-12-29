@@ -110,7 +110,7 @@ export function Schedule({ parts }: { parts: Part[] }) {
             className="group/start absolute inset-y-0 z-cursor flex w-4 cursor-ew-resize touch-none justify-center"
           >
             <span className="h-full border-l-2 border-text transition-colors group-hover/start:border-brand" />
-            <span className="absolute left-1/2 top-1 whitespace-nowrap rounded-control bg-primary px-2 text-on-primary">組立開始 {short(first)}</span>
+            <span className="absolute left-1/2 top-1 whitespace-nowrap rounded-control bg-text px-2 text-surface">組立開始 {short(first)}</span>
           </div>
         </div>
       </div>

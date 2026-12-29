@@ -12,7 +12,6 @@
   --color-surface: light-dark(oklch(1 0 0), oklch(0.195 0.002 90)); /* 作業領域 */
   --color-raised: light-dark(oklch(1 0 0), oklch(0.245 0.003 90)); /* メニュー、ダイアログ、つまみ */
   --color-hover: light-dark(oklch(0.955 0.002 90), oklch(0.265 0.003 90)); /* ホバー、切り替えの溝 */
-  --color-selected: light-dark(oklch(0.95 0.025 250), oklch(0.29 0.045 250)); /* 選択中のセル、行 */
   --color-scrim: light-dark(oklch(0.2 0.002 90 / 0.24), oklch(0.08 0.002 90 / 0.6)); /* モーダルの背後 */
 
   /* ---------- 色：線 ---------- */
@@ -25,14 +24,22 @@
   --color-text-muted: light-dark(oklch(0.48 0.004 90), oklch(0.73 0.004 90)); /* 見出し、単位、目盛り、選んでいない選択肢 */
   --color-text-disabled: light-dark(oklch(0.64 0.003 90), oklch(0.55 0.003 90));
 
-  /* ---------- 色：主ボタン。無彩色の一番濃い色を使い、色は状態とデータのために空けておく ---------- */
-  --color-primary: light-dark(oklch(0.24 0.003 90), oklch(0.94 0.002 90));
-  --color-primary-hover: light-dark(oklch(0.34 0.004 90), oklch(1 0 0));
-  --color-primary-active: light-dark(oklch(0.16 0.002 90), oklch(0.84 0.002 90));
+  /*
+   * ---------- 色：アプリの色。初期値は青 ----------
+   * 塗りは「押す」と「選んだ印」、線と淡い面は「今いる場所」。ほかの5色はこのファイルの下にあり、<Root color> で選ぶ
+   */
+  --color-brand: light-dark(oklch(0.525 0.168 254), oklch(0.77 0.118 254)); /* 線、文字、選んだ印 */
+  --color-brand-hover: light-dark(oklch(0.475 0.152 254), oklch(0.83 0.086 254));
+  --color-brand-active: light-dark(oklch(0.425 0.136 254), oklch(0.71 0.136 254));
+  --color-selected: light-dark(oklch(0.95 0.023 254), oklch(0.29 0.045 254)); /* 選択中のセル、行 */
+  --color-primary: var(--color-brand); /* 主ボタン */
+  --color-primary-hover: var(--color-brand-hover);
+  --color-primary-active: var(--color-brand-active);
+  --color-primary-border: transparent; /* 塗りが淡い色だけ、枠で縁を見せる */
   --color-on-primary: light-dark(oklch(1 0 0), oklch(0.2 0.002 90));
-
-  /* ---------- 色：今いる場所。選択、フォーカス、編集中、対象の系列 ---------- */
-  --color-brand: light-dark(oklch(0.5 0.155 254), oklch(0.74 0.13 250));
+  --color-check: var(--color-primary); /* チェック、入と切、選んだ日 */
+  --color-check-border: var(--color-primary-border);
+  --color-on-check: var(--color-on-primary);
   --color-focus: var(--color-brand);
 
   /* ---------- 色：状態。必ず形か文字を併用する ---------- */
@@ -210,4 +217,62 @@
   --color-destructive: var(--color-danger);
   --color-input: var(--color-border-control);
   --color-ring: var(--color-focus);
+}
+
+/*
+ * アプリの色。<Root color="…"> が data-color を付ける。
+ * 状態の色と紛れない色だけを置く。足すときは npm run audit:ui が近さとコントラスト比を調べる。
+ */
+[data-color] {
+  --color-primary: var(--color-brand);
+  --color-primary-hover: var(--color-brand-hover);
+  --color-primary-active: var(--color-brand-active);
+  --color-check: var(--color-primary);
+  --color-check-border: var(--color-primary-border);
+  --color-on-check: var(--color-on-primary);
+  --color-focus: var(--color-brand);
+}
+/* 菫 */
+[data-color="violet"] {
+  --color-brand: light-dark(oklch(0.54 0.18 288), oklch(0.77 0.124 288));
+  --color-brand-hover: light-dark(oklch(0.49 0.18 288), oklch(0.83 0.088 288));
+  --color-brand-active: light-dark(oklch(0.44 0.18 288), oklch(0.71 0.144 288));
+  --color-selected: light-dark(oklch(0.95 0.025 288), oklch(0.29 0.045 288));
+}
+/* 藤色。淡い塗りに濃い文字 */
+[data-color="wisteria"] {
+  --color-brand: light-dark(oklch(0.53 0.1 290), oklch(0.77 0.09 290));
+  --color-selected: light-dark(oklch(0.95 0.025 290), oklch(0.29 0.045 290));
+  --color-primary: light-dark(oklch(0.81 0.09 290), oklch(0.85 0.078 290));
+  --color-primary-hover: light-dark(oklch(0.77 0.09 290), oklch(0.9 0.051 290));
+  --color-primary-active: light-dark(oklch(0.73 0.09 290), oklch(0.78 0.09 290));
+  --color-primary-border: light-dark(oklch(0.65 0.09 290), oklch(0.85 0.078 290));
+  --color-on-primary: light-dark(oklch(0.27 0.05 290), oklch(0.2 0.002 90));
+}
+/* 白。青の枠と文字。選んだ印は、選んでいない丸と見分けられるように青で塗る */
+[data-color="white"] {
+  --color-brand: light-dark(oklch(0.525 0.147 250), oklch(0.77 0.12 250));
+  --color-selected: light-dark(oklch(0.95 0.023 250), oklch(0.29 0.045 250));
+  --color-primary: light-dark(oklch(1 0 0), oklch(0.96 0.01 250));
+  --color-primary-hover: light-dark(oklch(0.975 0.012 250), oklch(1 0 0));
+  --color-primary-active: light-dark(oklch(0.955 0.02 250), oklch(0.88 0.02 250));
+  --color-primary-border: light-dark(oklch(0.525 0.147 250), oklch(0.96 0.01 250));
+  --color-on-primary: light-dark(oklch(0.525 0.147 250), oklch(0.36 0.09 250));
+  --color-check: var(--color-brand);
+  --color-check-border: transparent;
+  --color-on-check: light-dark(oklch(1 0 0), oklch(0.2 0.002 90));
+}
+/* 縹（はなだ） */
+[data-color="azure"] {
+  --color-brand: light-dark(oklch(0.48 0.1 242), oklch(0.75 0.085 242));
+  --color-brand-hover: light-dark(oklch(0.42 0.09 242), oklch(0.81 0.068 242));
+  --color-brand-active: light-dark(oklch(0.37 0.08 242), oklch(0.69 0.085 242));
+  --color-selected: light-dark(oklch(0.95 0.02 242), oklch(0.29 0.045 242));
+}
+/* 藍鼠（あいねず） */
+[data-color="slate"] {
+  --color-brand: light-dark(oklch(0.45 0.05 250), oklch(0.75 0.043 250));
+  --color-brand-hover: light-dark(oklch(0.39 0.045 250), oklch(0.81 0.034 250));
+  --color-brand-active: light-dark(oklch(0.34 0.04 250), oklch(0.69 0.043 250));
+  --color-selected: light-dark(oklch(0.95 0.01 250), oklch(0.29 0.023 250));
 }

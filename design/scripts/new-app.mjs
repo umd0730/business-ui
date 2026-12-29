@@ -16,7 +16,7 @@ const shared = [
   ".claude", ".codex", ".agents", ".github/workflows/check.yml", ".gitattributes", ".gitignore", "CLAUDE.md",
   "components.json", "index.html", "package.json", "package-lock.json", "tsconfig.json", "vite.config.ts",
   "design/ui", "design/catalog",
-  "design/DESIGN.md", "design/COMPONENT_SPEC.md", "design/ANDON_SPEC.md", "design/AUDIT_CHECKLIST.md", "design/REVIEW.md", "design/githooks", "design/scripts",
+  "design/DESIGN.md", "design/COMPONENT_SPEC.md", "design/ANDON_SPEC.md", "design/AUDIT_CHECKLIST.md", "design/REVIEW.md", "design/REFERENCES.md", "design/githooks", "design/scripts",
 ]
 for (const f of shared) copy(f)
 copy("design/starter/main.tsx", "src/main.tsx")

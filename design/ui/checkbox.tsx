@@ -10,7 +10,7 @@ const Glyph = ({ state }: { state: State }) => (
     {state && <path key={String(state)} d={state === "indeterminate" ? "M1.25 5H8.75" : "M1 5.4 3.9 8.6 9 1.6"} pathLength={1} strokeDasharray={1} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" className="animate-draw" />}
   </svg>
 )
-const circle = "flex size-check shrink-0 items-center justify-center rounded-full border text-on-primary"
+const circle = "flex size-check shrink-0 items-center justify-center rounded-full border text-on-check"
 
 /**
  * 丸いチェック。いくつでも選べるものに使う。1つだけ選ぶものは丸を付けず、選んだ行の右端にチェックを出す（ChoiceList）。
@@ -21,7 +21,7 @@ export function Checkbox({ className, checked, ...props }: ComponentProps<typeof
     <C.Root
       {...props}
       checked={checked}
-      className={cn(circle, "press relative border-border-control bg-surface after:absolute after:-inset-1 hover:border-text-muted hover:bg-hover aria-invalid:border-danger disabled:cursor-not-allowed disabled:border-border disabled:bg-hover disabled:text-text-disabled enabled:data-[state=checked]:border-primary enabled:data-[state=checked]:bg-primary enabled:data-[state=indeterminate]:border-primary enabled:data-[state=indeterminate]:bg-primary", className)}
+      className={cn(circle, "press relative border-border-control bg-surface after:absolute after:-inset-1 hover:border-text-muted hover:bg-hover aria-invalid:border-danger disabled:cursor-not-allowed disabled:border-border disabled:bg-hover disabled:text-text-disabled enabled:data-[state=checked]:border-check-border enabled:data-[state=checked]:bg-check enabled:data-[state=indeterminate]:border-check-border enabled:data-[state=indeterminate]:bg-check", className)}
     >
       <Glyph state={checked ?? false} />
     </C.Root>
@@ -30,5 +30,5 @@ export function Checkbox({ className, checked, ...props }: ComponentProps<typeof
 
 /** 行やセルそのものが押す対象のときに添える印。見た目は Checkbox と同じで、ボタンにはしない */
 export function CheckMark({ checked }: { checked: State }) {
-  return <span aria-hidden className={cn(circle, "transition-colors", checked ? "border-primary bg-primary" : "border-border-control bg-surface")}><Glyph state={checked} /></span>
+  return <span aria-hidden className={cn(circle, "transition-colors", checked ? "border-check-border bg-check" : "border-border-control bg-surface")}><Glyph state={checked} /></span>
 }

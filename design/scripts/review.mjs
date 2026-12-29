@@ -46,7 +46,10 @@ function fingerprint(component) {
   const styles = readdirSync(join(design, "ui/styles")).map((f) => join(design, "ui/styles", f))
   const own = seen.filter(isApp), shared = [...new Set([...seen.filter((f) => !isApp(f)), ...styles, ...frame])]
   const hash = (list) => sha(list.map((f) => `${basename(f)}\n${plain(read(f))}`).sort().join("\n"))
-  return { own: hash(own), shared: hash(shared), files: own.sort() }
+  // アプリの色は入口で選ぶ。変えると全画面の見た目が変わる
+  const given = read(main).match(/<Root\b[^>]*?\bcolor=("[^"]*"|'[^']*'|\{[^}]*\})/)?.[1]
+  const color = given ? given.replace(/^\{\s*|\s*\}$/g, "").replace(/^(["'`])(.*)\1$/, "$2") : "blue"
+  return { own: hash(own), shared: sha(hash(shared) + color), files: own.sort() }
 }
 async function targets() {
   const { skip = {}, states = {} } = await config()

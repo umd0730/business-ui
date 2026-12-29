@@ -65,9 +65,9 @@ export function Switch({ label, checked, onChange, disabled, loading, className 
       <label htmlFor={id} className={cn("min-w-0", disabled ? "text-text-disabled" : "cursor-pointer")}>{label}</label>
       <S.Root
         id={id} checked={checked} disabled={disabled} aria-busy={loading || undefined} onCheckedChange={(v) => !loading && onChange(v)}
-        className="flex w-switch shrink-0 items-center rounded-full border border-border-control bg-surface p-px transition-colors hover:border-text-muted disabled:cursor-not-allowed disabled:border-border disabled:bg-hover aria-busy:cursor-progress enabled:data-[state=checked]:border-primary enabled:data-[state=checked]:bg-primary"
+        className="flex w-switch shrink-0 items-center rounded-full border border-border-control bg-surface p-px transition-colors hover:border-text-muted disabled:cursor-not-allowed disabled:border-border disabled:bg-hover aria-busy:cursor-progress enabled:data-[state=checked]:border-check-border enabled:data-[state=checked]:bg-check"
       >
-        <S.Thumb className="flex size-4 items-center justify-center rounded-full bg-border-control text-surface transition-transform duration-move data-disabled:bg-border-strong data-[state=checked]:translate-x-4 data-[state=checked]:not-data-disabled:bg-on-primary data-[state=checked]:not-data-disabled:text-primary">
+        <S.Thumb className="flex size-4 items-center justify-center rounded-full bg-border-control text-surface transition-transform duration-move data-disabled:bg-border-strong data-[state=checked]:translate-x-4 data-[state=checked]:not-data-disabled:bg-on-check data-[state=checked]:not-data-disabled:text-check">
           {busy && <LoaderCircle className="size-3 animate-spin" aria-hidden />}
         </S.Thumb>
       </S.Root>
