@@ -95,7 +95,7 @@ export function Timeline({ view, home, left, right, width, corner, rightHead, cu
             const d = new Date(t), midnight = d.getHours() + d.getMinutes() + d.getSeconds() === 0
             return <span key={t} style={{ left: x(t) }} className={cn("absolute inset-y-0 flex -translate-x-1/2 items-center whitespace-nowrap", midnight && "font-bold text-text", (x(t) < 20 || x(t) > width - 20) && "invisible")}>{midnight ? `${d.getMonth() + 1}/${d.getDate()}` : label(d)}</span>
           })}
-          {cx !== null && <span style={{ left: Math.min(width - 28, Math.max(28, cx)) }} className="absolute inset-y-1 flex -translate-x-1/2 items-center whitespace-nowrap rounded-control bg-primary px-2 text-on-primary">{(view.span < 2 * 3_600_000 ? formatTimeSec : formatTime)(new Date(cursor!))}</span>}
+          {cx !== null && <span style={{ left: Math.min(width - 28, Math.max(28, cx)) }} className="absolute inset-y-1 flex -translate-x-1/2 items-center whitespace-nowrap rounded-control bg-text px-2 text-surface">{(view.span < 2 * 3_600_000 ? formatTimeSec : formatTime)(new Date(cursor!))}</span>}
         </div>
         <div style={{ width: right }} className="flex shrink-0 items-center justify-end pr-4">{rightHead}</div>
       </div>

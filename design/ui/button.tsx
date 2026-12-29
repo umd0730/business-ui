@@ -13,7 +13,7 @@ export const buttonVariants = cva(
       variant: {
         /** 最重要操作。1画面に1つ */
         primary:
-          "border-primary bg-primary font-bold text-on-primary hover:border-primary-hover hover:bg-primary-hover active:border-primary-active active:bg-primary-active shadow-control aria-disabled:shadow-none aria-disabled:border-border aria-disabled:bg-bg aria-disabled:font-normal aria-disabled:text-text-disabled",
+          "border-primary-border bg-primary font-bold text-on-primary hover:bg-primary-hover active:bg-primary-active shadow-control aria-disabled:shadow-none aria-disabled:border-border aria-disabled:bg-bg aria-disabled:font-normal aria-disabled:text-text-disabled",
         default:
           "border-border-strong bg-surface text-text shadow-control hover:bg-hover active:bg-border aria-disabled:shadow-none aria-disabled:border-border aria-disabled:bg-bg aria-disabled:text-text-disabled",
         /** ツールバーや行の中の補助操作 */

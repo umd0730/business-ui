@@ -16,4 +16,5 @@ function App() {
   return <Screen />
 }
 
-createRoot(document.getElementById("root")!).render(<StrictMode><Root><App /></Root></StrictMode>)
+// アプリの色は color で選ぶ。選べる色は design/DESIGN.md の「色」
+createRoot(document.getElementById("root")!).render(<StrictMode><Root color="blue"><App /></Root></StrictMode>)

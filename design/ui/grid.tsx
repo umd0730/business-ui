@@ -465,7 +465,7 @@ export function Grid<T>(p: Props<T>) {
             )}
             {!(g.name !== null && closed.has(g.name)) && g.rows.map((r) => {
               const key = rowKey(r), i = index.get(key)!, on = !!selected?.has(key), open = p.openKey === key
-              // 範囲を選んでいる間は、行のホバーを止める。範囲の青と行の灰色が重なると、どこまで選んだか読めなくなる
+              // 範囲を選んでいる間は、行のホバーを止める。範囲の色と行の灰色が重なると、どこまで選んだか読めなくなる
               const tone = on || open ? "bg-selected" : many ? "bg-surface" : "bg-surface transition-colors group-hover/row:bg-hover"
               return (
                 <div key={key} role="row" data-line={key} data-group={g.name ?? ""} data-row={key} aria-selected={on || open} className={cn("grid grid-cols-(--cols) border-b border-border", !many && "group/row", tone, !(on || open || many) && "hover:bg-hover", p.flash?.has(key) && "animate-flash")}>

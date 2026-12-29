@@ -33,7 +33,7 @@ export function Calendar({ value, mark, range, onPick, onHover }: { value: strin
               key={s} type="button" tabIndex={-1} aria-label={s} aria-pressed={range ? s >= range[0] && s <= range[1] : s === value}
               onPointerEnter={() => onHover?.(s)}
               onClick={() => onPick(s)}
-              className={cn("h-control w-control rounded-control transition-colors hover:bg-hover", other && "text-text-muted", (i % 7 === 0 || i % 7 === 6) && "text-text-muted", s === today && "font-bold text-brand", s === mark && "border border-border-control", range && s >= range[0] && s <= range[1] && "rounded-none bg-selected hover:bg-selected", range && s === range[0] && "rounded-l-control", range && s === range[1] && "rounded-r-control", (range ? s === range[0] || s === range[1] : s === value) && "bg-primary font-bold text-on-primary hover:bg-primary-hover")}
+              className={cn("h-control w-control rounded-control transition-colors hover:bg-hover", other && "text-text-muted", (i % 7 === 0 || i % 7 === 6) && "text-text-muted", s === today && "font-bold text-brand", s === mark && "border border-border-control", range && s >= range[0] && s <= range[1] && "rounded-none bg-selected hover:bg-selected", range && s === range[0] && "rounded-l-control", range && s === range[1] && "rounded-r-control", (range ? s === range[0] || s === range[1] : s === value) && "bg-check font-bold text-on-check hover:bg-check")}
             >{Number(s.slice(8))}</button>
           )
         })}
