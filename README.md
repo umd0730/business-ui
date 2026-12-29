@@ -64,6 +64,7 @@ design/                       デザインシステム。部品、見本、文�
 | `design/DESIGN.md` | 考え方、構成の決め方、作り方 |
 | `design/COMPONENT_SPEC.md` | したいことから部品と見本を探す表 |
 | `design/ANDON_SPEC.md` | 現場に掲示する画面 |
+| `design/REFERENCES.md` | 参考にするデザインシステムと、ボタンの色の比較 |
 | `design/AUDIT_CHECKLIST.md` | 仕上げの確認 |
 | `design/REVIEW.md` | 審査役のAIが読む手順 |
 | `design/review.config.mjs`、`design/review` | 審査する状態の開き方と、審査の記録 |
