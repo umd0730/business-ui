@@ -47,7 +47,8 @@ function fingerprint(component) {
   const own = seen.filter(isApp), shared = [...new Set([...seen.filter((f) => !isApp(f)), ...styles, ...frame])]
   const hash = (list) => sha(list.map((f) => `${basename(f)}\n${plain(read(f))}`).sort().join("\n"))
   // アプリの色は入口で選ぶ。変えると全画面の見た目が変わる
-  const color = read(main).match(/<Root[^>]*\bcolor="(\w+)"/)?.[1] ?? "blue"
+  const given = read(main).match(/<Root\b[^>]*?\bcolor=("[^"]*"|'[^']*'|\{[^}]*\})/)?.[1]
+  const color = given ? given.replace(/^\{\s*|\s*\}$/g, "").replace(/^(["'`])(.*)\1$/, "$2") : "blue"
   return { own: hash(own), shared: sha(hash(shared) + color), files: own.sort() }
 }
 async function targets() {
