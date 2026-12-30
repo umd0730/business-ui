@@ -6,7 +6,7 @@ import { isComposing, parseDate, parseNumber, parseTime } from "@ui/lib/input"
 import { cn } from "@ui/lib/utils"
 
 const box =
-  "h-control w-full min-w-0 rounded-control border border-border-control bg-surface px-2 text-text transition-colors hover:border-text-muted " +
+  "h-control w-full min-w-0 rounded-control border border-border-strong border-b-border-control bg-surface px-2 text-text transition-colors hover:border-b-text-muted " +
   "aria-invalid:border-danger aria-invalid:bg-danger-subtle disabled:cursor-not-allowed disabled:border-border disabled:bg-bg disabled:text-text-disabled " +
   "enabled:read-only:border-transparent enabled:read-only:bg-transparent enabled:read-only:px-0"
 type InputProps = ComponentProps<"input">

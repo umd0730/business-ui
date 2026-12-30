@@ -4,7 +4,7 @@ import { cn } from "@ui/lib/utils"
 import { stepBy, type Step } from "./input"
 
 /**
- * 量を棒の長さで見ながら動かす。target は比べる値（計画、標準）で、縦線で示す。
+ * 量を棒の長さで見ながら動かす。target は比べる値（計画、標準）で、縦線で示し、近づくと吸い付く。
  * 正確な値は NumberInput と組にして入れる。ドラッグ中は目盛りの最大値を変えない。
  */
 export function Slider({ label, value, max, limits, target, danger, text, onChange, onStart, onEnd, className }: {
@@ -32,7 +32,9 @@ export function Slider({ label, value, max, limits, target, danger, text, onChan
       onPointerDown={(e) => {
         if (e.button !== 0) return
         const from = value, box = e.currentTarget.getBoundingClientRect()
-        const to = (x: number) => onChange(stepBy(((x - box.left) / box.width) * max, 0, { ...limits, max: Math.min(limits.max, max) }))
+        // 比べる値の近くでは、ぴったり合わせる。その前後の細かな値は、矢印キーか入力欄で決める
+        const near = target === undefined ? null : box.left + (target / max) * box.width
+        const to = (x: number) => onChange(near !== null && Math.abs(x - near) < 5 ? target! : stepBy(((x - box.left) / box.width) * max, 0, { ...limits, max: Math.min(limits.max, max) }))
         const end = () => { setHeld(false); onEnd?.() }
         // 先に入力欄から離れる。後で離れると、欄の確定がドラッグの途中に入り、1回の操作が2回分に分かれる
         e.currentTarget.focus({ focusVisible: false } as FocusOptions)
@@ -42,8 +44,8 @@ export function Slider({ label, value, max, limits, target, danger, text, onChan
     >
       <span aria-hidden className="absolute inset-x-0 inset-y-2 rounded-mark bg-hover" />
       <span aria-hidden style={{ width: at(value) }} className={cn("absolute inset-y-2 left-0 rounded-mark", danger ? "bg-danger" : "bg-border-control")} />
-      {target !== undefined && <span aria-hidden style={{ left: at(target) }} className="absolute inset-y-0 border-l-2 border-text" />}
-      <span aria-hidden style={{ left: at(value) }} className={cn("absolute inset-y-1 w-3 -translate-x-1/2 rounded-mark border bg-raised shadow-control transition-colors group-hover/slider:border-brand", held ? "border-brand" : "border-border-control")} />
+      {target !== undefined && <span aria-hidden data-met={(held && value === target) || undefined} style={{ left: at(target) }} className="mark absolute inset-y-0 border-l-2 border-text" />}
+      <span aria-hidden data-held={held || undefined} style={{ left: at(value) }} className="knob" />
     </div>
   )
 }

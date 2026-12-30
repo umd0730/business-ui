@@ -56,7 +56,7 @@ export function AndonScreen({ title, back, children }: { title: string; back: st
   return (
     <main ref={root} aria-label={title} className={cn("@container-size relative h-dvh overflow-hidden bg-andon-base font-bold", !controls && "cursor-none")}>
       {children}
-      <div className={cn("absolute right-4 top-4 flex gap-1 rounded-overlay border border-border-strong bg-raised p-1 font-normal text-text shadow-overlay transition-opacity focus-within:opacity-100", !controls && "opacity-0")}>
+      <div className={cn("absolute right-4 top-4 flex gap-1 rounded-overlay bg-raised p-1 font-normal text-text shadow-overlay transition-opacity focus-within:opacity-100", !controls && "opacity-0")}>
         <IconButton label={full ? "全画面を終了" : "全画面で表示"} onClick={toggle}>{full ? <Minimize2 aria-hidden /> : <Maximize2 aria-hidden />}</IconButton>
         <IconButton label="閉じる" onClick={leave}><X aria-hidden /></IconButton>
       </div>

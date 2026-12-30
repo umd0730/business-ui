@@ -12,13 +12,13 @@ import { IconButton } from "../button"
 export function Page({ title, tabs, actions, tools, children }: { title: string; tabs?: ReactNode; actions?: ReactNode; tools?: ReactNode; children: ReactNode }) {
   useEffect(() => { document.title = title }, [title])
   return (
-    <main className="relative my-2 mr-2 flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-overlay border border-border bg-surface">
-      <header className="flex h-bar shrink-0 items-center gap-4 border-b border-border pl-6 pr-3">
+    <main className="relative my-2 mr-2 flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-overlay bg-surface shadow-surface">
+      <header className="flex h-bar shrink-0 items-center gap-4 pl-6 pr-3">
         <h1 className="whitespace-nowrap text-heading font-bold">{title}</h1>
         {tabs}
         <div className="ml-auto flex items-center gap-2">{actions}</div>
       </header>
-      {tools && <div className="flex min-h-bar shrink-0 flex-wrap items-center gap-2 border-b border-border py-2 pl-4 pr-3">{tools}</div>}
+      {tools && <div className="flex min-h-bar shrink-0 flex-wrap items-center gap-2 border-b border-border pb-2 pl-4 pr-3">{tools}</div>}
       <div className="relative flex min-h-0 flex-1">{children}</div>
     </main>
   )

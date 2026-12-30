@@ -44,7 +44,7 @@ export function CylinderDrawing({ c, bore, focus, position, onStroke, onStrokeEn
   }
   const label = (key: NumericKey, u: number, w: number, className: string, text: ReactNode) => (
     // ui-original: 図の寸法。押すと、その寸法の入力欄へ移る
-    <button type="button" tabIndex={-1} onClick={() => onField(key)} style={place(u, w)} className={cn("absolute whitespace-nowrap rounded-control bg-surface px-1 transition-colors hover:bg-hover", focus === key && "font-bold text-brand", className)}>{text}</button>
+    <button type="button" data-trace tabIndex={-1} onClick={() => onField(key)} style={place(u, w)} className={cn("absolute whitespace-nowrap rounded-control bg-surface px-1 transition-colors hover:bg-hover", focus === key && "font-bold text-brand", className)}>{text}</button>
   )
   return (
     <div ref={ref} className="relative min-h-0 flex-1 overflow-hidden">
@@ -56,19 +56,19 @@ export function CylinderDrawing({ c, bore, focus, position, onStroke, onStrokeEn
               <path d={`M0 ${-wide}V${wide}`} strokeWidth="2" className="stroke-text" />
               <path d={Array.from({ length: Math.floor((wide * 2) / 10) }, (_, i) => `M0 ${-wide + i * 10 + 10}l-8 -8`).join("")} className="stroke-text-muted" />
               {/* チューブ */}
-              <rect x="0" y={-tube / 2} width={s + HEAD} height={tube} className="fill-bg stroke-text" />
-              <rect x="0" y={-tube / 2 - 4} width="12" height={tube + 8} className="fill-surface stroke-text" />
-              <rect x={s + HEAD - 12} y={-tube / 2 - 4} width="12" height={tube + 8} className="fill-surface stroke-text" />
+              <rect x="0" y={-tube / 2} width={s + HEAD} height={tube} strokeWidth="1.5" className="fill-bg stroke-text" />
+              <rect x="0" y={-tube / 2 - 4} width="12" height={tube + 8} strokeWidth="1.5" className="fill-surface stroke-text" />
+              <rect x={s + HEAD - 12} y={-tube / 2 - 4} width="12" height={tube + 8} strokeWidth="1.5" className="fill-surface stroke-text" />
               {/* 圧力が入る側 */}
-              <rect x="12" y={-tube / 2 + 1} width={Math.max(0, out)} height={tube - 2} className={focus === "pressure" ? "fill-selected" : "fill-hover"} />
+              <rect x="12" y={-tube / 2 + 1} width={Math.max(0, out)} height={tube - 2} className={focus === "pressure" ? "fill-brand opacity-20" : "fill-selected"} />
               <rect x={12 + out} y={-tube / 2 + 1} width="8" height={tube - 2} className="fill-text" />
               <rect x={20 + out} y={-tube / 8} width={s + HEAD + NECK - 20} height={tube / 4} className="fill-surface stroke-text" />
               {/* 後退端の位置 */}
               {out > 4 && <rect x={front} y={-side / 2} width={side} height={side} strokeDasharray="4 4" className="stroke-border-control" />}
               {!v && <path d={`M${front - 8} ${side / 2}H${front + s + side + 8}`} strokeWidth={focus === "friction" ? 2 : 1} className={line("friction")} />}
               {/* 寸法線 */}
-              <path d={`M${front} ${-side / 2 - 4}V${-wide - 4}M${front + s} ${-side / 2 - 4}V${-wide - 4}`} className="stroke-border-control" />
-              <path d={`M${front} ${-wide}H${front + s}m-6 -4 6 4 -6 4M${front + 6} ${-wide - 4}l-6 4 6 4`} strokeWidth={focus === "stroke" || dragging ? 2 : 1} className={dragging ? "stroke-brand" : line("stroke", "time")} />
+              <path d={`M${front} ${-side / 2 - 4}V${-wide - 4}M${front + s} ${-side / 2 - 4}V${-wide - 4}`} strokeWidth="0.75" className="stroke-border-control" />
+              <path d={`M${front} ${-wide}H${front + s}m-6 -4 6 4 -6 4M${front + 6} ${-wide - 4}l-6 4 6 4`} strokeWidth={focus === "stroke" || dragging ? 2 : 0.75} className={dragging ? "stroke-brand" : focus === "stroke" || focus === "time" ? "stroke-brand" : "stroke-text-muted"} />
               <path d={`M18 ${tube / 2 + 28}V${tube / 2 + 6}m-4 6 4 -6 4 6`} strokeWidth={focus === "pressure" ? 2 : 1} className={line("pressure")} />
               {/* 図の中の負荷をつかみ、動かした長さがストロークになる */}
               <g
@@ -77,7 +77,7 @@ export function CylinderDrawing({ c, bore, focus, position, onStroke, onStrokeEn
                 onKeyDown={(e) => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); onStroke(stepBy(stroke, d * (e.shiftKey ? 10 : 1), ranges.stroke)) } }}
                 className={cn("group/load touch-none", v ? "cursor-ns-resize" : "cursor-ew-resize")}
               >
-                <rect x={front + out} y={-side / 2} width={side} height={side} rx="2" strokeWidth={dragging || focus === "mass" ? 2 : 1} className={cn("transition-colors", dragging ? "fill-selected stroke-brand" : cn("fill-surface group-hover/load:fill-selected group-hover/load:stroke-brand", line("mass")))} />
+                <rect x={front + out} y={-side / 2} width={side} height={side} rx="2" strokeWidth={dragging || focus === "mass" ? 2 : 1.5} className={cn("transition-colors", dragging ? "fill-selected stroke-brand" : cn("fill-surface group-hover/load:fill-selected group-hover/load:stroke-brand", line("mass")))} />
                 <path d={`M${front + out + side - 8} -8V8M${front + out + side - 12} -8V8`} className="stroke-text-muted" />
               </g>
             </g>
@@ -86,7 +86,7 @@ export function CylinderDrawing({ c, bore, focus, position, onStroke, onStrokeEn
           {label("time", front + s / 2, -wide + (v ? -8 : 4), v ? "-translate-x-full" : "-translate-x-1/2", `${c.time} s`)}
           {label("mass", front + out + side / 2, side / 2 + 8, v ? "-translate-y-1/2" : "-translate-x-1/2", `${c.mass?.toLocaleString("ja-JP")} kg`)}
           {label("pressure", 18, tube / 2 + 32, v ? "-translate-y-1/2" : "-translate-x-1/2", `${c.pressure} MPa`)}
-          <span style={place(v ? s * 0.7 : (s + HEAD) / 2, v ? tube / 2 + 12 : -tube / 2 - 8)} className={cn("pointer-events-none absolute whitespace-nowrap", v ? "-translate-y-1/2" : "-translate-x-1/2 -translate-y-full")}>{s > 60 && `内径${bore}`}</span>
+          <span data-trace style={place(v ? s * 0.7 : (s + HEAD) / 2, v ? tube / 2 + 12 : -tube / 2 - 8)} className={cn("pointer-events-none absolute whitespace-nowrap", v ? "-translate-y-1/2" : "-translate-x-1/2 -translate-y-full")}>{s > 60 && `内径${bore}`}</span>
         </>
       )}
     </div>

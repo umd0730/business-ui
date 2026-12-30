@@ -91,6 +91,16 @@
 
 編集する値は `useHistory` で持つ。`keep` に名前を渡すと、ほかの画面へ移って戻っても、入力と取り消しの順番が残る。連続した変更は `tag` で1回分にまとめ、終わりに `seal` を呼ぶ。社外へ送った記録のように取り消せない事実は `rewrite` で書き、`Ctrl+Z` の後も残す。
 
+戻す場所が隠れることがある画面では、`useShow` で、戻す直前にそこを開く。見えていれば何もしない。変わる行は `changedRows`、変わる名前は `changedKeys` で調べる。
+
+| 隠れる理由 | 開き方 |
+|---|---|
+| 検索、絞り込み | `useFilter` の `keep` に行の id を渡す。条件は外さず、次に何かを変えるまでその行を残す。検索も `kept` を見る |
+| たたんだグループ | `openGroups` に行を渡す |
+| タブ、月、時間の範囲 | 変わる値が出るタブ、月、範囲へ移す |
+
+`Grid` のセル、入力欄、`Segmented`、`ActivityList` は自動で光る。
+
 ## 図
 
 | 見せたいこと | 部品 | 見本 |
@@ -99,9 +109,42 @@
 | 測定値と管理値の関係 | `SignalChart`。範囲を淡い緑の面で塗り、上限と下限の値を線と同じ高さに書く。外れた時間は赤い面になる | `signal-chart` |
 | 今の値が範囲のどこか | `RangeMeter`。同じ緑の面と、値の線 | `range-meter` |
 | 月ごとの実績と比較 | `RangeChart`。押すか引いて期間を選ぶ | `range-chart` |
-| 主題の数値の変化 | `RollingNumber` | `scrub` |
 
 対象の系列はアプリの色、比較は無彩色、外れた部分は赤。値を図の中に書ければ、目盛りと凡例は要らない。
+
+## 動かす
+
+動きは、起きたことから選ぶ。長さと加減速は部品が持っているので、画面では決めない。
+
+| 起きること | 使うもの | 見本 |
+|---|---|---|
+| 主題の数値が変わる | `RollingNumber`。後ろの単位は `unit` に渡す。表の中では使わない | `rolling-number` |
+| 選択肢をなぞる | `Glide` で囲み、選択肢に `data-glide` を付ける。`hover:bg-hover` は付けない | `glide` |
+| 選んだものが替わる | `Slide` で囲み、選択肢に `data-thumb` を付ける | `slide` |
+| 行やカードの並び順が変わる | `useReorder`。行に `data-row` を付ける | `reorder` |
+| 図の値が変わる | `<svg className="morph">`。棒は `barPath` で描く | `morph` |
+| 図の中の帯を押せる | `className="band"` | `band` |
+| 元に戻す、やり直す | `useHistory`。セルと入力欄は自動で光る。ほかの場所は `data-trace` を付ける。変わった所が1つも見えていないときだけ、そこまで送る | `trace` |
+| 計画や標準の値に合わせる | `Slider` に `target` を渡す。近づくと吸い付く | `slider` |
+| 帯の始まりと終わりの時刻を読む | `Timeline` の帯に `data-edges` を付ける。縦線が吸い付く | `timeline` |
+| 表の続きが隠れる | `onScroll={scrollEdges}`。固定した見出しに `edge-y`、列に `edge-x` を付ける | `edge` |
+| 通知が消える | `useToast`。残り時間の線が付く | `toast` |
+| たたんだ内容を開く | `Disclosure` | `disclosure` |
+| 自作のボタンを押す | `className="press"`。押すとわずかに沈む | `button` |
+| コピーや長押しが終わる | `CopyButton`、`HoldButton`。ボタン自身が結果に変わる | `copy-button`、`hold-button` |
+
+次の部品には最初から入っている。重ねて付けない。
+
+| 動き | 入っている部品 |
+|---|---|
+| なぞると面が追う | `Menu`、`Select`、`Combobox`、`FilterBar`、`CommandPalette` |
+| 選んだ場所へ滑る | `Segmented`、`Tabs`、`Shell` のナビ |
+| 行が滑る、続きが隠れた側に影が出る | `Grid` |
+| 元に戻した場所が光る | `useHistory` を使うすべての画面 |
+| 図が続けて変わる | `RangeChart` |
+| その場から開く | `Popover`、`Menu`、`Select`、`Dialog`、`Inspector` |
+
+どれも、端末の「動きを減らす」設定では動かずに結果だけが出る。ここにない動きは、画面で作らず `design/ui/motion.tsx` に足す。
 
 ## 伝える
 
@@ -144,8 +187,8 @@
 
 | 状態 | 見え方 |
 |---|---|
-| default | 入力欄は背景と3:1以上の枠。ボタンは薄い枠と影 |
-| hover | 背景が一段濃くなる |
+| default | 入力欄は、下辺が背景と3:1以上の線。ボタンは1pxの輪郭と影 |
+| hover | 背景が一段濃くなる。開いた選択肢では、1つの面が追いかける |
 | focus-visible | アプリの色の外枠2px。行やセルは内側 |
 | active | わずかに沈み、離すと戻る |
 | disabled | 文字と面を薄くする。理由があればツールチップで示す（`disabledReason`） |

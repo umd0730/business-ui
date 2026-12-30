@@ -26,5 +26,6 @@
 - 画面の文言、説明、コミットメッセージは日本語。コードの識別子は英語
 - アプリの色は `src/main.tsx` の `<Root color="…">` で選ぶ。選べる6色は `design/DESIGN.md` の「色」にある
 - 色、余白、寸法は `design/ui/styles/tokens.css` の名前を使う
+- 動きは `design/COMPONENT_SPEC.md` の「動かす」から、起きることで選ぶ（数値が変わる、なぞる、選ぶ、並べ替えるなど）
 - 同じ作り方を2か所目で使うときは、`design/ui` の部品にし、`design/catalog/samples` に見本を足す
 - 画面は `src/` に作り、`src/main.tsx` の一覧に1行ずつ登録する

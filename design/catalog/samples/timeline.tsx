@@ -29,7 +29,7 @@ export default function TimelineSample() {
             <div style={{ width }} className="relative h-full shrink-0 overflow-hidden">
               {m.spans.map(([kind, from, to]) => {
                 const left = x(start + from * HOUR)
-                return <span key={from} style={{ left, width: x(start + to * HOUR) - left - 1 }} className={cn("absolute inset-y-2 rounded-mark", color[kind])} />
+                return <span key={from} data-edges={`${start + from * HOUR},${start + to * HOUR}`} style={{ left, width: x(start + to * HOUR) - left - 1 }} className={cn("absolute inset-y-2 rounded-mark", color[kind])} />
               })}
             </div>
             <span style={{ width: RIGHT }} className="shrink-0 pr-4 text-right">{m.rate}</span>

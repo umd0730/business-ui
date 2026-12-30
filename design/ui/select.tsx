@@ -1,6 +1,7 @@
 import { Check, ChevronDown, LoaderCircle } from "lucide-react"
 import { Select as S } from "radix-ui"
 import { cn } from "@ui/lib/utils"
+import { Glide } from "./motion"
 
 export interface Option { value: string; label: string }
 
@@ -35,15 +36,15 @@ export function Select({ value, onChange, options, disabled, loading, className,
         {loading ? <LoaderCircle className="size-4 shrink-0 animate-spin" aria-hidden /> : <ChevronDown className="size-4 shrink-0 text-text-muted" aria-hidden />}
       </S.Trigger>
       <S.Portal>
-        <S.Content position="popper" sideOffset={4} collisionPadding={8} className="z-menu max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width) origin-(--radix-select-content-transform-origin) animate-open overflow-y-auto rounded-overlay border border-border-strong bg-raised shadow-overlay">
-          <S.Viewport className="p-1">
+        <S.Content position="popper" sideOffset={4} collisionPadding={8} className="z-menu max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width) origin-(--radix-select-content-transform-origin) animate-open overflow-y-auto rounded-overlay bg-raised shadow-overlay">
+          <S.Viewport className="p-1"><Glide>
             {options.map((o) => (
-              <S.Item key={o.value} value={o.value} className="flex h-control items-center gap-2 whitespace-nowrap rounded-control pl-2 pr-3 outline-none data-highlighted:bg-hover data-[state=checked]:font-bold">
+              <S.Item key={o.value} data-glide value={o.value} className="flex h-control items-center gap-2 whitespace-nowrap rounded-control pl-2 pr-3 outline-none data-[state=checked]:font-bold">
                 <span className="flex w-4 shrink-0"><S.ItemIndicator><Check className="size-4" aria-hidden /></S.ItemIndicator></span>
                 <S.ItemText>{o.label}</S.ItemText>
               </S.Item>
             ))}
-          </S.Viewport>
+          </Glide></S.Viewport>
         </S.Content>
       </S.Portal>
     </S.Root>

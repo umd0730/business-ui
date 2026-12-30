@@ -6,8 +6,10 @@ import { HistoryButtons } from "@ui/history"
 import { InlineEdit } from "@ui/inline-edit"
 import { Segmented } from "@ui/segmented"
 import { formatFixed, formatInt, formatSigned } from "@ui/lib/format"
-import { useHistory, usePersistentState, useWidth } from "@ui/lib/hooks"
-import { linear } from "@ui/lib/scale"
+import { changedKeys, useHistory, usePersistentState, useShow, useWidth } from "@ui/lib/hooks"
+import { Slide } from "@ui/motion"
+import { RollingNumber } from "@ui/rolling-number"
+import { barPath, linear } from "@ui/lib/scale"
 import { cn } from "@ui/lib/utils"
 import { aggregate, byDivision, LATEST, metrics, months, total, type Metric, type Triple } from "./data"
 
@@ -26,6 +28,11 @@ export function ResultsPage() {
   const [hover, setHover] = useState<number | null>(null)
   const [division, setDivision] = useState<string | null>(null)
   const reasons = useHistory<Reasons>(initial, { keep: "reasons" })
+  // 状況は選んだ月の分だけが見える。ほかの月の状況を戻すときは、その月を選ぶ
+  useShow(reasons, (to, from) => {
+    const months = changedKeys(to, from).map((k) => Number(k.slice(k.lastIndexOf("-") + 1)))
+    if (months.length && !months.includes(range[1])) setRange([months[0], months[0]])
+  })
 
   const targetName = against === "budget" ? "予算" : "前年"
   const metricName = metrics.find((m) => m.key === metric)!.name
@@ -52,36 +59,29 @@ export function ResultsPage() {
       }
     >
       <div className="min-w-0 flex-1 overflow-y-auto">
-        <div className="flex items-baseline justify-between gap-4 px-6 pt-4">
+        <div className="flex items-baseline justify-between gap-4 px-8 pt-4">
           <p className="text-heading font-bold">{period}<span className="pl-4">{division ?? "全社"}</span></p>
           <span className="text-text-muted">百万円</span>
         </div>
         {/* 指標の数値そのものを押して、下のグラフを切り替える。数値の一覧と Tabs を1つにする */}
-        <div role="tablist" aria-label="指標" className="grid grid-cols-4 border-b border-border px-3 pt-2">
+        <Slide selected={metric} onSelected={(m) => setMetric(m as Metric)} role="tablist" aria-label="指標" className="mx-4 mt-3 grid grid-cols-4 rounded-overlay bg-hover p-1">
           {metrics.map(({ key, name }) => {
             const v = aggregate(source[key], shown), on = key === metric, low = bad(v, against)
             return (
               <button
-                key={key} type="button" role="tab" aria-selected={on} tabIndex={on ? 0 : -1} onClick={() => setMetric(key)}
-                onKeyDown={(e) => {
-                  const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
-                  if (!d) return
-                  e.preventDefault()
-                  const i = (metrics.findIndex((m) => m.key === key) + d + metrics.length) % metrics.length
-                  setMetric(metrics[i].key);
-                  (e.currentTarget.parentElement!.children[i] as HTMLElement).focus()
-                }}
-                className={cn("focus-inset min-w-0 rounded-t-control border-b-2 px-3 pb-3 pt-2 text-left transition-colors", on ? "border-brand" : "border-transparent hover:bg-hover")}>
+                key={key} data-thumb={key} type="button" role="tab" aria-selected={on} tabIndex={on ? 0 : -1} onClick={() => setMetric(key)}
+                className="focus-inset @container min-w-0 rounded-inner px-3 py-3 text-left">
                 <span className={cn("block", !on && "text-text-muted")}>{name}</span>
-                <span className="block text-figure font-bold">{v.actual === null ? "−" : formatInt(v.actual)}</span>
-                <span className="flex flex-wrap gap-x-3 whitespace-nowrap">
+                <span className="block text-figure font-bold"><RollingNumber>{v.actual === null ? "−" : formatInt(v.actual)}</RollingNumber></span>
+                {/* 狭いときは値の長さによらず2行にする。行数が値で変わると、下のグラフが上下する。実績がない月も2行目を残す */}
+                <span className="flex flex-col whitespace-nowrap @min-[13rem]:flex-row @min-[13rem]:flex-wrap @min-[13rem]:gap-x-3">
                   <span className="text-text-muted">{targetName} {formatInt(v[against])}</span>
-                  {v.actual !== null && <span className={cn(low && "font-bold text-danger")}>{formatSigned(v.actual - v[against])}　{formatFixed((v.actual / v[against]) * 100, 1)}%</span>}
+                  <span className={cn(low && "font-bold text-danger")}>{v.actual === null ? "\u00a0" : <>{formatSigned(v.actual - v[against])}　{formatFixed((v.actual / v[against]) * 100, 1)}%</>}</span>
                 </span>
               </button>
             )
           })}
-        </div>
+        </Slide>
         <div className="px-6 pt-4"><RangeChart label={`${metricName}の月別推移と期間の選択`} targetName={targetName} data={data} range={range} onRange={setRange} onHover={setHover} /></div>
         <Divisions metric={metric} against={against} targetName={targetName} range={shown} month={range[1]} selected={division} onSelect={setDivision} reasons={reasons.value} onReason={(name, month, text) => reasons.set((r) => ({ ...r, [`${name}-${month}`]: text }))} />
       </div>
@@ -134,7 +134,7 @@ function Divisions({ metric, against, targetName, range, month, selected, onSele
                   <svg width={w} height="40" aria-hidden className="morph block">
                     <line x1={x(0)} x2={x(0)} y1="0" y2="40" strokeDasharray="2 3" className="stroke-border-control" />
                     <line x1={x(run)} x2={x(run)} y1="0" y2="40" className="stroke-text" />
-                    {r.diff !== null && <rect x={Math.min(x(a), x(b))} width={Math.max(2, Math.abs(x(b) - x(a)))} y="12" height="16" className={low ? "fill-danger" : "fill-border-control"} />}
+                    {r.diff !== null && <path d={barPath(12, 16, x(a), x(b))} className={low ? "fill-danger" : "fill-border-control"} />}
                     {i < rows.length - 1 && <line x1={x(b)} x2={x(b)} y1="28" y2="40" className="stroke-border-control" />}
                     {i > 0 && <line x1={x(a)} x2={x(a)} y1="0" y2="12" className="stroke-border-control" />}
                   </svg>

@@ -9,7 +9,7 @@ import { Dialog } from "@ui/dialog"
 import { DateField } from "@ui/date-field"
 import { Field, FieldGrid } from "@ui/field"
 import { CountLink, FilterBar, useFilter, type FilterDef } from "@ui/filter"
-import { Grid, type Column, type Patch } from "@ui/grid"
+import { Grid, openGroups, type Column, type Patch } from "@ui/grid"
 import { HistoryButtons } from "@ui/history"
 import { SearchInput, Textarea } from "@ui/input"
 import { EmptyMessage } from "@ui/message"
@@ -17,7 +17,7 @@ import { Menu, Popover } from "@ui/popover"
 import { Select } from "@ui/select"
 import { undo, useToast } from "@ui/toast"
 import { formatInt } from "@ui/lib/format"
-import { focusFirstError, usePersistentState, useRoute } from "@ui/lib/hooks"
+import { changedRows, focusFirstError, usePersistentState, useRoute, useShow } from "@ui/lib/hooks"
 import { matches, toHalfWidth } from "@ui/lib/input"
 import { cn } from "@ui/lib/utils"
 import { Schedule } from "./schedule"
@@ -42,9 +42,19 @@ export function PartsPage() {
     { key: "supplier", name: "手配先", value: (p) => p.supplier || "未定", order: [...suppliers, "未定"] },
     { key: "unit", name: "ユニット", value: byUnit, order: units },
   ], [start])
-  const { filters, setFilters, shown: filtered, active } = useFilter("parts", defs, parts)
-  const shown = useMemo(() => filtered.filter((p) => matches(query, p.drawing, p.name, p.model, p.supplier)), [filtered, query])
-  const reset = () => { setQuery(""); setFilters({}) }
+  const { filters, setFilters, shown: filtered, active, keep, kept } = useFilter("parts", defs, parts)
+  const shown = useMemo(() => filtered.filter((p) => kept.has(p.id) || matches(query, p.drawing, p.name, p.model, p.supplier)), [filtered, query, kept])
+  const search = (q: string) => { keep([]); setQuery(q) }
+  const reset = () => { search(""); setFilters({}) }
+  useShow(h, (to, from) => {
+    const rows = changedRows(to.parts, from.parts)
+    if (!rows.length) return
+    keep(rows.map((p) => p.id))
+    // 時間軸に出ない値は、表で見せる
+    const drawn = (p: Part) => { const old = from.parts.find((x) => x.id === p.id); return !old || old.due !== p.due || old.name !== p.name || old.supplier !== p.supplier || old.unit !== p.unit }
+    if (!rows.some(drawn)) setTab("table")
+    openGroups(rows)
+  })
 
   // ほかの画面から部品を指定して開いたときは、絞り込みで隠れないようにして場所を示す
   const [, target] = useRoute()
@@ -103,14 +113,14 @@ export function PartsPage() {
       actions={
         <>
           <HistoryButtons history={h} />
-          <Popover align="end" open={picking} onOpenChange={setPicking} trigger={<Button><CalendarDays aria-hidden />組立開始 {start}</Button>}>
+          <Popover align="end" open={picking} onOpenChange={setPicking} trigger={<Button data-trace={start}><CalendarDays aria-hidden />組立開始 {start}</Button>}>
             <Calendar value={start} onPick={(v) => { setStart(v); setPicking(false) }} />
           </Popover>
         </>
       }
       tools={
         <>
-          <SearchInput label="図番、品名、型式、手配先で検索" value={query} onChange={setQuery} className="w-field-md" />
+          <SearchInput label="図番、品名、型式、手配先で検索" value={query} onChange={search} className="w-field-md" />
           <FilterBar defs={defs} rows={parts} filters={filters} onChange={setFilters} />
           {late > 0 && <CountLink tone="warning" onClick={() => setFilters({ due: ["間に合わない"] })} className="ml-auto">組立開始に間に合わない {late}件</CountLink>}
         </>

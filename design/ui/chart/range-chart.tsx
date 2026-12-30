@@ -2,12 +2,12 @@ import { useState } from "react"
 import { startDrag } from "@ui/lib/drag"
 import { formatInt } from "@ui/lib/format"
 import { useWidth } from "@ui/lib/hooks"
-import { linear } from "@ui/lib/scale"
+import { barPath, linear } from "@ui/lib/scale"
 import { cn } from "@ui/lib/utils"
 
 export interface Bar { label: string; actual: number | null; target: number }
 export type Range = [number, number]
-const HEIGHT = 240, TOP = 28, BOTTOM = 28
+const HEIGHT = 280, TOP = 28, BOTTOM = 28
 
 /**
  * 月ごとの実績（棒）と比較対象（横線）。押すとその月、横にドラッグすると期間を選ぶ。
@@ -48,9 +48,8 @@ export function RangeChart({ label, targetName, data, range, onRange, onHover }:
             const cx = step * (i + 0.5), on = i >= range[0] && i <= range[1], a = d.actual
             return (
               <g key={d.label}>
-                {a !== null && <rect x={cx - bar / 2} width={bar} y={Math.min(y(0), y(a))} height={Math.max(1, Math.abs(y(a) - y(0)))} className={on ? "fill-brand" : hover === i ? "fill-border-control" : "fill-border-strong"} />}
-                <line x1={cx - bar / 2 - 6} x2={cx + bar / 2 + 6} y1={y(d.target)} y2={y(d.target)} strokeWidth="4" className={on ? "stroke-selected" : "stroke-surface"} />
-                <line x1={cx - bar / 2 - 6} x2={cx + bar / 2 + 6} y1={y(d.target)} y2={y(d.target)} strokeWidth="2" className={a === null ? "stroke-border-control" : "stroke-text"} />
+                {a !== null && <path d={barPath(cx - bar / 2, bar, y(0), y(a), true)} className={on ? "fill-brand" : hover === i ? "fill-border-control" : "fill-border-strong"} />}
+                <line x1={cx - bar / 2 - 6} x2={cx + bar / 2 + 6} y1={y(d.target)} y2={y(d.target)} strokeWidth="2" strokeLinecap="round" className={a === null ? "stroke-border-control" : "stroke-text"} />
                 {i === 0 && <text x={cx} y={y(Math.max(d.target, a ?? 0)) - 8} textAnchor="middle" className="fill-text text-body">{targetName}</text>}
                 {a !== null && step > 44 && <Value x={cx} y={y(a)} target={y(d.target)} base={y(0)} on={on}>{formatInt(a)}</Value>}
                 <text x={cx} y={HEIGHT - 8} textAnchor="middle" className={cn("text-body", on ? "fill-text font-bold" : hover === i ? "fill-text" : "fill-text-muted")}>{d.label}</text>

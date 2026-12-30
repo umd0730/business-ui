@@ -70,9 +70,9 @@ export function Schedule({ parts }: { parts: Part[] }) {
                 {rows.map((p) => {
                   const due = p.due ? toDay(p.due) : null, late = lateDays(p, start)
                   return (
-                    <div key={p.id} className="flex h-row border-b border-border">
+                    <div key={p.id} data-row={p.id} className="flex h-row border-b border-border">
                       <div style={{ width: LEFT }} className="flex shrink-0 items-center justify-between gap-4 border-r border-border bg-surface pl-6 pr-3">
-                        <span className="truncate" title={p.name}>{p.name || p.drawing}</span><span className="max-w-field-sm shrink-0 truncate text-text-muted" title={p.supplier}>{p.supplier || "未定"}</span>
+                        <span data-trace className="truncate rounded-mark" title={p.name}>{p.name || p.drawing}</span><span data-trace className="max-w-field-sm rounded-mark shrink-0 truncate text-text-muted" title={p.supplier}>{p.supplier || "未定"}</span>
                       </div>
                       <div
                         className={cn("relative flex-1", due === null && "cursor-copy")}
@@ -90,12 +90,11 @@ export function Schedule({ parts }: { parts: Part[] }) {
                               style={{ left: x(due + 1) - 8 }} onPointerDown={(e) => pull(e, due, (d) => setDue(p.id, d, `due-${p.id}`), floors.current.get(p.id))} onKeyDown={nudge(due, (d) => setDue(p.id, d, `due-${p.id}`), floors.current.get(p.id))}
                               className="group/end absolute inset-y-1 flex w-3 cursor-ew-resize touch-none items-center justify-center rounded-mark"
                             ><span className="h-full border-l-2 border-text-muted transition-colors group-hover/end:border-brand group-focus-visible/end:border-brand" /></button>
-                            <span style={{ left: x(due + 1) + 8 }} className={cn("pointer-events-none absolute inset-y-0 flex items-center whitespace-nowrap", late && "font-bold text-warning")}>{short(due)}{late > 0 && ` ${late}日超過`}</span>
                           </>
                         )}
-                        {due === null && (hover?.id === p.id
-                          ? <span style={{ left: x(hover.day) }} className="pointer-events-none absolute inset-y-2 flex items-center border-l-2 border-brand pl-2 text-brand">{short(hover.day)}</span>
-                          : <span style={{ left: x(today) + 8 }} className="pointer-events-none absolute inset-y-0 flex items-center text-text-muted">未定</span>)}
+                        {/* 日付と未定を同じ要素に書き、どちらへ戻しても光らせる */}
+                        <span style={{ left: due === null ? x(today) + 8 : x(due + 1) + 8 }} data-trace className={cn("pointer-events-none absolute inset-y-2 flex items-center whitespace-nowrap rounded-mark", due === null && "text-text-muted", late && "font-bold text-warning", hover?.id === p.id && "invisible")}>{due === null ? "未定" : short(due)}{late > 0 && ` ${late}日超過`}</span>
+                        {due === null && hover?.id === p.id && <span style={{ left: x(hover.day) }} className="pointer-events-none absolute inset-y-2 flex items-center border-l-2 border-brand pl-2 text-brand">{short(hover.day)}</span>}
                       </div>
                     </div>
                   )

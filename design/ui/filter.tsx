@@ -1,21 +1,30 @@
 import { ListFilter, X } from "lucide-react"
-import { useMemo, useState, type ComponentProps } from "react"
-import { usePersistentState, useShortcut } from "@ui/lib/hooks"
+import { useCallback, useEffect, useMemo, useState, type ComponentProps } from "react"
+import { onHistoryChange, usePersistentState, useShortcut } from "@ui/lib/hooks"
 import { isComposing, toHalfWidth } from "@ui/lib/input"
 import { cn } from "@ui/lib/utils"
 import { Button } from "./button"
 import { CheckMark } from "./checkbox"
+import { Glide } from "./motion"
 import { Popover } from "./popover"
 
 export interface FilterDef<T> { key: string; name: string; value: (r: T) => string; /** 並び順を決めたいとき */ order?: string[] }
 type Filters = Record<string, string[]>
 
-/** 絞り込み。同じ項目の中は「どれか」、項目どうしは「すべて」。端末に記憶する */
+/**
+ * 絞り込み。同じ項目の中は「どれか」、項目どうしは「すべて」。端末に記憶する。
+ * 元に戻した行が条件に合わないときは、useShow の中で keep に id を渡す。条件はそのままで、次に何かを変えるまで shown に残る。検索も併用するときは kept を見る。
+ */
 export function useFilter<T>(id: string, defs: FilterDef<T>[], rows: T[]) {
-  const [filters, setFilters] = usePersistentState<Filters>(`filter:${id}`, {})
-  const shown = useMemo(() => rows.filter((r) => defs.every((d) => !filters[d.key]?.length || filters[d.key].includes(d.value(r)))), [rows, defs, filters])
-  return { filters, setFilters, shown, active: defs.some((d) => filters[d.key]?.length) }
+  const [filters, setStored] = usePersistentState<Filters>(`filter:${id}`, {})
+  const [kept, setKept] = useState<ReadonlySet<string>>(nothing)
+  const keep = useCallback((ids: string[]) => setKept(ids.length ? new Set(ids) : nothing), [])
+  useEffect(() => onHistoryChange(() => setKept(nothing)), [])
+  const setFilters = useCallback((f: Filters) => { setKept(nothing); setStored(f) }, [setStored])
+  const shown = useMemo(() => rows.filter((r) => kept.has((r as { id?: string }).id ?? "") || defs.every((d) => !filters[d.key]?.length || filters[d.key].includes(d.value(r)))), [rows, defs, filters, kept])
+  return { filters, setFilters, shown, keep, kept, active: defs.some((d) => filters[d.key]?.length) }
 }
+const nothing: ReadonlySet<string> = new Set()
 
 /** 選んだ条件を札にして並べる。札を押すと直せる。F で開き、文字を打つと項目名と値の両方から探す */
 export function FilterBar<T>({ defs, rows, filters, onChange }: { defs: FilterDef<T>[]; rows: T[]; filters: Filters; onChange: (f: Filters) => void }) {
@@ -72,18 +81,18 @@ function Choices<T>({ defs, all, rows, filters, onToggle }: { defs: FilterDef<T>
         }}
         className="h-row shrink-0 border-b border-border bg-transparent px-3 outline-none"
       />
-      <ul id="filter-list" role="listbox" aria-label="条件" aria-multiselectable className="min-h-0 overflow-y-auto p-1">
+      <Glide at={String(index)} className="min-h-0 overflow-y-auto p-1"><ul id="filter-list" role="listbox" aria-label="条件" aria-multiselectable>
         {entries.map((e, i) => (
           <li key={e.def.key + e.value} role="presentation">
             {defs.length > 1 && entries[i - 1]?.def !== e.def && <span className="flex px-2 pb-1 pt-2 text-text-muted">{e.def.name}</span>}
-            <div id={`filter-${i}`} role="option" aria-selected={!!filters[e.def.key]?.includes(e.value)} onPointerMove={() => setIndex(i)} onClick={() => onToggle(e.def.key, e.value)} className={cn("flex h-control items-center gap-2 whitespace-nowrap rounded-control px-2", i === index && "bg-hover")}>
+            <div id={`filter-${i}`} data-glide={i} role="option" aria-selected={!!filters[e.def.key]?.includes(e.value)} onPointerMove={() => setIndex(i)} onClick={() => onToggle(e.def.key, e.value)} className="flex h-control items-center gap-2 whitespace-nowrap rounded-control px-2">
               <CheckMark checked={!!filters[e.def.key]?.includes(e.value)} />
               {e.value}<span className="ml-auto pl-6 text-text-muted">{e.count}</span>
             </div>
           </li>
         ))}
         {entries.length === 0 && <li className="px-2 py-1 text-text-muted">一致する条件がありません</li>}
-      </ul>
+      </ul></Glide>
     </div>
   )
 }

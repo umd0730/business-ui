@@ -9,6 +9,8 @@ import { IconButton } from "./button"
 import { Calendar } from "./calendar"
 import { Checkbox } from "./checkbox"
 import { ErrorMessage } from "./message"
+import { reveal as scrollTo } from "@ui/lib/trace"
+import { scrollEdges, useReorder } from "./motion"
 
 export type Value = string | number | boolean | null
 export interface Column<T> {
@@ -91,6 +93,10 @@ function parse<T>(c: Column<T>, s: string): Value | undefined {
 }
 const complaint = { number: "数値で入力してください", date: "3/5 や 2027/03/05 の形で入力してください", select: "一覧にある値を選んでください", text: "", check: "" }
 
+const openers = new Set<(rows: never[]) => void>()
+/** 渡した行がすべて、たたんだグループの中にあるときに開く。useShow の中で使う */
+export const openGroups = <T,>(rows: T[]) => openers.forEach((open) => open(rows as never[]))
+
 /**
  * 直接編集できる表。Excelと同じ操作で、範囲選択、入力、貼り付け、下方向へのコピーができる。
  * 見えないカーソル用の入力欄を1つだけ持ち、選択中のセルに重ねる。日本語入力の1文字目から正しく変換できる。
@@ -153,8 +159,16 @@ export function Grid<T>(p: Props<T>) {
 
   // 集計のある最初の列より左は、グループ名や件数に使う
   const lead = columns.some((c) => c.total) ? columns.findIndex((c) => c.total) + 2 : columns.length + 3
-  const totals = (rows: T[]) => columns.slice(columns.some((c) => c.total) ? lead - 2 : columns.length).map((c) => <span key={c.key} role="gridcell" className={cn("flex h-row items-center whitespace-nowrap px-2", c.type === "number" && "justify-end")}>{c.total?.(rows)}</span>)
+  // グループ名と件数は、名前の列と同じ幅で左に固定する。合計の列は、上の行と同じように裏へ隠れる
+  const pinned0 = !!columns[0]?.main, side = { gridColumn: `1 / ${pinned0 ? 3 : lead}`, gridRow: 1 }
+  const totals = (rows: T[]) => columns.slice(columns.some((c) => c.total) ? lead - 2 : columns.length).map((c, i) => <span key={c.key} role="gridcell" style={{ gridColumn: lead + i, gridRow: 1 }} className={cn("flex h-row items-center whitespace-nowrap px-2", c.type === "number" && "justify-end")}>{c.total?.(rows)}</span>)
 
+  useReorder(scroller, flat)
+  useEffect(() => {
+    const open = (rows: T[]) => setClosed((s) => { const names = p.groupBy ? rows.map(p.groupBy) : []; return names.length && names.every((n) => s.has(n)) ? new Set([...s].filter((n) => !names.includes(n))) : s })
+    openers.add(open)
+    return () => { openers.delete(open) }
+  }, [p.groupBy])
   /* ---------- 選択範囲を実際のセルに重ねる ---------- */
   const cellOf = (r: number, c: number) => scroller.current?.querySelector<HTMLElement>(`[data-cell="${r}-${c}"]`)
   const rect = (a: Point, b: Point): CSSProperties | null => {
@@ -178,16 +192,7 @@ export function Grid<T>(p: Props<T>) {
     return () => o.disconnect()
   }, [place])
 
-  const reveal = (r: number, c: number) => requestAnimationFrame(() => {
-    const cell = cellOf(r, c), box = scroller.current
-    if (!cell || !box) return
-    const head = 36, pinned = GUTTER
-    if (cell.offsetTop - head < box.scrollTop) box.scrollTop = cell.offsetTop - head
-    else if (cell.offsetTop + cell.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = cell.offsetTop + cell.offsetHeight - box.clientHeight
-    if (columns[c].main) return
-    if (cell.offsetLeft - pinned < box.scrollLeft) box.scrollLeft = cell.offsetLeft - pinned
-    else if (cell.offsetLeft + cell.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollLeft = cell.offsetLeft + cell.offsetWidth - box.clientWidth
-  })
+  const reveal = (r: number, c: number) => requestAnimationFrame(() => { const cell = cellOf(r, c); if (cell) scrollTo([cell]) })
   const go = (r: number, c: number, extend = false) => {
     const next = { r: Math.max(0, Math.min(flat.length - 1, r)), c: Math.max(0, Math.min(columns.length - 1, c)) }
     if (!extend) setAt(next)
@@ -429,16 +434,16 @@ export function Grid<T>(p: Props<T>) {
   const frame = columns.slice(left, right + 1).some((c) => c.main) ? "z-cursor" : "z-cell"
 
   return (
-    <div ref={scroller} onScroll={place} className="relative min-h-0 min-w-0 flex-1 overflow-auto" style={{ "--cols": template } as CSSProperties}>
+    <div ref={scroller} onScroll={(e) => { scrollEdges(e); place() }} className="relative min-h-0 min-w-0 flex-1 overflow-auto" style={{ "--cols": template } as CSSProperties}>
       <div role="grid" aria-label={p.label} aria-rowcount={flat.length} aria-multiselectable className="min-w-fit">
-        <div role="row" className="sticky top-0 z-sticky grid grid-cols-(--cols) border-b border-border-strong bg-surface text-text-muted">
+        <div role="row" className="edge-y sticky top-0 z-sticky grid grid-cols-(--cols) border-b border-border-strong bg-surface text-text-muted">
           <div role="columnheader" className="group/head sticky left-0 flex h-row items-center justify-end bg-surface pr-2">
             {onSelected && <Checkbox aria-label="すべての行を選択" checked={all ? true : selected!.size ? "indeterminate" : false} onCheckedChange={() => onSelected(all ? new Set() : new Set(flat.map(rowKey)))} />}
           </div>
           {columns.map((c) => {
             const active = sort?.key === c.key
             return (
-              <div key={c.key} role="columnheader" aria-sort={active ? (sort.desc ? "descending" : "ascending") : undefined} style={c.main ? { left: GUTTER } : undefined} className={cn("group/col relative flex h-row items-center", c.main && "sticky z-pin bg-surface")}>
+              <div key={c.key} role="columnheader" aria-sort={active ? (sort.desc ? "descending" : "ascending") : undefined} style={c.main ? { left: GUTTER } : undefined} className={cn("group/col relative flex h-row items-center", c.main && "edge-x sticky z-pin bg-surface")}>
                 <button type="button" onClick={() => setSort(!active ? { key: c.key, desc: false } : sort.desc ? null : { key: c.key, desc: true })} className={cn("focus-inset flex h-row min-w-0 flex-1 items-center gap-1 whitespace-nowrap px-2 transition-colors hover:text-text", c.type === "number" && "flex-row-reverse", active && "font-bold text-text")}>
                   <span>{c.header}{c.unit && ` ${c.unit}`}</span>
                   {active && (sort.desc ? <ArrowDown className="size-3 shrink-0" aria-hidden /> : <ArrowUp className="size-3 shrink-0" aria-hidden />)}
@@ -452,14 +457,14 @@ export function Grid<T>(p: Props<T>) {
           <Fragment key={g.name ?? "all"}>
             {g.name !== null && (
               <div role="row" data-line="" data-group={g.name} className="grid grid-cols-(--cols) border-b border-border bg-bg font-bold">
-                <span role="gridcell" style={{ gridColumn: `1 / ${lead}` }} className="flex items-center gap-2">
+                <span role="gridcell" style={side} className={cn("sticky left-0 z-pin flex bg-bg", pinned0 ? "edge-x" : "justify-self-start")}><span className="z-cell flex shrink-0 items-center gap-2 bg-bg">
                   <button type="button" aria-expanded={!closed.has(g.name)} onClick={() => setClosed((s) => { const n = new Set(s); if (!n.delete(g.name!)) n.add(g.name!); return n })} className="focus-inset flex h-row items-center gap-2 whitespace-nowrap pl-6 pr-2 hover:text-text">
                     {closed.has(g.name) ? <ChevronRight className="size-4 text-text-muted" aria-hidden /> : <ChevronDown className="size-4 text-text-muted" aria-hidden />}
                     {g.name}<span className="font-normal text-text-muted">{g.rows.length}</span>
                   </button>
                   {p.onAdd && <IconButton label={`${g.name}に行を追加`} onClick={() => { setClosed((s) => { const n = new Set(s); n.delete(g.name!); return n }); add(g.name!) }}><Plus aria-hidden /></IconButton>}
                   {p.groupInfo && <span className="whitespace-nowrap pl-2 font-normal text-text-muted">{p.groupInfo(g.rows)}</span>}
-                </span>
+                </span></span>
                 {totals(g.rows)}
               </div>
             )}
@@ -480,7 +485,7 @@ export function Grid<T>(p: Props<T>) {
                         key={c.key} role="gridcell" data-cell={`${i}-${j}`} aria-invalid={bad ? true : undefined}
                         onPointerDown={press(i, j)} onDoubleClick={() => (edit ? begin(show(c, r)) : p.onOpen?.(r))} onClick={(e) => { if (wholeRow && !e.shiftKey && !many) p.onOpen!(r) }}
                         style={c.main ? { left: GUTTER } : undefined}
-                        className={cn("relative flex h-row min-w-0 select-none items-center gap-2 whitespace-nowrap px-2", wholeRow ? "cursor-pointer" : "cursor-default", c.type === "number" && "justify-end", c.main && cn("sticky z-pin", inRange(i, j) ? "bg-selected" : tone, p.flash?.has(key) && "animate-flash"), inRange(i, j) && "bg-selected", bad && "bg-danger-subtle text-danger", !edit && c.editable && "text-text-disabled")}
+                        className={cn("relative flex h-row min-w-0 select-none items-center gap-2 whitespace-nowrap px-2", wholeRow ? "cursor-pointer" : "cursor-default", c.type === "number" && "justify-end", c.main && cn("edge-x sticky z-pin", inRange(i, j) ? "bg-selected" : tone, p.flash?.has(key) && "animate-flash"), inRange(i, j) && "bg-selected", bad && "bg-danger-subtle text-danger", !edit && c.editable && "text-text-disabled")}
                       >
                         {c.type === "check" ? (c.value(r) ? <Check className="size-4 text-text-muted" aria-label="する" /> : <span>しない</span>)
                           : c.render ? c.render(r) : <span className="truncate" title={show(c, r)}>{show(c, r)}</span>}
@@ -505,7 +510,7 @@ export function Grid<T>(p: Props<T>) {
         ))}
         {(p.footer || columns.some((c) => c.total)) && flat.length > 0 && (
           <div role="row" className="sticky bottom-0 z-sticky grid grid-cols-(--cols) items-center border-b border-t border-b-border border-t-border-strong bg-surface font-bold">
-            <span role="gridcell" style={{ gridColumn: `1 / ${lead}` }} className="flex h-row items-center gap-6 whitespace-nowrap pl-6 font-normal">{p.footer}</span>
+            <span role="gridcell" style={side} className={cn("sticky left-0 z-pin flex bg-surface font-normal", pinned0 ? "edge-x" : "justify-self-start")}><span className="z-cell flex h-row shrink-0 items-center gap-6 whitespace-nowrap bg-surface pl-6">{p.footer}</span></span>
             {totals(flat)}
           </div>
         )}
@@ -544,7 +549,7 @@ export function Grid<T>(p: Props<T>) {
             </div>
           </P.Anchor>
           <P.Portal>
-            <P.Content align="start" sideOffset={4} collisionPadding={8} onOpenAutoFocus={(e) => e.preventDefault()} onCloseAutoFocus={(e) => e.preventDefault()} className="z-menu min-w-menu animate-open overflow-hidden rounded-overlay border border-border-strong bg-raised shadow-overlay">
+            <P.Content align="start" sideOffset={4} collisionPadding={8} onOpenAutoFocus={(e) => e.preventDefault()} onCloseAutoFocus={(e) => e.preventDefault()} className="z-menu min-w-menu animate-open overflow-hidden rounded-overlay bg-raised shadow-overlay">
               {(problem || (error && !editing)) && <p role="alert" className="px-3 py-2 text-danger">{problem || error}</p>}
               {picker && col.type === "date" && <Calendar value={parseDate(draft ?? "") ?? (col.value(row) as string | null)} mark={col.mark} onPick={(v) => { if (commit(v)) focus() }} />}
               {picker && col.type === "select" && (

@@ -74,7 +74,7 @@ const rules = [
   [/(?<![\w])[a-z][\w-]*-\[[^\]]+\](?!:)/, "任意値クラス。トークンにない寸法は使わない"],
   [/\b(?:-?(?:p|m|gap|space)[trblxyse]?(?:-[xy])?)-(?:5|7|9|10|11|14|16|20|24|\d+\.5)\b/, "7段階にない余白"],
   [/\b(?:italic|uppercase|tracking-\w+|font-(?:thin|light|medium|semibold|extrabold|black))\b/, "和文に使わない書体指定"],
-  [/\b(?:bg-gradient|bg-linear|from-|via-|backdrop-blur|drop-shadow|shadow-(?!overlay|control|none))/, "グラデーション、すりガラス、余分な影"],
+  [/\b(?:bg-gradient|bg-linear|from-|via-|backdrop-blur|drop-shadow|shadow-(?!surface|overlay|control|knob|edge|none))/, "グラデーション、すりガラス、余分な影"],
   [/\b(?:transition-all|duration-\d+|animate-(?:pulse|bounce|ping))\b/, "トークンにない動き。transition-colors、press、duration-move などを使う"],
   [/\bz-\d+\b/, "数値の重なり順。z-sticky などを使う"],
   [/(?<![\w-])(?:bg|text|border|ring|fill|stroke)-(?:background|foreground|card|popover|secondary|muted|accent|destructive|input|ring)(?![\w-])/, "shadcnの色名。tokens.css の名前へ置き換える"],
@@ -114,6 +114,8 @@ for (const file of files) {
   const name = relative(root, file)
   // 読み込みの見せ方は部品が持つ。画面ごとに作ると、形と出るまでの時間がばらばらになる
   if (isScreen(name) && /LoaderCircle|animate-spin|Skeleton/.test(source)) fail(name, "読み込みの表示を画面で作っている。Button の loading、Grid の loading、LoadingMessage を使う")
+  // 長さと加減速は部品が持つ。画面ごとに作ると、同じ出来事が違う動きになる
+  if (isScreen(name) && /\.animate\(|@keyframes|\btransition(?:Duration|TimingFunction)?: ?["'`]|from "(?:motion|framer-motion|gsap|animejs|@react-spring|@number-flow)\b/.test(source)) fail(name, "動きを画面で作っている。design/COMPONENT_SPEC.md の「動かす」から選ぶ。なければ design/ui/motion.tsx に足す")
   let depth = 0
   for (const [tag, close] of source.matchAll(/<(\/)?Dialog\b(?:[^>]|=>)*>/g)) { depth += close ? -1 : tag.endsWith("/>") ? 0 : 1; if (depth > 1) { fail(name, "ダイアログの中にダイアログがある"); break } }
   // Enterを扱うファイルは、IME変換中の判定を必ず通す

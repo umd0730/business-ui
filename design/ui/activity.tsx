@@ -24,7 +24,7 @@ export function ActivityList({ label, items, onAdd, keep }: { label: string; kee
       {items.length === 0 && <p className="text-text-muted">まだ記入がありません</p>}
       <ul>
         {items.map((a, i) => (
-          <li key={i} className="border-t border-border py-2">
+          <li key={items.length - i} data-row={items.length - i} data-trace className="border-t border-border py-2">
             <span className="flex justify-between gap-4"><b>{a.author}</b><time className="text-text-muted">{a.date}</time></span>
             {a.change ? <p><span className="text-text-muted">{a.change.name}</span> {a.change.from} → {a.change.to}</p> : <p>{a.text}</p>}
           </li>

@@ -31,3 +31,11 @@ const DAY = 86_400_000
 export const toDay = (s: string) => { const [y, m, d] = s.split("/").map(Number); return Date.UTC(y, m - 1, d) / DAY }
 export const fromDay = (n: number) => { const d = new Date(Math.round(n) * DAY); return `${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, "0")}/${String(d.getUTCDate()).padStart(2, "0")}` }
 export const weekday = (n: number) => (new Date(n * DAY)).getUTCDay()
+
+/** 値の先だけを丸めた棒の形。根元は基準線に直角に立てる。短い棒でも、丸みが長さを超えない */
+export function barPath(at: number, size: number, from: number, to: number, vertical = false) {
+  const s = Math.sign(to - from) || 1, r = Math.min(3, Math.abs(to - from)), k = to - s * r, end = at + size
+  return vertical
+    ? `M${at} ${from}L${at} ${k}Q${at} ${to} ${at + r} ${to}L${end - r} ${to}Q${end} ${to} ${end} ${k}L${end} ${from}Z`
+    : `M${from} ${at}L${k} ${at}Q${to} ${at} ${to} ${at + r}L${to} ${end - r}Q${to} ${end} ${k} ${end}L${from} ${end}Z`
+}

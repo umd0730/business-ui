@@ -3,8 +3,8 @@ import { Dialog as D } from "radix-ui"
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react"
 import { usePersistentState, useReturnFocus } from "@ui/lib/hooks"
 import { isComposing, toHalfWidth } from "@ui/lib/input"
-import { cn } from "@ui/lib/utils"
 import { Kbd } from "../kbd"
+import { Glide } from "../motion"
 
 /** id は最近使ったものを覚えるための名前。kind は右端に出す種類（操作、画面、設備、案件など） */
 export interface Command { id: string; name: string; kind: string; icon?: ReactNode; keywords?: string; keys?: string; run: () => void }
@@ -39,7 +39,7 @@ export function CommandPalette({ open, onOpenChange, commands }: { open: boolean
       <D.Portal>
         <D.Overlay className="fixed inset-0 z-dialog animate-open bg-scrim data-[state=closed]:animate-close" />
         <div className="pointer-events-none fixed inset-0 z-dialog flex items-start justify-center p-12">
-          <D.Content onCloseAutoFocus={onCloseAutoFocus} data-modal aria-describedby={undefined} className="pointer-events-auto flex w-palette max-w-full animate-open flex-col overflow-hidden rounded-overlay border border-border-strong bg-raised shadow-overlay data-[state=closed]:animate-close">
+          <D.Content onCloseAutoFocus={onCloseAutoFocus} data-modal aria-describedby={undefined} className="pointer-events-auto flex w-palette max-w-full animate-open flex-col overflow-hidden rounded-overlay bg-raised shadow-overlay data-[state=closed]:animate-close">
             <D.Title className="sr-only">検索</D.Title>
             <Palette commands={[...actions, ...commands]} onDone={() => onOpenChange(false)} />
           </D.Content>
@@ -75,15 +75,15 @@ function Palette({ commands, onDone }: { commands: Command[]; onDone: () => void
         <input role="combobox" aria-label="画面、対象、操作を検索" aria-expanded aria-controls={`${id}-list`} aria-activedescendant={found.length ? `${id}-${index}` : undefined} autoComplete="off" spellCheck={false} value={query} onChange={(e) => { setQuery(e.target.value); setIndex(0) }} onKeyDown={onKeyDown} className="h-control min-w-0 flex-1 bg-transparent text-heading outline-none" />
       </div>
       {found.length ? (
-        <ul ref={list} id={`${id}-list`} role="listbox" aria-label="検索結果" className="max-h-palette overflow-y-auto p-1">
+        <Glide at={String(index)} className="max-h-palette overflow-y-auto p-1"><ul ref={list} id={`${id}-list`} role="listbox" aria-label="検索結果">
           {found.map((c, i) => (
-            <li key={c.id} id={`${id}-${i}`} role="option" aria-selected={i === index} onPointerMove={() => setIndex(i)} onClick={() => run(c)} className={cn("flex min-h-row items-center gap-3 rounded-control px-3 py-1 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-text-muted", i === index && "bg-hover")}>
+            <li key={c.id} id={`${id}-${i}`} data-glide={i} role="option" aria-selected={i === index} onPointerMove={() => setIndex(i)} onClick={() => run(c)} className="flex min-h-row items-center gap-3 rounded-control px-3 py-1 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-text-muted">
               {c.icon}
               <span className="min-w-0 flex-1">{c.name}</span>
               {c.keys ? <Kbd keys={c.keys} /> : <span className="shrink-0 text-text-muted">{c.kind}</span>}
             </li>
           ))}
-        </ul>
+        </ul></Glide>
       ) : <p id={`${id}-list`} className="px-4 py-6 text-text-muted">一致するものがありません</p>}
     </>
   )

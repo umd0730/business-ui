@@ -13,7 +13,7 @@ export function InlineEdit({ label, value, placeholder = "未記入", onCommit, 
   const target = useRef({ value, onCommit })
   const face = "block w-full rounded-control border px-2 py-1 text-left"
   if (!editing) return (
-    <button type="button" autoFocus={back.current} aria-label={`${label}を編集 ${value || placeholder}`} onClick={() => { cancelled.current = back.current = false; target.current = { value, onCommit }; setEditing(true) }} className={cn(face, "cursor-text whitespace-pre-wrap border-transparent transition-colors hover:border-border-control", !value && "text-text-muted", className)}>
+    <button type="button" data-trace autoFocus={back.current} aria-label={`${label}を編集 ${value || placeholder}`} onClick={() => { cancelled.current = back.current = false; target.current = { value, onCommit }; setEditing(true) }} className={cn(face, "cursor-text whitespace-pre-wrap border-transparent transition-colors hover:border-border-control", !value && "text-text-muted", className)}>
       {value || placeholder}
     </button>
   )
