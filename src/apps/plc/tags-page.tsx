@@ -5,14 +5,14 @@ import { Page } from "@ui/layout/page"
 import { BulkBar } from "@ui/bulk-bar"
 import { Button } from "@ui/button"
 import { CountLink, FilterBar, useFilter, type FilterDef } from "@ui/filter"
-import { Grid, type Column, type Patch, type Value } from "@ui/grid"
+import { Grid, openGroups, type Column, type Patch, type Value } from "@ui/grid"
 import { HistoryButtons } from "@ui/history"
 import { SearchInput } from "@ui/input"
 import { EmptyMessage } from "@ui/message"
 import { Popover } from "@ui/popover"
 import { undo, useToast } from "@ui/toast"
 import { formatFixed } from "@ui/lib/format"
-import { useHistory, useShortcut } from "@ui/lib/hooks"
+import { changedRows, useHistory, useShortcut, useShow } from "@ui/lib/hooks"
 import { matches, toHalfWidth } from "@ui/lib/input"
 import { initialMachines, reading, useClock } from "./data"
 import { andonWord, useSignals, type Signal } from "./live"
@@ -113,8 +113,11 @@ export function PlcTagsPage() {
     { key: "type", name: "型", value: (r) => r.type, order: types },
     { key: "state", name: "内容", value: (r) => (errors[r.id] ? "エラーあり" : before.get(r.id) === r ? "変更なし" : "変更あり"), order: ["エラーあり", "変更あり", "変更なし"] },
   ], [errors, before])
-  const { filters, setFilters, shown: filtered, active } = useFilter("tags", defs, rows)
-  const shown = useMemo(() => filtered.filter((r) => matches(query, r.name, r.device, r.machine)), [filtered, query])
+  const { filters, setFilters, shown: filtered, active, keep, kept } = useFilter("tags", defs, rows)
+  const shown = useMemo(() => filtered.filter((r) => kept.has(r.id) || matches(query, r.name, r.device, r.machine)), [filtered, query, kept])
+  const search = (q: string) => { keep([]); setQuery(q) }
+  const reset = () => { search(""); setFilters({}) }
+  useShow(h, (to, from) => { const back = changedRows(to, from); keep(back.map((r) => r.id)); openGroups(back) })
 
   const columns = useMemo<Column<Row>[]>(() => {
     const base = (key: Key) => ({ key, header: names[key], value: (r: Row) => r[key], error: (r: Row) => errors[r.id]?.[key], changed: (r: Row) => { const o = before.get(r.id); return o ? o[key] !== r[key] : false }, editable: true })
@@ -157,7 +160,7 @@ export function PlcTagsPage() {
       }
       tools={
         <>
-          <SearchInput label="項目名、デバイス、設備で検索" value={query} onChange={setQuery} className="w-field-md" />
+          <SearchInput label="項目名、デバイス、設備で検索" value={query} onChange={search} className="w-field-md" />
           <FilterBar defs={defs} rows={rows} filters={filters} onChange={setFilters} />
           {wrong > 0 && <CountLink tone="danger" onClick={() => setFilters({ state: ["エラーあり"] })} className="ml-auto">エラー {wrong}件</CountLink>}
         </>
@@ -168,7 +171,7 @@ export function PlcTagsPage() {
         groupBy={byMachine} groups={active || query.trim() ? undefined : allMachines}
         groupInfo={(l) => addressOf(l[0]?.machine)}
         onPatch={patch} selected={selected} onSelected={setSelected} onAdd={active || query.trim() ? undefined : add} onRemove={remove}
-        empty={<EmptyMessage action={<Button onClick={() => { setQuery(""); setFilters({}) }}>絞り込みを解除</Button>}>条件に合う項目がありません</EmptyMessage>}
+        empty={<EmptyMessage action={<Button onClick={reset}>絞り込みを解除</Button>}>条件に合う項目がありません</EmptyMessage>}
       />
       <BulkBar count={selected.size} onClear={() => setSelected(new Set())}>
         <Button variant="quiet" onClick={() => setRecord(true)}>記録する</Button>

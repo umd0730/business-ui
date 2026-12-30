@@ -73,7 +73,7 @@ export function Shell({ apps, records }: { apps: AppDef[]; records: Destination[
           />
         </div>
         {small ? <IconButton label="検索と操作" keys="mod+k" onClick={() => setSearch(true)}><Search aria-hidden /></IconButton> : (
-          <button type="button" onClick={() => setSearch(true)} className="press flex h-control items-center gap-2 whitespace-nowrap rounded-control border border-border-strong bg-surface px-2 text-text-muted shadow-control hover:text-text">
+          <button type="button" onClick={() => setSearch(true)} className="press flex h-control items-center gap-2 whitespace-nowrap rounded-control border border-border-strong px-2 text-text-muted hover:text-text">
             <Search className="size-4" aria-hidden />検索と操作<span className="ml-auto"><Kbd keys="mod+k" /></span>
           </button>
         )}
@@ -119,7 +119,7 @@ function Pages({ app, current, small }: { app: AppDef; current: PageDef; small: 
   const field = app.pages.filter((p) => p.field)
   return (
     <nav ref={root} aria-label="画面" className="relative flex flex-col gap-px">
-      {thumb && <span aria-hidden style={thumb} className="thumb rounded-control border border-border bg-surface shadow-control" />}
+      {thumb && <span aria-hidden style={thumb} className="thumb rounded-control bg-selected" />}
       {app.pages.filter((p) => !p.field).map(link)}
       {field.length > 0 && (small ? <span className="my-1 border-t border-border-strong" /> : <h2 className="px-2 pb-1 pt-4 text-text-muted">現場</h2>)}
       {field.map(link)}

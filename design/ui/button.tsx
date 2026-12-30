@@ -15,7 +15,7 @@ export const buttonVariants = cva(
         primary:
           "border-primary-border bg-primary font-bold text-on-primary hover:bg-primary-hover active:bg-primary-active shadow-control aria-disabled:shadow-none aria-disabled:border-border aria-disabled:bg-bg aria-disabled:font-normal aria-disabled:text-text-disabled",
         default:
-          "border-border-strong bg-surface text-text shadow-control hover:bg-hover active:bg-border aria-disabled:shadow-none aria-disabled:border-border aria-disabled:bg-bg aria-disabled:text-text-disabled",
+          "border-transparent bg-raised text-text shadow-control hover:bg-hover active:bg-border aria-disabled:shadow-none aria-disabled:border-border aria-disabled:bg-bg aria-disabled:text-text-disabled",
         /** ツールバーや行の中の補助操作 */
         quiet: "border-transparent text-text hover:bg-hover active:bg-border aria-disabled:bg-transparent aria-disabled:text-text-disabled",
         /** 削除など。確認ダイアログの中で使う */

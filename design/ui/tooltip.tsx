@@ -12,7 +12,7 @@ export function Tooltip({ label, keys, children }: { label: string; keys?: strin
     <T.Root>
       <T.Trigger asChild>{children}</T.Trigger>
       <T.Portal>
-        <T.Content sideOffset={6} collisionPadding={8} className="z-menu flex max-w-field-lg animate-open items-center gap-2 rounded-control border border-border-strong bg-raised px-2 py-1 text-text shadow-overlay">
+        <T.Content sideOffset={6} collisionPadding={8} className="z-menu flex max-w-field-lg data-[state=delayed-open]:animate-open items-center gap-2 rounded-control bg-raised px-2 py-1 text-text shadow-overlay">
           {label}{keys && <Kbd keys={keys} />}
         </T.Content>
       </T.Portal>

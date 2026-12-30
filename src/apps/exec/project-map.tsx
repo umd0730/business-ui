@@ -69,7 +69,7 @@ export function ProjectMap({ projects, all, open, onOpen }: { projects: Project[
     const w = text.length * 12, cost = ([bx, by]: [number, number]) => taken.reduce((n, t) => n + overlap({ x: bx, y: by, w, h: 16 }, t), 0) + (bx < 8 || bx + w > width - 16 || by + 16 > height - B ? 1e6 : 0)
     const [bx, by] = at.reduce((a, b) => (cost(b) < cost(a) ? b : a))
     if (cost([bx, by]) > 48) return null
-    return <text x={bx} y={by + 8} dy="0.35em" paintOrder="stroke" strokeWidth="4" className="fill-text-muted stroke-surface text-axis">{text}</text>
+    return <text transform={`translate(${bx} ${by + 8})`} dy="0.35em" paintOrder="stroke" strokeWidth="4" className="fill-text-muted stroke-surface text-axis">{text}</text>
   }
   return (
     <div ref={ref} className="relative min-h-0 flex-1 overflow-hidden">
@@ -92,8 +92,8 @@ export function ProjectMap({ projects, all, open, onOpen }: { projects: Project[
                 >
                   <circle cx={cx} cy={y(shownRate(p))} r={r} fillOpacity="0.24" strokeWidth={on ? 3 : 1.5} className={low ? "fill-danger stroke-danger" : on ? "fill-brand stroke-brand" : "fill-text-muted stroke-text-muted"} />
                   <path d={`M${cx - 6} ${y(margin(p, "plan"))}h12M${cx} ${y(margin(p, "plan"))}V${y(shownRate(p))}`} strokeWidth="2" className={low ? "stroke-danger" : "stroke-text-muted"} />
-                  {label.far && <line x1={cx} y1={y(shownRate(p)) + Math.sign(label.y - y(shownRate(p))) * r} x2={Math.min(label.x + label.w, Math.max(label.x, cx))} y2={label.y < y(shownRate(p)) ? label.y + LINE : label.y} className="stroke-border-control" />}
-                  <text x={label.x} y={label.y + LINE / 2} dy="0.35em" paintOrder="stroke" strokeWidth="4" className={cn("stroke-surface text-body", on ? "fill-text font-bold" : "fill-text")}>{label.text}</text>
+                  {label.far && <path d={`M${cx} ${y(shownRate(p)) + Math.sign(label.y - y(shownRate(p))) * r}L${Math.min(label.x + label.w, Math.max(label.x, cx))} ${label.y < y(shownRate(p)) ? label.y + LINE : label.y}`} className="stroke-border-control" />}
+                  <text data-trace={`${p.due} ${margin(p, "forecast")}`} transform={`translate(${label.x} ${label.y + LINE / 2})`} dy="0.35em" paintOrder="stroke" strokeWidth="4" className={cn("stroke-surface text-body", on ? "fill-text font-bold" : "fill-text")}>{label.text}</text>
                                   </g>
               )
             })}
@@ -103,7 +103,7 @@ export function ProjectMap({ projects, all, open, onOpen }: { projects: Project[
             })()}
           </svg>
           {focus && (
-            <div role="status" style={{ top: Math.max(8, y(shownRate(focus)) - 40), ...(x(toDay(focus.due)) > width / 2 ? { right: width - x(toDay(focus.due)) + radius(focus) + 12 } : { left: x(toDay(focus.due)) + radius(focus) + 56 }) }} className="pointer-events-none absolute max-w-field-lg rounded-overlay border border-border-strong bg-raised px-3 py-2 shadow-overlay">
+            <div role="status" style={{ top: Math.max(8, y(shownRate(focus)) - 40), ...(x(toDay(focus.due)) > width / 2 ? { right: width - x(toDay(focus.due)) + radius(focus) + 12 } : { left: x(toDay(focus.due)) + radius(focus) + 56 }) }} className="pointer-events-none absolute max-w-field-lg rounded-overlay bg-raised px-3 py-2 shadow-overlay">
               <p className="font-bold">{focus.name}</p>
               <p>粗利率 {percent(margin(focus, "forecast"))}%　計画 {formatFixed(margin(focus, "plan"), 1)}%</p>
               <p>受注額 {formatInt(focus.amount)}百万円　納期 {focus.due}</p>

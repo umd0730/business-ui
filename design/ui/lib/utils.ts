@@ -6,8 +6,8 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: ["axis", "body", "heading", "figure", "touch", "andon-name", "andon-number", "andon-hero"],
-      radius: ["mark", "control", "overlay"],
-      shadow: ["control", "overlay"],
+      radius: ["mark", "control", "inner", "overlay"],
+      shadow: ["control", "surface", "overlay"],
       spacing: ["check", "switch", "control", "row", "bar", "touch", "palette", "nav", "rail", "menu", "pane", "dialog", "field-sm", "field-md", "field-lg", "button", "prose"],
     },
   },

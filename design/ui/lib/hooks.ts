@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react"
+import { flushSync } from "react-dom"
 import { isComposing } from "./input"
+import { trace } from "./trace"
 
 /** 表示設定（絞り込み、並び順、列幅、配色）を端末に記憶する。業務データの保存には使わない */
 export function usePersistentState<T>(key: string, initial: T) {
@@ -212,6 +214,7 @@ export const onHistoryChange = (w: () => void) => { watchers.add(w); return () =
  * tag が同じ連続した変更（ドラッグ中の値など）は1回分にまとめる。操作の終わりに seal を呼ぶ。
  * 社外へ送った記録のように、取り消しても事実が変わらないものは rewrite で書く。Ctrl+Z の後も残る。
  * keep に名前を渡すと、ほかの画面へ移って戻っても、入力と取り消しの順番が残る。
+ * 戻す場所が、絞り込み、タブ、期間などで隠れることがある画面では、useShow でそこを開く。
  */
 export function useHistory<T>(initial: T | (() => T), { shortcuts = true, keep }: { shortcuts?: boolean; keep?: string } = {}) {
   const [h, setH] = useState<History<T>>(() => (keep && (keptHistory.get(keep) as History<T> | undefined)) || ({ past: [], now: typeof initial === "function" ? (initial as () => T)() : initial, future: [], tag: null }))
@@ -225,8 +228,18 @@ export function useHistory<T>(initial: T | (() => T), { shortcuts = true, keep }
   }) }, [])
   const seal = useCallback(() => setH((x) => ({ ...x, tag: null })), [])
   const rewrite = useCallback((f: (v: T) => T) => setH((x) => ({ ...x, past: x.past.map(f), now: f(x.now), future: x.future.map(f) })), [])
-  const undo = useCallback(() => { changed(); setH((x) => (x.past.length ? { past: x.past.slice(0, -1), now: x.past.at(-1)!, future: [x.now, ...x.future], tag: null } : x)) }, [])
-  const redo = useCallback(() => { changed(); setH((x) => (x.future.length ? { past: [...x.past, x.now], now: x.future[0], future: x.future.slice(1), tag: null } : x)) }, [])
+  const latest = useRef(h), shower = useRef<Show<T> | null>(null)
+  useLayoutEffect(() => { latest.current = h })
+  const peek = useCallback((way: "undo" | "redo" | "now") => (way === "now" ? latest.current.now : way === "undo" ? latest.current.past.at(-1) : latest.current.future[0]), [])
+  // 先に場所を開いて描き終えてから控えると、開いて入れ替わった文字は光らず、戻した所だけが光る
+  const travel = useCallback((way: "undo" | "redo") => {
+    const to = peek(way), show = shower.current
+    changed()
+    if (show && to !== undefined) flushSync(() => show(to, latest.current.now))
+    trace()
+  }, [peek])
+  const undo = useCallback(() => { travel("undo"); setH((x) => (x.past.length ? { past: x.past.slice(0, -1), now: x.past.at(-1)!, future: [x.now, ...x.future], tag: null } : x)) }, [travel])
+  const redo = useCallback(() => { travel("redo"); setH((x) => (x.future.length ? { past: [...x.past, x.now], now: x.future[0], future: x.future.slice(1), tag: null } : x)) }, [travel])
   // Enter は確定なので、その後の変更は別の1回分にする
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Enter" && !isComposing(e)) seal() }
@@ -236,5 +249,21 @@ export function useHistory<T>(initial: T | (() => T), { shortcuts = true, keep }
   useShortcut("mod+z", undo, { enabled: shortcuts })
   useShortcut("mod+shift+z", redo, { enabled: shortcuts })
   useShortcut("mod+y", redo, { enabled: shortcuts })
-  return { value: h.now, set, rewrite, seal, undo, redo, canUndo: h.past.length > 0, canRedo: h.future.length > 0 }
+  return { value: h.now, set, rewrite, seal, undo, redo, canUndo: h.past.length > 0, canRedo: h.future.length > 0, peek, shower }
 }
+
+type Show<T> = (to: T, from: T) => void
+/**
+ * 取り消しとやり直しの直前に、戻す場所を開く。戻した後の値と、今の値を受け取る。
+ * 見えていれば何もせず、隠れているときだけ、タブを移る、期間を動かす。絞り込みは外さず、useFilter の keep で戻した行を残す。
+ */
+export function useShow<T>({ shower }: { shower: { current: Show<T> | null } }, show: Show<T>) {
+  useLayoutEffect(() => { shower.current = show; return () => { if (shower.current === show) shower.current = null } })
+}
+/** 中身が変わったか、戻ってくる行。useShow の中で使う */
+export function changedRows<R extends { id: string }>(to: R[], from: R[]) {
+  const old = new Map(from.map((r) => [r.id, r]))
+  return to.filter((r) => !old.has(r.id) || !same(r, old.get(r.id)))
+}
+/** 値が変わった名前。useShow の中で使う */
+export const changedKeys = (to: Record<string, unknown>, from: Record<string, unknown>) => Object.keys({ ...from, ...to }).filter((k) => !same(to[k], from[k]))

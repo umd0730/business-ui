@@ -43,6 +43,7 @@ export default {
     "catalog-inputs": "部品の見本",
     "catalog-info": "部品の見本",
     "catalog-display": "部品の見本",
+    "catalog-motion": "部品の見本",
     "catalog-andon": "部品の見本",
     "catalog-screen": "部品の見本",
   },

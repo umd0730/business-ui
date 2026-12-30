@@ -42,7 +42,7 @@ export function Disclosure({ id, title, summary, children }: { id: string; title
         <ChevronRight className={cn("size-4 shrink-0 text-text-muted transition-transform", open && "rotate-90")} aria-hidden />
         <span className="font-bold">{title}</span><span className="ml-auto truncate pr-2 text-text-muted">{!open && summary}</span>
       </C.Trigger>
-      <C.Content className="pb-3 pl-6 pt-1">{children}</C.Content>
+      <C.Content className="overflow-hidden data-[state=closed]:animate-fold data-[state=open]:animate-unfold"><div className="pb-3 pl-6 pt-1">{children}</div></C.Content>
     </C.Root>
   )
 }

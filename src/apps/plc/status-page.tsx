@@ -11,11 +11,12 @@ import { Grid, type Column } from "@ui/grid"
 import { HistoryButtons } from "@ui/history"
 import { Input } from "@ui/input"
 import { EmptyMessage } from "@ui/message"
+import { Glide } from "@ui/motion"
 import { Popover } from "@ui/popover"
 import { Segmented } from "@ui/segmented"
 import { useToast } from "@ui/toast"
 import { formatFixed, formatTime } from "@ui/lib/format"
-import { useHistory, usePersistentState, useRoute, useWidth } from "@ui/lib/hooks"
+import { changedKeys, useHistory, usePersistentState, useRoute, useShow, useWidth } from "@ui/lib/hooks"
 import { linear } from "@ui/lib/scale"
 import { cn } from "@ui/lib/utils"
 import { initialMachines, reading, useClock, type Machine, type TagDef } from "./data"
@@ -63,7 +64,15 @@ function Axis({ clock, spans, notes, setNote, tabs }: Shared) {
     { key: "state", name: "状態", value: (m) => andonWord[signals[m.id].kind], order: order.map((k) => andonWord[k]) },
     { key: "process", name: "工程", value: (m) => m.process, order: ["プレス", "洗浄", "乾燥", "圧縮空気"] },
   ], [signals])
-  const { filters, setFilters, shown } = useFilter("plc", defs, initialMachines)
+  const { filters, setFilters, shown, keep } = useFilter("plc", defs, initialMachines)
+  useShow(notes, (to, from) => {
+    const keys = new Set(changedKeys(to, from)), back = initialMachines.flatMap((m) => spans[m.id].filter((s) => keys.has(spanKey(s))))
+    if (!back.length) return
+    keep(back.map((s) => s.machine))
+    if (back.some((s) => s.from < view.to && (s.to ?? clock) > view.from)) return
+    const s = back[0], middle = (s.from + (s.to ?? clock)) / 2
+    view.show(middle - view.span / 2, middle + view.span / 2)
+  })
   const toggle = (id: string) => setOpened((o) => (o.includes(id) ? o.filter((x) => x !== id) : [...o, id]))
 
   useEffect(() => {
@@ -126,7 +135,7 @@ function Axis({ clock, spans, notes, setNote, tabs }: Shared) {
               return (
                 <div key={m.id} id={`machine-${m.id}`} className="border-b border-border">
                   <div className="flex h-row">
-                    <div style={{ width: LEFT }} className="group/name relative flex shrink-0 items-center border-r border-border transition-colors hover:bg-hover">
+                    <div style={{ width: LEFT }} className="group/name relative flex shrink-0 items-center transition-colors hover:bg-hover">
                       {/* ui-original: 時間軸の行の見出し。押すと測定値が開き、矢印キーで行と時間を動かす */}
                       <button
                         type="button" data-machine aria-expanded={open} onClick={() => toggle(m.id)}
@@ -171,14 +180,15 @@ const Strip = memo(function Strip({ list, from, to, width, clock, notes, setNote
         const texts = [reason && `${label} ${reason}`, label, andonWord[s.kind]].filter(Boolean) as string[]
         const shown = texts.find((v) => textWidth(v) + 16 < b - a)
         const box = { left: a, width: Math.max(1, b - a - (s.to === null ? 0 : 1)) }
+        const edges = s.to === null ? `${s.from}` : `${s.from},${s.to}`
         const look = cn("absolute inset-y-2 flex items-center overflow-hidden whitespace-nowrap rounded-mark", face[s.kind])
-        if (quiet) return <span key={key} aria-hidden style={box} className={cn(look, "text-text-muted")} />
+        if (quiet) return <span key={key} aria-hidden data-edges={edges} style={box} className={cn(look, "text-text-muted")} />
         return (
           <Popover
             key={key} open={picked === key} onOpenChange={open(key)} onCancel={() => { if ((notes[key]?.memo ?? "") !== memo.current) setNote(key, { memo: memo.current }, `memo-${s.from}`) }}
             trigger={
               // ui-original: 停止の帯そのものを押して理由を付ける。幅が時間の長さを表す。続いている帯には Tab で移れる
-              <button type="button" tabIndex={s.to === null ? 0 : -1} aria-label={`${formatTime(new Date(s.from))} ${label} ${reason || "理由は未入力"}`} style={box} className={cn(look, "focus-inset inset-y-1 hover:outline-2 hover:outline-text", picked === key && "z-cell outline-2 outline-text")}>
+              <button type="button" data-trace={`${reason ?? ""}|${notes[key]?.memo ?? ""}`} tabIndex={s.to === null ? 0 : -1} aria-label={`${formatTime(new Date(s.from))} ${label} ${reason || "理由は未入力"}`} data-edges={edges} style={box} className={cn(look, "band focus-inset inset-y-1", picked === key && "z-cell outline-2 outline-text")}>
                 {shown && <span className={cn("px-2", s.kind === "lost" ? "bg-surface" : s.kind === "setup" && "bg-state-setup")}>{shown}</span>}
               </button>
             }
@@ -205,14 +215,14 @@ function SpanCard({ s, label, note, setNote, onDone, handled }: { s: Span; label
         <span className="font-bold">{label}</span>
         <span className="text-text-muted">{formatTime(new Date(s.from))}〜{s.to && formatTime(new Date(s.to))}</span>
       </div>
-      <div role="group" aria-label="理由" className="grid grid-cols-2 gap-px p-2">
+      <Glide role="group" aria-label="理由" className="grid grid-cols-2 gap-px p-2">
         {reasons.map((r) => (
           // ui-original: 1回押すと記録が終わって閉じ、もう一度押すと外れる。1つを選び続ける ChoiceList とは動きが違う
-          <button key={r} type="button" aria-pressed={note.reason === r} onClick={() => { setNote({ reason: note.reason === r ? "" : r }); if (note.reason !== r) onDone() }} className="flex h-control items-center justify-between gap-2 whitespace-nowrap rounded-control px-2 text-left transition-colors hover:bg-hover">
+          <button key={r} data-glide type="button" aria-pressed={note.reason === r} onClick={() => { setNote({ reason: note.reason === r ? "" : r }); if (note.reason !== r) onDone() }} className="flex h-control items-center justify-between gap-2 whitespace-nowrap rounded-control px-2 text-left">
             {r}{note.reason === r && <DrawnCheck className="shrink-0" />}
           </button>
         ))}
-      </div>
+      </Glide>
       <div className="border-t border-border p-2">
         <Input aria-label="メモ" placeholder="メモ" value={note.memo} onChange={(e) => setNote({ memo: e.target.value }, `memo-${s.from}`)} />
       </div>
@@ -242,19 +252,20 @@ function SignalRow({ m, tag, list, view, width, t }: { m: Machine; tag: TagDef; 
 }
 
 /* ---------- 停止の記録 ---------- */
-interface Row { key: string; machine: Machine; kind: string; from: number; to: number | null; minutes: number; reason: string; memo: string }
+interface Row { id: string; machine: Machine; kind: string; from: number; to: number | null; minutes: number; reason: string; memo: string }
 function Log({ clock, spans, notes, tabs }: Shared) {
   const minute = minutes(clock)
   const rows = useMemo<Row[]>(() => initialMachines.flatMap((m) => spans[m.id].filter((s) => s.kind !== "run" && s.kind !== "off" && s.from >= DAY_START).map((s) => {
     const key = spanKey(s)
-    return { key, machine: m, kind: andonWord[s.kind], from: s.from, to: s.to, minutes: minutes((s.to ?? minute * 60_000) - s.from), ...none, ...notes.value[key] }
+    return { id: key, machine: m, kind: andonWord[s.kind], from: s.from, to: s.to, minutes: minutes((s.to ?? minute * 60_000) - s.from), ...none, ...notes.value[key] }
   })).sort((a, b) => b.from - a.from), [spans, notes.value, minute])
   const defs = useMemo<FilterDef<Row>[]>(() => [
     { key: "kind", name: "状態", value: (r) => r.kind, order: order.map((k) => andonWord[k]) },
     { key: "machine", name: "設備", value: (r) => r.machine.name },
     { key: "reason", name: "理由", value: (r) => r.reason || "未入力", order: ["未入力", ...reasons] },
   ], [])
-  const { filters, setFilters, shown } = useFilter("plc-log", defs, rows)
+  const { filters, setFilters, shown, keep } = useFilter("plc-log", defs, rows)
+  useShow(notes, (to, from) => keep(changedKeys(to, from)))
   const columns = useMemo<Column<Row>[]>(() => [
     { key: "from", header: "開始", width: 88, value: (r) => r.from, text: (r) => formatTime(new Date(r.from)) },
     { key: "to", header: "終了", width: 88, value: (r) => r.to, text: (r) => (r.to ? formatTime(new Date(r.to)) : "継続中") },
@@ -271,7 +282,7 @@ function Log({ clock, spans, notes, tabs }: Shared) {
       tools={<><FilterBar defs={defs} rows={rows} filters={filters} onChange={setFilters} /><span className="ml-auto pr-1 text-text-muted">直近24時間</span></>}
     >
       <Grid
-        id="plc-log" label="停止の記録" columns={columns} rows={shown} rowKey={(r) => r.key} rowName={(r) => `${r.machine.name} ${formatTime(new Date(r.from))}`}
+        id="plc-log" label="停止の記録" columns={columns} rows={shown} rowKey={(r) => r.id} rowName={(r) => `${r.machine.name} ${formatTime(new Date(r.from))}`}
         onPatch={(ps) => notes.set((n) => { const next = { ...n }; for (const p of ps) next[p.row] = { ...none, ...next[p.row], [p.key]: p.value ?? "" }; return next })}
         footer={<><span>{shown.length}件</span><span>合計 <b>{duration(total * 60_000)}</b></span>{empty > 0 && <CountLink tone="warning" onClick={() => setFilters({ ...filters, reason: ["未入力"] })}>理由が未入力 {empty}件</CountLink>}</>}
         empty={<EmptyMessage action={<Button onClick={() => setFilters({})}>絞り込みを解除</Button>}>条件に合う記録がありません</EmptyMessage>}

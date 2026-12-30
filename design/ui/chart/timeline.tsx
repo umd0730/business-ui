@@ -26,6 +26,7 @@ export type TimeView = ReturnType<typeof useTimeView>
 /**
  * 時間軸で並べる行の土台。左に名前、右に集計、間に同じ時間軸の図を置く。
  * ドラッグで拡大、ダブルクリックで戻す。目盛りのドラッグと横スクロールで移動、Ctrl + ホイールで拡大縮小。
+ * 帯に data-edges="始まり,終わり"（ミリ秒）を付けると、縦線がその時刻に吸い付く。
  */
 export function Timeline({ view, home, left, right, width, corner, rightHead, cursor, onCursor, children }: {
   view: TimeView
@@ -82,7 +83,13 @@ export function Timeline({ view, home, left, right, width, corner, rightHead, cu
   return (
     <div
       ref={root} className="relative"
-      onPointerMove={(e) => { const p = at(e.clientX); onCursor(p >= 0 && p <= width ? x.invert(p) : null) }}
+      onPointerMove={(e) => {
+        const p = at(e.clientX)
+        if (p < 0 || p > width) return onCursor(null)
+        // 帯の始まりと終わりの近くでは、その時刻にぴったり合わせる
+        const edges = (e.target as Element).closest<HTMLElement>("[data-edges]")?.dataset.edges!.split(",").map(Number) ?? []
+        onCursor(edges.find((t) => Math.abs(x(t) - p) < 6) ?? x.invert(p))
+      }}
       onPointerLeave={() => onCursor(null)}
       onPointerDownCapture={() => { dragged.current = false }}
       // ドラッグの終わりに、下にある帯を押したことにしない

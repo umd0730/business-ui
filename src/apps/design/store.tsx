@@ -1,4 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react"
+import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react"
+import { flushSync } from "react-dom"
 import { useHistory, useShortcut } from "@ui/lib/hooks"
 import { toDay } from "@ui/lib/scale"
 import type { Conditions } from "./cylinder"
@@ -70,18 +71,22 @@ export function DesignProvider({ children }: { children: ReactNode }) {
   const h = useHistory<Design>({ cylinder: cylinderDefaults, parts, start: "2027/02/15", from: "design-parts" }, { shortcuts: false })
   const [added, setAdded] = useState<string | null>(null)
   const clearAdded = useCallback(() => setAdded(null), [])
-  const now = h.value, before = useRef(now), moved = useRef<"undo" | "redo" | null>(null)
-  // Excelのシートと同じで、ほかの画面で行った変更を戻したときは、変わった場所が見える画面へ移る
-  useEffect(() => {
-    const old = before.current, way = moved.current
-    before.current = now; moved.current = null
-    if (!way || old === now) return
-    const page = location.hash.slice(1).split(".")[0], origin = (way === "undo" ? old : now).from
-    if (page !== origin && !(page === "design-parts" && (old.parts !== now.parts || old.start !== now.start))) location.hash = origin
-  }, [now])
-  const undo = useCallback(() => { moved.current = "undo"; setAdded(null); h.undo() }, [h.undo])
-  const redo = useCallback(() => { moved.current = "redo"; h.redo() }, [h.redo])
-  const change = useCallback((from: Page, f: (d: Design) => Partial<Design>, tag?: string) => { moved.current = null; h.set((d) => ({ ...d, ...f(d), from }), tag) }, [h.set])
+  const pending = useRef<(() => void) | null>(null)
+  // Excelのシートと同じで、ほかの画面で行った変更を戻すときは、変わる場所が見える画面へ移ってから戻す
+  const go = useCallback((way: "undo" | "redo") => {
+    if (pending.current) flushSync(pending.current) // 移っている間にもう一度押したときは、先の1回を済ませる
+    const to = h.peek(way), from = h.peek("now")!
+    if (!to) return
+    setAdded(null)
+    const page = location.hash.slice(1).split(".")[0], origin = (way === "undo" ? from : to).from
+    if (page === origin || (page === "design-parts" && (from.parts !== to.parts || from.start !== to.start))) return h[way]()
+    const run = () => { if (pending.current !== run) return; pending.current = null; h[way]() }
+    pending.current = run
+    location.hash = origin
+    addEventListener("hashchange", () => requestAnimationFrame(() => requestAnimationFrame(run)), { once: true })
+  }, [h.peek, h.undo, h.redo])
+  const undo = useCallback(() => go("undo"), [go]), redo = useCallback(() => go("redo"), [go]), now = h.value
+  const change = useCallback((from: Page, f: (d: Design) => Partial<Design>, tag?: string) => { h.set((d) => ({ ...d, ...f(d), from }), tag) }, [h.set])
   const update = useCallback<Store["update"]>((f, tag) => change("design-parts", (d) => ({ parts: f(d.parts) }), tag), [change])
   const setStart = useCallback<Store["setStart"]>((start, tag) => change("design-parts", () => ({ start }), tag), [change])
   const setCylinder = useCallback<Store["setCylinder"]>((f, tag) => change("design-cylinder", (d) => ({ cylinder: f(d.cylinder) }), tag), [change])

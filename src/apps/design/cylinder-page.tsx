@@ -163,7 +163,7 @@ function Candidates({ list, limit, selected, onPick, onLimit, onLimitEnd }: { li
           className="group/limit absolute bottom-0 top-0 flex w-4 cursor-ew-resize touch-none justify-center"
         >
           <span className="h-full border-l-2 border-text transition-colors group-hover/limit:border-brand" />
-          <span className="absolute top-full mt-1 whitespace-nowrap rounded-control border border-border-strong bg-raised px-2 shadow-control">上限 {limit}%</span>
+          <span data-trace className="absolute top-full mt-1 whitespace-nowrap rounded-control bg-raised px-2 shadow-control">上限 {limit}%</span>
         </span>
       </div>
     </div>

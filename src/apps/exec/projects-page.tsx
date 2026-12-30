@@ -12,9 +12,9 @@ import { EmptyMessage } from "@ui/message"
 import { RollingNumber } from "@ui/rolling-number"
 import { Slider } from "@ui/slider"
 import { formatDate, formatFixed, formatInt, formatSigned } from "@ui/lib/format"
-import { useHistory, usePersistentState, useRoute } from "@ui/lib/hooks"
+import { changedRows, useHistory, usePersistentState, useRoute, useShow } from "@ui/lib/hooks"
 import { matches } from "@ui/lib/input"
-import { linear, ticks } from "@ui/lib/scale"
+import { barPath, linear, ticks } from "@ui/lib/scale"
 import { cn } from "@ui/lib/utils"
 import { ALERT, gap, margin, projects as initial, sum, type Project } from "./data"
 import { FLOOR, percent, signed } from "./rate"
@@ -40,10 +40,19 @@ export function ProjectsPage() {
     { key: "customer", name: "顧客", value: (p) => p.customer },
     { key: "month", name: "納期", value: (p) => p.due.slice(0, 7) },
   ], [])
-  const { filters, setFilters, shown: filtered } = useFilter("projects", defs, projects)
-  const shown = useMemo(() => { const hit = new Set(filtered); return projects.filter((p) => p.id === kept || (hit.has(p) && matches(query, p.id, p.name, p.customer, p.owner))) }, [projects, filtered, query, kept])
-  const search = (q: string) => { setKept(null); setQuery(q) }, narrow = (f: typeof filters) => { setKept(null); setFilters(f) }
+  const { filters, setFilters, shown: filtered, keep, kept: back } = useFilter("projects", defs, projects)
+  const shown = useMemo(() => { const hit = new Set(filtered); return projects.filter((p) => p.id === kept || back.has(p.id) || (hit.has(p) && matches(query, p.id, p.name, p.customer, p.owner))) }, [projects, filtered, query, kept, back])
+  const search = (q: string) => { setKept(null); keep([]); setQuery(q) }, narrow = (f: typeof filters) => { setKept(null); setFilters(f) }
   const reset = () => { search(""); narrow({}) }
+  useShow(h, (to, from) => {
+    const rows = changedRows(to, from), old = new Map(from.map((p) => [p.id, p]))
+    if (!rows.length) return
+    keep(rows.map((p) => p.id))
+    const changed = (p: Project, ...keys: (keyof Project)[]) => keys.some((k) => old.get(p.id)?.[k] !== p[k])
+    // 経緯は詳細にだけ、担当は一覧にだけ出る
+    if (rows.every((p) => !changed(p, "costs", "due", "owner"))) setOpen(rows[0].id)
+    else if (rows.every((p) => !changed(p, "costs", "due"))) setTab("list")
+  })
   useEffect(() => { if (target) { reset(); setOpen(target) } }, [target])
 
   const change = useCallback((id: string, f: (p: Project) => Project, tag?: string) => h.set((l) => l.map((p) => (p.id === id ? f(p) : p)), tag), [h.set])
@@ -111,7 +120,7 @@ function Gap({ value, low, high }: { value: number; low: number; high: number })
   const bad = value <= ALERT, x = linear([low, high], [0, 72]), end = x(Math.max(low, value))
   return (
     <>
-      <svg width="72" height="16" aria-hidden className="morph mr-auto shrink-0"><line x1={x(0)} x2={x(0)} y1="0" y2="16" className="stroke-border-control" /><rect x={Math.min(x(0), end)} width={Math.abs(end - x(0))} y="4" height="8" className={bad ? "fill-danger" : "fill-border-control"} /></svg>
+      <svg width="72" height="16" aria-hidden className="morph mr-auto shrink-0"><line x1={x(0)} x2={x(0)} y1="0" y2="16" className="stroke-border-control" /><path d={barPath(4, 8, x(0), end)} className={bad ? "fill-danger" : "fill-border-control"} /></svg>
       <span className={cn(bad && "font-bold text-danger")}>{signed(value)}</span>
     </>
   )
@@ -133,7 +142,7 @@ function Detail({ p, change, seal }: { p: Project; change: (f: (p: Project) => P
     <div className="flex flex-col gap-8 p-4 pb-8">
       <div>
         <dl className="flex items-end justify-between gap-4">
-          <div><dt className="text-text-muted">粗利率の見込み</dt><dd className={cn("flex items-baseline text-figure font-bold", low && "text-danger")}><RollingNumber>{percent(margin(p, "forecast"))}</RollingNumber><span className="text-heading">%</span></dd></div>
+          <div><dt className="text-text-muted">粗利率の見込み</dt><dd className={cn("flex items-baseline text-figure font-bold", low && "text-danger")}><RollingNumber unit="%">{percent(margin(p, "forecast"))}</RollingNumber></dd></div>
           <div className="text-right"><dt className="text-text-muted">計画 {formatFixed(margin(p, "plan"), 1)}%</dt><dd className={cn(low && "font-bold text-danger")}>{signed(gap(p))}pt</dd></div>
           <div className="text-right"><dt className="text-text-muted">受注額</dt><dd>{formatInt(p.amount)}百万円</dd></div>
         </dl>

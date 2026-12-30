@@ -48,11 +48,11 @@ export const SignalChart = memo(function SignalChart({ from, to, width, sample, 
           {labels > 0 && <text x={width + labels - 16} y={y(v)} dy="0.35em" textAnchor="end" className="fill-text-muted text-axis">{word} {v}</text>}
         </g>
       ))}
-      <path d={path} strokeWidth="1.25" strokeLinejoin="round" className="fill-brand stroke-brand" />
+      <path d={path} strokeWidth="1.25" strokeLinejoin="round" fillOpacity="0.35" className="fill-brand stroke-brand" />
       {(over || under) && (
         <>
           <clipPath id={id}>{over && <rect width={width} height={Math.max(0, y(high!))} />}{under && <rect y={y(low!)} width={width} height={SIGNAL_HEIGHT} />}</clipPath>
-          <path d={path} clipPath={`url(#${id})`} strokeWidth="2" className="fill-danger stroke-danger" />
+          <path d={path} clipPath={`url(#${id})`} strokeWidth="1.5" fillOpacity="0.35" className="fill-danger stroke-danger" />
         </>
       )}
     </svg>

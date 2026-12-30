@@ -21,7 +21,7 @@ export function Dialog({ open, onOpenChange, title, children, footer }: Props) {
             data-modal tabIndex={-1} aria-describedby={undefined} onCloseAutoFocus={onCloseAutoFocus}
             // 閉じるボタンにフォーカスすると、名前の表示が開いて Esc を1回消費する。最初の入力欄か、面そのものへ移す
             onOpenAutoFocus={(e) => { e.preventDefault(); const c = e.currentTarget as HTMLElement; (c.querySelector<HTMLElement>("input, textarea, [role=combobox]") ?? c).focus() }}
-            className="outline-none pointer-events-auto flex max-h-full w-dialog max-w-full animate-open flex-col rounded-overlay border border-border-strong bg-raised data-[state=closed]:animate-close shadow-overlay">
+            className="outline-none pointer-events-auto flex max-h-full w-dialog max-w-full animate-open flex-col rounded-overlay bg-raised data-[state=closed]:animate-close shadow-overlay">
             <header className="flex items-center justify-between gap-4 py-3 pl-6 pr-3">
               <D.Title className="text-heading font-bold">{title}</D.Title>
               <D.Close asChild><IconButton label="閉じる"><X aria-hidden /></IconButton></D.Close>

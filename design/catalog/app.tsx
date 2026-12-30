@@ -1,4 +1,4 @@
-import { Component, LayoutGrid, Monitor, PanelsTopLeft, SlidersHorizontal, Table2, TextCursorInput } from "lucide-react"
+import { Component, LayoutGrid, Monitor, Move, PanelsTopLeft, SlidersHorizontal, Table2, TextCursorInput } from "lucide-react"
 import type { AppDef } from "@ui/layout/shell"
 import { SamplePage } from "./sample"
 import { samples } from "./samples"
@@ -9,6 +9,7 @@ const ControlsPage = () => <SamplePage title="ボタンと選択" items={samples
 const InputsPage = () => <SamplePage title="入力" items={samples.inputs} states={{ input: <InputStates /> }} />
 const InfoPage = () => <SamplePage title="情報の表示" items={samples.info} />
 const DisplayPage = () => <SamplePage title="表と図" items={samples.display} />
+const MotionPage = () => <SamplePage title="動き" items={samples.motion} />
 const AndonCatalogPage = () => <SamplePage title="現場表示" items={samples.andon} />
 
 /** 部品見本。npm run catalog で単独に開く */
@@ -18,6 +19,7 @@ export const catalog: AppDef = {
     { id: "catalog-inputs", name: "入力", icon: <TextCursorInput aria-hidden />, component: InputsPage },
     { id: "catalog-info", name: "情報の表示", icon: <PanelsTopLeft aria-hidden />, component: InfoPage },
     { id: "catalog-display", name: "表と図", icon: <Table2 aria-hidden />, component: DisplayPage },
+    { id: "catalog-motion", name: "動き", icon: <Move aria-hidden />, component: MotionPage },
     { id: "catalog-andon", name: "現場表示", icon: <Monitor aria-hidden />, component: AndonCatalogPage },
     { id: "catalog-screen", name: "現場の画面", icon: <LayoutGrid aria-hidden />, component: AndonSamplePage, field: true },
   ],

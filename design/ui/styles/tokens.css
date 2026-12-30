@@ -7,21 +7,23 @@
   /* Tailwind標準の余白・色・影・文字サイズをすべて無効にする。範囲外のクラスは生成されない */
   --*: initial;
 
-  /* ---------- 色：面。無彩色。わずかに暖かくして、長時間見ても冷たく感じないようにする ---------- */
-  --color-bg: light-dark(oklch(0.97 0.002 90), oklch(0.16 0.002 90)); /* 外枠、ナビ */
-  --color-surface: light-dark(oklch(1 0 0), oklch(0.195 0.002 90)); /* 作業領域 */
-  --color-raised: light-dark(oklch(1 0 0), oklch(0.245 0.003 90)); /* メニュー、ダイアログ、つまみ */
-  --color-hover: light-dark(oklch(0.955 0.002 90), oklch(0.265 0.003 90)); /* ホバー、切り替えの溝 */
-  --color-scrim: light-dark(oklch(0.2 0.002 90 / 0.24), oklch(0.08 0.002 90 / 0.6)); /* モーダルの背後 */
+  /* ---------- 色：面。ほぼ無彩色。わずかに青くして、アプリの色とそろえる。暗い配色は、手前の面ほど明るい ---------- */
+  --color-bg: light-dark(oklch(0.955 0.004 255), oklch(0.145 0.006 260)); /* 外枠、ナビ */
+  --color-surface: light-dark(oklch(1 0 0), oklch(0.19 0.007 260)); /* 作業領域 */
+  --color-raised: light-dark(oklch(1 0 0), oklch(0.285 0.01 260)); /* メニュー、ダイアログ、つまみ */
+  --color-knob: light-dark(oklch(1 0 0), oklch(0.9 0.005 260)); /* 量を動かすつまみ */
+  --color-hover: light-dark(oklch(0.962 0.004 255), oklch(0.235 0.008 260)); /* ホバー、切り替えの溝 */
+  --color-trace: light-dark(oklch(0.62 0.15 254 / 0.24), oklch(0.7 0.13 254 / 0.34)); /* 取り消しで戻った場所 */
+  --color-scrim: light-dark(oklch(0.2 0.01 260 / 0.24), oklch(0.08 0.01 260 / 0.6)); /* モーダルの背後 */
 
   /* ---------- 色：線 ---------- */
-  --color-border: light-dark(oklch(0.925 0.002 90), oklch(0.285 0.003 90)); /* 罫線、領域の境界 */
-  --color-border-strong: light-dark(oklch(0.865 0.003 90), oklch(0.375 0.004 90)); /* ボタン、浮いた面、見出しの下 */
-  --color-border-control: light-dark(oklch(0.62 0.004 90), oklch(0.58 0.004 90)); /* 入力欄の枠。背景と3:1以上 */
+  --color-border: light-dark(oklch(0.935 0.004 255), oklch(0.265 0.008 260)); /* 罫線、領域の境界 */
+  --color-border-strong: light-dark(oklch(0.875 0.008 258), oklch(0.36 0.012 260)); /* ボタン、浮いた面、見出しの下 */
+  --color-border-control: light-dark(oklch(0.62 0.018 258), oklch(0.58 0.018 258)); /* 入力欄の枠。背景と3:1以上 */
 
   /* ---------- 色：文字 ---------- */
-  --color-text: light-dark(oklch(0.22 0.003 90), oklch(0.945 0.002 90));
-  --color-text-muted: light-dark(oklch(0.48 0.004 90), oklch(0.73 0.004 90)); /* 見出し、単位、目盛り、選んでいない選択肢 */
+  --color-text: light-dark(oklch(0.21 0.012 260), oklch(0.945 0.002 90));
+  --color-text-muted: light-dark(oklch(0.5 0.014 258), oklch(0.72 0.014 258)); /* 見出し、単位、目盛り、選んでいない選択肢 */
   --color-text-disabled: light-dark(oklch(0.64 0.003 90), oklch(0.55 0.003 90));
 
   /*
@@ -48,11 +50,11 @@
   --color-warning: light-dark(oklch(0.49 0.1 65), oklch(0.82 0.115 80)); /* 注意、期限超過 */
 
   /* ---------- 色：時間軸で面として塗る設備の状態。意味はアンドンと同じで、机の上で見るため淡くする ---------- */
-  --color-state-run: light-dark(oklch(0.88 0.055 165), oklch(0.4 0.06 168));
+  --color-state-run: light-dark(oklch(0.93 0.04 168), oklch(0.32 0.045 170));
   --color-state-stop: light-dark(oklch(0.57 0.195 29), oklch(0.58 0.19 29));
   --color-state-call: light-dark(oklch(0.86 0.14 90), oklch(0.8 0.14 90));
-  --color-state-setup: light-dark(oklch(0.8 0.07 252), oklch(0.45 0.09 254));
-  --color-state-off: light-dark(oklch(0.935 0.002 90), oklch(0.27 0.003 90));
+  --color-state-setup: light-dark(oklch(0.72 0.085 258), oklch(0.5 0.1 256));
+  --color-state-off: light-dark(oklch(0.93 0.005 260), oklch(0.27 0.008 260));
   --color-range: light-dark(oklch(0.955 0.025 165), oklch(0.285 0.03 168)); /* 管理値の範囲。測定値がこの帯の中にあれば正常 */
   --color-on-stop: light-dark(oklch(1 0 0), oklch(1 0 0));
   --color-on-call: light-dark(oklch(0.22 0.01 90), oklch(0.2 0.01 90));
@@ -81,8 +83,8 @@
   --text-body--line-height: 1.65;
   --text-heading: 1rem; /* 16px 画面名、領域の見出し */
   --text-heading--line-height: 1.4;
-  --text-figure: 1.75rem; /* 28px 画面の主題となる数値 */
-  --text-figure--line-height: 1.3;
+  --text-figure: 2rem; /* 32px 画面の主題となる数値 */
+  --text-figure--line-height: 1.2;
   --text-touch: 2rem; /* 32px 現場の操作画面だけ */
   --text-touch--line-height: 1.3;
   /*
@@ -143,10 +145,18 @@
 
   /* ---------- 角丸、影 ---------- */
   --radius-mark: 0.25rem; /* 4px 小さな印、帯、棒 */
-  --radius-control: 0.375rem; /* 6px 操作部品 */
-  --radius-overlay: 0.625rem; /* 10px 浮いた面、作業領域。内側の余白4px + 6px */
-  --shadow-control: 0 1px 2px light-dark(oklch(0.2 0.005 240 / 0.06), oklch(0 0 0 / 0.24)); /* 押せるものだけ */
-  --shadow-overlay: 0 8px 24px light-dark(oklch(0.2 0.005 240 / 0.12), oklch(0 0 0 / 0.4)), 0 2px 6px light-dark(oklch(0.2 0.005 240 / 0.06), oklch(0 0 0 / 0.24));
+  --radius-control: 0.5rem; /* 8px 操作部品 */
+  --radius-inner: 0.625rem; /* 10px 溝の中で滑る大きな面。外側の14px − 余白4px */
+  --radius-overlay: 0.875rem; /* 14px 浮いた面、作業領域 */
+  /* 1px の輪郭を影に含める。枠線は別に引かない */
+  --shadow-control: 0 0 0 1px light-dark(oklch(0.2 0.02 260 / 0.09), oklch(1 0 0 / 0.08)), 0 1px 2px light-dark(oklch(0.2 0.02 260 / 0.1), oklch(0 0 0 / 0.4)), 0 2px 8px -2px light-dark(oklch(0.2 0.02 260 / 0.07), oklch(0 0 0 / 0.3)), inset 0 1px 0 light-dark(transparent, oklch(1 0 0 / 0.07));
+  --shadow-surface: 0 0 0 1px light-dark(oklch(0.2 0.02 260 / 0.06), oklch(1 0 0 / 0.06)), 0 1px 2px light-dark(oklch(0.2 0.02 260 / 0.04), oklch(0 0 0 / 0.3)), 0 16px 40px -20px light-dark(oklch(0.2 0.02 260 / 0.16), oklch(0 0 0 / 0.6)), inset 0 1px 0 light-dark(transparent, oklch(1 0 0 / 0.05));
+  --shadow-overlay: 0 0 0 1px light-dark(oklch(0.2 0.02 260 / 0.07), oklch(1 0 0 / 0.09)), 0 24px 56px -12px light-dark(oklch(0.2 0.02 260 / 0.24), oklch(0 0 0 / 0.7)), 0 6px 16px -6px light-dark(oklch(0.2 0.02 260 / 0.1), oklch(0 0 0 / 0.4)), inset 0 1px 0 light-dark(transparent, oklch(1 0 0 / 0.07));
+  /* 続きが隠れている側に出す、表の端の影 */
+  --shadow-edge-x: 6px 0 10px -6px light-dark(oklch(0.2 0.02 260 / 0.2), oklch(0 0 0 / 0.7));
+  --shadow-edge-y: 0 6px 10px -6px light-dark(oklch(0.2 0.02 260 / 0.2), oklch(0 0 0 / 0.7));
+  --shadow-knob: 0 0 0 1px oklch(0.2 0.02 260 / 0.28), 0 1px 3px oklch(0.2 0.02 260 / 0.24);
+  --shadow-knob-held: 0 0 0 1.5px var(--color-brand), 0 3px 8px -1px oklch(0.2 0.02 260 / 0.3);
 
   /* ---------- 重なり順 ---------- */
   --z-index-cell: 1; /* 表のカーソル */
@@ -160,19 +170,26 @@
 
   /*
    * ---------- 動き ----------
-   * 操作への反応だけに使う。上限は150ms。伝えることの種類は DESIGN.md の「動き」
+   * 操作への反応だけに使う。上限は200ms。伝えることの種類は DESIGN.md の「動き」
    */
   --default-transition-duration: 100ms; /* 色の変化 */
   --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-move: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* わずかに行き過ぎて止まる、ばね。Motion の spring({ visualDuration: 0.24, bounce: 0.12 }) が出した値 */
+  --ease-move: linear(0, 0.173, 0.4574, 0.6915, 0.8448, 0.9317, 0.9754, 0.9946, 1.0015, 1);
+  --ease-roll: cubic-bezier(0.25, 0.6, 0.3, 1); /* 数字の桁送り。向きが見えるように、出だしを --ease-move より緩める */
   --ease-return: cubic-bezier(0.2, 0.9, 0.34, 1.16); /* 押下からの戻り。わずかに行き過ぎる */
   --transition-duration-press: 45ms; /* 押した瞬間 */
   --transition-duration-return: 130ms; /* 離したとき */
-  --transition-duration-move: 150ms; /* 位置と大きさの変化 */
+  --transition-duration-move: 200ms; /* 位置と大きさの変化 */
+  --transition-duration-trace: 900ms; /* 取り消しで戻った場所の光。位置は動かさず、色だけが消える */
   --transition-duration-hold: 800ms; /* 長押しが成立するまでの時間。進み具合の表示であり、待たせる演出ではない */
-  --animate-open: ui-open 150ms var(--ease-move); /* その場に開く */
+  --animate-open: ui-open 200ms var(--ease-move); /* その場に開く */
   --animate-close: ui-close 100ms ease-in forwards;
-  --animate-slide-right: ui-slide-right 150ms var(--ease-move); /* 右端の詳細 */
+  --animate-slide-right: ui-slide-right 200ms var(--ease-move); /* 右端の詳細 */
+  --animate-sink: ui-sink 150ms ease-in forwards;
+  --animate-unfold: ui-unfold 200ms var(--ease-move);
+  --animate-fold: ui-fold 150ms ease-out;
+  --animate-fuse: ui-fuse 8000ms linear forwards; /* 通知の残り時間。縮みきると閉じる */
   --animate-rise: ui-rise 150ms var(--ease-move); /* 結果の通知 */
   --animate-draw: ui-draw 130ms var(--ease-move); /* チェックを描く */
   --animate-nudge: ui-nudge 150ms ease-out; /* 直す場所を示す */
@@ -183,9 +200,13 @@
   /* ---------- 画面幅の区切り ---------- */
   --breakpoint-md: 75rem; /* 1200px ナビを広げて表示し、詳細を横に並べる */
 
-  @keyframes ui-open { from { opacity: 0; scale: 0.98; } }
+  @keyframes ui-open { from { opacity: 0; scale: 0.96; translate: 0 -4px; } }
   @keyframes ui-close { to { opacity: 0; } }
   @keyframes ui-slide-right { from { opacity: 0; translate: 16px 0; } }
+  @keyframes ui-sink { to { opacity: 0; translate: 0 12px; } }
+  @keyframes ui-unfold { from { height: 0; opacity: 0; } to { height: var(--radix-collapsible-content-height); } }
+  @keyframes ui-fold { from { height: var(--radix-collapsible-content-height); } to { height: 0; opacity: 0; } }
+  @keyframes ui-fuse { to { scale: 0 1; } }
   @keyframes ui-rise { from { opacity: 0; translate: 0 8px; } }
   @keyframes ui-draw { from { stroke-dashoffset: 1; } }
   @keyframes ui-flash { 0%, 90% { background-color: var(--color-selected); } }

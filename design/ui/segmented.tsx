@@ -18,13 +18,14 @@ export function Segmented<T extends string>({ label, value, onChange, options, d
     <ToggleGroup.Root
       ref={root}
       type="single"
+      data-trace={value}
       aria-label={label}
       value={value}
       disabled={disabled}
       onValueChange={(v) => v && onChange(v as T)}
-      className={cn("relative flex h-control shrink-0 rounded-control bg-hover", className)}
+      className={cn("relative flex h-control shrink-0 rounded-control bg-hover p-px", className)}
     >
-      {thumb && <span aria-hidden style={thumb} className={cn("thumb rounded-control border border-border-strong bg-raised", disabled ? "bg-bg" : "shadow-control")} />}
+      {thumb && <span aria-hidden style={thumb} className={cn("thumb rounded-control bg-raised", disabled ? "bg-bg" : "shadow-control")} />}
       {options.map((o) => (
         <ToggleGroup.Item
           key={o.value}
