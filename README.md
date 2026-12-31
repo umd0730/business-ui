@@ -2,6 +2,8 @@
 
 製造業の業務アプリに共通するデザインシステム。考え方、部品、見本、検査を1つにまとめ、どのアプリも同じ土台から始める。
 
+[部品の検索から配布までの構成図](design/ARCHITECTURE.md)
+
 React / TypeScript / Tailwind CSS v4 / shadcn/ui（Radix）
 
 ![稼働状況](design/screenshots/plc-status.png)
