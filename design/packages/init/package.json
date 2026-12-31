@@ -1,0 +1,47 @@
+{
+  "name": "@business-ui/init",
+  "version": "0.1.0",
+  "private": true,
+  "description": "業務アプリに、監査、トークン、業務部品、AI実装ガイド、部品の検索を組み合わせて足す",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "business-ui-init": "bin/init.mjs",
+    "business-ui": "bin/business-ui.mjs"
+  },
+  "exports": {
+    "./parts.json": "./catalog/parts.json",
+    "./oss.json": "./catalog/oss.json",
+    "./oss.schema.json": "./catalog/oss.schema.json",
+    "./components.json": "./catalog/components.json",
+    "./components.schema.json": "./catalog/components.schema.json",
+    "./ai-guide.md": "./guide/AI_GUIDE.md",
+    "./package.json": "./package.json",
+    "./external.json": "./catalog/external.json",
+    "./external.schema.json": "./catalog/external.schema.json",
+    "./external-inventory.json": "./catalog/external-inventory.json",
+    "./external-inventory.schema.json": "./catalog/external-inventory.schema.json",
+    "./facets.json": "./catalog/facets.json",
+    "./families.json": "./catalog/families.json",
+    "./samples.json": "./catalog/samples.json",
+    "./topics.json": "./catalog/topics.json",
+    "./search": "./bin/business-ui.mjs"
+  },
+  "files": [
+    "bin",
+    "catalog",
+    "guide",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "minisearch": "^7.3.0"
+  },
+  "scripts": {
+    "prepack": "node build-index.mjs --if-stale"
+  }
+}

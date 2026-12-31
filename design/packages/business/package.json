@@ -1,0 +1,35 @@
+{
+  "name": "@business-ui/react",
+  "version": "0.1.0",
+  "private": true,
+  "description": "製造業の業務に特化した部品。現場表示（アンドン）、時間軸、管理値の図",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./andon": { "types": "./dist/andon.d.ts", "default": "./dist/andon.js" },
+    "./timeline": { "types": "./dist/timeline.d.ts", "default": "./dist/timeline.js" },
+    "./signal-chart": { "types": "./dist/signal-chart.d.ts", "default": "./dist/signal-chart.js" },
+    "./range-meter": { "types": "./dist/range-meter.d.ts", "default": "./dist/range-meter.js" },
+    "./range-chart": { "types": "./dist/range-chart.d.ts", "default": "./dist/range-chart.js" },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md"],
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "node build.mjs"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.96.0",
+    "tailwind-merge": "^3.7.3"
+  },
+  "peerDependencies": {
+    "@business-ui/tokens": "^0.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@business-ui/tokens": { "optional": true }
+  }
+}

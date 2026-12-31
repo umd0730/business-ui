@@ -1,0 +1,813 @@
+{
+  "$comment": "design/ui の全部品の分類。class は oss=OSSで代替、recipe=実装レシピ、keep=独自維持。oss は oss.json の id。package は配布しているパッケージ",
+  "version": 1,
+  "classes": {
+    "oss": "OSSで代替",
+    "recipe": "実装レシピ",
+    "keep": "独自維持"
+  },
+  "parts": [
+    {
+      "module": "design/ui/andon/andon.tsx",
+      "names": [
+        "AndonScreen",
+        "AndonTile",
+        "AndonButton",
+        "andonSurface",
+        "andonButton"
+      ],
+      "class": "keep",
+      "package": "@business-ui/react/andon",
+      "reason": "現場に掲示する画面の色、文字の大きさ、点滅の条件は業務の取り決めで、汎用のOSSにない"
+    },
+    {
+      "module": "design/ui/chart/timeline.tsx",
+      "names": [
+        "Timeline",
+        "useTimeView"
+      ],
+      "class": "keep",
+      "package": "@business-ui/react/timeline",
+      "reason": "設備の状態を同じ時間軸に並べ、時刻に吸い付き、現在を追う操作をまとめている"
+    },
+    {
+      "module": "design/ui/chart/signal.tsx",
+      "names": [
+        "SignalChart",
+        "SIGNAL_HEIGHT"
+      ],
+      "class": "keep",
+      "package": "@business-ui/react/signal-chart",
+      "reason": "間引いても異常が消えない描き方と、管理値の範囲の見せ方が業務に固有"
+    },
+    {
+      "module": "design/ui/chart/range-meter.tsx",
+      "names": [
+        "RangeMeter"
+      ],
+      "class": "keep",
+      "package": "@business-ui/react/range-meter",
+      "reason": "SignalChart と同じ管理値の見せ方"
+    },
+    {
+      "module": "design/ui/chart/range-chart.tsx",
+      "names": [
+        "RangeChart"
+      ],
+      "class": "keep",
+      "package": "@business-ui/react/range-chart",
+      "reason": "月ごとの実績と比較対象を見比べ、期間を選ぶ操作が業務に固有"
+    },
+    {
+      "module": "design/ui/lib/input.ts",
+      "names": [
+        "isComposing",
+        "toHalfWidth",
+        "matches",
+        "parseNumber",
+        "parseDate",
+        "parseTime",
+        "toTsv",
+        "fromTsv"
+      ],
+      "class": "keep",
+      "package": "@business-ui/input",
+      "reason": "日本語入力、全角、省略した日付と時刻、Excelとのやり取りの受け方"
+    },
+    {
+      "module": "design/ui/grid.tsx",
+      "names": [
+        "Grid",
+        "openGroups"
+      ],
+      "class": "keep",
+      "reason": "日本語変換を保ったままExcelと同じ操作ができる表。汎用部品（Button、Calendar、Checkbox、ErrorMessage、motion）に依存し、そのまま束ねると丸ごとの複製になるため、まだパッケージにしていない"
+    },
+    {
+      "module": "design/ui/button.tsx",
+      "names": [
+        "Button",
+        "IconButton",
+        "buttonVariants"
+      ],
+      "class": "oss",
+      "oss": [
+        "shadcn",
+        "radix-ui",
+        "cva"
+      ],
+      "recipe": [
+        "押せない理由は disabledReason のようにツールチップで示す",
+        "処理中は幅を変えず、150ms以内に終われば回転の印を出さない"
+      ]
+    },
+    {
+      "module": "design/ui/checkbox.tsx",
+      "names": [
+        "Checkbox",
+        "CheckMark"
+      ],
+      "class": "oss",
+      "oss": [
+        "radix-ui",
+        "shadcn"
+      ]
+    },
+    {
+      "module": "design/ui/choice.tsx",
+      "names": [
+        "CheckList",
+        "ChoiceList",
+        "Switch"
+      ],
+      "class": "oss",
+      "oss": [
+        "radix-ui",
+        "shadcn"
+      ],
+      "recipe": [
+        "いくつでも選ぶときは左のチェック、1つのときは右端のチェック",
+        "Switch は切り替えた瞬間に効く設定だけに使う。機器の応答待ちは aria-busy"
+      ]
+    },
+    {
+      "module": "design/ui/combobox.tsx",
+      "names": [
+        "Combobox"
+      ],
+      "class": "oss",
+      "oss": [
+        "shadcn",
+        "cmdk",
+        "radix-ui",
+        "base-ui",
+        "react-aria-components"
+      ],
+      "recipe": [
+        "全角と半角を区別せずに探す（@business-ui/input の toHalfWidth）",
+        "変換中の Enter と Esc は無視する（isComposing）",
+        "選ばずに離れたら前の値に戻す"
+      ]
+    },
+    {
+      "module": "design/ui/calendar.tsx",
+      "names": [
+        "Calendar"
+      ],
+      "class": "oss",
+      "oss": [
+        "react-day-picker",
+        "shadcn"
+      ],
+      "recipe": [
+        "比較に使う日に印を付けられるようにする"
+      ]
+    },
+    {
+      "module": "design/ui/dialog.tsx",
+      "names": [
+        "Dialog"
+      ],
+      "class": "oss",
+      "oss": [
+        "radix-ui",
+        "shadcn"
+      ],
+      "recipe": [
+        "ダイアログの中からダイアログを開かない",
+        "開いたら最初の入力欄へ、閉じたら開く前の場所へフォーカスを移す"
+      ]
+    },
+    {
+      "module": "design/ui/details.tsx",
+      "names": [
+        "Disclosure"
+      ],
+      "class": "oss",
+      "oss": [
+        "radix-ui",
+        "shadcn"
+      ],
+      "recipe": [
+        "閉じていても要点がわかる summary を出し、開閉を記憶する"
+      ]
+    },
+    {
+      "module": "design/ui/input.tsx",
+      "names": [
+        "Input",
+        "Textarea"
+      ],
+      "class": "oss",
+      "oss": [
+        "shadcn"
+      ]
+    },
+    {
+      "module": "design/ui/kbd.tsx",
+      "names": [
+        "Kbd"
+      ],
+      "class": "oss",
+      "oss": [
+        "shadcn"
+      ]
+    },
+    {
+      "module": "design/ui/popover.tsx",
+      "names": [
+        "Popover",
+        "Menu"
+      ],
+      "class": "oss",
+      "oss": [
+        "radix-ui",
+        "shadcn"
+      ],
+      "recipe": [
+        "変換を取り消す Esc では閉じない",
+        "中の操作を、開いた元の図や表に伝えない"
+      ]
+    },
+    {
+      "module": "design/ui/progress.tsx",
+      "names": [
+        "Progress"
+      ],
+      "class": "oss",
+      "oss": [
+        "radix-ui",
+        "shadcn"
+      ],
+      "recipe": [
+        "件数と中止の操作を添える"
+      ]
+    },
+    {
+      "module": "design/ui/rolling-number.tsx",
+      "names": [
+        "RollingNumber"
+      ],
+      "class": "oss",
+      "oss": [
+        "number-flow"
+      ],
+      "recipe": [
+        "画面の主題の数値だけに使い、表の中では使わない",
+        "動きを減らす設定では結果だけを出す"
+      ]
+    },
+    {
+      "module": "design/ui/segmented.tsx",
+      "names": [
+        "Segmented"
+      ],
+      "class": "oss",
+      "oss": [
+        "radix-ui",
+        "shadcn"
+      ],
+      "recipe": [
+        "2〜5件の短い値だけ。太字にしても幅が変わらないようにする"
+      ]
+    },
+    {
+      "module": "design/ui/select.tsx",
+      "names": [
+        "Select"
+      ],
+      "class": "oss",
+      "oss": [
+        "radix-ui",
+        "shadcn"
+      ],
+      "recipe": [
+        "10件を超えるときは、打って探す形にする"
+      ]
+    },
+    {
+      "module": "design/ui/toast.tsx",
+      "names": [
+        "ToastProvider",
+        "useToast",
+        "undo"
+      ],
+      "class": "oss",
+      "oss": [
+        "sonner"
+      ],
+      "recipe": [
+        "同時に1件だけ出し、触れている間は閉じない",
+        "次の変更をしたら「元に戻す」を消す。別の操作を戻さないため"
+      ]
+    },
+    {
+      "module": "design/ui/tooltip.tsx",
+      "names": [
+        "TooltipProvider",
+        "Tooltip"
+      ],
+      "class": "oss",
+      "oss": [
+        "radix-ui",
+        "shadcn"
+      ]
+    },
+    {
+      "module": "design/ui/tree.tsx",
+      "names": [
+        "Tree"
+      ],
+      "class": "oss",
+      "oss": [
+        "react-aria-components"
+      ],
+      "recipe": [
+        "↑↓ で移動、→ で開く、← で閉じるか親へ戻る"
+      ]
+    },
+    {
+      "module": "design/ui/layout/commands.tsx",
+      "names": [
+        "CommandProvider",
+        "useActions",
+        "CommandPalette"
+      ],
+      "class": "oss",
+      "oss": [
+        "cmdk",
+        "shadcn"
+      ],
+      "recipe": [
+        "画面が出ている間だけ、その画面の操作を登録する",
+        "最近使ったものを先に出し、全角と半角を区別しない"
+      ]
+    },
+    {
+      "module": "design/ui/layout/page.tsx",
+      "names": [
+        "Tabs"
+      ],
+      "class": "oss",
+      "oss": [
+        "radix-ui",
+        "shadcn"
+      ]
+    },
+    {
+      "module": "design/ui/lib/utils.ts",
+      "names": [
+        "cn"
+      ],
+      "class": "oss",
+      "oss": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "recipe": [
+        "独自のトークン名を tailwind-merge に登録する。しないと片方のクラスが消える"
+      ]
+    },
+    {
+      "module": "design/ui/button.tsx",
+      "names": [
+        "DrawnCheck",
+        "CopyButton"
+      ],
+      "class": "recipe",
+      "oss": [
+        "lucide-react"
+      ],
+      "recipe": [
+        "コピーしたらボタン自身をチェックと結果の文言に変え、1.5秒で戻す",
+        "長い方の文言で幅を決め、周りを動かさない",
+        "結果は role=status で読み上げる。失敗したら元のままにする"
+      ]
+    },
+    {
+      "module": "design/ui/button.tsx",
+      "names": [
+        "HoldButton"
+      ],
+      "class": "recipe",
+      "recipe": [
+        "周りに影響する操作は0.8秒の長押しで確定し、進み具合を塗りで示す",
+        "途中で離す、外へ出る、Esc のどれでも取り消す",
+        "キーボードでも Space か Enter の長押しで確定できるようにする",
+        "二重に確定しないように、成立後はしばらく受け付けない"
+      ]
+    },
+    {
+      "module": "design/ui/date-field.tsx",
+      "names": [
+        "DateField",
+        "PeriodPicker"
+      ],
+      "class": "recipe",
+      "oss": [
+        "react-day-picker"
+      ],
+      "recipe": [
+        "打っても選んでもよい。打った値は parseDate で受ける",
+        "よく使う期間（今日、昨日、今週、先週、今月、先月）は1回で選ぶ。週は月曜始まり",
+        "始まりと終わりはどちらから押してもよい"
+      ]
+    },
+    {
+      "module": "design/ui/details.tsx",
+      "names": [
+        "Details"
+      ],
+      "class": "recipe",
+      "recipe": [
+        "名前と値を dl の2列にそろえる",
+        "書き写す値は、押すとコピーできるようにする"
+      ]
+    },
+    {
+      "module": "design/ui/field.tsx",
+      "names": [
+        "Field",
+        "FieldGrid"
+      ],
+      "class": "recipe",
+      "oss": [
+        "react-hook-form"
+      ],
+      "recipe": [
+        "項目名、入力欄、エラー文の3段を subgrid で横の項目とそろえる",
+        "エラー文の1行分は最初から空けておく",
+        "aria-invalid と aria-describedby を入力欄に渡し、送信時は最初のエラーへ移る"
+      ]
+    },
+    {
+      "module": "design/ui/file-drop.tsx",
+      "names": [
+        "FileDrop"
+      ],
+      "class": "recipe",
+      "recipe": [
+        "落とす、押して選ぶ、貼り付けるのどれでも受ける",
+        "進み具合と失敗はそのファイルの行に出し、直せる失敗は再送できるようにする"
+      ]
+    },
+    {
+      "module": "design/ui/filter.tsx",
+      "names": [
+        "useFilter",
+        "FilterBar",
+        "CountLink"
+      ],
+      "class": "recipe",
+      "oss": [
+        "cmdk"
+      ],
+      "recipe": [
+        "同じ項目の中は「どれか」、項目どうしは「すべて」",
+        "条件は端末に記憶し、札を押して直せる",
+        "取り消しで戻した行は、条件を外さずに残す"
+      ]
+    },
+    {
+      "module": "design/ui/history.tsx",
+      "names": [
+        "HistoryButtons"
+      ],
+      "class": "recipe",
+      "oss": [
+        "lucide-react"
+      ],
+      "recipe": [
+        "元に戻すとやり直すを組で置き、できないときは無効にする"
+      ]
+    },
+    {
+      "module": "design/ui/inline-edit.tsx",
+      "names": [
+        "InlineEdit"
+      ],
+      "class": "recipe",
+      "recipe": [
+        "押すと入力欄、Enter か欄の外で確定、Esc で取り消し、Shift+Enter で改行",
+        "編集中に対象が変わっても、始めた時の対象へ書き戻す",
+        "読むときと直すときで文字の位置を変えない"
+      ]
+    },
+    {
+      "module": "design/ui/input.tsx",
+      "names": [
+        "NumberInput",
+        "DateInput",
+        "TimeInput"
+      ],
+      "class": "recipe",
+      "oss": [
+        "react-hook-form"
+      ],
+      "recipe": [
+        "打っている途中の文字列を保ち、変換中は値を渡さない",
+        "Enter で確定、Esc で打つ前の値に戻す",
+        "全角と省略した形は parseNumber、parseDate、parseTime で受ける",
+        "範囲外は、入れるべき値を欄のそばに出し、離れると元に戻す"
+      ]
+    },
+    {
+      "module": "design/ui/input.tsx",
+      "names": [
+        "Stepper",
+        "stepBy",
+        "scrub"
+      ],
+      "class": "recipe",
+      "recipe": [
+        "刻みと上下限に合わせて増減し、小数の誤差を残さない",
+        "押し続けると連続して変わる。項目名を左右に引いても変えられる"
+      ]
+    },
+    {
+      "module": "design/ui/input.tsx",
+      "names": [
+        "SearchInput"
+      ],
+      "class": "recipe",
+      "recipe": [
+        "/ で移動、Esc で消す。変換中の文字では絞り込まない"
+      ]
+    },
+    {
+      "module": "design/ui/message.tsx",
+      "names": [
+        "EmptyMessage",
+        "ErrorMessage",
+        "Banner",
+        "LoadingMessage"
+      ],
+      "class": "recipe",
+      "oss": [
+        "lucide-react"
+      ],
+      "recipe": [
+        "0件は理由と次にできる操作、失敗は必ず再試行を出す",
+        "続いている状態は Banner で出し、直ったら消す。閉じるボタンは付けない"
+      ]
+    },
+    {
+      "module": "design/ui/motion.tsx",
+      "names": [
+        "Glide",
+        "Slide"
+      ],
+      "class": "recipe",
+      "oss": [
+        "motion"
+      ],
+      "recipe": [
+        "面が選択肢を追うのは200ms以内。開いた直後は滑らせない",
+        "矢印キーでも同じ面が動く"
+      ]
+    },
+    {
+      "module": "design/ui/motion.tsx",
+      "names": [
+        "scrollEdges",
+        "useReorder"
+      ],
+      "class": "recipe",
+      "oss": [
+        "motion",
+        "dnd-kit-core"
+      ],
+      "recipe": [
+        "続きが隠れた側にだけ影を出す",
+        "並べ替えた行は元の位置から滑らせる。動きを減らす設定では動かさない"
+      ]
+    },
+    {
+      "module": "design/ui/slider.tsx",
+      "names": [
+        "Slider"
+      ],
+      "class": "recipe",
+      "oss": [
+        "radix-ui"
+      ],
+      "recipe": [
+        "計画や標準の値を縦線で示し、近づくと吸い付く",
+        "ドラッグ1回を履歴の1回にし、Esc で始める前に戻す",
+        "正確な値は数値の欄と組にする"
+      ]
+    },
+    {
+      "module": "design/ui/split-button.tsx",
+      "names": [
+        "SplitButton"
+      ],
+      "class": "recipe",
+      "oss": [
+        "radix-ui",
+        "shadcn"
+      ],
+      "recipe": [
+        "左の文言は選んだ後も変えない"
+      ]
+    },
+    {
+      "module": "design/ui/steps.tsx",
+      "names": [
+        "Steps"
+      ],
+      "class": "recipe",
+      "recipe": [
+        "済み、今、これからを形と言葉で示す"
+      ]
+    },
+    {
+      "module": "design/ui/tag-input.tsx",
+      "names": [
+        "TagInput"
+      ],
+      "class": "recipe",
+      "recipe": [
+        "Enter、読点、カンマで確定し、貼り付けた列は1行ずつ分ける",
+        "空の欄の Backspace で最後の1つを外す"
+      ]
+    },
+    {
+      "module": "design/ui/activity.tsx",
+      "names": [
+        "ActivityList"
+      ],
+      "class": "recipe",
+      "recipe": [
+        "書いた文と自動で残る値の変化を、同じ時系列に並べる"
+      ]
+    },
+    {
+      "module": "design/ui/bulk-bar.tsx",
+      "names": [
+        "BulkBar"
+      ],
+      "class": "recipe",
+      "recipe": [
+        "選んだ件数、解除、まとめてする操作を1か所に出す"
+      ]
+    },
+    {
+      "module": "design/ui/layout/page.tsx",
+      "names": [
+        "Page",
+        "Section",
+        "Inspector"
+      ],
+      "class": "recipe",
+      "recipe": [
+        "詳細を閉じたら、開いていた行へフォーカスを戻す",
+        "詳細の「次へ」「前へ」は、見えている順に進む",
+        "画面の構成はアプリごとに決め、この形に固定しない"
+      ]
+    },
+    {
+      "module": "design/ui/layout/root.tsx",
+      "names": [
+        "Root"
+      ],
+      "class": "recipe",
+      "recipe": [
+        "提供者（ツールチップ、通知、コマンド）を入口で1回だけ包む",
+        "アプリの色は html の data-color で付ける"
+      ]
+    },
+    {
+      "module": "design/ui/layout/shell.tsx",
+      "names": [
+        "Shell"
+      ],
+      "class": "recipe",
+      "oss": [
+        "shadcn"
+      ],
+      "recipe": [
+        "ナビの形はアプリの構成を固定するので配らない。5画面以上を行き来するときだけ作る",
+        "Ctrl+K、明暗の切り替え、キーの一覧を持つ"
+      ]
+    },
+    {
+      "module": "design/ui/lib/drag.ts",
+      "names": [
+        "startDrag"
+      ],
+      "class": "recipe",
+      "oss": [
+        "dnd-kit-core"
+      ],
+      "recipe": [
+        "3px動くまでは押しただけとみなし、Esc で始める前に戻す",
+        "並べ替えは dnd kit を使う"
+      ]
+    },
+    {
+      "module": "design/ui/lib/format.ts",
+      "names": [
+        "formatInt",
+        "formatFixed",
+        "formatSigned",
+        "formatTime",
+        "formatTimeSec",
+        "formatDate",
+        "daysBetween"
+      ],
+      "class": "recipe",
+      "recipe": [
+        "Intl.NumberFormat を使い、列の中では小数の桁を固定する",
+        "差は +12 / −3 / 0 の形で出す"
+      ]
+    },
+    {
+      "module": "design/ui/lib/hooks.ts",
+      "names": [
+        "useHistory",
+        "useShow",
+        "changedRows",
+        "changedKeys",
+        "onHistoryChange"
+      ],
+      "class": "recipe",
+      "oss": [
+        "zundo"
+      ],
+      "recipe": [
+        "Ctrl+Z は1操作ずつ。連続する変更は1回にまとめる",
+        "取り消せない事実（社外へ送った記録など）は、履歴の全体を書き換えて残す",
+        "戻す場所が隠れていれば、戻す直前にそこを開く"
+      ]
+    },
+    {
+      "module": "design/ui/lib/hooks.ts",
+      "names": [
+        "usePersistentState",
+        "useMediaQuery",
+        "useIsWide",
+        "useWidth",
+        "useSize",
+        "useHash",
+        "useRoute",
+        "useThumb",
+        "useBusy",
+        "isEditing",
+        "focusFirstError",
+        "restoreFocus",
+        "useReturnFocus",
+        "useKeepFocus",
+        "useShortcut"
+      ],
+      "class": "recipe",
+      "recipe": [
+        "端末の記憶は表示の設定だけに使い、業務データは保存しない",
+        "1文字のショートカットは、入力中とダイアログの表示中は動かさない",
+        "消えた要素のフォーカスは、同じ役割と名前の要素へ戻す"
+      ]
+    },
+    {
+      "module": "design/ui/lib/scale.ts",
+      "names": [
+        "linear",
+        "ticks",
+        "timeTicks",
+        "toDay",
+        "fromDay",
+        "weekday",
+        "barPath"
+      ],
+      "class": "recipe",
+      "oss": [
+        "d3-scale"
+      ],
+      "recipe": [
+        "日付の計算は協定世界時の通し日数で行い、夏時間の影響を受けないようにする"
+      ]
+    },
+    {
+      "module": "design/ui/lib/timing.ts",
+      "names": [
+        "ms",
+        "timing",
+        "reducedMotion"
+      ],
+      "class": "recipe",
+      "recipe": [
+        "動きの長さと加減速はCSS変数から読み、動きを減らす設定を確かめる"
+      ]
+    },
+    {
+      "module": "design/ui/lib/trace.ts",
+      "names": [
+        "reveal",
+        "trace"
+      ],
+      "class": "recipe",
+      "recipe": [
+        "取り消しで変わった場所を色だけで淡く示し、1つも見えていないときだけそこまで送る"
+      ]
+    }
+  ]
+}

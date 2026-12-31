@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "外部の部品の全数照合",
+  "description": "公式の一覧に載るものを、収録、版違い、除外に分けて、理由を残す",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "checkedAt",
+    "reasons",
+    "listings",
+    "notComponents",
+    "counts",
+    "entries"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "checkedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "reasons": {
+      "type": "object"
+    },
+    "listings": {
+      "type": "object"
+    },
+    "notComponents": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "counts": {
+      "type": "object"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "listing",
+          "name",
+          "disposition"
+        ],
+        "properties": {
+          "source": {
+            "enum": [
+              "magic-ui",
+              "affectui"
+            ]
+          },
+          "listing": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "disposition": {
+            "enum": [
+              "included",
+              "variant",
+              "excluded"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "enum": [
+              "example",
+              "support",
+              "paid",
+              "legacy"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

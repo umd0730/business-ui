@@ -18,6 +18,11 @@ jobs:
       - run: npm ci
       - run: npm run audit:slop -- --self-test
       - run: npm run verify
+      # デザインシステム側だけで動く。配布パッケージを、空のプロジェクトへ入れて確かめる
+      - if: hashFiles('design/packages/verify.mjs') != ''
+        run: |
+          npm test
+          npm run verify:packages
       # デザインシステム側だけで動く。ここから作ったアプリも検査に通ることを確かめる
       - if: hashFiles('design/starter/main.tsx') != ''
         run: |

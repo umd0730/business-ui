@@ -1,0 +1,196 @@
+import assert from "node:assert/strict"
+import { spawnSync } from "node:child_process"
+import { existsSync, lstatSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
+import { test } from "node:test"
+import { fileURLToPath } from "node:url"
+import { apply, plan, resolveFeatures } from "../init/bin/init.mjs"
+import { tempDir } from "./temp.mjs"
+
+const cli = fileURLToPath(new URL("../init/bin/init.mjs", import.meta.url))
+const temp = () => tempDir("bui-init-")
+const from = temp()
+for (const name of ["audit", "tokens", "react", "input", "init"]) writeFileSync(join(from, `business-ui-${name}-0.1.0.tgz`), name)
+const run = (dir, features) => { const p = plan(dir, features, { from }); apply(dir, p.writes); return p }
+const read = (dir, f) => readFileSync(join(dir, f), "utf8")
+const pkg = (dir) => JSON.parse(read(dir, "package.json"))
+
+test("部品を選ぶと、必要なトークンも入る", () => {
+  assert.deepEqual(resolveFeatures(["andon"]), ["tokens", "andon"])
+  assert.throws(() => resolveFeatures(["dashboard-app"]), /知らない機能/)
+})
+
+test("空のフォルダに足し、もう一度実行しても何も変わらない", () => {
+  const dir = temp()
+  run(dir, ["audit", "andon", "guide"])
+  assert.equal(pkg(dir).devDependencies["@business-ui/audit"], "file:business-ui/vendor/business-ui-audit-0.1.0.tgz")
+  assert.ok(existsSync(join(dir, "business-ui/vendor/business-ui-react-0.1.0.tgz")))
+  assert.ok(existsSync(join(dir, "business-ui/oss.json")))
+  // 画面も構成も作らない
+  assert.deepEqual(readdirSync(dir).sort(), ["AGENTS.md", "CLAUDE.md", "business-ui", "business-ui.audit.config.mjs", "business-ui.choices.json", "business-ui.css", "package.json"])
+  assert.deepEqual(run(dir, ["audit", "andon", "guide"]).writes, [])
+})
+
+test("後から機能を足すと組み合わさり、手で書いた内容は残る", () => {
+  const dir = temp()
+  run(dir, ["audit", "guide"])
+  writeFileSync(join(dir, "business-ui.audit.config.mjs"), read(dir, "business-ui.audit.config.mjs").replace('include: ["src"]', 'include: ["web"]'))
+  writeFileSync(join(dir, "AGENTS.md"), `${read(dir, "AGENTS.md")}\n自分の約束\n`)
+  run(dir, ["charts"])
+  assert.match(read(dir, "business-ui.audit.config.mjs"), /"tokens"/)
+  assert.match(read(dir, "business-ui.audit.config.mjs"), /include: \["web"\]/)
+  assert.match(read(dir, "AGENTS.md"), /自分の約束/)
+  assert.deepEqual(pkg(dir).businessUiFeatures, ["audit", "tokens", "charts", "guide"])
+})
+
+test("今あるプロジェクトの版、命令、ファイルは上書きしない", () => {
+  const dir = temp()
+  writeFileSync(join(dir, "package.json"), '{\n    "name": "mine",\n    "scripts": { "audit:ui": "my-audit" },\n    "dependencies": { "react": "19.0.0" },\n    "businessUi": "93f1b01"\n}\n')
+  writeFileSync(join(dir, "business-ui.css"), "body {}\n")
+  writeFileSync(join(dir, "AGENTS.md"), "# 約束\n")
+  const { kept, notes } = run(dir, ["audit", "andon", "guide"])
+  assert.equal(pkg(dir).scripts["audit:ui"], "my-audit")
+  assert.equal(pkg(dir).dependencies.react, "19.0.0")
+  assert.equal(pkg(dir).businessUi, "93f1b01")
+  assert.match(read(dir, "package.json"), /^ {4}"name"/m)
+  assert.equal(read(dir, "business-ui.css"), "body {}\n")
+  assert.match(read(dir, "AGENTS.md"), /^# 約束\n\n<!-- business-ui:start/)
+  assert.ok(kept.some((k) => k.startsWith("business-ui.css")))
+  assert.ok(notes.some((n) => n.includes("audit:ui")))
+})
+
+test("AGENTS.md がリンクなら、リンクを残して指す先に書く", { skip: process.platform === "win32" }, () => {
+  const dir = temp()
+  writeFileSync(join(dir, "CLAUDE.md"), "# 約束\n")
+  symlinkSync("CLAUDE.md", join(dir, "AGENTS.md"))
+  run(dir, ["guide"])
+  assert.ok(lstatSync(join(dir, "AGENTS.md")).isSymbolicLink())
+  assert.match(read(dir, "CLAUDE.md"), /business-ui:start/)
+})
+
+test("書けない指定では、何も書かない", () => {
+  const broken = temp()
+  writeFileSync(join(broken, "package.json"), "{")
+  const cases = [
+    [temp(), ["--features", "audit"]], // --from がない。レジストリからは取らない
+    [temp(), ["--features", "audit", "--from", temp()]], // tgz がない
+    [temp(), ["--features", "nope", "--from", from]],
+    [temp(), []], // 端末でなければ、機能の指定が要る
+    [broken, ["--features", "guide"]],
+  ]
+  for (const [dir, args] of cases) {
+    const before = readdirSync(dir)
+    const r = spawnSync(process.execPath, [cli, dir, ...args], { encoding: "utf8", input: "" })
+    assert.equal(r.status, 2, r.stdout + r.stderr)
+    assert.deepEqual(readdirSync(dir), before)
+  }
+})
+
+test("版が合わないプロジェクトには、何も書かずに止める", () => {
+  for (const [json, feature, word] of [['{ "dependencies": { "react": "^18.2.0" } }', "andon", /react 19/], ['{ "devDependencies": { "tailwindcss": "~3.4.0" } }', "tokens", /variables.*tailwindcss 4/]]) {
+    const dir = temp()
+    writeFileSync(join(dir, "package.json"), json)
+    assert.throws(() => plan(dir, [feature], { from }), word)
+    // 関係のない機能は足せる
+    run(dir, ["audit"])
+  }
+})
+
+test("日本語の入力は、React の版に関係なく、React を足さずに入る", () => {
+  const react18 = temp()
+  writeFileSync(join(react18, "package.json"), '{ "dependencies": { "react": "^18.2.0" } }')
+  run(react18, ["input"])
+  assert.deepEqual(pkg(react18).dependencies, { react: "^18.2.0", "@business-ui/input": "file:business-ui/vendor/business-ui-input-0.1.0.tgz" })
+  const empty = temp()
+  run(empty, ["input"])
+  assert.deepEqual(Object.keys(pkg(empty).dependencies), ["@business-ui/input"])
+  assert.equal(pkg(empty).devDependencies, undefined)
+})
+
+test("variables は Tailwind v3 でも入り、再実行しても tokens に戻らない", () => {
+  const dir = temp()
+  writeFileSync(join(dir, "package.json"), '{ "devDependencies": { "tailwindcss": "~3.4.0" } }')
+  run(dir, ["audit", "variables"])
+  assert.match(read(dir, "business-ui.css"), /variables\.css/)
+  assert.doesNotMatch(read(dir, "business-ui.css"), /tailwindcss|base\.css/)
+  assert.equal(pkg(dir).devDependencies.tailwindcss, "~3.4.0")
+  assert.doesNotMatch(read(dir, "business-ui.audit.config.mjs"), /const presets = .*"tokens"/)
+  assert.deepEqual(run(dir, ["audit"]).writes, [])
+})
+
+test("後から tokens を足すと、variables の読み込みは置き換わる", () => {
+  const dir = temp()
+  run(dir, ["variables"])
+  run(dir, ["tokens"])
+  assert.match(read(dir, "business-ui.css"), /tokens\.css/)
+  assert.doesNotMatch(read(dir, "business-ui.css"), /variables\.css/)
+})
+
+test("印の名前に触れただけの行は、消さない", () => {
+  const dir = temp()
+  const mine = "# 約束\n\nbusiness-ui:start と business-ui:end の間は自動で書かれる。\n大事な行\n"
+  writeFileSync(join(dir, "AGENTS.md"), mine)
+  run(dir, ["guide"])
+  assert.ok(read(dir, "AGENTS.md").startsWith(mine))
+  assert.match(read(dir, "AGENTS.md"), /<!-- business-ui:start/)
+  assert.deepEqual(run(dir, ["guide"]).writes, [])
+})
+
+test("印がそろっていないファイルは、変えずに知らせる", () => {
+  for (const text of ["<!-- business-ui:start -->\n大事な行\n", "<!-- business-ui:end -->\n大事な行\n<!-- business-ui:start -->\n", "<!-- business-ui:start -->\n<!-- business-ui:end -->\n大事な行\n<!-- business-ui:end -->\n"]) {
+    const dir = temp()
+    writeFileSync(join(dir, "AGENTS.md"), text)
+    const { kept } = run(dir, ["guide"])
+    assert.equal(read(dir, "AGENTS.md"), text)
+    assert.ok(kept.some((k) => k.startsWith("AGENTS.md")), text)
+  }
+})
+
+test("CRLF のファイルは CRLF のまま書き、もう一度実行しても変えない", () => {
+  const dir = temp()
+  writeFileSync(join(dir, "AGENTS.md"), "# 約束\r\n")
+  run(dir, ["audit", "guide"])
+  assert.doesNotMatch(read(dir, "AGENTS.md"), /(?<!\r)\n/)
+  for (const f of ["business-ui.audit.config.mjs", "business-ui/AI_GUIDE.md"]) writeFileSync(join(dir, f), read(dir, f).replaceAll("\n", "\r\n"))
+  const { writes, kept } = run(dir, ["audit", "guide"])
+  assert.deepEqual([writes, kept], [[], []])
+})
+
+test("AGENTS.md が CLAUDE.md へのリンクなら、読み込みを足すように言わない", { skip: process.platform === "win32" }, () => {
+  for (const [file, link] of [["CLAUDE.md", "AGENTS.md"], ["AGENTS.md", "CLAUDE.md"]]) {
+    const dir = temp()
+    writeFileSync(join(dir, file), "# 約束\n")
+    symlinkSync(file, join(dir, link))
+    assert.ok(!run(dir, ["guide"]).notes.some((n) => n.includes("CLAUDE.md")))
+  }
+})
+
+test("リンク先のないリンクがあれば、何も書かない", { skip: process.platform === "win32" }, () => {
+  for (const [link, feature] of [["AGENTS.md", "guide"], ["business-ui", "guide"], ["business-ui.css", "variables"], ["package.json", "guide"]]) {
+    const dir = temp()
+    symlinkSync("missing/target", join(dir, link))
+    assert.throws(() => plan(dir, [feature], { from }), /リンク先がない/)
+    assert.deepEqual(readdirSync(dir), [link])
+    assert.ok(lstatSync(join(dir, link)).isSymbolicLink())
+  }
+})
+
+test("guide を入れると、部品の検索が開発の依存に入り、AGENTS.md から使い方がわかる", () => {
+  const dir = temp()
+  run(dir, ["guide"])
+  assert.deepEqual(pkg(dir).devDependencies, { "@business-ui/init": "file:business-ui/vendor/business-ui-init-0.1.0.tgz" })
+  assert.equal(pkg(dir).dependencies, undefined)
+  assert.equal(pkg(dir).scripts["business-ui"], "business-ui")
+  assert.match(read(dir, "AGENTS.md"), /npm run -s business-ui -- search/)
+  assert.match(read(dir, "AGENTS.md"), /npm run -s business-ui -- show/)
+  // 未公開の名前をレジストリから取らないので、tgz がなければ何も書かない
+  assert.throws(() => plan(temp(), ["guide"]), /--from/)
+})
+
+test("--dry-run は書かない", () => {
+  const dir = temp()
+  const r = spawnSync(process.execPath, [cli, dir, "--features", "guide", "--from", from, "--dry-run"], { encoding: "utf8" })
+  assert.equal(r.status, 0, r.stderr)
+  assert.match(r.stdout, /business-ui\/AI_GUIDE\.md/)
+  assert.deepEqual(readdirSync(dir), [])
+})

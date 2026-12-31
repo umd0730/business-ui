@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "note": "見た目の5軸。値は部品ごとに、実装、見本、文書から判断する。[] は該当なし、\"unknown\" は確かめていない。印象、用途、情報密度は判断を含み、動きと表現は external.json の部品ではソースの行を根拠に持つ",
+  "axes": {
+    "impression": {
+      "label": "印象",
+      "values": {
+        "refined": { "label": "洗練", "criteria": "影、余白、動きの細部を作り込んでいると、公式の説明かソースで確かめられる" },
+        "modern": { "label": "モダン", "criteria": "ぼかし、グラデーション、ばね、3D、滑る印などの今の表現を、主な見た目に使う" },
+        "luxury": { "label": "高級感", "criteria": "光沢、反射、深い奥行きで、少ない要素を際立たせる" },
+        "minimal": { "label": "ミニマル", "criteria": "装飾を足さず、細い線、余白、少ない色で作る" }
+      }
+    },
+    "motion": {
+      "label": "動き",
+      "values": {
+        "smooth": { "label": "滑らか", "criteria": "イージング、ばね、毎フレームの描画で、連続して動く" },
+        "bounce": { "label": "弾む", "criteria": "行き過ぎて戻る、または拡大して戻る" },
+        "follow": { "label": "追従", "criteria": "ポインタ、スクロール、選択の位置に合わせて動く" },
+        "depth": { "label": "立体的", "criteria": "遠近、回転、重なりで奥行きのある動きや見せ方をする" }
+      }
+    },
+    "expression": {
+      "label": "表現",
+      "values": {
+        "glass": { "label": "ガラス", "criteria": "背後をぼかす面、または説明ですりガラスとされる面" },
+        "gradient": { "label": "グラデーション", "criteria": "目に見える色の移り変わり。端を薄れさせるだけの切り抜きは数えない" },
+        "glow": { "label": "発光", "criteria": "光の筋、光る影、反射光など、光っているように見せる" },
+        "translucent": { "label": "透過", "criteria": "背後が透ける面や、薄れて消える見せ方。モーダルの背後を暗くする幕は数えない" }
+      }
+    },
+    "usage": {
+      "label": "用途",
+      "values": {
+        "dashboard": { "label": "ダッシュボード", "criteria": "指標、状態、一覧を見渡す画面" },
+        "form": { "label": "業務入力", "criteria": "値を入れる、選ぶ、確定する操作" },
+        "presentation": { "label": "プレゼン", "criteria": "紹介、発表、説明で見せる演出" },
+        "factory": { "label": "工場掲示", "criteria": "現場で離れて読む掲示や、手袋で押す端末。確かめたものだけ" }
+      }
+    },
+    "density": {
+      "label": "情報密度",
+      "values": {
+        "dense": { "label": "高密度", "criteria": "狭い所に多くの行や項目を出す" },
+        "standard": { "label": "標準", "criteria": "一般的な1件の部品の余白" },
+        "spacious": { "label": "ゆったり", "criteria": "大きな文字や広い面で、少ない内容を見せる" }
+      }
+    }
+  },
+  "terms": [
+    { "axis": "impression", "values": ["refined", "modern"], "words": ["おしゃれ", "オシャレ", "お洒落", "オサレ"] },
+    { "axis": "impression", "values": ["modern", "luxury"], "words": ["かっこいい", "かっこ良い", "かっこよい", "カッコいい", "カッコイイ", "カッコよい", "格好いい", "格好良い", "クール", "スタイリッシュ", "stylish", "cool"] },
+    { "axis": "impression", "values": ["refined"], "words": ["洗練", "上品", "エレガント", "きれいな", "綺麗な", "きれい", "綺麗", "refined", "elegant"] },
+    { "axis": "impression", "values": ["modern"], "words": ["モダン", "今風", "現代的", "modern"] },
+    { "axis": "impression", "values": ["luxury"], "words": ["高級感", "高級", "ラグジュアリー", "リッチ", "プレミアム", "luxury", "luxurious", "premium"] },
+    { "axis": "impression", "values": ["minimal"], "words": ["ミニマル", "ミニマリスト", "シンプル", "すっきり", "スッキリ", "minimal", "simple"] },
+    { "axis": "motion", "values": ["smooth"], "words": ["滑らか", "なめらか", "スムーズ", "ぬるぬる", "ヌルヌル", "smooth"] },
+    { "axis": "motion", "values": ["bounce"], "words": ["弾む", "弾ん", "弾み", "バウンス", "バウンド", "ぽよん", "ぷるん", "ばね", "バネ", "bounce", "bouncy", "spring"] },
+    { "axis": "motion", "values": ["follow"], "words": ["追従", "追いかけ", "ついてくる", "follow"] },
+    { "axis": "motion", "values": ["depth"], "words": ["立体的", "立体", "3d", "3次元", "奥行き"] },
+    { "axis": "motion", "values": ["smooth", "bounce", "follow", "depth"], "words": ["動きのある", "動きがある", "動きのあり", "動きを付け", "動きをつけ", "動く", "アニメーション", "アニメ", "モーション", "animation", "animated"] },
+    { "axis": "expression", "values": ["glass"], "words": ["すりガラス", "磨りガラス", "曇りガラス", "リキッドグラス", "グラスモーフィズム", "ガラスモーフィズム", "ガラス", "glassmorphism", "glass", "frosted"] },
+    { "axis": "expression", "values": ["gradient"], "words": ["グラデーション", "グラデ", "gradient"] },
+    { "axis": "expression", "values": ["glow"], "words": ["発光", "光る", "光らせ", "ネオン", "グロー", "glow", "neon"] },
+    { "axis": "expression", "values": ["translucent"], "words": ["半透明", "透過", "透明", "透ける", "translucent", "transparent"] },
+    { "axis": "usage", "values": ["factory"], "words": ["工場掲示", "現場掲示", "サイネージ"] },
+    { "axis": "usage", "values": ["factory"], "words": ["掲示"], "weak": true },
+    { "axis": "usage", "values": ["form"], "words": ["業務入力"] },
+    { "axis": "usage", "values": ["form"], "words": ["入力フォーム"], "weak": true },
+    { "axis": "usage", "values": ["presentation"], "words": ["プレゼンテーション", "プレゼン"] },
+    { "axis": "usage", "values": ["presentation"], "words": ["発表", "ランディングページ", "紹介ページ"], "weak": true },
+    { "axis": "usage", "values": ["dashboard"], "words": ["ダッシュボード", "dashboard"], "weak": true },
+    { "axis": "density", "values": ["dense"], "words": ["高密度", "情報量の多い"] },
+    { "axis": "density", "values": ["dense"], "words": ["コンパクト", "詰めた"], "weak": true },
+    { "axis": "density", "values": ["standard"], "words": ["標準密度"] },
+    { "axis": "density", "values": ["standard"], "words": ["標準"], "weak": true },
+    { "axis": "density", "values": ["spacious"], "words": ["ゆったり", "広々", "余白の多い"] }
+  ],
+  "generic": ["デザイン", "コンポーネント", "ボタン", "カード", "テキスト", "メニュー", "ダイアログ", "スタイル", "エフェクト", "アイコン", "グラフ", "ロゴ", "ページ", "パネル"],
+  "filler": ["ui", "デザイン", "コンポーネント", "スタイル", "エフェクト", "部品", "見た目", "演出", "表現", "効果", "情報密度", "密度", "印象", "画面", "向け", "感", "風", "系"]
+}

@@ -4,13 +4,17 @@
 
 ## このリポジトリを直すとき
 
-- 文書には、普遍的な考え方、構造、見本を書く。細かな禁止事項は `design/scripts/audit-ui.mjs` に入れて機械で調べる
-- 部品を足す、変えるときは、`design/catalog/samples` の見本と `design/COMPONENT_SPEC.md` の表も同時に直す
+- 文書には、普遍的な考え方、構造、見本を書く。細かな禁止事項は監査（`design/packages/audit`）に入れて機械で調べる
+- 部品を足す、変えるときは、`design/catalog/samples` の見本、`design/COMPONENT_SPEC.md` の表、分類 `design/packages/init/catalog/parts.json`、検索用の `components.json` も同時に直す
+- `components.json` に部品やライブラリを足すときは、版とライセンスを宣言元で確かめて `oss.json` に書き（必須の依存は `peers`、`shadcn add` が入れるものは `components.json` の `shadcn`）、`npm run verify:catalog` で実装例を確かめる。外部のコードは写さない
+- `external.json`（外部の参考部品）を直すときは、`external-inventory.json` も合わせ、`npm run verify:external` で公式の一覧、固定したソース、使用例を確かめる。属性は `facets.json` の基準で判断し、確かめていないものは `unknown` にする
+- 配るパッケージは `design/packages` に置く。`tokens`、`business`、`input` は `design/ui` からビルドし、コードを複製しない。汎用の部品はパッケージに入れない。変えたら `npm test` と `npm run verify:packages` を通す
+- 依存を足すときは、`design/THIRD_PARTY_NOTICES.md` と `oss.json` にライセンスを書く
 - `src/apps/{plc,design,exec}` は、部品を組み合わせた参考例。部品は参考例に依存させず、参考例はアプリに入れない
 - `src/` はアプリの画面だけ。部品は `design/ui`、見本は `design/catalog`。画面まるごとの見本は置かない。どのアプリも同じ形になってしまうため
 - `design/starter/` は新しいアプリに入るファイル。`npm run new` で作ったアプリの `npm run check` が通ることを確かめる
 - 一番上には、ツールがそこに置くことを求めるファイルだけを置く。ほかは `design/` に入れる
-- 画面を見て判断できることは文書へ、機械で判定できることは `design/scripts/audit-*.mjs` へ入れる。AIスロップの規則を変えたら、`design/scripts/slop-bad.html` と `slop-good.html` も直す
+- 画面を見て判断できることは文書へ、機械で判定できることは `design/packages/audit/src` へ入れる。このデザインシステムの部品や置き場所に依存する検査だけを `design/scripts/audit-ui.mjs` に書く。AIスロップの規則を変えたら、`design/packages/audit/fixtures/slop-bad.html` と `slop-good.html` も直す
 
 ## 終える前に
 

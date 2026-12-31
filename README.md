@@ -21,9 +21,17 @@ npm run new -- ../在庫管理   # 空のフォルダか、まだないフォル
 
 ```bash
 npm run catalog # 部品の見本を開く
+npm run -s business-ui -- search "稼働率" # 部品を言葉で探す（show <id> で詳細）
+npm run -s business-ui -- search "おしゃれなダッシュボード" # 見た目の言葉でも探せる
+npm run -s business-ui -- search "紙吹雪" --effects # 装飾と演出は、指定したときだけ候補にする
+npm run -s business-ui -- batch "担当者を並べ替える" "稼働率" # まとめて探す（起動は1回）
+npm run -s business-ui -- preview confirm-delete # 操作の案を動かして比べるHTMLを作る
+npm run -s business-ui -- decide confirm-delete # 保存済みの案、聞く案、AIが選ぶ案を返す
 npm run dev     # 参考例のアプリを開く
 npm run check   # 型、ビルド、色と文言、部品の使用、AIスロップを調べる（Chrome か Edge を使う）
 ```
+
+部品の検索は、業務の状態の知らせと操作の助けになるものを既定で出す。装飾や過剰な演出は `--effects` で足す。主要な操作（削除の確かめ方など）は、`preview` で比べて選んだ案を `business-ui.choices.json` に残し、次から聞き直さない。指定の一覧は [`@business-ui/init` の README](design/packages/init/README.md)。
 
 ## AIに確認まで任せる
 
@@ -43,12 +51,64 @@ AIが画面を作る → 機械の検査 → 画面を撮る → 別のAIが審�
 作業を終えるときの関門は、各AIの設定しだいで動かないことがある。プッシュとCIの関門が、それを補う。
 人が見るのは `design/review/` の記録と、`npm run verify` に出る「意図して自作した部分」「人が認めた不適合」。
 
+## 今あるアプリに、必要な機能だけを足す
+
+アプリを作り直さずに、監査、トークン、業務部品、AI実装ガイドを組み合わせて入れる。アプリの種類は聞かない。
+
+| パッケージ | 内容 |
+|---|---|
+| [`@business-ui/audit`](design/packages/audit/README.md) | 画面の監査。構成や部品を問わない |
+| [`@business-ui/tokens`](design/packages/tokens/README.md) | デザイントークン |
+| [`@business-ui/react`](design/packages/business/README.md) | 業務に特化した部品（現場表示、時間軸、管理値の図） |
+| [`@business-ui/input`](design/packages/input/README.md) | 日本語の入力と、Excelとのやり取りを受ける関数。React がなくても使える |
+| [`@business-ui/init`](design/packages/init/README.md) | 選んだ機能を足す。AI実装ガイド、部品の検索、部品の分類、推奨OSS一覧 |
+
+**まだ npm に公開していない。** tgz を作り、init に場所を渡す。
+
+```bash
+npm ci
+npm run pack:packages -- ../business-ui-packages
+npm install --prefix ../init-tool ../business-ui-packages/business-ui-init-0.1.0.tgz
+../init-tool/node_modules/.bin/business-ui-init ../既存アプリ --features audit,guide --from ../business-ui-packages
+```
+
+現状の棚卸しと、部品ごとの分類は [design/INVENTORY.md](design/INVENTORY.md)。
+
+### 空の React アプリから始めて、部品を足す
+
+[Vite](https://vite.dev/guide/) の空のアプリに入れる手順。`npm run new` と違い、見本と審査の仕組みは入らない。
+
+```bash
+# business-ui のリポジトリで
+npm ci
+npm run pack:packages -- /path/to/tgz
+
+# 作業するフォルダで
+npm create vite@latest app -- --template react-ts --no-interactive
+npm install --prefix ./init-tool /path/to/tgz/business-ui-init-0.1.0.tgz
+./init-tool/node_modules/.bin/business-ui-init ./app --features audit,tokens,guide,input,andon,charts --from /path/to/tgz
+cd app
+npm install
+npm install --save-dev @tailwindcss/vite@^4
+```
+
+続けて、次を直す。
+
+1. `vite.config.ts` の `plugins` に `tailwindcss()`（`@tailwindcss/vite`）を足す
+2. `src/main.tsx` の `import './index.css'` を `import '../business-ui.css'` に替える。`src/index.css`、`src/App.css`、`src/assets` と `src/App.tsx` の見本は消して書き直す（残すと監査が不適合になる）
+3. `npm run build`、`npm run audit:ui` が通ることを確かめる
+
+AI は `AGENTS.md` から部品の検索を使う（`npm run -s business-ui -- search "<したいこと>"`）。
+
+shadcn/ui の部品を写すときは、先に `@/` の別名（`tsconfig.json`、`tsconfig.app.json`、`vite.config.ts`）と `components.json` を用意する。`css` には `business-ui.css` ではない空のファイルを指定する。取り込んだままのコードは、`tokens` と監査を入れたアプリでは不適合になるので、色、余白、影、文字の太さを直す。
+
 ## 中身
 
 一番上には、ツールがそこに置くことを求めるファイルだけを置く。
 
 ```
 AGENTS.md  CLAUDE.md          AIへの指示
+LICENSE                       MIT License
 .claude  .codex  .agents      AIごとのフックと審査役
 .github                       CI
 package.json  index.html  …   npm、Vite、TypeScript、shadcn/ui の設定
@@ -69,6 +129,8 @@ design/                       デザインシステム。部品、見本、文�
 | `design/REVIEW.md` | 審査役のAIが読む手順 |
 | `design/review.config.mjs`、`design/review` | 審査する状態の開き方と、審査の記録 |
 | `design/scripts`、`design/githooks` | 検査と、プッシュ前の関門 |
+| `design/packages` | 配るパッケージ。監査の本体、init、トークンと業務部品のビルド |
+| `LICENSE`、`design/THIRD_PARTY_NOTICES.md` | MIT License と、第三者の権利表示 |
 | `src/apps/{plc,design,exec}` | 部品を組み合わせた参考例。データは架空。アプリには入らない |
 
 `design/starter`（新しいアプリの最初のファイル）と `design/screenshots` は、アプリには入らない。
@@ -77,3 +139,7 @@ design/                       デザインシステム。部品、見本、文�
 
 アプリで作った部品が2か所以上で使えそうなら、ここへ戻す。候補は `npm run check` が出す「意図して自作した部分」にある。
 アプリの `package.json` の `businessUi` に、分かれた時点のコミットが残る。その後の部品の変更は `git diff <コミット> -- design/ui` で調べ、必要なものを写す。
+
+## ライセンス
+
+[MIT License](LICENSE)。依存するソフトウェアとフォントは、[それぞれのライセンス](design/THIRD_PARTY_NOTICES.md)に従う。

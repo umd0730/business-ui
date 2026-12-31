@@ -1,0 +1,20 @@
+{
+  "name": "@business-ui/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "製造業の業務アプリ向けのデザイントークン。色、余白、文字、寸法、動き",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./base.css": "./dist/base.css",
+    "./variables.css": "./dist/variables.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "variables.css", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md"],
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "node build.mjs"
+  }
+}

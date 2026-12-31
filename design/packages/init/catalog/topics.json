@@ -1,0 +1,102 @@
+{
+  "$schema": "./topics.schema.json",
+  "version": 1,
+  "topics": [
+    {
+      "id": "confirm-delete",
+      "title": "削除や確定のしかた",
+      "question": "削除や確定のような操作は、どう確かめますか",
+      "important": true,
+      "recommended": "undo",
+      "variants": [
+        { "id": "undo", "label": "すぐ実行し、取り消せる", "description": "押すとすぐ消え、しばらく「元に戻す」を出す", "bestFor": "よく使う操作で、戻せるもの", "caution": "戻せない操作には使わない", "components": ["undo-redo", "toast"], "samples": ["sr-toast-stack"] },
+        { "id": "dialog", "label": "確認ダイアログ", "description": "対象の名前を示して、もう一度選んでもらう", "bestFor": "戻せない操作、対象を取り違えやすい操作", "caution": "毎回出すと読まずに押される", "components": ["alert-dialog"], "samples": [] },
+        { "id": "hold", "label": "長押しで確定", "description": "押している間だけ満ちる。途中で離すと中止", "bestFor": "手早さと誤操作防止を両立したい現場の操作", "caution": "押し方が初めての人には案内が要る", "components": ["hold-button"], "samples": ["um-hold-confirm", "sr-hold-to-confirm", "um-swipe-confirm"] }
+      ]
+    },
+    {
+      "id": "save-status",
+      "title": "保存や送信の結果の知らせ方",
+      "question": "保存や送信の結果は、どこで知らせますか",
+      "important": true,
+      "recommended": "button",
+      "variants": [
+        { "id": "button", "label": "ボタンの中で示す", "description": "ボタンが「保存中」「保存した」「失敗・再試行」に変わる", "bestFor": "押した場所で結果を見たい操作", "caution": "画面を移る操作では見落とす", "components": ["button", "save-retry"], "samples": ["sr-loading-button"] },
+        { "id": "toast", "label": "隅の通知", "description": "画面の隅に短い通知を出す", "bestFor": "押した後も同じ画面で作業を続ける場合", "caution": "失敗は消える通知だけにしない", "components": ["toast", "save-retry"], "samples": ["sr-toast-stack"] },
+        { "id": "banner", "label": "上の帯で残す", "description": "画面の上に帯を出し、失敗は直るまで残す", "bestFor": "失敗を見逃すと困る入力", "caution": "帯が増えると画面が押し下がる", "components": ["banner", "save-retry"], "samples": [] }
+      ]
+    },
+    {
+      "id": "quantity",
+      "title": "数量の入力",
+      "question": "数量は、どう入れますか",
+      "important": true,
+      "recommended": "number",
+      "variants": [
+        { "id": "number", "label": "数値欄に打つ", "description": "全角の数字やカンマも受け、範囲外はすぐ知らせる", "bestFor": "桁が多い値、キーボードがある端末", "caution": "手袋の端末では打ちにくい", "components": ["number-input"], "samples": ["sr-inline-validation"] },
+        { "id": "stepper", "label": "増減ボタン", "description": "大きなボタンで1つずつ増減する", "bestFor": "小さな値を少しだけ直す、手袋の操作", "caution": "大きな値には時間がかかる", "components": ["stepper", "number-field"], "samples": ["um-odometer-stepper"] },
+        { "id": "slider", "label": "つまみで合わせる", "description": "つまみを動かして量を決める", "bestFor": "おおよその量、範囲が狭い値", "caution": "正確な値には向かない。数値も必ず出す", "components": ["slider"], "samples": ["um-notch-slider"] }
+      ]
+    },
+    {
+      "id": "reorder",
+      "title": "順番の並べ替え",
+      "question": "順番は、どう入れ替えますか",
+      "important": true,
+      "recommended": "drag",
+      "variants": [
+        { "id": "drag", "label": "ドラッグで動かす", "description": "取っ手をつかんで動かす。キーボードの矢印でも動く", "bestFor": "数件から数十件を大きく入れ替える", "caution": "手袋や揺れる端末では失敗しやすい", "components": ["sortable-list"], "samples": [] },
+        { "id": "buttons", "label": "上下ボタン", "description": "行ごとのボタンで1つずつ動かす", "bestFor": "確実さを優先する現場の端末", "caution": "遠くへの移動に回数がかかる", "components": ["sortable-list", "aria-reorder-list"], "samples": [] },
+        { "id": "position", "label": "番号を打つ", "description": "移したい順位を数字で入れる", "bestFor": "件数が多く、移す先が分かっている", "caution": "ほかの行の番号が変わることを示す", "components": ["number-input", "sortable-list"], "samples": [] }
+      ]
+    },
+    {
+      "id": "multi-value",
+      "title": "複数の値の入力",
+      "question": "複数の値は、どう入れますか",
+      "important": false,
+      "recommended": "chips",
+      "variants": [
+        { "id": "chips", "label": "1つの欄に札で足す", "description": "Enter で札にする。重複は知らせ、Backspace で消す", "bestFor": "自由な語を何件か", "caution": "件数が多いと欄が伸びる", "components": ["tag-input", "affectui-tag-input"], "samples": ["um-chip-input", "sr-tag-input"] },
+        { "id": "checklist", "label": "一覧にチェック", "description": "決まった候補から印を付ける", "bestFor": "候補が決まっていて少ない", "caution": "候補が多いと探しにくい", "components": ["check-list"], "samples": ["um-stroke-checklist"] },
+        { "id": "rows", "label": "1行ずつ足す", "description": "行を足して、値ごとに欄を持つ", "bestFor": "値ごとに補足がある入力", "caution": "縦に長くなる", "components": ["form", "field"], "samples": [] }
+      ]
+    },
+    {
+      "id": "choose-one",
+      "title": "少ない候補から1つ選ぶ",
+      "question": "少ない候補から1つを、どう選びますか",
+      "important": false,
+      "recommended": "segmented",
+      "variants": [
+        { "id": "segmented", "label": "横に並んだ切り替え", "description": "すべて見えていて、1回で変わる", "bestFor": "2〜5件で、よく切り替える", "caution": "候補が長いと入らない", "components": ["segmented", "affectui-segmented-control"], "samples": ["sr-animated-background"] },
+        { "id": "select", "label": "開いて選ぶ欄", "description": "欄を開いて選ぶ。場所を取らない", "bestFor": "6件以上、あまり変えない", "caution": "開くまで候補が見えない", "components": ["select", "native-select"], "samples": [] },
+        { "id": "radio", "label": "丸印の一覧", "description": "候補を縦に並べ、説明も添えられる", "bestFor": "説明を読んで選ぶ", "caution": "縦の場所を使う", "components": ["choice-list"], "samples": [] }
+      ]
+    },
+    {
+      "id": "copy-feedback",
+      "title": "コピーしたことの知らせ方",
+      "question": "コピーしたことは、どう知らせますか",
+      "important": false,
+      "recommended": "label",
+      "variants": [
+        { "id": "label", "label": "ボタンの文言が変わる", "description": "「コピー」が「コピーした」に変わり、戻る", "bestFor": "文字のあるボタン", "caution": "幅が変わらないようにする", "components": ["copy-button"], "samples": ["sr-copy-button"] },
+        { "id": "icon", "label": "アイコンがチェックに変わる", "description": "アイコンのボタンが一時的にチェックになる。読み上げにも伝える", "bestFor": "表の中など、狭い場所", "caution": "色と形だけにしない", "components": ["copy-button", "affectui-icon-button"], "samples": ["um-copy-button"] },
+        { "id": "toast", "label": "隅の通知", "description": "通知に何をコピーしたかを出す", "bestFor": "コピーする対象が複数あって取り違えやすい", "caution": "連続して押すと通知が重なる", "components": ["copy-button", "toast"], "samples": ["sr-toast-stack"] }
+      ]
+    },
+    {
+      "id": "loading",
+      "title": "読み込みや処理中の見せ方",
+      "question": "処理を待つ間は、何を見せますか",
+      "important": false,
+      "recommended": "skeleton",
+      "variants": [
+        { "id": "skeleton", "label": "中身の形の枠", "description": "読み込む内容の形を先に確保する", "bestFor": "一覧や画面の読み込み", "caution": "長くかかるときは言葉を添える", "components": ["skeleton"], "samples": ["sr-skeleton-swap"] },
+        { "id": "spinner", "label": "回る印と言葉", "description": "何を待っているかを言葉で添える", "bestFor": "数秒で終わる小さな処理", "caution": "終わりが分からない", "components": ["spinner"], "samples": [] },
+        { "id": "progress", "label": "進み具合の棒", "description": "何件中何件か、割合を出す", "bestFor": "量が分かる取り込みや出力", "caution": "割合が分からない処理では使わない", "components": ["progress"], "samples": ["sr-progress-bar", "um-download-ring"] }
+      ]
+    }
+  ]
+}

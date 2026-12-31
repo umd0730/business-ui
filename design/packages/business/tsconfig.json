@@ -1,0 +1,5 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": { "noEmit": false, "declaration": true, "emitDeclarationOnly": true, "rootDir": "../../ui", "paths": { "@ui/*": ["../../ui/*"] } },
+  "include": ["../../ui/andon/andon.tsx", "../../ui/chart/*.tsx"]
+}

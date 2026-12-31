@@ -2,6 +2,7 @@
   "name": "business-ui",
   "private": true,
   "version": "0.1.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "predev": "node design/scripts/setup-hooks.mjs",
@@ -18,7 +19,16 @@
     "review:accept": "node design/scripts/review.mjs accept",
     "verify": "npm run check && npm run review:check",
     "prepare": "node design/scripts/setup-hooks.mjs",
-    "new": "node design/scripts/new-app.mjs"
+    "new": "node design/scripts/new-app.mjs",
+    "business-ui": "node design/packages/init/bin/business-ui.mjs",
+    "build:packages": "node design/packages/tokens/build.mjs && node design/packages/business/build.mjs && node design/packages/input/build.mjs && node design/packages/init/build-index.mjs --if-stale",
+    "build:index": "node design/packages/init/build-index.mjs",
+    "pack:packages": "node design/packages/pack.mjs",
+    "test": "node --test design/packages/tests/*.test.mjs",
+    "verify:packages": "node design/packages/verify.mjs",
+    "verify:catalog": "node design/packages/check-catalog.mjs",
+    "verify:external": "node design/packages/check-external.mjs",
+    "bench:search": "node design/bench/search-bench.mjs"
   },
   "dependencies": {
     "@fontsource/biz-udpgothic": "^6.0.0",
@@ -38,6 +48,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "minisearch": "^7.3.0",
     "playwright-core": "^1.66.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",

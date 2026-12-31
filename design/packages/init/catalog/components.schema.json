@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "部品のカタログ",
+  "description": "business-ui search と show が読む。版とライセンスは oss.json、振る舞いは parts.json にあり、ここへは写さない",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "checkedAt",
+    "categories",
+    "shadcn",
+    "items"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "checkedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "categories": {
+      "type": "object"
+    },
+    "shadcn": {
+      "type": "object",
+      "description": "shadcn add の部品名ごとに、入るパッケージの oss.json の id"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "category",
+          "kind",
+          "keywords",
+          "use",
+          "avoid",
+          "docs",
+          "example",
+          "attributes",
+          "attributesBasis",
+          "purpose",
+          "family"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ja",
+              "en"
+            ],
+            "properties": {
+              "ja": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "category": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "package",
+              "oss",
+              "recipe",
+              "pattern"
+            ]
+          },
+          "keywords": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "use": {
+            "type": "string",
+            "minLength": 1
+          },
+          "avoid": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "oss": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^design/ui/[^#]+#\\w+$"
+            }
+          },
+          "status": {
+            "enum": [
+              "recommended",
+              "conditional",
+              "reference",
+              "avoid"
+            ]
+          },
+          "repositoryOnly": {
+            "type": "boolean"
+          },
+          "docs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(https://|node_modules/@business-ui/)"
+            }
+          },
+          "install": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "example": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "attributes": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "impression",
+              "motion",
+              "expression",
+              "usage",
+              "density"
+            ],
+            "properties": {
+              "impression": {
+                "type": [
+                  "array",
+                  "string"
+                ],
+                "pattern": "^unknown$",
+                "items": {
+                  "enum": [
+                    "refined",
+                    "modern",
+                    "luxury",
+                    "minimal"
+                  ]
+                }
+              },
+              "motion": {
+                "type": [
+                  "array",
+                  "string"
+                ],
+                "pattern": "^unknown$",
+                "items": {
+                  "enum": [
+                    "smooth",
+                    "bounce",
+                    "follow",
+                    "depth"
+                  ]
+                }
+              },
+              "expression": {
+                "type": [
+                  "array",
+                  "string"
+                ],
+                "pattern": "^unknown$",
+                "items": {
+                  "enum": [
+                    "glass",
+                    "gradient",
+                    "glow",
+                    "translucent"
+                  ]
+                }
+              },
+              "usage": {
+                "type": [
+                  "array",
+                  "string"
+                ],
+                "pattern": "^unknown$",
+                "items": {
+                  "enum": [
+                    "dashboard",
+                    "form",
+                    "presentation",
+                    "factory"
+                  ]
+                }
+              },
+              "density": {
+                "type": [
+                  "array",
+                  "string"
+                ],
+                "pattern": "^unknown$",
+                "items": {
+                  "enum": [
+                    "dense",
+                    "standard",
+                    "spacious"
+                  ]
+                }
+              }
+            }
+          },
+          "attributesBasis": {
+            "enum": [
+              "local-source",
+              "shadcn-source",
+              "purpose",
+              "no-visual",
+              "not-inspected"
+            ]
+          },
+          "purpose": {
+            "enum": [
+              "practical",
+              "effect"
+            ]
+          },
+          "family": {
+            "enum": [
+              "button",
+              "confirm",
+              "copy",
+              "toggle",
+              "check",
+              "choice",
+              "search",
+              "text-input",
+              "number-input",
+              "multi-input",
+              "form",
+              "date",
+              "schedule",
+              "table",
+              "reorder",
+              "tree",
+              "navigation",
+              "tabs",
+              "menu",
+              "dialog",
+              "popover",
+              "notification",
+              "progress",
+              "status",
+              "metric",
+              "chart",
+              "history",
+              "layout",
+              "andon",
+              "file",
+              "device",
+              "drawing",
+              "people",
+              "code",
+              "agent",
+              "utility",
+              "library",
+              "background",
+              "text-effect",
+              "light",
+              "cursor",
+              "mockup",
+              "illustration",
+              "marketing"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

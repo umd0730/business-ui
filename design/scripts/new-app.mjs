@@ -17,12 +17,16 @@ const shared = [
   "components.json", "index.html", "package.json", "package-lock.json", "tsconfig.json", "vite.config.ts",
   "design/ui", "design/catalog",
   "design/DESIGN.md", "design/COMPONENT_SPEC.md", "design/ANDON_SPEC.md", "design/AUDIT_CHECKLIST.md", "design/REVIEW.md", "design/REFERENCES.md", "design/githooks", "design/scripts",
+  // 検査の本体と、部品の検索。design/scripts と package.json がここを読み込む。ほかの配布パッケージは、アプリには要らない
+  "design/packages/audit", "design/packages/init", "design/THIRD_PARTY_NOTICES.md",
 ]
 for (const f of shared) copy(f)
 copy("design/starter/main.tsx", "src/main.tsx")
 copy("design/starter/home.tsx", "src/home.tsx")
 copy("design/starter/review.config.mjs", "design/review.config.mjs")
 for (const f of ["AGENTS.md", "README.md"]) copy(`design/starter/${f}`, f)
+// 写したコードの著作権表示は残す。アプリ自体のライセンスは決めないので、一番上には置かない
+copy("LICENSE", "design/LICENSE")
 
 const edit = (f, change) => writeFileSync(join(target, f), change(readFileSync(join(target, f), "utf8")))
 // 画面の題名は、まずフォルダの名前にしておく
@@ -35,11 +39,13 @@ try { revision = execSync("git rev-parse --short HEAD", { cwd: root, stdio: ["ig
 const name = basename(target).toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^[-._]+|-+$/g, "") || "app"
 edit("package.json", (s) => {
   const p = JSON.parse(s)
-  delete p.scripts.new
+  // 配布パッケージを作る命令は、デザインシステムの側だけで使う
+  for (const script of ["new", "build:packages", "pack:packages", "test", "verify:packages", "verify:catalog", "verify:external", "build:index", "bench:search"]) delete p.scripts[script]
+  delete p.license
   // 後で部品の改良を取り込むとき、どの時点から分かれたかを調べるための記録
   return `${JSON.stringify({ ...p, name, businessUi: revision }, null, 2)}\n`
 })
-edit("package-lock.json", (s) => { const p = JSON.parse(s); p.name = p.packages[""].name = name; return `${JSON.stringify(p, null, 2)}\n` })
+edit("package-lock.json", (s) => { const p = JSON.parse(s); p.name = p.packages[""].name = name; delete p.packages[""].license; return `${JSON.stringify(p, null, 2)}\n` })
 // 最初の画面は空なので、審査するものがない。書き換えると記録が古くなり、審査が要る
 execFileSync(process.execPath, [join(target, "design/scripts/review.mjs"), "accept", "home", "まだ何も作っていない空の画面"], { stdio: "ignore" })
 console.log(`作りました: ${target}\n次に実行: cd "${target}" && npm install && npm run dev`)

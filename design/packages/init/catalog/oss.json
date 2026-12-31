@@ -1,0 +1,1718 @@
+{
+  "$schema": "./oss.schema.json",
+  "version": 1,
+  "statuses": {
+    "recommended": "選んでよい",
+    "conditional": "条件に合うときだけ",
+    "reference": "参考にする。取り込むときは人に確認する",
+    "avoid": "入れない"
+  },
+  "items": [
+    {
+      "id": "radix-ui",
+      "package": "radix-ui",
+      "repository": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "licenseSource": "repository",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "基本の部品",
+      "usage": "ダイアログ、メニュー、選択、チェックなどの操作とアクセシビリティ",
+      "rules": [
+        "見た目はトークンで付ける",
+        "同じ役割の部品を別のライブラリと混ぜない"
+      ],
+      "caveats": [],
+      "version": "1.10.1",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "shadcn",
+      "package": "shadcn",
+      "repository": "https://github.com/shadcn-ui/ui",
+      "license": "MIT",
+      "licenseSource": "repository",
+      "status": "recommended",
+      "distribution": "shadcn-registry",
+      "purpose": "基本の部品",
+      "usage": "部品のコードをアプリに取り込んで直す",
+      "rules": [
+        "取り込んだ後、色、余白、影、文字の太さをトークンの名前に置き換える",
+        "取り込んだコードの著作権表示を残す"
+      ],
+      "caveats": [
+        "npm の shadcn はコピー用の道具で、部品のライブラリではない",
+        "components.json と @/ の別名が先に要る。shadcn init は CSS を書き換えるので、business-ui.css とは別のファイルを指定する",
+        "@business-ui/tokens と監査を入れたアプリでは、取り込んだままのコードは監査に不適合になる（色の名前、余白、影、文字の太さ、任意値）。直す量が合わないときは radix-ui などを直接使う"
+      ],
+      "version": "4.24.1",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "lucide-react",
+      "package": "lucide-react",
+      "repository": "https://github.com/lucide-icons/lucide",
+      "license": "ISC",
+      "licenseSource": "repository",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "アイコン",
+      "usage": "アイコンはこれにそろえる",
+      "rules": [
+        "線の太さを混ぜない",
+        "意味が伝わらないアイコンには名前を付ける"
+      ],
+      "caveats": [
+        "一部のアイコンは Feather 由来の MIT"
+      ],
+      "version": "1.97.0",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "cva",
+      "package": "class-variance-authority",
+      "repository": "https://github.com/joe-bell/cva",
+      "license": "Apache-2.0",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "部品の書き方",
+      "usage": "部品の見た目の種類を定義する",
+      "rules": [],
+      "caveats": [],
+      "version": "0.7.1",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "clsx",
+      "package": "clsx",
+      "repository": "https://github.com/lukeed/clsx",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "部品の書き方",
+      "usage": "条件でクラス名を組み立てる",
+      "rules": [],
+      "caveats": [],
+      "version": "2.1.1",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "tailwind-merge",
+      "package": "tailwind-merge",
+      "repository": "https://github.com/dcastil/tailwind-merge",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "部品の書き方",
+      "usage": "重なる Tailwind のクラスを後勝ちにする",
+      "rules": [
+        "独自のトークン名を登録する"
+      ],
+      "caveats": [],
+      "version": "3.7.3",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "tailwindcss",
+      "package": "tailwindcss",
+      "repository": "https://github.com/tailwindlabs/tailwindcss",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "スタイル",
+      "usage": "@business-ui/tokens の tokens.css を読み込む",
+      "rules": [
+        "tokens.css は標準の値を無効にする。既存のアプリでは variables.css を使う"
+      ],
+      "caveats": [],
+      "version": "4.3.5",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "number-flow",
+      "package": "@number-flow/react",
+      "repository": "https://github.com/barvian/number-flow",
+      "license": "MIT",
+      "licenseSource": "repository",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "動き",
+      "usage": "主題の数値が変わるときの桁送り",
+      "rules": [
+        "表の中では使わない"
+      ],
+      "caveats": [],
+      "version": "0.6.2",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "motion",
+      "package": "motion",
+      "repository": "https://github.com/motiondivision/motion",
+      "license": "MIT",
+      "licenseSource": "repository",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "動き",
+      "usage": "CSSの transition では表せない、配置が変わる動き",
+      "rules": [
+        "200ms以内に終える",
+        "起きたことを伝える動きだけに使う",
+        "動きを減らす設定に従う"
+      ],
+      "caveats": [
+        "Motion+ の有料の部品と例は、このライセンスに含まれない"
+      ],
+      "version": "15.0.4",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "dnd-kit-core",
+      "package": "@dnd-kit/core",
+      "repository": "https://github.com/clauderic/dnd-kit",
+      "license": "MIT",
+      "licenseSource": "repository",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "ドラッグ",
+      "usage": "並べ替えと、場所の間の移動",
+      "rules": [
+        "キーボードでも同じ操作ができるようにする"
+      ],
+      "caveats": [
+        "@dnd-kit/core の最新版は2024年12月。新しいAPIは @dnd-kit/react（1.0未満）"
+      ],
+      "version": "6.3.1",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "dnd-kit-react",
+      "package": "@dnd-kit/react",
+      "repository": "https://github.com/clauderic/dnd-kit",
+      "license": "MIT",
+      "licenseSource": "repository",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "ドラッグ",
+      "usage": "dnd kit の新しいAPI",
+      "rules": [
+        "版を固定する"
+      ],
+      "caveats": [
+        "1.0未満で、APIが変わることがある"
+      ],
+      "version": "0.5.4",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "cmdk",
+      "package": "cmdk",
+      "repository": "https://github.com/pacocoursey/cmdk",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "検索と選択",
+      "usage": "コマンドの一覧、打って探す選択",
+      "rules": [
+        "絞り込みで全角と半角を区別しない",
+        "変換中の Enter で確定しない"
+      ],
+      "caveats": [
+        "最新版は2025年3月"
+      ],
+      "version": "1.1.1",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "sonner",
+      "package": "sonner",
+      "repository": "https://github.com/emilkowalski/sonner",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "通知",
+      "usage": "操作の結果の通知",
+      "rules": [
+        "同時に1件",
+        "戻せる操作には「元に戻す」を付ける"
+      ],
+      "caveats": [],
+      "version": "2.0.8",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "react-day-picker",
+      "package": "react-day-picker",
+      "repository": "https://github.com/gpbl/react-day-picker",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "日付",
+      "usage": "カレンダー",
+      "rules": [
+        "日付は YYYY/MM/DD で出す",
+        "手で打つ入力も用意する"
+      ],
+      "caveats": [],
+      "version": "10.0.3",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "tanstack-table",
+      "package": "@tanstack/react-table",
+      "repository": "https://github.com/TanStack/table",
+      "license": "MIT",
+      "licenseSource": "repository",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "表",
+      "usage": "並べ替え、絞り込み、集計を持つ表の土台。見た目は持たない",
+      "rules": [
+        "行の選択と入力の操作は自分で作る。日本語変換中の Enter を確かめる"
+      ],
+      "caveats": [],
+      "version": "9.3.8",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "tanstack-virtual",
+      "package": "@tanstack/react-virtual",
+      "repository": "https://github.com/TanStack/virtual",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "表",
+      "usage": "行が多い一覧の仮想化",
+      "rules": [],
+      "caveats": [],
+      "version": "3.15.6",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "ag-grid-community",
+      "package": "ag-grid-community",
+      "repository": "https://github.com/ag-grid/ag-grid",
+      "license": "MIT",
+      "licenseSource": "repository",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "表",
+      "usage": "多機能な表",
+      "rules": [
+        "Enterprise の機能を使わないことを確かめる"
+      ],
+      "caveats": [
+        "セルの範囲選択やクリップボードなど、一部の機能は有料の Enterprise"
+      ],
+      "version": "37.0.0",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "react-aria-components",
+      "package": "react-aria-components",
+      "repository": "https://github.com/adobe/react-spectrum",
+      "license": "Apache-2.0",
+      "licenseSource": "repository",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "基本の部品",
+      "usage": "Radix にない部品（Tree など）",
+      "rules": [
+        "Radix で足りる部品には使わない"
+      ],
+      "caveats": [],
+      "version": "1.23.0",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "base-ui",
+      "package": "@base-ui/react",
+      "repository": "https://github.com/mui/base-ui",
+      "license": "MIT",
+      "licenseSource": "repository",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "基本の部品",
+      "usage": "Radix にない部品（Combobox など）",
+      "rules": [
+        "Radix で足りる部品には使わない"
+      ],
+      "caveats": [],
+      "version": "1.10.0",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "react-hook-form",
+      "package": "react-hook-form",
+      "repository": "https://github.com/react-hook-form/react-hook-form",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "入力",
+      "usage": "項目の多い入力の状態と検証",
+      "rules": [
+        "エラー文には入れるべき値を書く"
+      ],
+      "caveats": [],
+      "version": "7.94.0",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "d3-scale",
+      "package": "d3-scale",
+      "repository": "https://github.com/d3/d3-scale",
+      "license": "ISC",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "図",
+      "usage": "値と画面上の位置の対応",
+      "rules": [
+        "線形の対応だけなら自分で書く"
+      ],
+      "caveats": [],
+      "version": "4.0.3",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "recharts",
+      "package": "recharts",
+      "repository": "https://github.com/recharts/recharts",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "図",
+      "usage": "一般的な棒と折れ線の図",
+      "rules": [
+        "業務の図は @business-ui/react を先に検討する",
+        "色はトークンを使う"
+      ],
+      "caveats": [],
+      "peers": [
+        "react-is"
+      ],
+      "version": "3.11.3",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "uplot",
+      "package": "uplot",
+      "repository": "https://github.com/leeoniya/uPlot",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "図",
+      "usage": "点が非常に多い時系列",
+      "rules": [
+        "色はトークンを使う"
+      ],
+      "caveats": [
+        "最新版は2025年3月"
+      ],
+      "version": "1.6.32",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "echarts",
+      "package": "echarts",
+      "repository": "https://github.com/apache/echarts",
+      "license": "Apache-2.0",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "図",
+      "usage": "種類の多い図",
+      "rules": [
+        "必要な図だけを読み込む"
+      ],
+      "caveats": [
+        "配布物が大きい"
+      ],
+      "version": "6.1.0",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "zundo",
+      "package": "zundo",
+      "repository": "https://github.com/charkour/zundo",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "状態",
+      "usage": "zustand を使うアプリの取り消し",
+      "rules": [
+        "取り消せない事実は履歴の対象から外す"
+      ],
+      "caveats": [
+        "最新版は2024年11月"
+      ],
+      "version": "2.3.0",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "bezier-easing",
+      "package": "bezier-easing",
+      "repository": "https://github.com/gre/bezier-easing",
+      "license": "MIT",
+      "licenseSource": "repository",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "動き",
+      "usage": "JavaScriptで値を動かすときの加減速の計算",
+      "rules": [
+        "CSSで書ける動きは cubic-bezier() か linear() で書く"
+      ],
+      "caveats": [],
+      "version": "3.2.0",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "playwright-core",
+      "package": "playwright-core",
+      "repository": "https://github.com/microsoft/playwright",
+      "license": "Apache-2.0",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "検査",
+      "usage": "画面の監査で、端末のブラウザを動かす",
+      "rules": [],
+      "caveats": [],
+      "version": "1.66.1",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "fontsource-inter",
+      "package": "@fontsource/inter",
+      "repository": "https://github.com/fontsource/font-files",
+      "license": "OFL-1.1",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "フォント",
+      "usage": "英数字",
+      "rules": [
+        "フォントを配るときはライセンス文を添える"
+      ],
+      "caveats": [],
+      "version": "6.0.1",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "fontsource-biz-udpgothic",
+      "package": "@fontsource/biz-udpgothic",
+      "repository": "https://github.com/fontsource/font-files",
+      "license": "OFL-1.1",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "フォント",
+      "usage": "和文",
+      "rules": [
+        "フォントを配るときはライセンス文を添える"
+      ],
+      "caveats": [],
+      "version": "6.0.1",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "affectui",
+      "package": null,
+      "repository": "https://github.com/flohoeller/affectui",
+      "license": "MIT",
+      "licenseSource": "repository",
+      "status": "reference",
+      "distribution": "shadcn-registry",
+      "purpose": "部品の参考",
+      "usage": "AIエージェントの画面向けの部品を、shadcn の仕組みで1ファイルずつ取り込む",
+      "rules": [
+        "取り込む前に、ファイルごとのライセンスと Pro でないことを確かめる",
+        "スタイルが部品の中にあるので、色と寸法をトークンに置き換える"
+      ],
+      "caveats": [
+        "Pro の部品は別の有料ライセンス",
+        "npm の affectui は無関係の別のパッケージ。npm install しない"
+      ],
+      "version": null,
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "magic-ui",
+      "package": null,
+      "repository": "https://github.com/magicuidesign/magicui",
+      "license": "MIT",
+      "licenseSource": "repository",
+      "status": "reference",
+      "distribution": "shadcn-registry",
+      "purpose": "部品の参考",
+      "usage": "装飾の動きの部品を、shadcn の仕組みで1ファイルずつ取り込む。部品ごとの一覧は external.json",
+      "rules": [
+        "業務画面には、そのまま使わない",
+        "取り込む前に、利用者に確認する"
+      ],
+      "caveats": [
+        "グラデーションや光の表現は、監査の指摘になる",
+        "Magic UI Pro は有料の別ライセンス",
+        "npm の magic-ui は別のパッケージ。npm install しない"
+      ],
+      "version": null,
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "liquid-glass-react",
+      "package": "liquid-glass-react",
+      "repository": "https://github.com/rdev/liquid-glass-react",
+      "license": "MIT",
+      "licenseSource": "repository",
+      "status": "avoid",
+      "distribution": "npm",
+      "purpose": "見た目の効果",
+      "usage": "使わない",
+      "rules": [
+        "業務画面では使わない"
+      ],
+      "caveats": [
+        "すりガラスは読みにくく、監査の指摘になる",
+        "Safari と Firefox は一部だけの対応",
+        "最後の更新は2025年6月"
+      ],
+      "version": "1.1.1",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "react-bits",
+      "package": null,
+      "repository": "https://github.com/DavidHDev/react-bits",
+      "license": "MIT + Commons Clause",
+      "licenseSource": "repository",
+      "status": "avoid",
+      "distribution": "copy",
+      "purpose": "部品の参考",
+      "usage": "このリポジトリと配布物には入れない",
+      "rules": [
+        "部品のコードを、部品のまま販売、再許諾、再配布しない。移植した版も同じ",
+        "アプリで使う場合は、利用者がライセンスを読んで決める"
+      ],
+      "caveats": [
+        "Commons Clause があるためOSI承認のOSSではない",
+        "npm の react-bits は無関係の別のパッケージ"
+      ],
+      "version": null,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "animate-ui",
+      "package": null,
+      "repository": "https://github.com/imskyleen/animate-ui",
+      "license": "MIT + Commons Clause",
+      "licenseSource": "repository",
+      "status": "avoid",
+      "distribution": "shadcn-registry",
+      "purpose": "部品の参考",
+      "usage": "このリポジトリと配布物には入れない",
+      "rules": [
+        "部品のコードを、元の形のまま販売、再配布しない",
+        "アプリで使う場合は、利用者がライセンスを読んで決める"
+      ],
+      "caveats": [
+        "Commons Clause があるためOSI承認のOSSではない",
+        "npm の animate-ui は無関係の別のパッケージ"
+      ],
+      "version": null,
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "id": "minisearch",
+      "package": "minisearch",
+      "repository": "https://github.com/lucaong/minisearch",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "検索",
+      "usage": "端末の中だけで行う全文検索。部品の検索（business-ui search）でも使う",
+      "rules": [
+        "日本語は分かち書きを自分で指定する"
+      ],
+      "caveats": [],
+      "version": "7.3.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "cn",
+      "package": "cn",
+      "repository": "https://github.com/shadcn-ui/cn",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "部品の書き方",
+      "usage": "今の shadcn add が取り込むコードが読み込むクラス名の結合",
+      "rules": [
+        "shadcn で取り込んだコードに合わせて入れる"
+      ],
+      "caveats": [
+        "独自のトークン名を使うなら、登録が要ることを確かめる"
+      ],
+      "version": "0.5.2",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "dnd-kit-sortable",
+      "package": "@dnd-kit/sortable",
+      "repository": "https://github.com/clauderic/dnd-kit",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "ドラッグ",
+      "usage": "一覧の並べ替え。@dnd-kit/core と組にする",
+      "rules": [
+        "KeyboardSensor と sortableKeyboardCoordinates を付け、キーボードでも並べ替えられるようにする",
+        "読み上げの文言（announcements）を日本語にする"
+      ],
+      "caveats": [
+        "最新版は2024年12月。新しいAPIは @dnd-kit/react（1.0未満）"
+      ],
+      "peers": [
+        "dnd-kit-core"
+      ],
+      "version": "10.0.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "dnd-kit-utilities",
+      "package": "@dnd-kit/utilities",
+      "repository": "https://github.com/clauderic/dnd-kit",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "ドラッグ",
+      "usage": "@dnd-kit/sortable の位置を CSS にする",
+      "rules": [
+        "@dnd-kit/sortable と一緒にだけ使う"
+      ],
+      "caveats": [],
+      "version": "3.2.2",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "ag-grid-react",
+      "package": "ag-grid-react",
+      "repository": "https://github.com/ag-grid/ag-grid",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "表",
+      "usage": "ag-grid-community を React で使う",
+      "rules": [
+        "Enterprise の機能を使わないことを確かめる"
+      ],
+      "caveats": [
+        "ag-grid-enterprise は有料"
+      ],
+      "version": "37.0.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "react-resizable-panels",
+      "package": "react-resizable-panels",
+      "repository": "https://github.com/bvaughn/react-resizable-panels",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "配置",
+      "usage": "一覧と詳細の幅を利用者が変える",
+      "rules": [
+        "幅を変える必要がある画面だけに使う"
+      ],
+      "caveats": [],
+      "version": "4.28.2",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "vaul",
+      "package": "vaul",
+      "repository": "https://github.com/emilkowalski/vaul",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "重ねる面",
+      "usage": "下から出す面。shadcn の Drawer が使う",
+      "rules": [
+        "手で持つ端末向けの画面だけに使う"
+      ],
+      "caveats": [
+        "最新版は2024年12月"
+      ],
+      "version": "1.1.2",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "react-dropzone",
+      "package": "react-dropzone",
+      "repository": "https://github.com/react-dropzone/react-dropzone",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "ファイル",
+      "usage": "ファイルを落とす、選ぶ",
+      "rules": [
+        "失敗した行は、そのファイルだけ送り直せるようにする"
+      ],
+      "caveats": [],
+      "version": "20.2.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "papaparse",
+      "package": "papaparse",
+      "repository": "https://github.com/mholt/PapaParse",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "入出力",
+      "usage": "CSV の読み書き",
+      "rules": [
+        "取り込む前に、件数と読めない行を利用者に見せる",
+        "Excel で開く CSV は文字コードと式の扱いを確かめる"
+      ],
+      "caveats": [
+        "型は @types/papaparse"
+      ],
+      "version": "5.7.2",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "exceljs",
+      "package": "exceljs",
+      "repository": "https://github.com/exceljs/exceljs",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "入出力",
+      "usage": "xlsx の読み書き",
+      "rules": [
+        "受け取るファイルの大きさを制限する"
+      ],
+      "caveats": [
+        "最新版は2024年12月。古い依存の警告が出る"
+      ],
+      "version": "4.4.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "xlsx-npm",
+      "package": "xlsx",
+      "repository": "https://github.com/SheetJS/sheetjs",
+      "license": "Apache-2.0",
+      "licenseSource": "npm",
+      "status": "avoid",
+      "distribution": "npm",
+      "purpose": "入出力",
+      "usage": "npm の xlsx は入れない",
+      "rules": [
+        "npm の xlsx を入れない。使うと決めたときは、配布元（cdn.sheetjs.com）の版を人に確認して入れる"
+      ],
+      "caveats": [
+        "npm にある 0.18.5 には、公表済みの脆弱性がある（CVE-2023-30533、CVE-2024-22363）"
+      ],
+      "version": "0.18.5",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "qrcode-react",
+      "package": "qrcode.react",
+      "repository": "https://github.com/zpao/qrcode.react",
+      "license": "ISC",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "読み取りと印刷",
+      "usage": "QRコードを表示する",
+      "rules": [
+        "読み取る端末と印刷の大きさで、実機で読めることを確かめる"
+      ],
+      "caveats": [],
+      "version": "4.2.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "jsbarcode",
+      "package": "jsbarcode",
+      "repository": "https://github.com/lindell/JsBarcode",
+      "license": "MIT",
+      "licenseSource": "repository",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "読み取りと印刷",
+      "usage": "1次元バーコードを表示、印刷する",
+      "rules": [
+        "取引先の指定する規格と桁数を確かめる",
+        "実機の読み取り機で確かめる"
+      ],
+      "caveats": [],
+      "version": "3.12.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "zxing-browser",
+      "package": "@zxing/browser",
+      "repository": "https://github.com/zxing-js/browser",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "読み取りと印刷",
+      "usage": "端末のカメラでバーコードを読む",
+      "rules": [
+        "専用の読み取り機（キー入力）があれば、そちらを使う",
+        "読めないときの手入力を用意する",
+        "同じ値の連続読み取りを二重に登録しない"
+      ],
+      "caveats": [
+        "peer の @zxing/library 0.23 は Node 24 以降を要求し、古い Node では警告が出る",
+        "カメラは HTTPS か localhost でだけ使える"
+      ],
+      "peers": [
+        "zxing-library"
+      ],
+      "version": "0.2.1",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "react-qr-scanner",
+      "package": "@yudiel/react-qr-scanner",
+      "repository": "https://github.com/yudielcurbelo/react-qr-scanner",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "読み取りと印刷",
+      "usage": "カメラでの読み取りを React の部品にしたもの",
+      "rules": [
+        "読めないときの手入力を用意する",
+        "読み取り用の WASM を外部から取らない構成か確かめる"
+      ],
+      "caveats": [
+        "カメラは HTTPS か localhost でだけ使える"
+      ],
+      "version": "2.6.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "react-to-print",
+      "package": "react-to-print",
+      "repository": "https://github.com/MatthewHerbst/react-to-print",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "読み取りと印刷",
+      "usage": "画面の一部を帳票として印刷する",
+      "rules": [
+        "使うプリンタと用紙で、改ページと余白を確かめる"
+      ],
+      "caveats": [],
+      "version": "3.3.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "react-signature-canvas",
+      "package": "react-signature-canvas",
+      "repository": "https://github.com/agilgur5/react-signature-canvas",
+      "license": "Apache-2.0",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "入力",
+      "usage": "手書きの確認サイン",
+      "rules": [
+        "版を固定する",
+        "サインだけを本人確認の根拠にしない"
+      ],
+      "caveats": [
+        "最新の公開版が alpha"
+      ],
+      "peers": [
+        "prop-types"
+      ],
+      "version": "1.1.0-alpha.2",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "react-zoom-pan-pinch",
+      "package": "react-zoom-pan-pinch",
+      "repository": "https://github.com/BetterTyped/react-zoom-pan-pinch",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "図面",
+      "usage": "図面や写真を拡大、移動する",
+      "rules": [
+        "拡大率を戻す操作を付ける"
+      ],
+      "caveats": [],
+      "version": "4.4.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "konva",
+      "package": "konva",
+      "repository": "https://github.com/konvajs/konva",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "図面",
+      "usage": "配置図のような、多くの図形を動かすキャンバス",
+      "rules": [
+        "SVG で足りる図には使わない",
+        "同じ操作をキーボードや一覧でもできるようにする"
+      ],
+      "caveats": [],
+      "version": "10.14.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "react-konva",
+      "package": "react-konva",
+      "repository": "https://github.com/konvajs/react-konva",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "図面",
+      "usage": "konva を React で使う",
+      "rules": [
+        "SVG で足りる図には使わない"
+      ],
+      "caveats": [],
+      "peers": [
+        "konva"
+      ],
+      "version": "19.3.2",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "xyflow",
+      "package": "@xyflow/react",
+      "repository": "https://github.com/xyflow/xyflow",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "図面",
+      "usage": "工程や流れを、点と線で編集する",
+      "rules": [
+        "線でつなぐ編集が要るときだけ使う",
+        "Pro の例は有料の条件を確かめる"
+      ],
+      "caveats": [],
+      "version": "13.1.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "vis-timeline",
+      "package": "vis-timeline",
+      "repository": "https://github.com/visjs/vis-timeline",
+      "license": "Apache-2.0 OR MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "工程と予定",
+      "usage": "行ごとの予定を時間軸で動かす",
+      "rules": [
+        "状態の表示だけなら @business-ui/react の Timeline を使う"
+      ],
+      "caveats": [
+        "React の部品ではない。vis-data などの peer が要る"
+      ],
+      "peers": [
+        "vis-data",
+        "vis-util",
+        "xss",
+        "uuid",
+        "moment",
+        "keycharm",
+        "egjs-hammerjs",
+        "component-emitter",
+        "propagating-hammerjs"
+      ],
+      "version": "8.8.5",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "frappe-gantt",
+      "package": "frappe-gantt",
+      "repository": "https://github.com/frappe/gantt",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "工程と予定",
+      "usage": "日単位の簡単なガントチャート",
+      "rules": [
+        "キーボードの操作はないので、編集は別の入力欄でもできるようにする"
+      ],
+      "caveats": [
+        "React の部品ではない。型は同梱していない"
+      ],
+      "version": "1.4.2",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "fullcalendar",
+      "package": "@fullcalendar/react",
+      "repository": "https://github.com/fullcalendar/fullcalendar",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "工程と予定",
+      "usage": "月、週、日の予定表",
+      "rules": [
+        "Premium（リソース別のタイムラインなど）は使わない。使うときは有料ライセンスを人に確認する"
+      ],
+      "caveats": [
+        "標準は MIT、Premium は別のライセンス"
+      ],
+      "peers": [
+        "temporal-polyfill"
+      ],
+      "version": "7.2.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "react-big-calendar",
+      "package": "react-big-calendar",
+      "repository": "https://github.com/bigcalendar/react-big-calendar",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "工程と予定",
+      "usage": "月、週、日の予定表",
+      "rules": [
+        "日付の扱い（localizer）を1つに決める"
+      ],
+      "caveats": [],
+      "version": "1.20.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "react-grid-layout",
+      "package": "react-grid-layout",
+      "repository": "https://github.com/react-grid-layout/react-grid-layout",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "配置",
+      "usage": "利用者がパネルの位置と大きさを変える",
+      "rules": [
+        "利用者が配置を変える必要があるときだけ使う",
+        "元の配置に戻す操作を付ける"
+      ],
+      "caveats": [],
+      "version": "3.1.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "react-error-boundary",
+      "package": "react-error-boundary",
+      "repository": "https://github.com/bvaughn/react-error-boundary",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "状態",
+      "usage": "描画の失敗を画面の一部で受け、やり直す",
+      "rules": [
+        "通信の失敗はこれで受けず、その場でエラーと再試行を出す"
+      ],
+      "caveats": [],
+      "version": "6.1.7",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "handsontable",
+      "package": "handsontable",
+      "repository": "https://github.com/handsontable/handsontable",
+      "license": "非商用と商用の独自ライセンス",
+      "licenseSource": "npm",
+      "status": "avoid",
+      "distribution": "npm",
+      "purpose": "表",
+      "usage": "入れない",
+      "rules": [
+        "商用では有料ライセンスが要る。業務アプリには、人の確認なしに入れない"
+      ],
+      "caveats": [
+        "OSSではない"
+      ],
+      "version": "19.0.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "highcharts",
+      "package": "highcharts",
+      "repository": "https://github.com/highcharts/highcharts",
+      "license": "Highsoft の独自ライセンス",
+      "licenseSource": "npm",
+      "status": "avoid",
+      "distribution": "npm",
+      "purpose": "図",
+      "usage": "入れない",
+      "rules": [
+        "商用では有料ライセンスが要る。業務アプリには、人の確認なしに入れない"
+      ],
+      "caveats": [
+        "OSSではない"
+      ],
+      "version": "13.1.1",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "mui-x-data-grid",
+      "package": "@mui/x-data-grid",
+      "repository": "https://github.com/mui/mui-x",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "reference",
+      "distribution": "npm",
+      "purpose": "表",
+      "usage": "MUI を使う既存アプリでの表",
+      "rules": [
+        "このデザインシステムのアプリには、別の部品体系を混ぜない",
+        "Pro と Premium の機能は有料"
+      ],
+      "caveats": [],
+      "version": "9.20.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "mantine",
+      "package": "@mantine/core",
+      "repository": "https://github.com/mantinedev/mantine",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "reference",
+      "distribution": "npm",
+      "purpose": "基本の部品",
+      "usage": "別の部品体系。考え方の参考",
+      "rules": [
+        "このデザインシステムのアプリには、別の部品体系を混ぜない"
+      ],
+      "caveats": [],
+      "version": "9.9.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "tremor",
+      "package": "@tremor/react",
+      "repository": "https://github.com/tremorlabs/tremor-npm",
+      "license": "Apache-2.0",
+      "licenseSource": "npm",
+      "status": "reference",
+      "distribution": "npm",
+      "purpose": "図",
+      "usage": "指標と図の見せ方の参考",
+      "rules": [
+        "取り込むときは人に確認する"
+      ],
+      "caveats": [
+        "最新版は2025年1月"
+      ],
+      "version": "3.18.7",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "date-fns",
+      "package": "date-fns",
+      "repository": "https://github.com/date-fns/date-fns",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "日付",
+      "usage": "日付の書式と計算。react-big-calendar の localizer に使う",
+      "rules": [],
+      "caveats": [],
+      "version": "4.4.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "types-react-big-calendar",
+      "package": "@types/react-big-calendar",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "型",
+      "usage": "react-big-calendar の型。開発依存に入れる",
+      "rules": [],
+      "caveats": [],
+      "version": "1.16.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "types-papaparse",
+      "package": "@types/papaparse",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "型",
+      "usage": "papaparse の型。開発依存に入れる",
+      "rules": [],
+      "caveats": [],
+      "version": "5.5.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "zxing-library",
+      "package": "@zxing/library",
+      "repository": "https://github.com/zxing-js/library",
+      "license": "Apache-2.0",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "@zxing/browser と一緒に入る",
+      "rules": [
+        "単独では選ばない。@zxing/browser に必須の依存として入る"
+      ],
+      "caveats": [],
+      "version": "0.23.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "temporal-polyfill",
+      "package": "temporal-polyfill",
+      "repository": "https://github.com/fullcalendar/temporal-polyfill",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "@fullcalendar/react と一緒に入る",
+      "rules": [
+        "単独では選ばない。@fullcalendar/react に必須の依存として入る"
+      ],
+      "caveats": [],
+      "version": "1.0.9",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "prop-types",
+      "package": "prop-types",
+      "repository": "https://github.com/facebook/prop-types",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "react-signature-canvas と一緒に入る",
+      "rules": [
+        "単独では選ばない。react-signature-canvas に必須の依存として入る"
+      ],
+      "caveats": [],
+      "version": "15.8.1",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "react-is",
+      "package": "react-is",
+      "repository": "https://github.com/react/react",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "recharts と一緒に入る",
+      "rules": [
+        "単独では選ばない。recharts に必須の依存として入る"
+      ],
+      "caveats": [],
+      "version": "19.3.1",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "uuid",
+      "package": "uuid",
+      "repository": "https://github.com/uuidjs/uuid",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "vis-timeline と vis-data と一緒に入る",
+      "rules": [
+        "単独では選ばない。vis-timeline と vis-data に必須の依存として入る"
+      ],
+      "caveats": [],
+      "version": "14.0.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "vis-data",
+      "package": "vis-data",
+      "repository": "https://github.com/visjs/vis-data",
+      "license": "Apache-2.0 OR MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "vis-timeline と一緒に入る",
+      "rules": [
+        "vis-timeline と組で使う。単独では選ばない"
+      ],
+      "caveats": [],
+      "peers": [
+        "uuid",
+        "vis-util"
+      ],
+      "version": "8.0.8",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "vis-util",
+      "package": "vis-util",
+      "repository": "https://github.com/visjs/vis-util",
+      "license": "Apache-2.0 OR MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "vis-timeline と vis-data と一緒に入る",
+      "rules": [
+        "単独では選ばない。vis-timeline と vis-data に必須の依存として入る"
+      ],
+      "caveats": [],
+      "peers": [
+        "egjs-hammerjs",
+        "component-emitter"
+      ],
+      "version": "6.1.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "xss",
+      "package": "xss",
+      "repository": "https://github.com/leizongmin/js-xss",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "vis-timeline と一緒に入る",
+      "rules": [
+        "単独では選ばない。vis-timeline に必須の依存として入る"
+      ],
+      "caveats": [],
+      "version": "1.0.17",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "moment",
+      "package": "moment",
+      "repository": "https://github.com/moment/moment",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "vis-timeline と一緒に入る",
+      "rules": [
+        "単独では選ばない。vis-timeline に必須の依存として入る"
+      ],
+      "caveats": [],
+      "version": "2.31.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "keycharm",
+      "package": "keycharm",
+      "repository": "https://github.com/AlexDM0/keycharm",
+      "license": "Apache-2.0 OR MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "vis-timeline と一緒に入る",
+      "rules": [
+        "単独では選ばない。vis-timeline に必須の依存として入る"
+      ],
+      "caveats": [],
+      "version": "0.4.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "egjs-hammerjs",
+      "package": "@egjs/hammerjs",
+      "repository": "https://github.com/naver/hammer.js",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "vis-timeline と一緒に入る",
+      "rules": [
+        "単独では選ばない。vis-timeline に必須の依存として入る"
+      ],
+      "caveats": [],
+      "version": "2.0.17",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "component-emitter",
+      "package": "component-emitter",
+      "repository": "https://github.com/sindresorhus/component-emitter",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "vis-timeline と一緒に入る",
+      "rules": [
+        "単独では選ばない。vis-timeline に必須の依存として入る"
+      ],
+      "caveats": [],
+      "version": "2.0.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "propagating-hammerjs",
+      "package": "propagating-hammerjs",
+      "repository": "https://github.com/josdejong/propagating-hammerjs",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "vis-timeline と一緒に入る",
+      "rules": [
+        "単独では選ばない。vis-timeline に必須の依存として入る"
+      ],
+      "caveats": [],
+      "version": "3.0.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "cobe",
+      "package": "cobe",
+      "repository": "https://github.com/shuding/cobe",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Magic UI の Globe の描画",
+      "rules": [
+        "使う部品を利用者と合意してから入れる"
+      ],
+      "caveats": [
+        "最新は 2.x。Magic UI の registry は ^0.6.4 を指定する"
+      ],
+      "version": "0.6.5",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "canvas-confetti",
+      "package": "canvas-confetti",
+      "repository": "https://github.com/catdad/canvas-confetti",
+      "license": "ISC",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Magic UI の Confetti の描画",
+      "rules": [
+        "使う部品を利用者と合意してから入れる"
+      ],
+      "caveats": [],
+      "version": "1.9.4",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "types-canvas-confetti",
+      "package": "@types/canvas-confetti",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "canvas-confetti の型",
+      "rules": [
+        "使う部品を利用者と合意してから入れる"
+      ],
+      "caveats": [],
+      "version": "1.9.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "react-tweet",
+      "package": "react-tweet",
+      "repository": "https://github.com/vercel/react-tweet",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Magic UI の Tweet Card が投稿を取得して表示する",
+      "rules": [
+        "使う部品を利用者と合意してから入れる"
+      ],
+      "caveats": [
+        "外部と通信する。投稿の内容の権利は投稿者にある"
+      ],
+      "version": "3.3.1",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "shiki",
+      "package": "shiki",
+      "repository": "https://github.com/shikijs/shiki",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Magic UI の Code Comparison の色分け",
+      "rules": [
+        "使う部品を利用者と合意してから入れる"
+      ],
+      "caveats": [],
+      "version": "4.8.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "shikijs-transformers",
+      "package": "@shikijs/transformers",
+      "repository": "https://github.com/shikijs/shiki",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Magic UI の Code Comparison の行の強調",
+      "rules": [
+        "使う部品を利用者と合意してから入れる"
+      ],
+      "caveats": [],
+      "version": "4.8.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "rough-notation",
+      "package": "rough-notation",
+      "repository": "https://github.com/pshihn/rough-notation",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Magic UI の Highlighter の手書きの線",
+      "rules": [
+        "使う部品を利用者と合意してから入れる"
+      ],
+      "caveats": [],
+      "version": "0.5.1",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "svg-dotted-map",
+      "package": "svg-dotted-map",
+      "repository": "https://github.com/thejessewinton/svg-dotted-map",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Magic UI の Dotted Map の地図",
+      "rules": [
+        "使う部品を利用者と合意してから入れる"
+      ],
+      "caveats": [
+        "npm の license の欄がない。同梱の LICENSE で確かめた"
+      ],
+      "version": "2.1.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "radix-react-accordion",
+      "package": "@radix-ui/react-accordion",
+      "repository": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Magic UI の File Tree の開閉",
+      "rules": [
+        "使う部品を利用者と合意してから入れる"
+      ],
+      "caveats": [],
+      "version": "1.3.8",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "radix-react-slot",
+      "package": "@radix-ui/react-slot",
+      "repository": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Magic UI の Rainbow Button の子要素の差し替え",
+      "rules": [
+        "使う部品を利用者と合意してから入れる"
+      ],
+      "caveats": [],
+      "version": "1.5.6",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "radix-react-icons",
+      "package": "@radix-ui/react-icons",
+      "repository": "https://github.com/radix-ui/icons",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Magic UI の Bento Grid のアイコン",
+      "rules": [
+        "使う部品を利用者と合意してから入れる"
+      ],
+      "caveats": [],
+      "version": "1.3.2",
+      "checkedAt": "2026-12-31"
+    }
+  ]
+}

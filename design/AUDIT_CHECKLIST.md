@@ -14,7 +14,7 @@
 
 ## 1. 機械で確かめる
 
-`npm run check` が、次の4つを調べる。規則は `design/scripts/audit-ui.mjs`（コード）と `design/scripts/audit-slop.mjs`（ブラウザで開いた画面）にある。
+`npm run check` が、次の4つを調べる。規則は `design/packages/audit/src` にある。このデザインシステムの部品を調べる部分だけは `design/scripts/audit-ui.mjs` にある。
 
 | 調べること | 不適合になるもの |
 |---|---|

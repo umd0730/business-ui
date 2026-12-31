@@ -1,0 +1,5506 @@
+{
+  "$schema": "./external-inventory.schema.json",
+  "version": 1,
+  "checkedAt": "2026-12-31",
+  "reasons": {
+    "example": "部品の使い方の見本で、部品ではない",
+    "support": "スタイルと補助の関数で、部品ではない",
+    "paid": "有料（Pro、テンプレート、affectUI Mobile）。コードは取り込まない",
+    "legacy": "旧版（Tailwind CSS v3）だけにあり、最新のカタログから外れている"
+  },
+  "listings": {
+    "magic-ui": [
+      {
+        "url": "https://magicui.design/r/registry.json",
+        "total": 298
+      },
+      {
+        "url": "https://magicui.design/component-index.json",
+        "total": 80
+      },
+      {
+        "url": "https://github.com/magicuidesign/magicui/blob/516f1b5bf04f057a2c852e8d8f56e31ee7a501cc/registry.json",
+        "total": 298
+      },
+      {
+        "url": "https://pro.magicui.design/sitemap.xml",
+        "total": 19
+      },
+      {
+        "url": "https://v3.magicui.design/sitemap.xml",
+        "total": 63
+      }
+    ],
+    "affectui": [
+      {
+        "url": "https://www.affectui.com/llms.txt",
+        "total": 344
+      },
+      {
+        "url": "https://www.affectui.com/r/registry.json",
+        "total": 128
+      },
+      {
+        "url": "https://github.com/flohoeller/affectui/tree/c4ca5e1f70da04c2f360736ca4cae92480dca983",
+        "total": 128
+      },
+      {
+        "url": "https://www.affectui.com/sitemap.xml",
+        "total": 457
+      }
+    ]
+  },
+  "notComponents": [
+    "公式サイトの解説、比較、設計の指針、分類の索引のページは部品として数えない"
+  ],
+  "counts": {
+    "magic-ui": {
+      "total": 332,
+      "included": 80,
+      "variant": 0,
+      "excluded": 252,
+      "excludedBy": {
+        "support": 2,
+        "example": 216,
+        "paid": 28,
+        "legacy": 6
+      }
+    },
+    "affectui": {
+      "total": 443,
+      "included": 75,
+      "variant": 53,
+      "excluded": 315,
+      "excludedBy": {
+        "paid": 315
+      }
+    }
+  },
+  "entries": [
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "index",
+      "disposition": "excluded",
+      "reason": "support"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "magic-card",
+      "disposition": "included",
+      "id": "magicui-magic-card"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "android",
+      "disposition": "included",
+      "id": "magicui-android"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "warp-background",
+      "disposition": "included",
+      "id": "magicui-warp-background"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "line-shadow-text",
+      "disposition": "included",
+      "id": "magicui-line-shadow-text"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "aurora-text",
+      "disposition": "included",
+      "id": "magicui-aurora-text"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "morphing-text",
+      "disposition": "included",
+      "id": "magicui-morphing-text"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "scroll-progress",
+      "disposition": "included",
+      "id": "magicui-scroll-progress"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "lens",
+      "disposition": "included",
+      "id": "magicui-lens"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "pointer",
+      "disposition": "included",
+      "id": "magicui-pointer"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "smooth-cursor",
+      "disposition": "included",
+      "id": "magicui-smooth-cursor"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "progressive-blur",
+      "disposition": "included",
+      "id": "magicui-progressive-blur"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "neon-gradient-card",
+      "disposition": "included",
+      "id": "magicui-neon-gradient-card"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "noise-texture",
+      "disposition": "included",
+      "id": "magicui-noise-texture"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "meteors",
+      "disposition": "included",
+      "id": "magicui-meteors"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "grid-pattern",
+      "disposition": "included",
+      "id": "magicui-grid-pattern"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "hexagon-pattern",
+      "disposition": "included",
+      "id": "magicui-hexagon-pattern"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "striped-pattern",
+      "disposition": "included",
+      "id": "magicui-striped-pattern"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "interactive-grid-pattern",
+      "disposition": "included",
+      "id": "magicui-interactive-grid-pattern"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dot-pattern",
+      "disposition": "included",
+      "id": "magicui-dot-pattern"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "flickering-grid",
+      "disposition": "included",
+      "id": "magicui-flickering-grid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "hero-video-dialog",
+      "disposition": "included",
+      "id": "magicui-hero-video-dialog"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "code-comparison",
+      "disposition": "included",
+      "id": "magicui-code-comparison"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "marquee",
+      "disposition": "included",
+      "id": "magicui-marquee"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "globe",
+      "disposition": "included",
+      "id": "magicui-globe"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "glyph-matrix",
+      "disposition": "included",
+      "id": "magicui-glyph-matrix"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "glare-hover",
+      "disposition": "included",
+      "id": "magicui-glare-hover"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "shimmer-button",
+      "disposition": "included",
+      "id": "magicui-shimmer-button"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "tweet-card",
+      "disposition": "included",
+      "id": "magicui-tweet-card"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "client-tweet-card",
+      "disposition": "included",
+      "id": "magicui-client-tweet-card"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "bento-grid",
+      "disposition": "included",
+      "id": "magicui-bento-grid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "particles",
+      "disposition": "included",
+      "id": "magicui-particles"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "number-ticker",
+      "disposition": "included",
+      "id": "magicui-number-ticker"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "ripple",
+      "disposition": "included",
+      "id": "magicui-ripple"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "retro-grid",
+      "disposition": "included",
+      "id": "magicui-retro-grid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-list",
+      "disposition": "included",
+      "id": "magicui-animated-list"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-shiny-text",
+      "disposition": "included",
+      "id": "magicui-animated-shiny-text"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-grid-pattern",
+      "disposition": "included",
+      "id": "magicui-animated-grid-pattern"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "border-beam",
+      "disposition": "included",
+      "id": "magicui-border-beam"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-beam",
+      "disposition": "included",
+      "id": "magicui-animated-beam"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "text-reveal",
+      "disposition": "included",
+      "id": "magicui-text-reveal"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dia-text-reveal",
+      "disposition": "included",
+      "id": "magicui-dia-text-reveal"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "hyper-text",
+      "disposition": "included",
+      "id": "magicui-hyper-text"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-gradient-text",
+      "disposition": "included",
+      "id": "magicui-animated-gradient-text"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "orbiting-circles",
+      "disposition": "included",
+      "id": "magicui-orbiting-circles"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dock",
+      "disposition": "included",
+      "id": "magicui-dock"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "word-rotate",
+      "disposition": "included",
+      "id": "magicui-word-rotate"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "avatar-circles",
+      "disposition": "included",
+      "id": "magicui-avatar-circles"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "typing-animation",
+      "disposition": "included",
+      "id": "magicui-typing-animation"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "sparkles-text",
+      "disposition": "included",
+      "id": "magicui-sparkles-text"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "spinning-text",
+      "disposition": "included",
+      "id": "magicui-spinning-text"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "comic-text",
+      "disposition": "included",
+      "id": "magicui-comic-text"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "icon-cloud",
+      "disposition": "included",
+      "id": "magicui-icon-cloud"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "text-animate",
+      "disposition": "included",
+      "id": "magicui-text-animate"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "scroll-based-velocity",
+      "disposition": "included",
+      "id": "magicui-scroll-based-velocity"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "shiny-button",
+      "disposition": "included",
+      "id": "magicui-shiny-button"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "shine-border",
+      "disposition": "included",
+      "id": "magicui-shine-border"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-circular-progress-bar",
+      "disposition": "included",
+      "id": "magicui-animated-circular-progress-bar"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "confetti",
+      "disposition": "included",
+      "id": "magicui-confetti"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "cool-mode",
+      "disposition": "included",
+      "id": "magicui-cool-mode"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "pulsating-button",
+      "disposition": "included",
+      "id": "magicui-pulsating-button"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "ripple-button",
+      "disposition": "included",
+      "id": "magicui-ripple-button"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "ripple-button-shader",
+      "disposition": "included",
+      "id": "magicui-ripple-button-shader"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "file-tree",
+      "disposition": "included",
+      "id": "magicui-file-tree"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "blur-fade",
+      "disposition": "included",
+      "id": "magicui-blur-fade"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "safari",
+      "disposition": "included",
+      "id": "magicui-safari"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "iphone",
+      "disposition": "included",
+      "id": "magicui-iphone"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "rainbow-button",
+      "disposition": "included",
+      "id": "magicui-rainbow-button"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "interactive-hover-button",
+      "disposition": "included",
+      "id": "magicui-interactive-hover-button"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "terminal",
+      "disposition": "included",
+      "id": "magicui-terminal"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "video-text",
+      "disposition": "included",
+      "id": "magicui-video-text"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "pixel-image",
+      "disposition": "included",
+      "id": "magicui-pixel-image"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "highlighter",
+      "disposition": "included",
+      "id": "magicui-highlighter"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-theme-toggler",
+      "disposition": "included",
+      "id": "magicui-animated-theme-toggler"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "light-rays",
+      "disposition": "included",
+      "id": "magicui-light-rays"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dotted-map",
+      "disposition": "included",
+      "id": "magicui-dotted-map"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "backlight",
+      "disposition": "included",
+      "id": "magicui-backlight"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "kinetic-text",
+      "disposition": "included",
+      "id": "magicui-kinetic-text"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "text-3d-flip",
+      "disposition": "included",
+      "id": "magicui-text-3d-flip"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "floating-3d-particles",
+      "disposition": "included",
+      "id": "magicui-floating-3d-particles"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dither",
+      "disposition": "included",
+      "id": "magicui-dither"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "magic-card-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "magic-card-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "android-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "android-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "android-demo-3",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "warp-background-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "line-shadow-text-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "aurora-text-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "morphing-text-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "scroll-progress-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "lens-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "lens-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "lens-demo-3",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "pointer-demo-1",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "smooth-cursor-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "progressive-blur-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "neon-gradient-card-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "noise-texture-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "noise-texture-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "noise-texture-demo-3",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "noise-texture-demo-4",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "meteors-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "grid-pattern-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "striped-pattern-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "striped-pattern-dashed",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "striped-pattern-right",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "grid-pattern-linear-gradient",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "grid-pattern-dashed",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "hexagon-pattern-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "hexagon-pattern-linear-gradient",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "hexagon-pattern-dashed",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "hexagon-pattern-spacing",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dot-pattern-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dot-pattern-linear-gradient",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dot-pattern-with-glow-effect",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "flickering-grid-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "flickering-grid-rounded-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "hero-video-dialog-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "hero-video-dialog-demo-top-in-bottom-out",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "code-comparison-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "marquee-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "marquee-demo-vertical",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "marquee-logos",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "marquee-3d",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "marquee-lens",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "marquee-scanner",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "marquee-prompts",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "marquee-drum",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "marquee-reviews",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "marquee-integrations",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "marquee-captions",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "globe-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "globe-horizon",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "globe-payments",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "globe-destinations",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "glyph-matrix-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "glare-hover-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "glare-hover-demo-cta",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "glare-hover-demo-alert",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "tweet-card-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "tweet-card-images",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "tweet-card-meta-preview",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "shimmer-button-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "shimmer-button-glossy",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "shimmer-button-aurora",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "shimmer-button-titanium",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "shimmer-button-afterburner",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "shimmer-button-sonar",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "shimmer-button-bubblegum",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "shimmer-button-jackpot",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "bento-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "bento-demo-vertical",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "number-ticker-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "number-ticker-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "number-ticker-decimal-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "ripple-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "retro-grid-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-list-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-shiny-text-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "particles-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-grid-pattern-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "interactive-grid-pattern-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "interactive-grid-pattern-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "border-beam-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "border-beam-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "border-beam-demo-3",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "border-beam-demo-4",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-beam-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-beam-unidirectional",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-beam-bidirectional",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-beam-multiple-inputs",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-beam-multiple-outputs",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-beam-curvature",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-beam-speed",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-beam-relay",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-beam-pulse",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-beam-offsets",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-beam-glow",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-beam-gradient",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-beam-routing",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-beam-responsive",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "text-reveal-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dia-text-reveal-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dia-text-reveal-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dia-text-reveal-demo-3",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dia-text-reveal-demo-4",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-gradient-text-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-gradient-text-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "orbiting-circles-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dock-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dock-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dock-demo-3",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "word-rotate-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "hyper-text-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "avatar-circles-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "typing-animation-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "typing-animation-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "typing-animation-demo-3",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "typing-animation-demo-4",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "typing-animation-demo-5",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "typing-animation-demo-6",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "typing-animation-demo-7",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "typing-animation-demo-8",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "scroll-based-velocity-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "scroll-based-velocity-images-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "sparkles-text-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "spinning-text-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "spinning-text-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "comic-text-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "icon-cloud-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "icon-cloud-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "icon-cloud-demo-3",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "text-animate-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "text-animate-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "text-animate-demo-3",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "text-animate-demo-4",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "text-animate-demo-5",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "text-animate-demo-6",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "text-animate-demo-7",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "text-animate-demo-8",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "text-animate-demo-9",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "shiny-button-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-circular-progress-bar-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "shine-border-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "shine-border-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "confetti-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "confetti-basic-cannon",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "confetti-random-direction",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "confetti-fireworks",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "confetti-stars",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "confetti-side-cannons",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "confetti-custom-shapes",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "confetti-emoji",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "cool-mode-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "cool-mode-custom",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "pulsating-button-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "pulsating-button-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "ripple-button-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "ripple-button-shader-prism",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "ripple-button-shader-mercury",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "ripple-button-shader-ember",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "ripple-button-shader-contour",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "ripple-button-shader-liquid",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "ripple-button-shader-matrix",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "ripple-button-arcade",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "file-tree-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "blur-fade-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "blur-fade-text-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "safari-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "safari-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "safari-demo-3",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "safari-demo-4",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "iphone-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "iphone-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "iphone-demo-3",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "rainbow-button-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "rainbow-button-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "rainbow-button-intelligence",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "rainbow-button-dispersion",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "rainbow-button-oil-slick",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "rainbow-button-fluted",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "rainbow-button-mesh",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "rainbow-button-projection",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "interactive-hover-button-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "terminal-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "terminal-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "video-text-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "pixel-image-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "highlighter-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-theme-toggler-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-theme-toggler-square-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-theme-toggler-diamond-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-theme-toggler-rectangle-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-theme-toggler-hexagon-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-theme-toggler-triangle-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-theme-toggler-star-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "animated-theme-toggler-next-themes-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "light-rays-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dotted-map-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dotted-map-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dotted-map-demo-3",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "backlight-video-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "backlight-image-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "backlight-svg-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "kinetic-text-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "text-3d-flip-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "text-3d-flip-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "floating-3d-particles-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "floating-3d-particles-demo-2",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dither-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dither-card-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dither-text-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dither-image-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dither-pointer-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dither-patterns-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "dither-shader-demo",
+      "disposition": "excluded",
+      "reason": "example"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "registry",
+      "name": "utils",
+      "disposition": "excluded",
+      "reason": "support"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "templates",
+      "name": "agent",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "templates",
+      "name": "blog",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "templates",
+      "name": "changelog",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "templates",
+      "name": "codeforge",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "templates",
+      "name": "devtool",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "templates",
+      "name": "mobile",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "templates",
+      "name": "portfolio",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "templates",
+      "name": "saas",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "templates",
+      "name": "startup",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-sections",
+      "name": "call-to-action",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-sections",
+      "name": "carousel",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-sections",
+      "name": "faq",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-sections",
+      "name": "feature-cards",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-sections",
+      "name": "feature-scroll",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-sections",
+      "name": "feature-slideshow",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-sections",
+      "name": "feature",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-sections",
+      "name": "footer",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-sections",
+      "name": "header",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-sections",
+      "name": "hero",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-sections",
+      "name": "pricing",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-sections",
+      "name": "social-proof",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-templates",
+      "name": "agent",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-templates",
+      "name": "codeforge",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-templates",
+      "name": "devtool",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-templates",
+      "name": "mobile",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-templates",
+      "name": "portfolio",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-templates",
+      "name": "saas",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "pro-templates",
+      "name": "startup",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "v3",
+      "name": "animated-subscribe-button",
+      "disposition": "excluded",
+      "reason": "legacy"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "v3",
+      "name": "box-reveal",
+      "disposition": "excluded",
+      "reason": "legacy"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "v3",
+      "name": "flip-text",
+      "disposition": "excluded",
+      "reason": "legacy"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "v3",
+      "name": "iphone-15-pro",
+      "disposition": "excluded",
+      "reason": "legacy"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "v3",
+      "name": "scratch-to-reveal",
+      "disposition": "excluded",
+      "reason": "legacy"
+    },
+    {
+      "source": "magic-ui",
+      "listing": "v3",
+      "name": "script-copy-btn",
+      "disposition": "excluded",
+      "reason": "legacy"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-activity-log",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-board",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-branches",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-checkpoints",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-consensus",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-crew",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-cursors",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-finder",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-findings",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-flame-graph",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-fleet",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-graph",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-group",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-handoff",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-health-card",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-inbox",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-incident-card",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-island",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-issue-stack",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-lanes",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-ledger",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-loop",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-mailroom",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-metro-map",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-monitor",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-observability-stack",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-org-chart",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-overlap-map",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-plan",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-queue",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-recap",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-roadmap",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-router",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-sequence",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-state-machine",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-steering",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-swimlane-card",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-task-card",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-task-log",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-task-queue",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-time-split",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-timing",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-trail",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-tree",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-vitals",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "agent-workbench",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "ai-answer",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "approval-card",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "approval-gates",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "autonomy-dial",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "avatar",
+      "disposition": "included",
+      "id": "affectui-avatar"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "away-summary",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "badge",
+      "disposition": "included",
+      "id": "affectui-badge"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "belief-trail",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "billing-schedule",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "blocked-on-you",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "breadcrumb",
+      "disposition": "included",
+      "id": "affectui-breadcrumb"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "breakdown-chart",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "button",
+      "disposition": "included",
+      "id": "affectui-button"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "cache-flow",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "calendar",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "card",
+      "disposition": "included",
+      "id": "affectui-card"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "case-model",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "change-summary",
+      "disposition": "included",
+      "id": "affectui-change-summary"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "chat-composer",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "checkbox",
+      "disposition": "included",
+      "id": "affectui-checkbox"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "cited-answer",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "code-block",
+      "disposition": "included",
+      "id": "affectui-code-block"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "collaboration-stream",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "color-picker",
+      "disposition": "included",
+      "id": "affectui-color-picker"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "combobox",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "command-menu",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "comment-thread",
+      "disposition": "included",
+      "id": "affectui-comment-thread"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "comments-panel",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "commit-trail",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "compact-breakdown",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "computer-use",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "confidence-gate",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "conflict-radar",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "context-compaction",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "context-map",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "context-menu",
+      "disposition": "included",
+      "id": "affectui-context-menu"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "context-relay",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "context-window",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "cost-waterfall",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "critical-path",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "data-table",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "date-picker",
+      "disposition": "included",
+      "id": "affectui-date-picker"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "date-range-picker",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "decision-card",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "decision-inbox",
+      "disposition": "included",
+      "id": "affectui-decision-inbox"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "decision-loop",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "decision-pipeline",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "decision-table",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "decision-tree",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "deep-research-progress",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "delegate-board",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "dialog",
+      "disposition": "included",
+      "id": "affectui-dialog"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "diff-timeline",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "dropdown-menu",
+      "disposition": "included",
+      "id": "affectui-dropdown-menu"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "dropzone",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "email-draft",
+      "disposition": "included",
+      "id": "affectui-email-draft"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "empty-state",
+      "disposition": "included",
+      "id": "affectui-empty-state"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "experiment-card",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "extraction-review",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "fallback-chain",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "fan-out-grid",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "feedback-memory",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "filter-menu",
+      "disposition": "included",
+      "id": "affectui-filter-menu"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "flow-builder",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "form-field",
+      "disposition": "included",
+      "id": "affectui-form-field"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "guardrail-funnel",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "handoff-relay",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "handoff-request",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "handoff-swimlanes",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "hover-card",
+      "disposition": "included",
+      "id": "affectui-hover-card"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "icon-button",
+      "disposition": "included",
+      "id": "affectui-icon-button"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "inference-trace",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "inline-diff",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "integration-picker",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "integration-settings",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "judge-bracket",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "kbd",
+      "disposition": "included",
+      "id": "affectui-kbd"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "kpi-chart",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "latency-range",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "mail-compose",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "memory-graph",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "memory-panel",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "merge-queue",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "message-actions",
+      "disposition": "included",
+      "id": "affectui-message-actions"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "metering-chart",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "model-cascade",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "model-fit",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "model-picker",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "model-pull",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "model-router",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "model-usage",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "multi-agent-run",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "notification-stack",
+      "disposition": "included",
+      "id": "affectui-notification-stack"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "number-input",
+      "disposition": "included",
+      "id": "affectui-number-input"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "otp-input",
+      "disposition": "included",
+      "id": "affectui-otp-input"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "pagination",
+      "disposition": "included",
+      "id": "affectui-pagination"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "parallel-attempts",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "permission-request",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "petri-net",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "plan-vs-actual",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "popover",
+      "disposition": "included",
+      "id": "affectui-popover"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "profile-menu",
+      "disposition": "included",
+      "id": "affectui-profile-menu"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "progress-tracker",
+      "disposition": "included",
+      "id": "affectui-progress-tracker"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "project-card",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "prompt-history",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "prompt-library",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "quick-chat",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "rate-limit-planner",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "rating",
+      "disposition": "included",
+      "id": "affectui-rating"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "reaction-bar",
+      "disposition": "included",
+      "id": "affectui-reaction-bar"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "reasoning-summary",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "repo-map",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "rerank-list",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "resizable",
+      "disposition": "included",
+      "id": "affectui-resizable"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "response-stream",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "review-center",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "rewind-branches",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "root-cause-tree",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "run-controls",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "run-transit",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "run-window",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "running-now",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "scheduled-runs",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "scroll-area",
+      "disposition": "included",
+      "id": "affectui-scroll-area"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "segmented-control",
+      "disposition": "included",
+      "id": "affectui-segmented-control"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "select",
+      "disposition": "included",
+      "id": "affectui-select"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "self-review-loop",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "separator",
+      "disposition": "included",
+      "id": "affectui-separator"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "setup-guide",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "skeleton",
+      "disposition": "included",
+      "id": "affectui-skeleton"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "smart-recommendation",
+      "disposition": "included",
+      "id": "affectui-smart-recommendation"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "source-map",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "spinner",
+      "disposition": "included",
+      "id": "affectui-spinner"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "stat-card",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "stepper-form",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "switch",
+      "disposition": "included",
+      "id": "affectui-switch"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "tag-input",
+      "disposition": "included",
+      "id": "affectui-tag-input"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "taint-flow",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "text-area",
+      "disposition": "included",
+      "id": "affectui-text-area"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "text-field",
+      "disposition": "included",
+      "id": "affectui-text-field"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "thinking-loader",
+      "disposition": "included",
+      "id": "affectui-thinking-loader"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "thinking-state",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "threat-model",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "time-picker",
+      "disposition": "included",
+      "id": "affectui-time-picker"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "tips-panel",
+      "disposition": "included",
+      "id": "affectui-tips-panel"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "toaster",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "toggle-group",
+      "disposition": "included",
+      "id": "affectui-toggle-group"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "token-budget",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "token-flow",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "token-forecast",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "tool-access-map",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "tool-activity",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "tool-call-card",
+      "disposition": "included",
+      "id": "affectui-tool-call-card"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "tool-call-lens",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "tool-calls-network",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "tooltip",
+      "disposition": "included",
+      "id": "affectui-tooltip"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "trace-waterfall",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "tree-view",
+      "disposition": "included",
+      "id": "affectui-tree-view"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "trend-chart",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "usage-meter",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "voice-session",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "workflow-run-timeline",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "components",
+      "name": "writing-assistant",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "accounts-database",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-activity",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agents",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-coordination",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "decisions",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-executions",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-guardrails",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-hq",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "inbox",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-inbox-board",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-investigation",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-memory",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-analytics",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-orchestration",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-permissions",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-releases",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agents-roadmap",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-run-detail",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-schedules",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-skills",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-step-inspector",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-tasks",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-thread",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-tool-calls",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-usage",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-workload",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-handoffs",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "ai-chat-agents",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-chat",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-chat-rail",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "ai-chat-connection",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "assistant-overview",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-chat-progress",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "ai-chat-revenue",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "agent-run",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "ai-chat-spend",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "assistant-home",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "ai-chat-workflow",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "prompt-explorer",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "brand-regions",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "analytics",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "app-shell-flat",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "app-shell-floating",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "app-shell",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "app-shell-island",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "crm",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "evals",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "folder",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "files",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "integrations",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "kanban",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "mail-inbox",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "onboarding",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "onboarding-brand",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "onboarding-ready",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "onboarding-tone",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "onboarding-website",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "pull-requests",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "schedule",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "settings-subscription",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "settings-general",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "settings-models",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "settings-notifications",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "settings-preferences",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "settings-privacy",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "settings-profile",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "settings-security",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "settings-members",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "screens",
+      "name": "workflow-builder",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "agent-gallery",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "agent-ops-sidebar",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "agent-overview",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "app-directory",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "automation-sidebar",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "client-context",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "invoice-credit",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "kpi-board",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "live-session",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "logo-marquee",
+      "disposition": "included",
+      "id": "affectui-logo-marquee"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "metrics-dashboard",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "mission-control",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "mission-timeline",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "platform-sidebar",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "pricing-plans",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "research-sidebar",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "revenue-chat",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "run-inspector",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "support-sidebar",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "task-board",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "testimonial-wall",
+      "disposition": "included",
+      "id": "affectui-testimonial-wall"
+    },
+    {
+      "source": "affectui",
+      "listing": "blocks",
+      "name": "workflow-monitor",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "agent-mode",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "agent-team",
+      "disposition": "included",
+      "id": "affectui-agent-team"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "cover-flow",
+      "disposition": "included",
+      "id": "affectui-cover-flow"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "region-dach",
+      "disposition": "included",
+      "id": "affectui-region-dach"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "empty-calendar",
+      "disposition": "included",
+      "id": "affectui-empty-calendar"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "enrichment-orbit",
+      "disposition": "included",
+      "id": "affectui-enrichment-orbit"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "frost-cloud",
+      "disposition": "included",
+      "id": "affectui-frost-cloud"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "ghosted-chat",
+      "disposition": "included",
+      "id": "affectui-ghosted-chat"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "glass-folder",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "glow-cloud",
+      "disposition": "included",
+      "id": "affectui-glow-cloud"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "glow-keyboard",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "inspect-agent-card",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "inspect-composer",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "integration-beam",
+      "disposition": "included",
+      "id": "affectui-integration-beam"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "integration-flow",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "integration-grid",
+      "disposition": "included",
+      "id": "affectui-integration-grid"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "layer-stack",
+      "disposition": "included",
+      "id": "affectui-layer-stack"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "lead-sourcing",
+      "disposition": "included",
+      "id": "affectui-lead-sourcing"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "logo-cluster",
+      "disposition": "included",
+      "id": "affectui-logo-cluster"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "model-menu",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "model-orbit",
+      "disposition": "included",
+      "id": "affectui-model-orbit"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "model-wheel",
+      "disposition": "included",
+      "id": "affectui-model-wheel"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "outreach-branches",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "progress-pill",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "project-flow",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "screen-reveal",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "side-folder",
+      "disposition": "included",
+      "id": "affectui-side-folder"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "tab-overload",
+      "disposition": "included",
+      "id": "affectui-tab-overload"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "team-grid",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "team-invite",
+      "disposition": "included",
+      "id": "affectui-team-invite"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "voice-capture",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "voice-orb",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "illustrations",
+      "name": "world-map",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "motion",
+      "name": "apricot-gradient",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "motion",
+      "name": "blur-crossfade",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "motion",
+      "name": "gradient-floor",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "motion",
+      "name": "gradient-text",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "motion",
+      "name": "grid-background",
+      "disposition": "included",
+      "id": "affectui-grid-background"
+    },
+    {
+      "source": "affectui",
+      "listing": "motion",
+      "name": "iris-gradient",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "motion",
+      "name": "lagoon-gradient",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "motion",
+      "name": "number-ticker",
+      "disposition": "included",
+      "id": "affectui-number-ticker"
+    },
+    {
+      "source": "affectui",
+      "listing": "motion",
+      "name": "shimmer-loader",
+      "disposition": "included",
+      "id": "affectui-shimmer-loader"
+    },
+    {
+      "source": "affectui",
+      "listing": "motion",
+      "name": "text-reveal",
+      "disposition": "included",
+      "id": "affectui-text-reveal"
+    },
+    {
+      "source": "affectui",
+      "listing": "motion",
+      "name": "tilt-card",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "avatar-clean",
+      "disposition": "variant",
+      "id": "affectui-avatar"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "badge-clean",
+      "disposition": "variant",
+      "id": "affectui-badge"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "breadcrumb-clean",
+      "disposition": "variant",
+      "id": "affectui-breadcrumb"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "button-clean",
+      "disposition": "variant",
+      "id": "affectui-button"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "card-clean",
+      "disposition": "variant",
+      "id": "affectui-card"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "change-summary-clean",
+      "disposition": "variant",
+      "id": "affectui-change-summary"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "checkbox-clean",
+      "disposition": "variant",
+      "id": "affectui-checkbox"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "code-block-clean",
+      "disposition": "variant",
+      "id": "affectui-code-block"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "color-picker-clean",
+      "disposition": "variant",
+      "id": "affectui-color-picker"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "comment-thread-clean",
+      "disposition": "variant",
+      "id": "affectui-comment-thread"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "context-menu-clean",
+      "disposition": "variant",
+      "id": "affectui-context-menu"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "date-picker-clean",
+      "disposition": "variant",
+      "id": "affectui-date-picker"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "decision-inbox-clean",
+      "disposition": "variant",
+      "id": "affectui-decision-inbox"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "dialog-clean",
+      "disposition": "variant",
+      "id": "affectui-dialog"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "dropdown-menu-clean",
+      "disposition": "variant",
+      "id": "affectui-dropdown-menu"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "email-draft-clean",
+      "disposition": "variant",
+      "id": "affectui-email-draft"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "empty-state-clean",
+      "disposition": "variant",
+      "id": "affectui-empty-state"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "filter-menu-clean",
+      "disposition": "variant",
+      "id": "affectui-filter-menu"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "form-field-clean",
+      "disposition": "variant",
+      "id": "affectui-form-field"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "hover-card-clean",
+      "disposition": "variant",
+      "id": "affectui-hover-card"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "icon-button-clean",
+      "disposition": "variant",
+      "id": "affectui-icon-button"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "kbd-clean",
+      "disposition": "variant",
+      "id": "affectui-kbd"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "message-actions-clean",
+      "disposition": "variant",
+      "id": "affectui-message-actions"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "notification-stack-clean",
+      "disposition": "variant",
+      "id": "affectui-notification-stack"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "number-input-clean",
+      "disposition": "variant",
+      "id": "affectui-number-input"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "otp-input-clean",
+      "disposition": "variant",
+      "id": "affectui-otp-input"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "pagination-clean",
+      "disposition": "variant",
+      "id": "affectui-pagination"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "popover-clean",
+      "disposition": "variant",
+      "id": "affectui-popover"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "profile-menu-clean",
+      "disposition": "variant",
+      "id": "affectui-profile-menu"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "progress-tracker-clean",
+      "disposition": "variant",
+      "id": "affectui-progress-tracker"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "rating-clean",
+      "disposition": "variant",
+      "id": "affectui-rating"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "reaction-bar-clean",
+      "disposition": "variant",
+      "id": "affectui-reaction-bar"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "resizable-clean",
+      "disposition": "variant",
+      "id": "affectui-resizable"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "scroll-area-clean",
+      "disposition": "variant",
+      "id": "affectui-scroll-area"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "segmented-control-clean",
+      "disposition": "variant",
+      "id": "affectui-segmented-control"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "select-clean",
+      "disposition": "variant",
+      "id": "affectui-select"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "separator-clean",
+      "disposition": "variant",
+      "id": "affectui-separator"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "skeleton-clean",
+      "disposition": "variant",
+      "id": "affectui-skeleton"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "smart-recommendation-clean",
+      "disposition": "variant",
+      "id": "affectui-smart-recommendation"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "spinner-clean",
+      "disposition": "variant",
+      "id": "affectui-spinner"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "switch-clean",
+      "disposition": "variant",
+      "id": "affectui-switch"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "tag-input-clean",
+      "disposition": "variant",
+      "id": "affectui-tag-input"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "text-area-clean",
+      "disposition": "variant",
+      "id": "affectui-text-area"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "text-field-clean",
+      "disposition": "variant",
+      "id": "affectui-text-field"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "thinking-loader-clean",
+      "disposition": "variant",
+      "id": "affectui-thinking-loader"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "time-picker-clean",
+      "disposition": "variant",
+      "id": "affectui-time-picker"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "tips-panel-clean",
+      "disposition": "variant",
+      "id": "affectui-tips-panel"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "toggle-group-clean",
+      "disposition": "variant",
+      "id": "affectui-toggle-group"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "tool-call-card-clean",
+      "disposition": "variant",
+      "id": "affectui-tool-call-card"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "tooltip-clean",
+      "disposition": "variant",
+      "id": "affectui-tooltip"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "tree-view-clean",
+      "disposition": "variant",
+      "id": "affectui-tree-view"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "logo-marquee-clean",
+      "disposition": "variant",
+      "id": "affectui-logo-marquee"
+    },
+    {
+      "source": "affectui",
+      "listing": "registry",
+      "name": "testimonial-wall-clean",
+      "disposition": "variant",
+      "id": "affectui-testimonial-wall"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "agent-list",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "first-agent",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "agent-chat",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "catch-up-flow",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "incident-flow",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "research-flow",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "autonomy-flow",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "image-flow",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "agent-profile",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "new-agent",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "task-cards",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "catch-up",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "approval-sheet",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "live-view",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "activity-log",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "scheduled-tasks",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "calendar",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "pull-requests",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "runs",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "run-detail",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "agent-health",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "incident",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "usage",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "time-split",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "agent-insights",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "chat-answer",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "chat-flow",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "deep-research",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "voice-chat",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "voice-flow",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "images",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "image-results",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "saved-folders",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "chat-history",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "ai-project",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "memory-sheet",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "ai-settings",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "login-flow",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "welcome",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "launch-screen",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "paywall",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "pro-agents",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "upgrade-sheet",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "connect-sheet",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "trigger-sheet",
+      "disposition": "excluded",
+      "reason": "paid"
+    },
+    {
+      "source": "affectui",
+      "listing": "mobile",
+      "name": "model-sheet",
+      "disposition": "excluded",
+      "reason": "paid"
+    }
+  ]
+}

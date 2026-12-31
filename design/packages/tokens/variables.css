@@ -1,0 +1,2 @@
+/* exports を読まない読み込み（Tailwind CSS v3 の postcss-import など）のための取り次ぎ */
+@import "./dist/variables.css";

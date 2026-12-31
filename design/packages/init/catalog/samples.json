@@ -1,0 +1,437 @@
+{
+  "$schema": "./samples.schema.json",
+  "version": 1,
+  "checkedAt": "2026-12-31",
+  "note": "外部の公式の見本へのリンクと権利の記録。コード、画像、動画は写していない。通信は、利用者がリンクを開いたときだけ起きる",
+  "sources": {
+    "ui-moments": {
+      "name": "UI Moments",
+      "homepage": "https://guanmo-ai.github.io/ui-moments/",
+      "license": "MIT",
+      "author": "观默 (Guanmo)",
+      "checkedAt": "2026-12-31",
+      "terms": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/LICENSE",
+      "policy": "MIT のオリジナル部品（gallery/originals）だけを厳選し、リンクを持つ。同梱の Fluent UI と Astryx の見本、フォントは対象にしない。コードは写していない",
+      "repository": "https://github.com/guanmo-ai/ui-moments",
+      "commit": "a82d4693aa965034e676f0abf3bd4fcbdac8243c",
+      "copyright": "Copyright (c) 2026 guanmo-ai"
+    },
+    "screenrove": {
+      "name": "Screenrove",
+      "homepage": "https://screenrove.com/motion",
+      "license": null,
+      "author": "Screenrove",
+      "checkedAt": "2026-12-31",
+      "terms": "https://screenrove.com/terms",
+      "policy": "任意の公式見本リンクだけ。自動の一括取得、再実装の転載、画像と動画の転載をしない（規約と robots.txt を確認した）。紹介する上流 OSS は、その配布元で権利を確認する",
+      "termsVersion": "2026-12-06 発効"
+    },
+    "interior": {
+      "name": "interior.dev",
+      "homepage": "https://www.interior.dev/",
+      "license": "MIT",
+      "author": "ozzy (ddoemonn)",
+      "checkedAt": "2026-12-31",
+      "terms": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/LICENSE",
+      "policy": "公式の見本へのリンクだけを持つ。コード、画像、動画は写さない。見本はブラウザで開いた人だけが接続する。有料の Interior Pro は対象にしない",
+      "repository": "https://github.com/ddoemonn/interior",
+      "commit": "c77076910d9843d4502356412354909842ff4f9d",
+      "copyright": "Copyright (c) 2026 ozzy"
+    },
+    "sonner": {
+      "name": "Sonner",
+      "homepage": "https://sonner.emilkowal.ski",
+      "license": "MIT",
+      "author": "Emil Kowalski",
+      "checkedAt": "2026-12-31",
+      "terms": "https://github.com/emilkowalski/sonner/blob/0d32cb4cdab9bba16d373bd2b73450c1ae4a321b/LICENSE.md",
+      "policy": "公式の見本へのリンクだけを持つ。コード、画像、動画は写さない。見本はブラウザで開いた人だけが接続する",
+      "repository": "https://github.com/emilkowalski/sonner",
+      "commit": "0d32cb4cdab9bba16d373bd2b73450c1ae4a321b",
+      "copyright": "Copyright (c) 2023 Emil Kowalski"
+    },
+    "vaul": {
+      "name": "Vaul",
+      "homepage": "https://vaul.emilkowal.ski",
+      "license": "MIT",
+      "author": "Emil Kowalski",
+      "checkedAt": "2026-12-31",
+      "terms": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/LICENSE.md",
+      "policy": "公式の見本へのリンクだけを持つ。コード、画像、動画は写さない。見本はブラウザで開いた人だけが接続する",
+      "repository": "https://github.com/emilkowalski/vaul",
+      "commit": "3e97aac6a38e4481bade71d7233ed6002e80f9b0",
+      "copyright": "Copyright (c) 2023 Emil Kowalski"
+    },
+    "motion-primitives": {
+      "name": "Motion-Primitives",
+      "homepage": "https://motion-primitives.com",
+      "license": "MIT",
+      "author": "ibelick",
+      "checkedAt": "2026-12-31",
+      "terms": "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/LICENCE.md",
+      "policy": "公式の見本へのリンクだけを持つ。コード、画像、動画は写さない。見本はブラウザで開いた人だけが接続する",
+      "repository": "https://github.com/ibelick/motion-primitives",
+      "commit": "120f64f6ca60348e251f929e9c81f11ccbe45eda",
+      "copyright": "Copyright (c) 2024 ibelick"
+    },
+    "wai-aria-apg": {
+      "name": "WAI-ARIA Authoring Practices Guide",
+      "homepage": "https://www.w3.org/WAI/ARIA/apg/",
+      "license": "W3C-20230101",
+      "author": "W3C",
+      "checkedAt": "2026-12-31",
+      "terms": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/LICENSE.md",
+      "policy": "公式の見本へのリンクだけを持つ。コード、画像、動画は写さない。見本はブラウザで開いた人だけが接続する",
+      "repository": "https://github.com/w3c/aria-practices",
+      "commit": "cd214bd34a458293874367971d546c7c08c0e5d7",
+      "copyright": "Copyright © W3C"
+    }
+  },
+  "links": [
+    {
+      "id": "um-hold-confirm",
+      "source": "ui-moments",
+      "title": "Hold to Confirm",
+      "summary": "長押しで確定する。途中で離すと戻る。キーボードの長押しにも対応",
+      "url": "https://guanmo-ai.github.io/ui-moments/#hold-confirm",
+      "code": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/index.html",
+      "targets": [
+        "hold-button"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "um-swipe-confirm",
+      "source": "ui-moments",
+      "title": "Swipe to Confirm",
+      "summary": "端まで滑らせて確定する。途中で離すと戻る",
+      "url": "https://guanmo-ai.github.io/ui-moments/#swipe-confirm",
+      "code": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html",
+      "targets": [
+        "hold-button",
+        "alert-dialog"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "um-copy-button",
+      "source": "ui-moments",
+      "title": "Copy Button",
+      "summary": "アイコンがチェックに変わり、文言でコピーしたことを知らせる",
+      "url": "https://guanmo-ai.github.io/ui-moments/#copy-morph",
+      "code": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/actions.html",
+      "targets": [
+        "copy-button"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "um-odometer-stepper",
+      "source": "ui-moments",
+      "title": "Odometer Stepper",
+      "summary": "増減の向きに数字が回る。長押しで早送り",
+      "url": "https://guanmo-ai.github.io/ui-moments/#odometer-stepper",
+      "code": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/index.html",
+      "targets": [
+        "stepper",
+        "number-field"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "um-chip-input",
+      "source": "ui-moments",
+      "title": "Chip Input",
+      "summary": "Enter で追加、Backspace で削除。重複は揺れて知らせる",
+      "url": "https://guanmo-ai.github.io/ui-moments/#chip-input",
+      "code": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/inputs.html",
+      "targets": [
+        "tag-input",
+        "affectui-tag-input"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "um-stroke-checklist",
+      "source": "ui-moments",
+      "title": "Stroke Checklist",
+      "summary": "チェックと同時に、済んだ項目へ線を引く",
+      "url": "https://guanmo-ai.github.io/ui-moments/#stroke-checklist",
+      "code": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/inputs.html",
+      "targets": [
+        "check-list",
+        "checkbox"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "um-notch-slider",
+      "source": "ui-moments",
+      "title": "Notch Slider",
+      "summary": "段の決まった値をつまみで選ぶ",
+      "url": "https://guanmo-ai.github.io/ui-moments/#notch-slider",
+      "code": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/inputs.html",
+      "targets": [
+        "slider"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "um-download-ring",
+      "source": "ui-moments",
+      "title": "Download Ring",
+      "summary": "ボタンが進み具合の輪になり、完了を示す。途中で取り消せる",
+      "url": "https://guanmo-ai.github.io/ui-moments/#download-ring",
+      "code": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/actions.html",
+      "targets": [
+        "progress",
+        "button"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "um-step-track",
+      "source": "ui-moments",
+      "title": "Step Track",
+      "summary": "工程が進むと、次の点が弾んで現在地を示す",
+      "url": "https://guanmo-ai.github.io/ui-moments/#step-track",
+      "code": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html",
+      "targets": [
+        "steps"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "um-code-shake",
+      "source": "ui-moments",
+      "title": "Code Shake",
+      "summary": "4桁の確認コード。誤りは揺れて消え、正しいと点灯する",
+      "url": "https://guanmo-ai.github.io/ui-moments/#code-shake",
+      "code": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/actions.html",
+      "targets": [
+        "affectui-otp-input"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "sr-copy-button",
+      "source": "screenrove",
+      "title": "Copy button",
+      "summary": "コピーの成功と失敗を、ボタンの中で知らせる",
+      "url": "https://screenrove.com/motion/interior-copy-button",
+      "upstream": "interior",
+      "upstreamUrl": "https://www.interior.dev/docs/copy-button",
+      "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/copy-button.tsx",
+      "targets": [
+        "copy-button"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "sr-hold-to-confirm",
+      "source": "screenrove",
+      "title": "Hold to confirm",
+      "summary": "押し続けた分だけ塗り、満ちたら確定する",
+      "url": "https://screenrove.com/motion/interior-hold-to-confirm",
+      "upstream": "interior",
+      "upstreamUrl": "https://www.interior.dev/docs/hold-to-confirm",
+      "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/hold-to-confirm.tsx",
+      "targets": [
+        "hold-button"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "sr-tag-input",
+      "source": "screenrove",
+      "title": "Tag input",
+      "summary": "タグを追加、削除する。重複は知らせる",
+      "url": "https://screenrove.com/motion/interior-tag-input",
+      "upstream": "interior",
+      "upstreamUrl": "https://www.interior.dev/docs/tag-input",
+      "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/tag-input.tsx",
+      "targets": [
+        "tag-input"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "sr-inline-validation",
+      "source": "screenrove",
+      "title": "Inline validation",
+      "summary": "入力欄の下に、誤りと直り方を示す",
+      "url": "https://screenrove.com/motion/interior-inline-validation",
+      "upstream": "interior",
+      "upstreamUrl": "https://www.interior.dev/docs/inline-validation",
+      "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/inline-validation.tsx",
+      "targets": [
+        "field",
+        "affectui-form-field"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "sr-loading-button",
+      "source": "screenrove",
+      "title": "Loading button",
+      "summary": "処理中、成功、失敗をボタンの中で切り替える",
+      "url": "https://screenrove.com/motion/interior-loading-button",
+      "upstream": "interior",
+      "upstreamUrl": "https://www.interior.dev/docs/loading-button",
+      "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/loading-button.tsx",
+      "targets": [
+        "button",
+        "save-retry"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "sr-skeleton-swap",
+      "source": "screenrove",
+      "title": "Skeleton swap",
+      "summary": "読み込み中の枠から中身へ、位置をずらさず替える",
+      "url": "https://screenrove.com/motion/interior-skeleton-swap",
+      "upstream": "interior",
+      "upstreamUrl": "https://www.interior.dev/docs/skeleton-swap",
+      "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/skeleton-swap.tsx",
+      "targets": [
+        "skeleton"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "sr-progress-bar",
+      "source": "screenrove",
+      "title": "Progress bar",
+      "summary": "進み具合を、値と棒で示す",
+      "url": "https://screenrove.com/motion/interior-progress-bar",
+      "upstream": "interior",
+      "upstreamUrl": "https://www.interior.dev/docs/progress-bar",
+      "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/progress-bar.tsx",
+      "targets": [
+        "progress"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "sr-drawer",
+      "source": "screenrove",
+      "title": "Drawer",
+      "summary": "下や横から出る面。フォーカスと閉じ方を扱う",
+      "url": "https://screenrove.com/motion/interior-drawer",
+      "upstream": "interior",
+      "upstreamUrl": "https://www.interior.dev/docs/drawer",
+      "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/drawer.tsx",
+      "targets": [
+        "drawer",
+        "sheet"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "sr-tooltip-group",
+      "source": "screenrove",
+      "title": "Tooltip group",
+      "summary": "並んだボタンの説明を、遅れなく続けて出す",
+      "url": "https://screenrove.com/motion/interior-tooltip-group",
+      "upstream": "interior",
+      "upstreamUrl": "https://www.interior.dev/docs/tooltip-group",
+      "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/tooltip-group.tsx",
+      "targets": [
+        "tooltip"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "sr-toast-stack",
+      "source": "screenrove",
+      "title": "Toast stack",
+      "summary": "通知を重ね、指すと広げる",
+      "url": "https://screenrove.com/motion/sonner-toast-stack",
+      "upstream": "sonner",
+      "upstreamUrl": "https://sonner.emilkowal.ski",
+      "code": "https://github.com/emilkowalski/sonner/blob/0d32cb4cdab9bba16d373bd2b73450c1ae4a321b/src/index.tsx",
+      "targets": [
+        "toast"
+      ],
+      "reducedMotion": true
+    },
+    {
+      "id": "sr-vaul-drawer",
+      "source": "screenrove",
+      "title": "Drawer with background scale",
+      "summary": "引いて閉じる下の面",
+      "url": "https://screenrove.com/motion/vaul-drawer",
+      "upstream": "vaul",
+      "upstreamUrl": "https://vaul.emilkowal.ski",
+      "code": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/src/index.tsx",
+      "targets": [
+        "drawer"
+      ],
+      "reducedMotion": false,
+      "note": "本家に動きを減らす設定の分岐がない。使う前に足す"
+    },
+    {
+      "id": "sr-sliding-number",
+      "source": "screenrove",
+      "title": "Sliding number",
+      "summary": "桁ごとに滑って数値が変わる",
+      "url": "https://screenrove.com/motion/motion-primitives-sliding-number",
+      "upstream": "motion-primitives",
+      "upstreamUrl": "https://motion-primitives.com/docs/sliding-number",
+      "code": "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/sliding-number.tsx",
+      "targets": [
+        "rolling-number",
+        "affectui-number-ticker"
+      ],
+      "reducedMotion": false,
+      "note": "本家に動きを減らす設定の分岐がない。使う前に足す"
+    },
+    {
+      "id": "sr-animated-background",
+      "source": "screenrove",
+      "title": "Animated background: hover tabs",
+      "summary": "指した、選んだ項目へ面が滑る",
+      "url": "https://screenrove.com/motion/motion-primitives-animated-background",
+      "upstream": "motion-primitives",
+      "upstreamUrl": "https://motion-primitives.com/docs/animated-background",
+      "code": "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/animated-background.tsx",
+      "targets": [
+        "segmented",
+        "tabs",
+        "motion-highlight"
+      ],
+      "reducedMotion": false,
+      "note": "本家に動きを減らす設定の分岐がない。使う前に足す"
+    },
+    {
+      "id": "sr-morphing-dialog",
+      "source": "screenrove",
+      "title": "Morphing dialog",
+      "summary": "押した札がダイアログへ広がる",
+      "url": "https://screenrove.com/motion/motion-primitives-morphing-dialog",
+      "upstream": "motion-primitives",
+      "upstreamUrl": "https://motion-primitives.com/docs/morphing-dialog",
+      "code": "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/morphing-dialog.tsx",
+      "targets": [
+        "dialog"
+      ],
+      "reducedMotion": false,
+      "note": "本家に動きを減らす設定の分岐がない。使う前に足す"
+    },
+    {
+      "id": "sr-accessible-switch",
+      "source": "screenrove",
+      "title": "Accessible toggle switch",
+      "summary": "読み上げと高コントラストに対応する入切",
+      "url": "https://screenrove.com/motion/apg-accessible-switch",
+      "upstream": "wai-aria-apg",
+      "upstreamUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/switch/",
+      "code": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/switch/examples/switch.html",
+      "targets": [
+        "switch"
+      ],
+      "reducedMotion": true
+    }
+  ]
+}
