@@ -5,8 +5,9 @@
   "reasons": {
     "example": "部品の使い方の見本で、部品ではない",
     "support": "スタイルと補助の関数で、部品ではない",
-    "paid": "有料（Pro、テンプレート、affectUI Mobile）。コードは取り込まない",
-    "legacy": "旧版（Tailwind CSS v3）だけにあり、最新のカタログから外れている"
+    "legacy": "旧版（Tailwind CSS v3）だけにあり、最新のカタログから外れている",
+    "license": "必須の依存 @remixicon/react の今の版が独自ライセンス（Remix Icon License 1.0）で、許可の一覧にない",
+    "type-error": "固定した版のソースが strict の型検査に通らない（React 19、今の motion と recharts の型との不一致など）"
   },
   "listings": {
     "magic-ui": [
@@ -23,10 +24,6 @@
         "total": 298
       },
       {
-        "url": "https://pro.magicui.design/sitemap.xml",
-        "total": 19
-      },
-      {
         "url": "https://v3.magicui.design/sitemap.xml",
         "total": 63
       }
@@ -34,7 +31,8 @@
     "affectui": [
       {
         "url": "https://www.affectui.com/llms.txt",
-        "total": 344
+        "total": 75,
+        "scope": "MIT で公開されている部品だけを数える"
       },
       {
         "url": "https://www.affectui.com/r/registry.json",
@@ -43,10 +41,18 @@
       {
         "url": "https://github.com/flohoeller/affectui/tree/c4ca5e1f70da04c2f360736ca4cae92480dca983",
         "total": 128
-      },
+      }
+    ],
+    "motion-primitives": [
       {
-        "url": "https://www.affectui.com/sitemap.xml",
-        "total": 457
+        "url": "https://motion-primitives.com/c/registry.json",
+        "total": 33
+      }
+    ],
+    "tremor": [
+      {
+        "url": "https://github.com/tremorlabs/tremor/tree/ca4d588f47820ff3d514d37fa4ee08a4222dec11/src/components",
+        "total": 39
       }
     ]
   },
@@ -55,24 +61,40 @@
   ],
   "counts": {
     "magic-ui": {
-      "total": 332,
+      "total": 304,
       "included": 80,
       "variant": 0,
-      "excluded": 252,
+      "excluded": 224,
       "excludedBy": {
         "support": 2,
         "example": 216,
-        "paid": 28,
         "legacy": 6
       }
     },
     "affectui": {
-      "total": 443,
+      "total": 128,
       "included": 75,
       "variant": 53,
-      "excluded": 315,
+      "excluded": 0,
+      "excludedBy": {}
+    },
+    "motion-primitives": {
+      "total": 33,
+      "included": 20,
+      "variant": 0,
+      "excluded": 13,
       "excludedBy": {
-        "paid": 315
+        "type-error": 13
+      }
+    },
+    "tremor": {
+      "total": 39,
+      "included": 23,
+      "variant": 0,
+      "excluded": 16,
+      "excludedBy": {
+        "license": 14,
+        "type-error": 2
       }
     }
   },
@@ -2165,202 +2187,6 @@
     },
     {
       "source": "magic-ui",
-      "listing": "templates",
-      "name": "agent",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "templates",
-      "name": "blog",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "templates",
-      "name": "changelog",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "templates",
-      "name": "codeforge",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "templates",
-      "name": "devtool",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "templates",
-      "name": "mobile",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "templates",
-      "name": "portfolio",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "templates",
-      "name": "saas",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "templates",
-      "name": "startup",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-sections",
-      "name": "call-to-action",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-sections",
-      "name": "carousel",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-sections",
-      "name": "faq",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-sections",
-      "name": "feature-cards",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-sections",
-      "name": "feature-scroll",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-sections",
-      "name": "feature-slideshow",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-sections",
-      "name": "feature",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-sections",
-      "name": "footer",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-sections",
-      "name": "header",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-sections",
-      "name": "hero",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-sections",
-      "name": "pricing",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-sections",
-      "name": "social-proof",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-templates",
-      "name": "agent",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-templates",
-      "name": "codeforge",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-templates",
-      "name": "devtool",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-templates",
-      "name": "mobile",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-templates",
-      "name": "portfolio",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-templates",
-      "name": "saas",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
-      "listing": "pro-templates",
-      "name": "startup",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "magic-ui",
       "listing": "v3",
       "name": "animated-subscribe-button",
       "disposition": "excluded",
@@ -2404,366 +2230,9 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "agent-activity-log",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-board",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-branches",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-checkpoints",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-consensus",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-crew",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-cursors",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-finder",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-findings",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-flame-graph",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-fleet",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-graph",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-group",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-handoff",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-health-card",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-inbox",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-incident-card",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-island",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-issue-stack",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-lanes",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-ledger",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-loop",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-mailroom",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-metro-map",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-monitor",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-observability-stack",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-org-chart",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-overlap-map",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-plan",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-queue",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-recap",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-roadmap",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-router",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-sequence",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-state-machine",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-steering",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-swimlane-card",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-task-card",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-task-log",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-task-queue",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-time-split",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-timing",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-trail",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-tree",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-vitals",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "agent-workbench",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "ai-answer",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "approval-card",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "approval-gates",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "autonomy-dial",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "avatar",
       "disposition": "included",
       "id": "affectui-avatar"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "away-summary",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -2775,37 +2244,9 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "belief-trail",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "billing-schedule",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "blocked-on-you",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "breadcrumb",
       "disposition": "included",
       "id": "affectui-breadcrumb"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "breakdown-chart",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -2817,30 +2258,9 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "cache-flow",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "calendar",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "card",
       "disposition": "included",
       "id": "affectui-card"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "case-model",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -2852,23 +2272,9 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "chat-composer",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "checkbox",
       "disposition": "included",
       "id": "affectui-checkbox"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "cited-answer",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -2880,30 +2286,9 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "collaboration-stream",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "color-picker",
       "disposition": "included",
       "id": "affectui-color-picker"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "combobox",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "command-menu",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -2915,100 +2300,9 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "comments-panel",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "commit-trail",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "compact-breakdown",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "computer-use",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "confidence-gate",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "conflict-radar",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "context-compaction",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "context-map",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "context-menu",
       "disposition": "included",
       "id": "affectui-context-menu"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "context-relay",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "context-window",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "cost-waterfall",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "critical-path",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "data-table",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -3020,65 +2314,9 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "date-range-picker",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "decision-card",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "decision-inbox",
       "disposition": "included",
       "id": "affectui-decision-inbox"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "decision-loop",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "decision-pipeline",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "decision-table",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "decision-tree",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "deep-research-progress",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "delegate-board",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -3090,23 +2328,9 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "diff-timeline",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "dropdown-menu",
       "disposition": "included",
       "id": "affectui-dropdown-menu"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "dropzone",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -3125,41 +2349,6 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "experiment-card",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "extraction-review",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "fallback-chain",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "fan-out-grid",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "feedback-memory",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "filter-menu",
       "disposition": "included",
       "id": "affectui-filter-menu"
@@ -3167,44 +2356,9 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "flow-builder",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "form-field",
       "disposition": "included",
       "id": "affectui-form-field"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "guardrail-funnel",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "handoff-relay",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "handoff-request",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "handoff-swimlanes",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -3223,41 +2377,6 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "inference-trace",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "inline-diff",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "integration-picker",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "integration-settings",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "judge-bracket",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "kbd",
       "disposition": "included",
       "id": "affectui-kbd"
@@ -3265,107 +2384,9 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "kpi-chart",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "latency-range",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "mail-compose",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "memory-graph",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "memory-panel",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "merge-queue",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "message-actions",
       "disposition": "included",
       "id": "affectui-message-actions"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "metering-chart",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "model-cascade",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "model-fit",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "model-picker",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "model-pull",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "model-router",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "model-usage",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "multi-agent-run",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -3398,34 +2419,6 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "parallel-attempts",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "permission-request",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "petri-net",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "plan-vs-actual",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "popover",
       "disposition": "included",
       "id": "affectui-popover"
@@ -3447,41 +2440,6 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "project-card",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "prompt-history",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "prompt-library",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "quick-chat",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "rate-limit-planner",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "rating",
       "disposition": "included",
       "id": "affectui-rating"
@@ -3496,93 +2454,9 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "reasoning-summary",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "repo-map",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "rerank-list",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "resizable",
       "disposition": "included",
       "id": "affectui-resizable"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "response-stream",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "review-center",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "rewind-branches",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "root-cause-tree",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "run-controls",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "run-transit",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "run-window",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "running-now",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "scheduled-runs",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -3608,23 +2482,9 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "self-review-loop",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "separator",
       "disposition": "included",
       "id": "affectui-separator"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "setup-guide",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -3643,30 +2503,9 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "source-map",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "spinner",
       "disposition": "included",
       "id": "affectui-spinner"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "stat-card",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "stepper-form",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -3681,13 +2520,6 @@
       "name": "tag-input",
       "disposition": "included",
       "id": "affectui-tag-input"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "taint-flow",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -3713,20 +2545,6 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "thinking-state",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "threat-model",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "time-picker",
       "disposition": "included",
       "id": "affectui-time-picker"
@@ -3741,51 +2559,9 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "toaster",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "toggle-group",
       "disposition": "included",
       "id": "affectui-toggle-group"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "token-budget",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "token-flow",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "token-forecast",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "tool-access-map",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "tool-activity",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -3797,20 +2573,6 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "tool-call-lens",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "tool-calls-network",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "tooltip",
       "disposition": "included",
       "id": "affectui-tooltip"
@@ -3818,597 +2580,9 @@
     {
       "source": "affectui",
       "listing": "components",
-      "name": "trace-waterfall",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
       "name": "tree-view",
       "disposition": "included",
       "id": "affectui-tree-view"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "trend-chart",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "usage-meter",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "voice-session",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "workflow-run-timeline",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "components",
-      "name": "writing-assistant",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "accounts-database",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-activity",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agents",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-coordination",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "decisions",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-executions",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-guardrails",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-hq",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "inbox",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-inbox-board",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-investigation",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-memory",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-analytics",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-orchestration",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-permissions",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-releases",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agents-roadmap",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-run-detail",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-schedules",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-skills",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-step-inspector",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-tasks",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-thread",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-tool-calls",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-usage",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-workload",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-handoffs",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "ai-chat-agents",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-chat",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-chat-rail",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "ai-chat-connection",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "assistant-overview",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-chat-progress",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "ai-chat-revenue",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "agent-run",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "ai-chat-spend",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "assistant-home",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "ai-chat-workflow",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "prompt-explorer",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "brand-regions",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "analytics",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "app-shell-flat",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "app-shell-floating",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "app-shell",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "app-shell-island",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "crm",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "evals",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "folder",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "files",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "integrations",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "kanban",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "mail-inbox",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "onboarding",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "onboarding-brand",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "onboarding-ready",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "onboarding-tone",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "onboarding-website",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "pull-requests",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "schedule",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "settings-subscription",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "settings-general",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "settings-models",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "settings-notifications",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "settings-preferences",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "settings-privacy",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "settings-profile",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "settings-security",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "settings-members",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "screens",
-      "name": "workflow-builder",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "agent-gallery",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "agent-ops-sidebar",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "agent-overview",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "app-directory",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "automation-sidebar",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "client-context",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "invoice-credit",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "kpi-board",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "live-session",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -4420,93 +2594,9 @@
     {
       "source": "affectui",
       "listing": "blocks",
-      "name": "metrics-dashboard",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "mission-control",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "mission-timeline",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "platform-sidebar",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "pricing-plans",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "research-sidebar",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "revenue-chat",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "run-inspector",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "support-sidebar",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "task-board",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
       "name": "testimonial-wall",
       "disposition": "included",
       "id": "affectui-testimonial-wall"
-    },
-    {
-      "source": "affectui",
-      "listing": "blocks",
-      "name": "workflow-monitor",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "illustrations",
-      "name": "agent-mode",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -4560,13 +2650,6 @@
     {
       "source": "affectui",
       "listing": "illustrations",
-      "name": "glass-folder",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "illustrations",
       "name": "glow-cloud",
       "disposition": "included",
       "id": "affectui-glow-cloud"
@@ -4574,37 +2657,9 @@
     {
       "source": "affectui",
       "listing": "illustrations",
-      "name": "glow-keyboard",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "illustrations",
-      "name": "inspect-agent-card",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "illustrations",
-      "name": "inspect-composer",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "illustrations",
       "name": "integration-beam",
       "disposition": "included",
       "id": "affectui-integration-beam"
-    },
-    {
-      "source": "affectui",
-      "listing": "illustrations",
-      "name": "integration-flow",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -4637,13 +2692,6 @@
     {
       "source": "affectui",
       "listing": "illustrations",
-      "name": "model-menu",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "illustrations",
       "name": "model-orbit",
       "disposition": "included",
       "id": "affectui-model-orbit"
@@ -4654,34 +2702,6 @@
       "name": "model-wheel",
       "disposition": "included",
       "id": "affectui-model-wheel"
-    },
-    {
-      "source": "affectui",
-      "listing": "illustrations",
-      "name": "outreach-branches",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "illustrations",
-      "name": "progress-pill",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "illustrations",
-      "name": "project-flow",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "illustrations",
-      "name": "screen-reveal",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -4700,65 +2720,9 @@
     {
       "source": "affectui",
       "listing": "illustrations",
-      "name": "team-grid",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "illustrations",
       "name": "team-invite",
       "disposition": "included",
       "id": "affectui-team-invite"
-    },
-    {
-      "source": "affectui",
-      "listing": "illustrations",
-      "name": "voice-capture",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "illustrations",
-      "name": "voice-orb",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "illustrations",
-      "name": "world-map",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "motion",
-      "name": "apricot-gradient",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "motion",
-      "name": "blur-crossfade",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "motion",
-      "name": "gradient-floor",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "motion",
-      "name": "gradient-text",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -4766,20 +2730,6 @@
       "name": "grid-background",
       "disposition": "included",
       "id": "affectui-grid-background"
-    },
-    {
-      "source": "affectui",
-      "listing": "motion",
-      "name": "iris-gradient",
-      "disposition": "excluded",
-      "reason": "paid"
-    },
-    {
-      "source": "affectui",
-      "listing": "motion",
-      "name": "lagoon-gradient",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -4801,13 +2751,6 @@
       "name": "text-reveal",
       "disposition": "included",
       "id": "affectui-text-reveal"
-    },
-    {
-      "source": "affectui",
-      "listing": "motion",
-      "name": "tilt-card",
-      "disposition": "excluded",
-      "reason": "paid"
     },
     {
       "source": "affectui",
@@ -5181,326 +3124,508 @@
       "id": "affectui-testimonial-wall"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "agent-list",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "animated-background",
+      "disposition": "included",
+      "id": "motionprimitives-animated-background"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "first-agent",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "border-trail",
+      "disposition": "included",
+      "id": "motionprimitives-border-trail"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "agent-chat",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "carousel",
+      "disposition": "included",
+      "id": "motionprimitives-carousel"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "catch-up-flow",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "cursor",
+      "disposition": "included",
+      "id": "motionprimitives-cursor"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "incident-flow",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "dialog",
+      "disposition": "included",
+      "id": "motionprimitives-dialog"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "research-flow",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "image-comparison",
+      "disposition": "included",
+      "id": "motionprimitives-image-comparison"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "autonomy-flow",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "in-view",
+      "disposition": "included",
+      "id": "motionprimitives-in-view"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "image-flow",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "infinite-slider",
+      "disposition": "included",
+      "id": "motionprimitives-infinite-slider"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "agent-profile",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "magnetic",
+      "disposition": "included",
+      "id": "motionprimitives-magnetic"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "new-agent",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "morphing-dialog",
+      "disposition": "included",
+      "id": "motionprimitives-morphing-dialog"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "task-cards",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "progressive-blur",
+      "disposition": "included",
+      "id": "motionprimitives-progressive-blur"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "catch-up",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "text-effect",
+      "disposition": "included",
+      "id": "motionprimitives-text-effect"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "approval-sheet",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "text-loop",
+      "disposition": "included",
+      "id": "motionprimitives-text-loop"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "live-view",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "text-morph",
+      "disposition": "included",
+      "id": "motionprimitives-text-morph"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "activity-log",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "text-roll",
+      "disposition": "included",
+      "id": "motionprimitives-text-roll"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "scheduled-tasks",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "text-scramble",
+      "disposition": "included",
+      "id": "motionprimitives-text-scramble"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "calendar",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "text-shimmer",
+      "disposition": "included",
+      "id": "motionprimitives-text-shimmer"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "pull-requests",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "text-shimmer-wave",
+      "disposition": "included",
+      "id": "motionprimitives-text-shimmer-wave"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "runs",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "tilt",
+      "disposition": "included",
+      "id": "motionprimitives-tilt"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "run-detail",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "transition-panel",
+      "disposition": "included",
+      "id": "motionprimitives-transition-panel"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "agent-health",
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "accordion",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "type-error"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "incident",
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "animated-group",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "type-error"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "usage",
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "animated-number",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "type-error"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "time-split",
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "disclosure",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "type-error"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "agent-insights",
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "dock",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "type-error"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "chat-answer",
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "glow-effect",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "type-error"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "chat-flow",
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "morphing-popover",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "type-error"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "deep-research",
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "scroll-progress",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "type-error"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "voice-chat",
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "sliding-number",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "type-error"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "voice-flow",
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "spinning-text",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "type-error"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "images",
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "spotlight",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "type-error"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "image-results",
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "toolbar-dynamic",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "type-error"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "saved-folders",
+      "source": "motion-primitives",
+      "listing": "registry",
+      "name": "toolbar-expandable",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "type-error"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "chat-history",
+      "source": "tremor",
+      "listing": "components",
+      "name": "Accordion",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "license"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "ai-project",
+      "source": "tremor",
+      "listing": "components",
+      "name": "AreaChart",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "license"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "memory-sheet",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "tremor",
+      "listing": "components",
+      "name": "Badge",
+      "disposition": "included",
+      "id": "tremor-badge"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "ai-settings",
+      "source": "tremor",
+      "listing": "components",
+      "name": "BarChart",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "license"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "login-flow",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "tremor",
+      "listing": "components",
+      "name": "BarList",
+      "disposition": "included",
+      "id": "tremor-bar-list"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "welcome",
+      "source": "tremor",
+      "listing": "components",
+      "name": "Button",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "license"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "launch-screen",
+      "source": "tremor",
+      "listing": "components",
+      "name": "Calendar",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "license"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "paywall",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "tremor",
+      "listing": "components",
+      "name": "Callout",
+      "disposition": "included",
+      "id": "tremor-callout"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "pro-agents",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "tremor",
+      "listing": "components",
+      "name": "Card",
+      "disposition": "included",
+      "id": "tremor-card"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "upgrade-sheet",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "tremor",
+      "listing": "components",
+      "name": "CategoryBar",
+      "disposition": "included",
+      "id": "tremor-category-bar"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "connect-sheet",
-      "disposition": "excluded",
-      "reason": "paid"
+      "source": "tremor",
+      "listing": "components",
+      "name": "Checkbox",
+      "disposition": "included",
+      "id": "tremor-checkbox"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "trigger-sheet",
+      "source": "tremor",
+      "listing": "components",
+      "name": "ComboChart",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "license"
     },
     {
-      "source": "affectui",
-      "listing": "mobile",
-      "name": "model-sheet",
+      "source": "tremor",
+      "listing": "components",
+      "name": "DatePicker",
       "disposition": "excluded",
-      "reason": "paid"
+      "reason": "license"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "Dialog",
+      "disposition": "excluded",
+      "reason": "license"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "Divider",
+      "disposition": "included",
+      "id": "tremor-divider"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "DonutChart",
+      "disposition": "excluded",
+      "reason": "type-error"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "Drawer",
+      "disposition": "excluded",
+      "reason": "license"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "DropdownMenu",
+      "disposition": "excluded",
+      "reason": "license"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "Input",
+      "disposition": "excluded",
+      "reason": "license"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "Label",
+      "disposition": "included",
+      "id": "tremor-label"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "LineChart",
+      "disposition": "excluded",
+      "reason": "license"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "Popover",
+      "disposition": "included",
+      "id": "tremor-popover"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "ProgressBar",
+      "disposition": "included",
+      "id": "tremor-progress-bar"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "ProgressCircle",
+      "disposition": "included",
+      "id": "tremor-progress-circle"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "RadioCardGroup",
+      "disposition": "included",
+      "id": "tremor-radio-card-group"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "RadioGroup",
+      "disposition": "included",
+      "id": "tremor-radio-group"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "Select",
+      "disposition": "excluded",
+      "reason": "license"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "SelectNative",
+      "disposition": "included",
+      "id": "tremor-select-native"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "Slider",
+      "disposition": "included",
+      "id": "tremor-slider"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "SparkChart",
+      "disposition": "included",
+      "id": "tremor-spark-chart"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "Switch",
+      "disposition": "included",
+      "id": "tremor-switch"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "TabNavigation",
+      "disposition": "excluded",
+      "reason": "type-error"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "Table",
+      "disposition": "included",
+      "id": "tremor-table"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "Tabs",
+      "disposition": "included",
+      "id": "tremor-tabs"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "Textarea",
+      "disposition": "included",
+      "id": "tremor-textarea"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "Toast",
+      "disposition": "excluded",
+      "reason": "license"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "Toggle",
+      "disposition": "included",
+      "id": "tremor-toggle"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "Tooltip",
+      "disposition": "included",
+      "id": "tremor-tooltip"
+    },
+    {
+      "source": "tremor",
+      "listing": "components",
+      "name": "Tracker",
+      "disposition": "included",
+      "id": "tremor-tracker"
     }
   ]
 }

@@ -13,7 +13,7 @@
 
 ## 動きのライブラリ
 
-2026/12/30 に、公開された9つのソースとライセンスを読んで比べた。依存に加えたのは NumberFlow だけ。ほかは考え方を採り、CSS とブラウザの機能で `design/ui/motion.tsx` に作った。動きを足したくなったら、まず `COMPONENT_SPEC.md` の「動かす」で足りるかを確かめる。
+2026/12/30 に、公開されたソースとライセンスを読んで比べた。依存に加えたのは NumberFlow だけ。ほかは考え方を採り、CSS とブラウザの機能で `design/ui/motion.tsx` に作った。動きを足したくなったら、まず `COMPONENT_SPEC.md` の「動かす」で足りるかを確かめる。
 
 | 名前 | できること | 判断 |
 |---|---|---|
@@ -23,9 +23,6 @@
 | [Bézier Easing](https://github.com/gre/bezier-easing) | JavaScript で曲線の値を求める | 見送り。曲線は CSS の `cubic-bezier()` で書ける |
 | [affectUI](https://github.com/flohoeller/affectui) | AIエージェントの画面の部品 | **考え方を採用**。輪郭を含む影、選択肢を追う面（`Glide`）。色と余白を部品ごとに持つので、コードは写さない |
 | [Magic UI](https://github.com/magicuidesign/magicui) | 紹介ページ向けの演出 | 見送り。光る枠や登場の動きは、業務画面では目を引くだけになる |
-| [Liquid Glass React](https://github.com/rdev/liquid-glass-react) | 背景を屈折させるガラス | 見送り。文字の読みやすさが背景で変わる。Safari と Firefox では屈折が出ない |
-| [React Bits](https://github.com/DavidHDev/react-bits) | 文字と背景の演出 | 考え方だけ採用。値への吸い付き、通知の残り時間。飾りの演出は使わない。部品だけの再配布を禁じる条件（Commons Clause）があるので、コードは写さない |
-| [Animate UI](https://github.com/imskyleen/animate-ui) | 弾む Radix の部品 | 考え方だけ採用。選択肢を追う面。部品だけの再配布を禁じる条件（Commons Clause）があるので、コードは写さない |
 
 ## ボタンの色
 

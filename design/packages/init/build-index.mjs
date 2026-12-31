@@ -4,13 +4,16 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { pathToFileURL } from "node:url"
 import { load } from "./bin/business-ui.mjs"
-import { buildIndex, indexFile, serialize } from "./bin/search-core.mjs"
+import { baseOf, buildIndex, indexFile, serialize } from "./bin/search-core.mjs"
 
 /** 名前ごとの索引の内容。local は design/ui を持つプロジェクトで、部品の依存が違う */
 export function indexes() {
   return [false, true].flatMap((local) => {
     const { records, externals } = load({ local })
-    return [records, externals].map((list) => [list.indexName, serialize(list, buildIndex(list))])
+    return [records, externals].flatMap((list) => {
+      const base = baseOf(list), whole = [list.indexName, serialize(list, buildIndex(list))]
+      return base.length === list.length ? [whole] : [whole, [`${list.indexName}-base`, serialize(base, buildIndex(base))]]
+    })
   })
 }
 

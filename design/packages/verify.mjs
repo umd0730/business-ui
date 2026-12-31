@@ -9,6 +9,7 @@ import { basename, dirname, extname, join } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { checkClasses } from "./audit/src/classes.mjs"
 import { launch } from "./audit/src/launch.mjs"
+import { check as checkLicenses, installedProblems } from "./licenses.mjs"
 import { entries } from "./business/build.mjs"
 import { checkPreview, checkSaved } from "./preview-check.mjs"
 import { npm as runNpm } from "./npm.mjs"
@@ -33,6 +34,9 @@ const run = (cwd, file, ...args) => new Promise((done) => {
 const ok = async (cwd, file, ...args) => { const r = await run(cwd, file, ...args); assert.equal(r.status, 0, `${file} ${args.join(" ")}\n${r.out}`); return r.out }
 const bin = (cwd, pkg, file) => join(cwd, "node_modules", pkg, file)
 
+step("登録と依存のライセンス")
+assert.deepEqual(checkLicenses().problems, [])
+
 step("pack")
 const out = dir("tarballs"), tarballs = pack(out)
 assert.equal(tarballs.length, PACKAGES.length)
@@ -40,6 +44,14 @@ for (const file of tarballs) {
   const list = tar(file, "-tzf").split(/\r?\n/).filter(Boolean)
   for (const name of ["LICENSE", "README.md", "THIRD_PARTY_NOTICES.md"]) assert.ok(list.includes(`package/${name}`), `${file} に ${name} がない`)
   console.log(`  ${basename(file)}  ${list.length}ファイル`)
+  // 配布物は自分のコードと文書だけ。第三者のコード、フォント、画像を同梱しない
+  assert.deepEqual(list.filter((f) => /(^|\/)node_modules\/|\.(woff2?|ttf|otf|png|jpe?g|gif|webp|mp4|webm|tgz)$/i.test(f)), [], `${file} に同梱してはいけないファイルがある`)
+  const manifest = JSON.parse(tar(file, "-xOzf", "package/package.json"))
+  assert.equal(manifest.license, "MIT", file)
+  assert.ok(!manifest.bundleDependencies && !manifest.bundledDependencies, `${file} が依存を同梱している`)
+  // 第三者表示は、記録から作ったものがそのまま入る
+  const folder = manifest.name === "@business-ui/react" ? "business" : manifest.name.split("/")[1]
+  assert.equal(tar(file, "-xOzf", "package/THIRD_PARTY_NOTICES.md"), readFileSync(join(root, "design/packages", folder, "THIRD_PARTY_NOTICES.md"), "utf8"), `${file} の第三者表示が違う`)
   if (!file.includes("business-ui-react")) continue
   // 業務部品の配布物に、汎用の部品とそのライブラリが入っていないこと
   const code = list.filter((f) => f.endsWith(".js")).map((f) => tar(file, "-xOzf", f)).join("\n")
@@ -56,6 +68,13 @@ assert.ok(existsSync(join(tool, "node_modules/.bin", windows ? "business-ui-init
 await ok(work, init, app, "--features", features, "--from", out)
 assert.match(await ok(work, init, app, "--features", features, "--from", out), /書いた: なし/)
 npm(app, "install")
+
+step("init が足した依存のライセンス（この後で足す確認用の道具は含めない）")
+const licenses = installedProblems(app)
+assert.deepEqual(licenses.problems, [])
+// 開発の依存と、引き込まれる依存まで調べていること
+for (const name of ["@business-ui/init", "@business-ui/audit", "minisearch", "playwright-core", "tailwindcss", "@types/react", "@types/react-dom", "csstype", "scheduler"]) assert.ok(licenses.checked.some((id) => id.startsWith(`${name}@`)), `${name} を調べていない`)
+console.log(`  ${licenses.checked.length}件: 適合`)
 
 step("足したパッケージを、型検査してビルドする")
 // ビルドの構成はアプリが決める。ここでは Vite と React を使う

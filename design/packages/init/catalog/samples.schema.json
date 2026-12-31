@@ -46,7 +46,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^(um|sr)-[a-z0-9-]+$"
+            "pattern": "^(um|in|sonner|vaul|mp)-[a-z0-9-]+$"
           },
           "source": {
             "type": "string",
@@ -61,14 +61,6 @@
             "minLength": 1
           },
           "url": {
-            "type": "string",
-            "pattern": "^https://"
-          },
-          "upstream": {
-            "type": "string",
-            "minLength": 1
-          },
-          "upstreamUrl": {
             "type": "string",
             "pattern": "^https://"
           },

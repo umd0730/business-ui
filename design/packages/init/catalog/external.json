@@ -22,8 +22,7 @@
         "色、余白、影、書体をアプリのトークンに置き換える。そのままでは監査に不適合になることがある",
         "React と Tailwind CSS v4、shadcn の設定（components.json、@/ の別名、@/lib/utils の cn）が要る",
         "npm の magic-ui は別のパッケージ。npm install しない",
-        "レジストリは最新を返す。確認した版との差を確かめてから使う",
-        "Magic UI Pro は有料。このカタログには入れていない"
+        "レジストリは最新を返す。確認した版との差を確かめてから使う"
       ]
     },
     "affectui": {
@@ -44,8 +43,44 @@
         "色、余白、影、書体をアプリのトークンに置き換える。そのままでは監査に不適合になることがある",
         "React 19 が要る。スタイルは部品のファイルの中にある",
         "npm の affectui は無関係の別のパッケージ。npm install しない",
-        "レジストリは最新を返す。確認した版との差を確かめてから使う",
-        "Pro の部品は有料の別ライセンス。このカタログには入れていない"
+        "レジストリは最新を返す。確認した版との差を確かめてから使う"
+      ]
+    },
+    "motion-primitives": {
+      "name": "Motion-Primitives",
+      "library": "motion-primitives",
+      "homepage": "https://motion-primitives.com",
+      "repository": "https://github.com/ibelick/motion-primitives",
+      "commit": "120f64f6ca60348e251f929e9c81f11ccbe45eda",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2024 ibelick",
+      "docs": "https://motion-primitives.com/docs/{name}",
+      "code": "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/{file}",
+      "registry": "https://motion-primitives.com/c/{name}.json",
+      "install": "npx shadcn@4 add https://motion-primitives.com/c/{name}.json",
+      "conditions": [
+        "参考の部品。使う前に利用者に確認する",
+        "コードを取り込んだら、著作権表示と MIT のライセンス文を残す",
+        "色、余白、影、書体をアプリのトークンに置き換える。そのままでは監査に不適合になることがある",
+        "React 19、Tailwind CSS v4、shadcn の設定（components.json、@/ の別名、@/lib/utils の cn）が要る",
+        "レジストリは最新を返す。確認した版との差を確かめてから使う"
+      ]
+    },
+    "tremor": {
+      "name": "Tremor Raw",
+      "library": "tremor-raw",
+      "homepage": "https://tremor.so",
+      "repository": "https://github.com/tremorlabs/tremor",
+      "commit": "ca4d588f47820ff3d514d37fa4ee08a4222dec11",
+      "license": "Apache-2.0",
+      "copyright": "Copyright (c) 2025 Tremor",
+      "docs": "https://tremor.so/docs/{name}",
+      "code": "https://github.com/tremorlabs/tremor/blob/ca4d588f47820ff3d514d37fa4ee08a4222dec11/{file}",
+      "conditions": [
+        "参考の部品。使う前に利用者に確認する",
+        "コードを写したら、Apache-2.0 のライセンス文を残し、直したことを分かるようにする",
+        "色、余白、影、書体をアプリのトークンに置き換える。そのままでは監査に不適合になることがある",
+        "Tailwind CSS v4 が要る。公式の手順にあるアニメーションの定義を CSS に足さないと、開閉の動きが欠ける"
       ]
     }
   },
@@ -3655,7 +3690,8 @@
         "円グラフ",
         "ゲージ",
         "達成率",
-        "プログレス"
+        "プログレス",
+        "円形の進捗"
       ],
       "use": "割合を、伸びる円の弧と数値で示す",
       "avoid": [
@@ -11505,6 +11541,2407 @@
         "export const Example = () => <TextReveal text=\"今月の改善を共有します\" />"
       ],
       "docs": "https://www.affectui.com/motion/text-reveal"
+    },
+    {
+      "id": "motionprimitives-animated-background",
+      "source": "motion-primitives",
+      "name": "animated-background",
+      "title": {
+        "ja": "選択中へ滑る下地",
+        "en": "Animated Background"
+      },
+      "category": "navigation",
+      "purpose": "practical",
+      "family": "tabs",
+      "keywords": [
+        "滑る下地",
+        "選択中の印",
+        "animated-background"
+      ],
+      "use": "指した、選んだ項目へ、下地が滑って移る",
+      "avoid": [
+        "文字の読みやすさを下地の色で損なわない"
+      ],
+      "file": "components/core/animated-background.tsx",
+      "libraries": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth",
+          "follow"
+        ],
+        "expression": [],
+        "usage": "unknown",
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/animated-background.tsx",
+          "line": 75,
+          "text": "transition={transition}"
+        },
+        {
+          "tag": "motion.follow",
+          "file": "components/core/animated-background.tsx",
+          "line": 54,
+          "text": "onMouseEnter: () => handleSetActiveId(id),"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { AnimatedBackground } from \"@/components/ui/animated-background\"",
+        "",
+        "export function Example() {",
+        "  return <AnimatedBackground defaultValue=\"now\"><button data-id=\"now\" type=\"button\">現在</button><button data-id=\"past\" type=\"button\">過去</button></AnimatedBackground>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-border-trail",
+      "source": "motion-primitives",
+      "name": "border-trail",
+      "title": {
+        "ja": "枠を回る光の帯",
+        "en": "Border Trail"
+      },
+      "category": "decoration",
+      "purpose": "effect",
+      "family": "light",
+      "keywords": [
+        "回る枠線",
+        "枠を走る光",
+        "border-trail"
+      ],
+      "use": "枠の上を帯が回り、注目する面を飾る",
+      "avoid": [
+        "異常の表示の代わりにしない"
+      ],
+      "file": "components/core/border-trail.tsx",
+      "libraries": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth"
+        ],
+        "expression": [
+          "gradient"
+        ],
+        "usage": [
+          "presentation"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/border-trail.tsx",
+          "line": 38,
+          "text": "transition={transition || defaultTransition}"
+        },
+        {
+          "tag": "expression.gradient",
+          "file": "components/core/border-trail.tsx",
+          "line": 27,
+          "text": "<div className='pointer-events-none absolute inset-0 rounded-[inherit] border border-transparent [mask-clip:padding-box…"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { BorderTrail } from \"@/components/ui/border-trail\"",
+        "",
+        "export function Example() {",
+        "  return <div style={{ position: \"relative\" }}>受付中<BorderTrail /></div>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-carousel",
+      "source": "motion-primitives",
+      "name": "carousel",
+      "title": {
+        "ja": "引いて送る並び",
+        "en": "Carousel"
+      },
+      "category": "layout",
+      "purpose": "practical",
+      "family": "layout",
+      "keywords": [
+        "カルーセル",
+        "スワイプで送る",
+        "carousel"
+      ],
+      "use": "写真などを、引くか矢印で送って見る",
+      "avoid": [
+        "見比べる内容を隠さない"
+      ],
+      "file": "components/core/carousel.tsx",
+      "libraries": [
+        "lucide-react",
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "unlisted": [
+        "npm install lucide-react@^1"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth",
+          "follow"
+        ],
+        "expression": [],
+        "usage": "unknown",
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/carousel.tsx",
+          "line": 310,
+          "text": "type: 'spring',"
+        },
+        {
+          "tag": "motion.follow",
+          "file": "components/core/carousel.tsx",
+          "line": 289,
+          "text": "drag={disableDrag ? false : 'x'}"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Carousel, CarouselContent, CarouselItem, CarouselNavigation } from \"@/components/ui/carousel\"",
+        "",
+        "export function Example() {",
+        "  return <Carousel><CarouselContent><CarouselItem>写真1</CarouselItem><CarouselItem>写真2</CarouselItem></CarouselContent><CarouselNavigation /></Carousel>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-cursor",
+      "source": "motion-primitives",
+      "name": "cursor",
+      "title": {
+        "ja": "独自のカーソル",
+        "en": "Cursor"
+      },
+      "category": "cursor",
+      "purpose": "effect",
+      "family": "cursor",
+      "keywords": [
+        "カーソル置き換え",
+        "追いかける印",
+        "cursor"
+      ],
+      "use": "指す位置に、自作の印を追わせる",
+      "avoid": [
+        "入力の画面や手袋の端末には使わない"
+      ],
+      "file": "components/core/cursor.tsx",
+      "libraries": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth",
+          "follow"
+        ],
+        "expression": [],
+        "usage": [
+          "presentation"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/cursor.tsx",
+          "line": 69,
+          "text": "const cursorXSpring = useSpring(cursorX, springConfig || { duration: 0 });"
+        },
+        {
+          "tag": "motion.follow",
+          "file": "components/core/cursor.tsx",
+          "line": 62,
+          "text": "document.addEventListener('mousemove', updatePosition);"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Cursor } from \"@/components/ui/cursor\"",
+        "",
+        "export function Example() {",
+        "  return <Cursor><span>詳細</span></Cursor>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-dialog",
+      "source": "motion-primitives",
+      "name": "dialog",
+      "title": {
+        "ja": "開閉が動くダイアログ",
+        "en": "Dialog"
+      },
+      "category": "overlay",
+      "purpose": "practical",
+      "family": "dialog",
+      "keywords": [
+        "モーダル",
+        "動くダイアログ",
+        "dialog"
+      ],
+      "use": "標準の dialog 要素を、出入りの動きを付けて開く",
+      "avoid": [
+        "急ぐ確認では動きを足さない"
+      ],
+      "file": "components/core/dialog.tsx",
+      "libraries": [
+        "lucide-react",
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "hooks/usePreventScroll.tsx"
+      ],
+      "unlisted": [
+        "npm install lucide-react@^1"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth"
+        ],
+        "expression": [],
+        "usage": "unknown",
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/dialog.tsx",
+          "line": 212,
+          "text": "<AnimatePresence mode='wait'>"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from \"@/components/ui/dialog\"",
+        "",
+        "export function Example() {",
+        "  return <Dialog><DialogTrigger>詳細を開く</DialogTrigger><DialogContent><DialogHeader><DialogTitle>ロットの詳細</DialogTitle></DialogHeader></DialogContent></Dialog>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-image-comparison",
+      "source": "motion-primitives",
+      "name": "image-comparison",
+      "title": {
+        "ja": "2枚を境界で比べる図",
+        "en": "Image Comparison"
+      },
+      "category": "drawing",
+      "purpose": "practical",
+      "family": "drawing",
+      "keywords": [
+        "画像の比較",
+        "改善前後の比較",
+        "image-comparison"
+      ],
+      "use": "改善前後の写真を、境界を引いて比べる",
+      "avoid": [
+        "撮る位置のそろわない写真を比べない"
+      ],
+      "file": "components/core/image-comparison.tsx",
+      "libraries": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth",
+          "follow"
+        ],
+        "expression": [],
+        "usage": "unknown",
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/image-comparison.tsx",
+          "line": 42,
+          "text": "const motionSliderPosition = useSpring("
+        },
+        {
+          "tag": "motion.follow",
+          "file": "components/core/image-comparison.tsx",
+          "line": 77,
+          "text": "onMouseMove={handleDrag}"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { ImageComparison, ImageComparisonImage, ImageComparisonSlider } from \"@/components/ui/image-comparison\"",
+        "",
+        "export function Example() {",
+        "  return <ImageComparison><ImageComparisonImage src=\"/before.png\" alt=\"改善前\" position=\"left\" /><ImageComparisonImage src=\"/after.png\" alt=\"改善後\" position=\"right\" /><ImageComparisonSlider className=\"w-1 bg-current\" /></ImageComparison>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-in-view",
+      "source": "motion-primitives",
+      "name": "in-view",
+      "title": {
+        "ja": "見えたら現れる",
+        "en": "In View"
+      },
+      "category": "text",
+      "purpose": "effect",
+      "family": "text-effect",
+      "keywords": [
+        "表示域に入ると現れる",
+        "スクロール登場",
+        "in-view"
+      ],
+      "use": "画面に入ったときに、内容を動かして出す",
+      "avoid": [
+        "読むべき内容が出るまで待たせない"
+      ],
+      "file": "components/core/in-view.tsx",
+      "libraries": [
+        "motion",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth"
+        ],
+        "expression": [],
+        "usage": [
+          "presentation"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/in-view.tsx",
+          "line": 53,
+          "text": "transition={transition}"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { InView } from \"@/components/ui/in-view\"",
+        "",
+        "export function Example() {",
+        "  return <InView variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}><p>改善の実績</p></InView>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-infinite-slider",
+      "source": "motion-primitives",
+      "name": "infinite-slider",
+      "title": {
+        "ja": "流れ続ける帯",
+        "en": "Infinite Slider"
+      },
+      "category": "marketing",
+      "purpose": "effect",
+      "family": "marketing",
+      "keywords": [
+        "流れる帯",
+        "マーキー",
+        "infinite-slider"
+      ],
+      "use": "ロゴや写真を、途切れず横に流し続ける",
+      "avoid": [
+        "読ませる情報を流さない"
+      ],
+      "file": "components/core/infinite-slider.tsx",
+      "libraries": [
+        "motion",
+        "react-use-measure",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth"
+        ],
+        "expression": [],
+        "usage": [
+          "presentation"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/infinite-slider.tsx",
+          "line": 47,
+          "text": "controls = animate(translation, [translation.get(), to], {"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { InfiniteSlider } from \"@/components/ui/infinite-slider\"",
+        "",
+        "export function Example() {",
+        "  return <InfiniteSlider><span>工場A</span><span>工場B</span></InfiniteSlider>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-magnetic",
+      "source": "motion-primitives",
+      "name": "magnetic",
+      "title": {
+        "ja": "指すと吸い寄る要素",
+        "en": "Magnetic"
+      },
+      "category": "cursor",
+      "purpose": "effect",
+      "family": "cursor",
+      "keywords": [
+        "磁石のボタン",
+        "吸い付く動き",
+        "magnetic"
+      ],
+      "use": "ポインタの近くで、要素が少し引き寄せられる",
+      "avoid": [
+        "押す位置が動くので、業務の操作には使わない"
+      ],
+      "file": "components/core/magnetic.tsx",
+      "libraries": [
+        "motion",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth",
+          "follow"
+        ],
+        "expression": [],
+        "usage": [
+          "presentation"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/magnetic.tsx",
+          "line": 34,
+          "text": "const springX = useSpring(x, springOptions);"
+        },
+        {
+          "tag": "motion.follow",
+          "file": "components/core/magnetic.tsx",
+          "line": 59,
+          "text": "document.addEventListener('mousemove', calculateDistance);"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Magnetic } from \"@/components/ui/magnetic\"",
+        "",
+        "export function Example() {",
+        "  return <Magnetic><button type=\"button\">詳しく</button></Magnetic>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-morphing-dialog",
+      "source": "motion-primitives",
+      "name": "morphing-dialog",
+      "title": {
+        "ja": "カードが広がる詳細",
+        "en": "Morphing Dialog"
+      },
+      "category": "overlay",
+      "purpose": "effect",
+      "family": "dialog",
+      "keywords": [
+        "変形して開く",
+        "カードから詳細",
+        "morphing-dialog"
+      ],
+      "use": "一覧のカードが、そのまま大きな詳細に変形する",
+      "avoid": [
+        "何度も開く業務の詳細には使わない"
+      ],
+      "file": "components/core/morphing-dialog.tsx",
+      "libraries": [
+        "lucide-react",
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "hooks/useClickOutside.tsx"
+      ],
+      "unlisted": [
+        "npm install lucide-react@^1"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth"
+        ],
+        "expression": [],
+        "usage": [
+          "presentation"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/morphing-dialog.tsx",
+          "line": 69,
+          "text": "<MotionConfig transition={transition}>{children}</MotionConfig>"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { MorphingDialog, MorphingDialogContainer, MorphingDialogContent, MorphingDialogTrigger } from \"@/components/ui/morphing-dialog\"",
+        "",
+        "export function Example() {",
+        "  return <MorphingDialog><MorphingDialogTrigger>圧入機1</MorphingDialogTrigger><MorphingDialogContainer><MorphingDialogContent>詳細</MorphingDialogContent></MorphingDialogContainer></MorphingDialog>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-progressive-blur",
+      "source": "motion-primitives",
+      "name": "progressive-blur",
+      "title": {
+        "ja": "端に向かって強まるぼかし",
+        "en": "Progressive Blur"
+      },
+      "category": "decoration",
+      "purpose": "effect",
+      "family": "light",
+      "keywords": [
+        "端のぼかし",
+        "段階的な霞み",
+        "progressive-blur"
+      ],
+      "use": "写真や流れる帯の端を、段階的にぼかす",
+      "avoid": [
+        "読ませる文字の上に重ねない"
+      ],
+      "file": "components/core/progressive-blur.tsx",
+      "libraries": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [],
+        "expression": [
+          "gradient",
+          "translucent"
+        ],
+        "usage": [
+          "presentation"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "expression.gradient",
+          "file": "components/core/progressive-blur.tsx",
+          "line": 43,
+          "text": "const gradient = `linear-gradient(${angle}deg, ${gradientStops.join("
+        },
+        {
+          "tag": "expression.translucent",
+          "file": "components/core/progressive-blur.tsx",
+          "line": 52,
+          "text": "maskImage: gradient,"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { ProgressiveBlur } from \"@/components/ui/progressive-blur\"",
+        "",
+        "export function Example() {",
+        "  return <ProgressiveBlur direction=\"bottom\" blurIntensity={1} />",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-text-effect",
+      "source": "motion-primitives",
+      "name": "text-effect",
+      "title": {
+        "ja": "語や字ごとに現れる見出し",
+        "en": "Text Effect"
+      },
+      "category": "text",
+      "purpose": "effect",
+      "family": "text-effect",
+      "keywords": [
+        "文字の登場",
+        "一文字ずつ現れる",
+        "text-effect"
+      ],
+      "use": "見出しを、語か字の単位で順に出す",
+      "avoid": [
+        "業務の画面の項目名には使わない"
+      ],
+      "file": "components/core/text-effect.tsx",
+      "libraries": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth"
+        ],
+        "expression": [],
+        "usage": [
+          "presentation"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/text-effect.tsx",
+          "line": 268,
+          "text": "<AnimatePresence mode='popLayout'>"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { TextEffect } from \"@/components/ui/text-effect\"",
+        "",
+        "export function Example() {",
+        "  return <TextEffect preset=\"fade\">改善の成果</TextEffect>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-text-loop",
+      "source": "motion-primitives",
+      "name": "text-loop",
+      "title": {
+        "ja": "言葉が入れ替わる表示",
+        "en": "Text Loop"
+      },
+      "category": "text",
+      "purpose": "effect",
+      "family": "text-effect",
+      "keywords": [
+        "文字の切り替え",
+        "言葉の巡回",
+        "text-loop"
+      ],
+      "use": "同じ場所の言葉を、一定の間隔で入れ替える",
+      "avoid": [
+        "読み終える前に消える場所に重要な情報を置かない"
+      ],
+      "file": "components/core/text-loop.tsx",
+      "libraries": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth"
+        ],
+        "expression": [],
+        "usage": [
+          "presentation"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/text-loop.tsx",
+          "line": 58,
+          "text": "<AnimatePresence mode={mode} initial={false}>"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { TextLoop } from \"@/components/ui/text-loop\"",
+        "",
+        "export function Example() {",
+        "  return <TextLoop><span>品質</span><span>納期</span></TextLoop>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-text-morph",
+      "source": "motion-primitives",
+      "name": "text-morph",
+      "title": {
+        "ja": "文字が形を変える切り替え",
+        "en": "Text Morph"
+      },
+      "category": "text",
+      "purpose": "effect",
+      "family": "text-effect",
+      "keywords": [
+        "文字の変形",
+        "モーフィング",
+        "text-morph"
+      ],
+      "use": "共通する字を残して、言葉を別の言葉へ変える",
+      "avoid": [
+        "状態の表示の切り替えを読みにくくしない"
+      ],
+      "file": "components/core/text-morph.tsx",
+      "libraries": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth"
+        ],
+        "expression": [],
+        "usage": [
+          "presentation"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/text-morph.tsx",
+          "line": 54,
+          "text": "<AnimatePresence mode='popLayout' initial={false}>"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { TextMorph } from \"@/components/ui/text-morph\"",
+        "",
+        "export function Example() {",
+        "  return <TextMorph>保存しました</TextMorph>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-text-roll",
+      "source": "motion-primitives",
+      "name": "text-roll",
+      "title": {
+        "ja": "字が回転して現れる",
+        "en": "Text Roll"
+      },
+      "category": "text",
+      "purpose": "effect",
+      "family": "text-effect",
+      "keywords": [
+        "回転する文字",
+        "立体の見出し",
+        "text-roll"
+      ],
+      "use": "1字ずつ縦に回転して見出しを出す",
+      "avoid": [
+        "長い文には使わない"
+      ],
+      "file": "components/core/text-roll.tsx",
+      "libraries": [
+        "motion",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth",
+          "depth"
+        ],
+        "expression": [],
+        "usage": [
+          "presentation"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/text-roll.tsx",
+          "line": 43,
+          "text": "animate: { rotateX: 90 },"
+        },
+        {
+          "tag": "motion.depth",
+          "file": "components/core/text-roll.tsx",
+          "line": 59,
+          "text": "className='relative inline-block [perspective:10000px] [transform-style:preserve-3d] [width:auto]'"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { TextRoll } from \"@/components/ui/text-roll\"",
+        "",
+        "export function Example() {",
+        "  return <TextRoll>生産実績</TextRoll>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-text-scramble",
+      "source": "motion-primitives",
+      "name": "text-scramble",
+      "title": {
+        "ja": "でたらめから定まる文字",
+        "en": "Text Scramble"
+      },
+      "category": "text",
+      "purpose": "effect",
+      "family": "text-effect",
+      "keywords": [
+        "文字の解読",
+        "ランダム文字",
+        "text-scramble"
+      ],
+      "use": "ランダムな字から、正しい言葉へ落ち着く",
+      "avoid": [
+        "値や品番の表示には使わない"
+      ],
+      "file": "components/core/text-scramble.tsx",
+      "libraries": [
+        "motion",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth"
+        ],
+        "expression": [],
+        "usage": [
+          "presentation"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/text-scramble.tsx",
+          "line": 45,
+          "text": "const interval = setInterval(() => {"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { TextScramble } from \"@/components/ui/text-scramble\"",
+        "",
+        "export function Example() {",
+        "  return <TextScramble>SYSTEM READY</TextScramble>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-text-shimmer",
+      "source": "motion-primitives",
+      "name": "text-shimmer",
+      "title": {
+        "ja": "光が流れる文字",
+        "en": "Text Shimmer"
+      },
+      "category": "text",
+      "purpose": "effect",
+      "family": "text-effect",
+      "keywords": [
+        "光る文字",
+        "流れる光沢",
+        "text-shimmer"
+      ],
+      "use": "文字の上を光が流れ、処理中などを示す",
+      "avoid": [
+        "長く流し続けて気を散らさない"
+      ],
+      "file": "components/core/text-shimmer.tsx",
+      "libraries": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth"
+        ],
+        "expression": [
+          "gradient"
+        ],
+        "usage": [
+          "presentation"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/text-shimmer.tsx",
+          "line": 39,
+          "text": "animate={{ backgroundPosition: '0% center' }}"
+        },
+        {
+          "tag": "expression.gradient",
+          "file": "components/core/text-shimmer.tsx",
+          "line": 34,
+          "text": "'[background-repeat:no-repeat,padding-box] [--bg:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--base-gradien…"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { TextShimmer } from \"@/components/ui/text-shimmer\"",
+        "",
+        "export function Example() {",
+        "  return <TextShimmer>応答を作成中</TextShimmer>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-text-shimmer-wave",
+      "source": "motion-primitives",
+      "name": "text-shimmer-wave",
+      "title": {
+        "ja": "波打つ光の文字",
+        "en": "Text Shimmer Wave"
+      },
+      "category": "text",
+      "purpose": "effect",
+      "family": "text-effect",
+      "keywords": [
+        "波打つ文字",
+        "立体の光沢",
+        "text-shimmer-wave"
+      ],
+      "use": "光と一緒に、文字が波のように持ち上がる",
+      "avoid": [
+        "読ませる説明には使わない"
+      ],
+      "file": "components/core/text-shimmer-wave.tsx",
+      "libraries": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth",
+          "depth"
+        ],
+        "expression": [
+          "gradient"
+        ],
+        "usage": [
+          "presentation"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/text-shimmer-wave.tsx",
+          "line": 62,
+          "text": "animate={{"
+        },
+        {
+          "tag": "motion.depth",
+          "file": "components/core/text-shimmer-wave.tsx",
+          "line": 40,
+          "text": "'relative inline-block [perspective:500px]',"
+        },
+        {
+          "tag": "expression.gradient",
+          "file": "components/core/text-shimmer-wave.tsx",
+          "line": 41,
+          "text": "'[--base-color:#a1a1aa] [--base-gradient-color:#000]',"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { TextShimmerWave } from \"@/components/ui/text-shimmer-wave\"",
+        "",
+        "export function Example() {",
+        "  return <TextShimmerWave>読み込み中</TextShimmerWave>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-tilt",
+      "source": "motion-primitives",
+      "name": "tilt",
+      "title": {
+        "ja": "指す位置で傾くカード",
+        "en": "Tilt"
+      },
+      "category": "decoration",
+      "purpose": "effect",
+      "family": "light",
+      "keywords": [
+        "傾くカード",
+        "立体のカード",
+        "tilt"
+      ],
+      "use": "ポインタの位置に合わせて、面が立体的に傾く",
+      "avoid": [
+        "値を読むカードや操作のある面には使わない"
+      ],
+      "file": "components/core/tilt.tsx",
+      "libraries": [
+        "motion",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth",
+          "follow",
+          "depth"
+        ],
+        "expression": [],
+        "usage": [
+          "presentation"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/tilt.tsx",
+          "line": 36,
+          "text": "const xSpring = useSpring(x, springOptions);"
+        },
+        {
+          "tag": "motion.follow",
+          "file": "components/core/tilt.tsx",
+          "line": 86,
+          "text": "onMouseMove={handleMouseMove}"
+        },
+        {
+          "tag": "motion.depth",
+          "file": "components/core/tilt.tsx",
+          "line": 39,
+          "text": "const rotateX = useTransform("
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Tilt } from \"@/components/ui/tilt\"",
+        "",
+        "export function Example() {",
+        "  return <Tilt><div>圧入機1</div></Tilt>",
+        "}"
+      ]
+    },
+    {
+      "id": "motionprimitives-transition-panel",
+      "source": "motion-primitives",
+      "name": "transition-panel",
+      "title": {
+        "ja": "内容が切り替わる面",
+        "en": "Transition Panel"
+      },
+      "category": "navigation",
+      "purpose": "practical",
+      "family": "tabs",
+      "keywords": [
+        "内容の切り替え",
+        "パネルの遷移",
+        "transition-panel"
+      ],
+      "use": "タブの内容の入れ替えを、動きでつなぐ",
+      "avoid": [
+        "切り替えの多い画面で待たせない"
+      ],
+      "file": "components/core/transition-panel.tsx",
+      "libraries": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": [
+          "smooth"
+        ],
+        "expression": [],
+        "usage": "unknown",
+        "density": "unknown"
+      },
+      "evidence": [
+        {
+          "tag": "motion.smooth",
+          "file": "components/core/transition-panel.tsx",
+          "line": 37,
+          "text": "transition={transition}"
+        }
+      ],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { TransitionPanel } from \"@/components/ui/transition-panel\"",
+        "",
+        "export function Example() {",
+        "  return <TransitionPanel activeIndex={0} variants={{ enter: { opacity: 0 }, center: { opacity: 1 }, exit: { opacity: 0 } }}>{[<p key=\"a\">現在</p>, <p key=\"b\">過去</p>]}</TransitionPanel>",
+        "}"
+      ]
+    },
+    {
+      "id": "tremor-bar-list",
+      "source": "tremor",
+      "name": "bar-list",
+      "title": {
+        "ja": "名前つきの横棒の一覧",
+        "en": "Tremor Bar List"
+      },
+      "category": "chart",
+      "purpose": "practical",
+      "family": "chart",
+      "keywords": [
+        "横棒の順位",
+        "上位の内訳",
+        "tremor bar list"
+      ],
+      "use": "停止理由や不良の内容を、多い順の横棒と値で並べる",
+      "avoid": [
+        "時間の推移には使わない"
+      ],
+      "file": "src/components/BarList/BarList.tsx",
+      "libraries": [
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts",
+        "src/utils/focusRing.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "dashboard"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { BarList } from \"@/components/tremor/BarList\"",
+        "",
+        "export function Example() {",
+        "  return <BarList data={[{ name: \"段取り\", value: 40 }, { name: \"故障\", value: 12 }]} />",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/visualizations/bar-list"
+    },
+    {
+      "id": "tremor-badge",
+      "source": "tremor",
+      "name": "badge",
+      "title": {
+        "ja": "状態の札",
+        "en": "Tremor Badge"
+      },
+      "category": "feedback",
+      "purpose": "practical",
+      "family": "status",
+      "keywords": [
+        "状態の札",
+        "バッジ",
+        "tremor badge"
+      ],
+      "use": "状態や区分を、短い文字の札で示す",
+      "avoid": [
+        "色だけで状態を伝えない"
+      ],
+      "file": "src/components/Badge/Badge.tsx",
+      "libraries": [
+        "clsx",
+        "tailwind-merge",
+        "tailwind-variants",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "dashboard"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Badge } from \"@/components/tremor/Badge\"",
+        "",
+        "export function Example() {",
+        "  return <Badge variant=\"success\">完了</Badge>",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/ui/badge"
+    },
+    {
+      "id": "tremor-callout",
+      "source": "tremor",
+      "name": "callout",
+      "title": {
+        "ja": "強調する注意の面",
+        "en": "Tremor Callout"
+      },
+      "category": "feedback",
+      "purpose": "practical",
+      "family": "notification",
+      "keywords": [
+        "コールアウト",
+        "注意の囲み",
+        "tremor callout"
+      ],
+      "use": "指標のそばで、注意や補足を面にして出す",
+      "avoid": [
+        "操作の結果の一時的な通知には使わない"
+      ],
+      "file": "src/components/Callout/Callout.tsx",
+      "libraries": [
+        "clsx",
+        "tailwind-merge",
+        "tailwind-variants",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "dashboard"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Callout } from \"@/components/tremor/Callout\"",
+        "",
+        "export function Example() {",
+        "  return <Callout title=\"校正期限が近い\">圧力計を確認してください</Callout>",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/ui/callout"
+    },
+    {
+      "id": "tremor-card",
+      "source": "tremor",
+      "name": "card",
+      "title": {
+        "ja": "指標を載せる面",
+        "en": "Tremor Card"
+      },
+      "category": "layout",
+      "purpose": "practical",
+      "family": "layout",
+      "keywords": [
+        "指標のカード",
+        "ダッシュボードの面",
+        "tremor card"
+      ],
+      "use": "指標やグラフを、まとまりごとの面に載せる",
+      "avoid": [
+        "面を入れ子にしない"
+      ],
+      "file": "src/components/Card/Card.tsx",
+      "libraries": [
+        "radix-react-slot",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "dashboard"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Card } from \"@/components/tremor/Card\"",
+        "",
+        "export function Example() {",
+        "  return <Card>本日の生産 1,280個</Card>",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/ui/card"
+    },
+    {
+      "id": "tremor-category-bar",
+      "source": "tremor",
+      "name": "category-bar",
+      "title": {
+        "ja": "区分で塗った1本の帯",
+        "en": "Tremor Category Bar"
+      },
+      "category": "kpi",
+      "purpose": "practical",
+      "family": "metric",
+      "keywords": [
+        "区分の帯",
+        "構成の帯グラフ",
+        "tremor category bar"
+      ],
+      "use": "良品、手直し、不良などの区分と現在の位置を、1本の帯で示す",
+      "avoid": [
+        "区分が多い内訳には使わない"
+      ],
+      "file": "src/components/CategoryBar/CategoryBar.tsx",
+      "libraries": [
+        "radix-react-tooltip",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/chartColors.ts",
+        "src/utils/cx.ts",
+        "src/components/Tooltip/Tooltip.tsx"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "dashboard"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { CategoryBar } from \"@/components/tremor/CategoryBar\"",
+        "",
+        "export function Example() {",
+        "  return <CategoryBar values={[60, 30, 10]} marker={{ value: 72 }} />",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/visualizations/category-bar"
+    },
+    {
+      "id": "tremor-checkbox",
+      "source": "tremor",
+      "name": "checkbox",
+      "title": {
+        "ja": "チェックボックス",
+        "en": "Tremor Checkbox"
+      },
+      "category": "select",
+      "purpose": "practical",
+      "family": "check",
+      "keywords": [
+        "チェックボックス",
+        "対象の選択",
+        "tremor checkbox"
+      ],
+      "use": "対象を印で選ぶ",
+      "avoid": [
+        "すぐ効く設定には使わない"
+      ],
+      "file": "src/components/Checkbox/Checkbox.tsx",
+      "libraries": [
+        "radix-react-checkbox",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts",
+        "src/utils/focusRing.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "form"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Checkbox } from \"@/components/tremor/Checkbox\"",
+        "",
+        "export function Example() {",
+        "  return <Checkbox aria-label=\"点検した\" />",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/inputs/checkbox"
+    },
+    {
+      "id": "tremor-divider",
+      "source": "tremor",
+      "name": "divider",
+      "title": {
+        "ja": "区切り線",
+        "en": "Tremor Divider"
+      },
+      "category": "layout",
+      "purpose": "practical",
+      "family": "layout",
+      "keywords": [
+        "区切り線",
+        "仕切り",
+        "tremor divider"
+      ],
+      "use": "区画の境目を線と短い文字で示す",
+      "avoid": [
+        "余白で分かる場所には足さない"
+      ],
+      "file": "src/components/Divider/Divider.tsx",
+      "libraries": [
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "form"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Divider } from \"@/components/tremor/Divider\"",
+        "",
+        "export function Example() {",
+        "  return <Divider>午後</Divider>",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/ui/divider"
+    },
+    {
+      "id": "tremor-label",
+      "source": "tremor",
+      "name": "label",
+      "title": {
+        "ja": "入力欄の項目名",
+        "en": "Tremor Label"
+      },
+      "category": "input",
+      "purpose": "practical",
+      "family": "form",
+      "keywords": [
+        "項目名",
+        "ラベル",
+        "tremor label"
+      ],
+      "use": "欄に結び付く項目名を付ける",
+      "avoid": [
+        "エラー文の代わりにしない"
+      ],
+      "file": "src/components/Label/Label.tsx",
+      "libraries": [
+        "radix-react-label",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "form"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Label } from \"@/components/tremor/Label\"",
+        "",
+        "export function Example() {",
+        "  return <Label htmlFor=\"code\">品番</Label>",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/inputs/label"
+    },
+    {
+      "id": "tremor-popover",
+      "source": "tremor",
+      "name": "popover",
+      "title": {
+        "ja": "押した場所に開く面",
+        "en": "Tremor Popover"
+      },
+      "category": "overlay",
+      "purpose": "practical",
+      "family": "popover",
+      "keywords": [
+        "ポップオーバー",
+        "そばに開く面",
+        "tremor popover"
+      ],
+      "use": "指標の補足や条件を、ボタンのそばに開く",
+      "avoid": [
+        "必ず読ませる内容を隠さない"
+      ],
+      "file": "src/components/Popover/Popover.tsx",
+      "libraries": [
+        "radix-react-popover",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "dashboard"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Popover, PopoverContent, PopoverTrigger } from \"@/components/tremor/Popover\"",
+        "",
+        "export function Example() {",
+        "  return <Popover><PopoverTrigger>条件</PopoverTrigger><PopoverContent>期間と工程</PopoverContent></Popover>",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/ui/popover"
+    },
+    {
+      "id": "tremor-progress-bar",
+      "source": "tremor",
+      "name": "progress-bar",
+      "title": {
+        "ja": "目標に対する進みの棒",
+        "en": "Tremor Progress Bar"
+      },
+      "category": "feedback",
+      "purpose": "practical",
+      "family": "progress",
+      "keywords": [
+        "達成の棒",
+        "進捗バー",
+        "tremor progress bar"
+      ],
+      "use": "目標に対する達成の割合を、値と一緒に棒で示す",
+      "avoid": [
+        "超過を見せる必要がある実績には使わない"
+      ],
+      "file": "src/components/ProgressBar/ProgressBar.tsx",
+      "libraries": [
+        "clsx",
+        "tailwind-merge",
+        "tailwind-variants",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "dashboard"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { ProgressBar } from \"@/components/tremor/ProgressBar\"",
+        "",
+        "export function Example() {",
+        "  return <ProgressBar value={72} label=\"72%\" />",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/visualizations/progress-bar"
+    },
+    {
+      "id": "tremor-progress-circle",
+      "source": "tremor",
+      "name": "progress-circle",
+      "title": {
+        "ja": "輪の達成率",
+        "en": "Tremor Progress Circle"
+      },
+      "category": "kpi",
+      "purpose": "practical",
+      "family": "metric",
+      "keywords": [
+        "円形の進捗",
+        "達成率の輪",
+        "tremor progress circle"
+      ],
+      "use": "達成率を輪で示し、中央に値を置く",
+      "avoid": [
+        "多数を並べて比べる図には使わない"
+      ],
+      "file": "src/components/ProgressCircle/ProgressCircle.tsx",
+      "libraries": [
+        "clsx",
+        "tailwind-merge",
+        "tailwind-variants",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "dashboard"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { ProgressCircle } from \"@/components/tremor/ProgressCircle\"",
+        "",
+        "export function Example() {",
+        "  return <ProgressCircle value={72}>72%</ProgressCircle>",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/visualizations/progress-circle"
+    },
+    {
+      "id": "tremor-radio-card-group",
+      "source": "tremor",
+      "name": "radio-card-group",
+      "title": {
+        "ja": "カードで1つ選ぶ",
+        "en": "Tremor Radio Card Group"
+      },
+      "category": "select",
+      "purpose": "practical",
+      "family": "choice",
+      "keywords": [
+        "選択カード",
+        "説明つきの選択",
+        "tremor radio card group"
+      ],
+      "use": "説明つきの候補を、面ごと押して1つ選ぶ",
+      "avoid": [
+        "候補が多いときは選択欄を使う"
+      ],
+      "file": "src/components/RadioCardGroup/RadioCardGroup.tsx",
+      "libraries": [
+        "radix-react-radio-group",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts",
+        "src/utils/focusInput.ts",
+        "src/utils/focusRing.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "form"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { RadioCardGroup, RadioCardItem } from \"@/components/tremor/RadioCardGroup\"",
+        "",
+        "export function Example() {",
+        "  return <RadioCardGroup defaultValue=\"day\" aria-label=\"直\"><RadioCardItem value=\"day\">昼勤</RadioCardItem><RadioCardItem value=\"night\">夜勤</RadioCardItem></RadioCardGroup>",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/inputs/radio-card-group"
+    },
+    {
+      "id": "tremor-radio-group",
+      "source": "tremor",
+      "name": "radio-group",
+      "title": {
+        "ja": "1つだけ選ぶ組",
+        "en": "Tremor Radio Group"
+      },
+      "category": "select",
+      "purpose": "practical",
+      "family": "choice",
+      "keywords": [
+        "ラジオボタン",
+        "合否の選択",
+        "tremor radio group"
+      ],
+      "use": "少数から1つを選ぶ",
+      "avoid": [
+        "複数を選ぶ項目には使わない"
+      ],
+      "file": "src/components/RadioGroup/RadioGroup.tsx",
+      "libraries": [
+        "radix-react-radio-group",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts",
+        "src/utils/focusRing.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "form"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { RadioGroup, RadioGroupItem } from \"@/components/tremor/RadioGroup\"",
+        "",
+        "export function Example() {",
+        "  return <RadioGroup aria-label=\"判定\"><RadioGroupItem value=\"ok\" aria-label=\"合格\" /></RadioGroup>",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/inputs/radio-group"
+    },
+    {
+      "id": "tremor-select-native",
+      "source": "tremor",
+      "name": "select-native",
+      "title": {
+        "ja": "端末の選択欄",
+        "en": "Tremor Select Native"
+      },
+      "category": "select",
+      "purpose": "practical",
+      "family": "choice",
+      "keywords": [
+        "ネイティブの選択欄",
+        "標準の選択",
+        "tremor select native"
+      ],
+      "use": "端末標準の選び方の欄",
+      "avoid": [
+        "打って絞りたい多数の候補には使わない"
+      ],
+      "file": "src/components/SelectNative/SelectNative.tsx",
+      "libraries": [
+        "clsx",
+        "tailwind-merge",
+        "tailwind-variants",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts",
+        "src/utils/focusInput.ts",
+        "src/utils/hasErrorInput.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "form"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { SelectNative } from \"@/components/tremor/SelectNative\"",
+        "",
+        "export function Example() {",
+        "  return <SelectNative aria-label=\"直\"><option>昼勤</option></SelectNative>",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/inputs/select-native"
+    },
+    {
+      "id": "tremor-slider",
+      "source": "tremor",
+      "name": "slider",
+      "title": {
+        "ja": "つまみで合わせる量",
+        "en": "Tremor Slider"
+      },
+      "category": "input",
+      "purpose": "practical",
+      "family": "number-input",
+      "keywords": [
+        "スライダー",
+        "つまみ",
+        "tremor slider"
+      ],
+      "use": "量や範囲をつまみで決める",
+      "avoid": [
+        "正確な値は数値の欄を添える"
+      ],
+      "file": "src/components/Slider/Slider.tsx",
+      "libraries": [
+        "radix-react-slider",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts",
+        "src/utils/focusRing.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "form"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Slider } from \"@/components/tremor/Slider\"",
+        "",
+        "export function Example() {",
+        "  return <Slider defaultValue={[40]} ariaLabelThumb=\"しきい値\" />",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/inputs/slider"
+    },
+    {
+      "id": "tremor-spark-chart",
+      "source": "tremor",
+      "name": "spark-chart",
+      "title": {
+        "ja": "指標に添える小さな図",
+        "en": "Tremor Spark Chart"
+      },
+      "category": "kpi",
+      "purpose": "practical",
+      "family": "chart",
+      "keywords": [
+        "スパークライン",
+        "小さな推移",
+        "tremor spark chart"
+      ],
+      "use": "指標のそばに、軸のない面、線、棒の推移を置く",
+      "avoid": [
+        "値を読み取る図の代わりにしない"
+      ],
+      "file": "src/components/SparkChart/SparkChart.tsx",
+      "libraries": [
+        "clsx",
+        "recharts",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/chartColors.ts",
+        "src/utils/cx.ts",
+        "src/utils/getYAxisDomain.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "dashboard"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { SparkAreaChart } from \"@/components/tremor/SparkChart\"",
+        "",
+        "export function Example() {",
+        "  return <SparkAreaChart data={[{ day: \"月\", count: 120 }, { day: \"火\", count: 98 }]} index=\"day\" categories={[\"count\"]} />",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/visualizations/spark-chart"
+    },
+    {
+      "id": "tremor-switch",
+      "source": "tremor",
+      "name": "switch",
+      "title": {
+        "ja": "入と切のスイッチ",
+        "en": "Tremor Switch"
+      },
+      "category": "select",
+      "purpose": "practical",
+      "family": "toggle",
+      "keywords": [
+        "スイッチ",
+        "オンとオフ",
+        "tremor switch"
+      ],
+      "use": "設定をその場で入り切りする",
+      "avoid": [
+        "保存を押して効く項目には使わない"
+      ],
+      "file": "src/components/Switch/Switch.tsx",
+      "libraries": [
+        "radix-react-switch",
+        "clsx",
+        "tailwind-merge",
+        "tailwind-variants",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts",
+        "src/utils/focusRing.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "form"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Switch } from \"@/components/tremor/Switch\"",
+        "",
+        "export function Example() {",
+        "  return <Switch aria-label=\"自動で更新する\" />",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/inputs/switch"
+    },
+    {
+      "id": "tremor-table",
+      "source": "tremor",
+      "name": "table",
+      "title": {
+        "ja": "指標の明細の表",
+        "en": "Tremor Table"
+      },
+      "category": "table",
+      "purpose": "practical",
+      "family": "table",
+      "keywords": [
+        "明細の表",
+        "テーブル",
+        "tremor table"
+      ],
+      "use": "指標の下に、明細を読みやすい表で出す",
+      "avoid": [
+        "並べ替えや絞り込みは表の土台で足す"
+      ],
+      "file": "src/components/Table/Table.tsx",
+      "libraries": [
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "dashboard"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRoot, TableRow } from \"@/components/tremor/Table\"",
+        "",
+        "export function Example() {",
+        "  return <TableRoot><Table><TableHead><TableRow><TableHeaderCell>品番</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableCell>A-100</TableCell></TableRow></TableBody></Table></TableRoot>",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/ui/table"
+    },
+    {
+      "id": "tremor-tabs",
+      "source": "tremor",
+      "name": "tabs",
+      "title": {
+        "ja": "タブ",
+        "en": "Tremor Tabs"
+      },
+      "category": "navigation",
+      "purpose": "practical",
+      "family": "tabs",
+      "keywords": [
+        "タブ",
+        "表示の分割",
+        "tremor tabs"
+      ],
+      "use": "指標の見方を同じ場所で切り替える",
+      "avoid": [
+        "見比べる情報を別のタブに分けない"
+      ],
+      "file": "src/components/Tabs/Tabs.tsx",
+      "libraries": [
+        "radix-react-tabs",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts",
+        "src/utils/focusRing.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "dashboard"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Tabs, TabsContent, TabsList, TabsTrigger } from \"@/components/tremor/Tabs\"",
+        "",
+        "export function Example() {",
+        "  return <Tabs defaultValue=\"day\"><TabsList><TabsTrigger value=\"day\">日</TabsTrigger></TabsList><TabsContent value=\"day\">1,280個</TabsContent></Tabs>",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/ui/tabs"
+    },
+    {
+      "id": "tremor-textarea",
+      "source": "tremor",
+      "name": "textarea",
+      "title": {
+        "ja": "複数行の入力欄",
+        "en": "Tremor Textarea"
+      },
+      "category": "input",
+      "purpose": "practical",
+      "family": "text-input",
+      "keywords": [
+        "複数行の入力",
+        "所見の入力",
+        "tremor textarea"
+      ],
+      "use": "指標への所見などを打つ",
+      "avoid": [
+        "1行の値には使わない"
+      ],
+      "file": "src/components/Textarea/Textarea.tsx",
+      "libraries": [
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts",
+        "src/utils/focusInput.ts",
+        "src/utils/hasErrorInput.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "form"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Textarea } from \"@/components/tremor/Textarea\"",
+        "",
+        "export function Example() {",
+        "  return <Textarea aria-label=\"所見\" />",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/inputs/textarea"
+    },
+    {
+      "id": "tremor-toggle",
+      "source": "tremor",
+      "name": "toggle",
+      "title": {
+        "ja": "押し込みの切り替え",
+        "en": "Tremor Toggle"
+      },
+      "category": "select",
+      "purpose": "practical",
+      "family": "toggle",
+      "keywords": [
+        "トグルボタン",
+        "押し込み状態",
+        "tremor toggle"
+      ],
+      "use": "系列の表示などを押して保つ",
+      "avoid": [
+        "設定の入切には Switch を使う"
+      ],
+      "file": "src/components/Toggle/Toggle.tsx",
+      "libraries": [
+        "radix-react-toggle",
+        "radix-react-toggle-group",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts",
+        "src/utils/focusRing.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "dashboard"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Toggle } from \"@/components/tremor/Toggle\"",
+        "",
+        "export function Example() {",
+        "  return <Toggle aria-label=\"目標を重ねる\">目標</Toggle>",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/inputs/toggle"
+    },
+    {
+      "id": "tremor-tooltip",
+      "source": "tremor",
+      "name": "tooltip",
+      "title": {
+        "ja": "指すと出る短い説明",
+        "en": "Tremor Tooltip"
+      },
+      "category": "overlay",
+      "purpose": "practical",
+      "family": "popover",
+      "keywords": [
+        "ツールチップ",
+        "指標の定義",
+        "tremor tooltip"
+      ],
+      "use": "指標の定義や計算を、指したときに出す",
+      "avoid": [
+        "操作に必要な説明を隠さない"
+      ],
+      "file": "src/components/Tooltip/Tooltip.tsx",
+      "libraries": [
+        "radix-react-tooltip",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "dashboard"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Tooltip } from \"@/components/tremor/Tooltip\"",
+        "",
+        "export function Example() {",
+        "  return <Tooltip content=\"計画時間に対する割合\"><button type=\"button\">稼働率</button></Tooltip>",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/ui/tooltip"
+    },
+    {
+      "id": "tremor-tracker",
+      "source": "tremor",
+      "name": "tracker",
+      "title": {
+        "ja": "区切りごとの状態の帯",
+        "en": "Tremor Tracker"
+      },
+      "category": "history",
+      "purpose": "practical",
+      "family": "history",
+      "keywords": [
+        "稼働の帯",
+        "状態の並び",
+        "tremor tracker"
+      ],
+      "use": "日や時間帯ごとの稼働の状態を、細い区切りの帯で並べる",
+      "avoid": [
+        "正確な時刻や継続時間を読む図には timeline を使う"
+      ],
+      "file": "src/components/Tracker/Tracker.tsx",
+      "libraries": [
+        "radix-react-hover-card",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "support": [
+        "src/utils/cx.ts"
+      ],
+      "attributes": {
+        "impression": "unknown",
+        "motion": "unknown",
+        "expression": "unknown",
+        "usage": [
+          "dashboard"
+        ],
+        "density": "unknown"
+      },
+      "evidence": [],
+      "reducedMotion": false,
+      "notes": [],
+      "example": [
+        "import { Tracker } from \"@/components/tremor/Tracker\"",
+        "",
+        "export function Example() {",
+        "  return <Tracker data={[{ tooltip: \"稼働\" }, { tooltip: \"停止\" }]} />",
+        "}"
+      ],
+      "docs": "https://tremor.so/docs/visualizations/tracker"
     }
   ]
 }

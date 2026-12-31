@@ -71,10 +71,9 @@ test("oss.json が形式に合い、ライセンスの扱いに矛盾がない",
   const ids = oss.items.map((o) => o.id)
   assert.equal(new Set(ids).size, ids.length)
   for (const o of oss.items) {
-    if (o.license.includes("Commons Clause")) assert.equal(o.status, "avoid", o.id)
     if (o.status !== "recommended") assert.ok(o.rules.length, `${o.id} の条件がない`)
   }
-  for (const id of ["radix-ui", "shadcn", "motion", "number-flow", "dnd-kit-core", "affectui", "magic-ui", "liquid-glass-react", "bezier-easing", "react-bits", "animate-ui"]) assert.ok(ids.includes(id), id)
+  for (const id of ["radix-ui", "shadcn", "motion", "number-flow", "dnd-kit-core", "affectui", "magic-ui", "bezier-easing"]) assert.ok(ids.includes(id), id)
 })
 
 test("依存はすべて、権利表示に載っている", () => {

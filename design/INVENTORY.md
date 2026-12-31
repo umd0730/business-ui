@@ -32,27 +32,60 @@
 
 ## 部品を探すカタログ
 
-`design/packages/init/catalog/components.json`。部品ごとの用途、避ける用途、導入、公式の文書、実装例を持ち、`business-ui search` が読む。2026/12/31 時点で133件（配布していないプロジェクトで実行したときの状態: 推奨87、条件つき34、参考6、禁止6）。
+`design/packages/init/catalog/components.json`。部品ごとの用途、避ける用途、導入、公式の文書、実装例を持ち、`business-ui search` が読む。2026/12/31 時点で452件（配布していないプロジェクトで実行したときの状態: 推奨113、条件つき73、参考266、禁止0）。
 
 | 種類 | 件数 | 内容 |
 |---|---|---|
 | `package` | 8 | business-ui が配る部品 |
 | `recipe` | 33 | 満たす振る舞いと、最小の実装例 |
 | `pattern` | 3 | 稼働率、異常履歴、保存の再送のような業務の組み合わせ |
-| `oss` | 89 | OSSの部品。取り込まないと決めたものも、理由と一緒に載せる |
+| `oss` | 408 | OSSの部品（下の「基本の部品を補う個別の部品」を含む） |
 
-`design/ui` の全部品は、ちょうど1件に載る（テストで固定）。ライブラリは `oss.json` に93件（一緒に入る必須の依存と型のパッケージを含む）。
+`design/ui` の全部品は、ちょうど1件に載る（テストで固定）。ライブラリは `oss.json` に117件（一緒に入る必須の依存と型のパッケージを含む）。
 
-133件と外部の部品には、印象、動き、表現、用途、情報密度の属性がある。133件の根拠は部品ごとに `attributesBasis` に残す（手元のソース、shadcn の生成コード、用途の説明、見た目を持たない、確かめていない）。
+452件と外部の部品には、印象、動き、表現、用途、情報密度の属性がある。452件の根拠は部品ごとに `attributesBasis` に残す（手元のソース、shadcn の生成コード、用途の説明、見た目を持たない、確かめていない）。
+
+### 基本の部品を補う個別の部品
+
+`supplement: true` の326件（個別の部品324件と、部品集の項目2件）。追加前の部品の点と順位を変えないように、別の段で順位を付ける（[SEARCH_QUALITY.md](SEARCH_QUALITY.md)）。部品の属性は、画面で確かめていないので、ほとんどが「不明」。
+
+| ライブラリ | 件数 | 区分 |
+|---|---|---|
+| Mantine | 151 | 参考（別の部品体系） |
+| HeroUI | 74 | 参考（別の部品体系） |
+| React Aria Components | 53 | 33件は同じ役割の推奨部品があるので参考、20件は推奨と条件つき |
+| shadcn/ui | 18 | 推奨と条件つき |
+| Recharts | 16 | 推奨と条件つき |
+| TanStack Table | 12 | 推奨と条件つき |
+
+参考の部品は普段の検索と `family` に出ない。`search <言葉> --status reference` か `--all` で出す。
+
+Motion-Primitives と Tremor Raw は、下の外部の参考部品として持つ。部品集そのものの項目（`motion-primitives`、`tremor-raw`）も1件ずつある。
+
+次のものは足していない。
+
+- Mantine の React のフックと、`Box`、`Center`、`Flex`、`Stack` のような配置の土台、装飾の `Marquee`
+- React Aria の Toast（`UNSTABLE_`）、shadcn の `direction`
+- `@tremor/react`（React 18 までで、更新が 2025/01 で止まっている。代わりに Tremor Raw を使う）
+- Motion-Primitives Pro（有料）
 
 ### 外部の参考部品
 
-`catalog/external.json`。2026/12/31 時点で Magic UI 80件、AffectUI 75件（見た目違いの版53件は、同じ部品の別の版）。公式の一覧との照合は `catalog/external-inventory.json`。
+`catalog/external.json`。2026/12/31 時点で Magic UI 80件、AffectUI 75件（見た目違いの版53件は、同じ部品の別の版）、Motion-Primitives 20件、Tremor Raw 23件。公式の一覧との照合は `catalog/external-inventory.json`。
 
 | 提供元 | 一覧の総数 | 収録 | 版違い | 除外 |
 |---|---|---|---|---|
-| Magic UI（`516f1b5`） | 332 | 80 | 0 | 252（使い方の見本216、有料28、旧版だけ6、補助2） |
-| AffectUI（`c4ca5e1`） | 443 | 75 | 53 | 315（有料。Pro 269、Mobile 46） |
+| Magic UI（`516f1b5`） | 304 | 80 | 0 | 224（使い方の見本216、旧版だけ6、補助2） |
+| AffectUI（`c4ca5e1`） | 128 | 75 | 53 | 0 |
+| Motion-Primitives（`120f64f`） | 33 | 20 | 0 | 13（型検査に通らない） |
+| Tremor Raw（`ca4d588`） | 39 | 23 | 0 | 16（許可外ライセンスの依存14、型検査に通らない2） |
+
+型検査に通らないもの（`strict`、React 19、今の motion と recharts）:
+
+- Motion-Primitives: `accordion`、`animated-group`、`animated-number`、`disclosure`、`dock`、`glow-effect`、`morphing-popover`、`scroll-progress`、`sliding-number`、`spinning-text`、`spotlight`、`toolbar-dynamic`、`toolbar-expandable`
+- Tremor Raw: `DonutChart`、`TabNavigation`
+
+許可外ライセンスの依存があるもの: Tremor Raw の `Accordion`、`AreaChart`、`BarChart`、`Button`、`Calendar`、`ComboChart`、`DatePicker`、`Dialog`、`Drawer`、`DropdownMenu`、`Input`、`LineChart`、`Select`、`Toast`。`@remixicon/react` の今の版が独自ライセンス（Remix Icon License 1.0）。
 
 足すときの方針:
 
@@ -60,7 +93,7 @@
 - 版とライセンスは、npm の公開物のライセンス文かリポジトリで確かめて `oss.json` に日付と一緒に書く
 - 導入の命令は版を指定する。一緒に入る必須の依存（peer）は `oss.json` の `peers` に、`shadcn add` が入れるパッケージは `components.json` の `shadcn` に書く
 - 外部のコードは写さない。実装例はこのリポジトリで書き、`npm run verify:catalog` で、導入の内容ごとに別のフォルダへ入れて型検査とビルドをし、監査と文書のリンクも確かめる
-- 有料、独自ライセンス、脆弱性のあるものは `avoid`、別の部品体系は `reference` にする。どちらも普段の検索には出さない
+- 許可したライセンス（[ライセンスの検査](LICENSE_POLICY.md)）でないものは、一覧に載せない。別の部品体系は `reference` にして、普段の検索には出さない
 
 ## 部品の分類
 

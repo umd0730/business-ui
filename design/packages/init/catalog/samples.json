@@ -16,16 +16,6 @@
       "commit": "a82d4693aa965034e676f0abf3bd4fcbdac8243c",
       "copyright": "Copyright (c) 2026 guanmo-ai"
     },
-    "screenrove": {
-      "name": "Screenrove",
-      "homepage": "https://screenrove.com/motion",
-      "license": null,
-      "author": "Screenrove",
-      "checkedAt": "2026-12-31",
-      "terms": "https://screenrove.com/terms",
-      "policy": "任意の公式見本リンクだけ。自動の一括取得、再実装の転載、画像と動画の転載をしない（規約と robots.txt を確認した）。紹介する上流 OSS は、その配布元で権利を確認する",
-      "termsVersion": "2026-12-06 発効"
-    },
     "interior": {
       "name": "interior.dev",
       "homepage": "https://www.interior.dev/",
@@ -33,7 +23,7 @@
       "author": "ozzy (ddoemonn)",
       "checkedAt": "2026-12-31",
       "terms": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/LICENSE",
-      "policy": "公式の見本へのリンクだけを持つ。コード、画像、動画は写さない。見本はブラウザで開いた人だけが接続する。有料の Interior Pro は対象にしない",
+      "policy": "公式の見本へのリンクだけを持つ。コード、画像、動画は写さない。見本はブラウザで開いた人だけが接続する",
       "repository": "https://github.com/ddoemonn/interior",
       "commit": "c77076910d9843d4502356412354909842ff4f9d",
       "copyright": "Copyright (c) 2026 ozzy"
@@ -73,18 +63,6 @@
       "repository": "https://github.com/ibelick/motion-primitives",
       "commit": "120f64f6ca60348e251f929e9c81f11ccbe45eda",
       "copyright": "Copyright (c) 2024 ibelick"
-    },
-    "wai-aria-apg": {
-      "name": "WAI-ARIA Authoring Practices Guide",
-      "homepage": "https://www.w3.org/WAI/ARIA/apg/",
-      "license": "W3C-20230101",
-      "author": "W3C",
-      "checkedAt": "2026-12-31",
-      "terms": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/LICENSE.md",
-      "policy": "公式の見本へのリンクだけを持つ。コード、画像、動画は写さない。見本はブラウザで開いた人だけが接続する",
-      "repository": "https://github.com/w3c/aria-practices",
-      "commit": "cd214bd34a458293874367971d546c7c08c0e5d7",
-      "copyright": "Copyright © W3C"
     }
   },
   "links": [
@@ -214,13 +192,11 @@
       "reducedMotion": true
     },
     {
-      "id": "sr-copy-button",
-      "source": "screenrove",
+      "id": "in-copy-button",
+      "source": "interior",
       "title": "Copy button",
       "summary": "コピーの成功と失敗を、ボタンの中で知らせる",
-      "url": "https://screenrove.com/motion/interior-copy-button",
-      "upstream": "interior",
-      "upstreamUrl": "https://www.interior.dev/docs/copy-button",
+      "url": "https://www.interior.dev/docs/copy-button",
       "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/copy-button.tsx",
       "targets": [
         "copy-button"
@@ -228,13 +204,11 @@
       "reducedMotion": true
     },
     {
-      "id": "sr-hold-to-confirm",
-      "source": "screenrove",
+      "id": "in-hold-to-confirm",
+      "source": "interior",
       "title": "Hold to confirm",
       "summary": "押し続けた分だけ塗り、満ちたら確定する",
-      "url": "https://screenrove.com/motion/interior-hold-to-confirm",
-      "upstream": "interior",
-      "upstreamUrl": "https://www.interior.dev/docs/hold-to-confirm",
+      "url": "https://www.interior.dev/docs/hold-to-confirm",
       "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/hold-to-confirm.tsx",
       "targets": [
         "hold-button"
@@ -242,13 +216,11 @@
       "reducedMotion": true
     },
     {
-      "id": "sr-tag-input",
-      "source": "screenrove",
+      "id": "in-tag-input",
+      "source": "interior",
       "title": "Tag input",
       "summary": "タグを追加、削除する。重複は知らせる",
-      "url": "https://screenrove.com/motion/interior-tag-input",
-      "upstream": "interior",
-      "upstreamUrl": "https://www.interior.dev/docs/tag-input",
+      "url": "https://www.interior.dev/docs/tag-input",
       "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/tag-input.tsx",
       "targets": [
         "tag-input"
@@ -256,13 +228,11 @@
       "reducedMotion": true
     },
     {
-      "id": "sr-inline-validation",
-      "source": "screenrove",
+      "id": "in-inline-validation",
+      "source": "interior",
       "title": "Inline validation",
       "summary": "入力欄の下に、誤りと直り方を示す",
-      "url": "https://screenrove.com/motion/interior-inline-validation",
-      "upstream": "interior",
-      "upstreamUrl": "https://www.interior.dev/docs/inline-validation",
+      "url": "https://www.interior.dev/docs/inline-validation",
       "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/inline-validation.tsx",
       "targets": [
         "field",
@@ -271,13 +241,11 @@
       "reducedMotion": true
     },
     {
-      "id": "sr-loading-button",
-      "source": "screenrove",
+      "id": "in-loading-button",
+      "source": "interior",
       "title": "Loading button",
       "summary": "処理中、成功、失敗をボタンの中で切り替える",
-      "url": "https://screenrove.com/motion/interior-loading-button",
-      "upstream": "interior",
-      "upstreamUrl": "https://www.interior.dev/docs/loading-button",
+      "url": "https://www.interior.dev/docs/loading-button",
       "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/loading-button.tsx",
       "targets": [
         "button",
@@ -286,13 +254,11 @@
       "reducedMotion": true
     },
     {
-      "id": "sr-skeleton-swap",
-      "source": "screenrove",
+      "id": "in-skeleton-swap",
+      "source": "interior",
       "title": "Skeleton swap",
       "summary": "読み込み中の枠から中身へ、位置をずらさず替える",
-      "url": "https://screenrove.com/motion/interior-skeleton-swap",
-      "upstream": "interior",
-      "upstreamUrl": "https://www.interior.dev/docs/skeleton-swap",
+      "url": "https://www.interior.dev/docs/skeleton-swap",
       "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/skeleton-swap.tsx",
       "targets": [
         "skeleton"
@@ -300,13 +266,11 @@
       "reducedMotion": true
     },
     {
-      "id": "sr-progress-bar",
-      "source": "screenrove",
+      "id": "in-progress-bar",
+      "source": "interior",
       "title": "Progress bar",
       "summary": "進み具合を、値と棒で示す",
-      "url": "https://screenrove.com/motion/interior-progress-bar",
-      "upstream": "interior",
-      "upstreamUrl": "https://www.interior.dev/docs/progress-bar",
+      "url": "https://www.interior.dev/docs/progress-bar",
       "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/progress-bar.tsx",
       "targets": [
         "progress"
@@ -314,13 +278,11 @@
       "reducedMotion": true
     },
     {
-      "id": "sr-drawer",
-      "source": "screenrove",
+      "id": "in-drawer",
+      "source": "interior",
       "title": "Drawer",
       "summary": "下や横から出る面。フォーカスと閉じ方を扱う",
-      "url": "https://screenrove.com/motion/interior-drawer",
-      "upstream": "interior",
-      "upstreamUrl": "https://www.interior.dev/docs/drawer",
+      "url": "https://www.interior.dev/docs/drawer",
       "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/drawer.tsx",
       "targets": [
         "drawer",
@@ -329,13 +291,11 @@
       "reducedMotion": true
     },
     {
-      "id": "sr-tooltip-group",
-      "source": "screenrove",
+      "id": "in-tooltip-group",
+      "source": "interior",
       "title": "Tooltip group",
       "summary": "並んだボタンの説明を、遅れなく続けて出す",
-      "url": "https://screenrove.com/motion/interior-tooltip-group",
-      "upstream": "interior",
-      "upstreamUrl": "https://www.interior.dev/docs/tooltip-group",
+      "url": "https://www.interior.dev/docs/tooltip-group",
       "code": "https://github.com/ddoemonn/interior/blob/c77076910d9843d4502356412354909842ff4f9d/components/interior/tooltip-group.tsx",
       "targets": [
         "tooltip"
@@ -343,13 +303,11 @@
       "reducedMotion": true
     },
     {
-      "id": "sr-toast-stack",
-      "source": "screenrove",
+      "id": "sonner-toast-stack",
+      "source": "sonner",
       "title": "Toast stack",
       "summary": "通知を重ね、指すと広げる",
-      "url": "https://screenrove.com/motion/sonner-toast-stack",
-      "upstream": "sonner",
-      "upstreamUrl": "https://sonner.emilkowal.ski",
+      "url": "https://sonner.emilkowal.ski",
       "code": "https://github.com/emilkowalski/sonner/blob/0d32cb4cdab9bba16d373bd2b73450c1ae4a321b/src/index.tsx",
       "targets": [
         "toast"
@@ -357,13 +315,11 @@
       "reducedMotion": true
     },
     {
-      "id": "sr-vaul-drawer",
-      "source": "screenrove",
+      "id": "vaul-drawer",
+      "source": "vaul",
       "title": "Drawer with background scale",
       "summary": "引いて閉じる下の面",
-      "url": "https://screenrove.com/motion/vaul-drawer",
-      "upstream": "vaul",
-      "upstreamUrl": "https://vaul.emilkowal.ski",
+      "url": "https://vaul.emilkowal.ski",
       "code": "https://github.com/emilkowalski/vaul/blob/3e97aac6a38e4481bade71d7233ed6002e80f9b0/src/index.tsx",
       "targets": [
         "drawer"
@@ -372,13 +328,11 @@
       "note": "本家に動きを減らす設定の分岐がない。使う前に足す"
     },
     {
-      "id": "sr-sliding-number",
-      "source": "screenrove",
+      "id": "mp-sliding-number",
+      "source": "motion-primitives",
       "title": "Sliding number",
       "summary": "桁ごとに滑って数値が変わる",
-      "url": "https://screenrove.com/motion/motion-primitives-sliding-number",
-      "upstream": "motion-primitives",
-      "upstreamUrl": "https://motion-primitives.com/docs/sliding-number",
+      "url": "https://motion-primitives.com/docs/sliding-number",
       "code": "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/sliding-number.tsx",
       "targets": [
         "rolling-number",
@@ -388,13 +342,11 @@
       "note": "本家に動きを減らす設定の分岐がない。使う前に足す"
     },
     {
-      "id": "sr-animated-background",
-      "source": "screenrove",
+      "id": "mp-animated-background",
+      "source": "motion-primitives",
       "title": "Animated background: hover tabs",
       "summary": "指した、選んだ項目へ面が滑る",
-      "url": "https://screenrove.com/motion/motion-primitives-animated-background",
-      "upstream": "motion-primitives",
-      "upstreamUrl": "https://motion-primitives.com/docs/animated-background",
+      "url": "https://motion-primitives.com/docs/animated-background",
       "code": "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/animated-background.tsx",
       "targets": [
         "segmented",
@@ -405,33 +357,17 @@
       "note": "本家に動きを減らす設定の分岐がない。使う前に足す"
     },
     {
-      "id": "sr-morphing-dialog",
-      "source": "screenrove",
+      "id": "mp-morphing-dialog",
+      "source": "motion-primitives",
       "title": "Morphing dialog",
       "summary": "押した札がダイアログへ広がる",
-      "url": "https://screenrove.com/motion/motion-primitives-morphing-dialog",
-      "upstream": "motion-primitives",
-      "upstreamUrl": "https://motion-primitives.com/docs/morphing-dialog",
+      "url": "https://motion-primitives.com/docs/morphing-dialog",
       "code": "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/morphing-dialog.tsx",
       "targets": [
         "dialog"
       ],
       "reducedMotion": false,
       "note": "本家に動きを減らす設定の分岐がない。使う前に足す"
-    },
-    {
-      "id": "sr-accessible-switch",
-      "source": "screenrove",
-      "title": "Accessible toggle switch",
-      "summary": "読み上げと高コントラストに対応する入切",
-      "url": "https://screenrove.com/motion/apg-accessible-switch",
-      "upstream": "wai-aria-apg",
-      "upstreamUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/switch/",
-      "code": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/switch/examples/switch.html",
-      "targets": [
-        "switch"
-      ],
-      "reducedMotion": true
     }
   ]
 }

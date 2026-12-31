@@ -7,6 +7,8 @@ import MiniSearch from "minisearch"
 export const STATUS = { recommended: "推奨", conditional: "条件つき", reference: "参考", avoid: "禁止" }
 export const ORDER = Object.keys(STATUS)
 const WEIGHT = { recommended: 1, conditional: 0.8, reference: 0.6, avoid: 0.5 }
+/** 基本の部品を補う個別の部品は、同じくらい当たるなら後に出す */
+const SUPPLEMENT = 0.35
 
 const uniq = (values) => [...new Set(values)]
 
@@ -118,8 +120,35 @@ export function loadPrebuilt(records, name) {
 
 export const serialize = (records, built) => ({ key: indexKey(records), runtime: runtimeKey(), phrases: built.phrases, categoryTerms: built.categoryTerms, index: built.index.toJSON() })
 
-/** 言葉から、順位を付けた id と点を返す関数。prebuilt は catalog/index の名前 */
+/** 後から足した個別の部品か。業務の項目はカタログの supplement、外部部品は提供元で決まる */
+export const isExtra = (r) => r.supplement === true
+/** 追加分がある一覧だけ、追加前の部品だけの索引も持つ */
+export const baseOf = (records) => records.filter((r) => !isExtra(r))
+
+/**
+ * 言葉から、順位を付けた id と点を返す関数。prebuilt は catalog/index の名前。
+ * 後から足した部品は別の段にする。追加前の部品は、追加前の部品だけの索引で点を付けるので、部品を足しても点も順位も変わらない。
+ * 足した部品は全件の索引で点を付け、追加前の部品の一番上の点で縮尺をそろえて混ぜる。足切りは段ごとにかける（extra で見分ける）
+ */
 export function createIndex(records, { prebuilt } = {}) {
+  const base = baseOf(records)
+  if (base.length === records.length) return createTier(records, { prebuilt })
+  const first = createTier(base, { prebuilt: prebuilt && `${prebuilt}-base` }), whole = createTier(records, { prebuilt })
+  const extra = new Set(records.filter(isExtra).map((r) => r.id))
+  const order = new Map(records.map((r, i) => [r.id, i]))
+  const run = (text) => {
+    const found = first(text), all = whole(text)
+    const same = found.length ? all.find((h) => h.id === found[0].id) : undefined
+    const scaled = (h, key) => Number((h[key] * (same ? found[0][key] / same[key] : 1)).toPrecision(12))
+    const added = all.filter((h) => extra.has(h.id)).map((h) => ({ id: h.id, score: scaled(h, "score"), strength: scaled(h, "strength"), extra: true }))
+    return [...found, ...added].sort((a, b) => b.score - a.score || order.get(a.id) - order.get(b.id))
+  }
+  run.prebuilt = first.prebuilt && whole.prebuilt
+  return run
+}
+
+/** 1つの索引で順位を付ける */
+function createTier(records, { prebuilt } = {}) {
   const loaded = prebuilt ? loadPrebuilt(records, prebuilt) : null
   const { index, phrases, categoryTerms: categories } = loaded ?? buildIndex(records)
   const byId = new Map(records.map((r) => [r.id, r]))
@@ -150,10 +179,13 @@ export function createIndex(records, { prebuilt } = {}) {
     prefix: (t) => /^[a-z0-9]{3,}$/.test(t),
     fuzzy: (t) => (/^[a-z]{5,}$/.test(t) ? 0.2 : false),
     // 同じくらい当たるなら、条件のないものを先に出す
-    boostDocument: (id) => WEIGHT[byId.get(id).status],
+    boostDocument: (id) => weight(id),
   })
 
-  // 言葉のまとまりごとに一番高い点を足し、当たったまとまりの数を掛ける
+  const weight = (id) => WEIGHT[byId.get(id).status] * (byId.get(id).supplement ? SUPPLEMENT : 1)
+
+  // 言葉のまとまりごとに一番高い点を足し、当たったまとまりの数を掛ける。
+  // score は並べる点。strength は一致の強さで、状態と段の重み、分類の加点を含まない
   const run = (text) => {
     const groups = query(text), totals = new Map(), boosted = new Set()
     for (const group of groups) {
@@ -179,7 +211,7 @@ export function createIndex(records, { prebuilt } = {}) {
     }
     // 足す順は索引の作り方で変わり、最下位の桁がずれる。丸めて、同点はカタログの順にする
     const round = (score) => Number(score.toPrecision(12))
-    return [...totals].map(([id, t]) => ({ id, score: round(t.score * t.matched * (boosted.has(id) ? 2 : 1)) })).sort((a, b) => b.score - a.score || order.get(a.id) - order.get(b.id))
+    return [...totals].map(([id, t]) => ({ id, score: round(t.score * t.matched * (boosted.has(id) && !byId.get(id).supplement ? 2 : 1)), strength: round((t.score * t.matched) / weight(id)) })).sort((a, b) => b.score - a.score || order.get(a.id) - order.get(b.id))
   }
   run.prebuilt = loaded !== null
   return run

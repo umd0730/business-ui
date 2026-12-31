@@ -1,0 +1,3083 @@
+{
+ "$comment": "npm run licenses -- update で作る。手で直さない。例外と手で確かめた値は licenses.reviewed.json",
+ "licenses": {
+  "@babel/code-frame@7.29.20": "MIT",
+  "@babel/compat-data@7.29.17": "MIT",
+  "@babel/core@7.29.21": "MIT",
+  "@babel/generator@7.29.21": "MIT",
+  "@babel/helper-annotate-as-pure@7.29.17": "MIT",
+  "@babel/helper-compilation-targets@7.29.17": "MIT",
+  "@babel/helper-create-class-features-plugin@7.29.20": "MIT",
+  "@babel/helper-globals@7.29.17": "MIT",
+  "@babel/helper-member-expression-to-functions@7.29.18": "MIT",
+  "@babel/helper-module-imports@7.29.17": "MIT",
+  "@babel/helper-module-transforms@7.29.20": "MIT",
+  "@babel/helper-optimise-call-expression@7.29.17": "MIT",
+  "@babel/helper-plugin-utils@7.29.17": "MIT",
+  "@babel/helper-replace-supers@7.29.17": "MIT",
+  "@babel/helper-skip-transparent-expression-wrappers@7.29.17": "MIT",
+  "@babel/helper-string-parser@7.29.20": "MIT",
+  "@babel/helper-validator-identifier@7.29.20": "MIT",
+  "@babel/helper-validator-option@7.29.17": "MIT",
+  "@babel/helpers@7.29.20": "MIT",
+  "@babel/parser@7.29.21": "MIT",
+  "@babel/plugin-syntax-jsx@7.29.17": "MIT",
+  "@babel/plugin-syntax-typescript@7.29.17": "MIT",
+  "@babel/plugin-transform-modules-commonjs@7.29.17": "MIT",
+  "@babel/plugin-transform-typescript@7.29.20": "MIT",
+  "@babel/preset-typescript@7.29.17": "MIT",
+  "@babel/runtime@7.29.20": "MIT",
+  "@babel/runtime@8.1.8": "MIT",
+  "@babel/template@7.29.17": "MIT",
+  "@babel/traverse@7.29.20": "MIT",
+  "@babel/types@7.29.20": "MIT",
+  "@base-ui/react@1.10.0": "MIT",
+  "@base-ui/utils@0.5.0": "MIT",
+  "@base-ui/utils@0.6.0": "MIT",
+  "@date-fns/tz@1.5.0": "MIT",
+  "@dnd-kit/abstract@0.5.4": "MIT",
+  "@dnd-kit/accessibility@3.1.1": "MIT",
+  "@dnd-kit/collision@0.5.4": "MIT",
+  "@dnd-kit/core@6.3.1": "MIT",
+  "@dnd-kit/dom@0.5.4": "MIT",
+  "@dnd-kit/geometry@0.5.4": "MIT",
+  "@dnd-kit/react@0.5.4": "MIT",
+  "@dnd-kit/sortable@10.0.0": "MIT",
+  "@dnd-kit/state@0.5.4": "MIT",
+  "@dnd-kit/utilities@3.2.2": "MIT",
+  "@dotenvx/dotenvx@1.75.1": "BSD-3-Clause",
+  "@dotenvx/primitives@0.8.0": "BSD-3-Clause",
+  "@egjs/hammerjs@2.0.17": "MIT",
+  "@emnapi/core@1.11.3": "MIT",
+  "@emnapi/runtime@1.11.3": "MIT",
+  "@emnapi/wasi-threads@1.2.3": "MIT",
+  "@emotion/cache@11.14.0": "MIT",
+  "@emotion/hash@0.9.2": "MIT",
+  "@emotion/memoize@0.9.0": "MIT",
+  "@emotion/serialize@1.3.3": "MIT",
+  "@emotion/sheet@1.4.0": "MIT",
+  "@emotion/unitless@0.10.0": "MIT",
+  "@emotion/utils@1.4.2": "MIT",
+  "@emotion/weak-memoize@0.4.0": "MIT",
+  "@floating-ui/core@1.8.1": "MIT",
+  "@floating-ui/dom@1.8.1": "MIT",
+  "@floating-ui/react-dom@1.3.0": "MIT",
+  "@floating-ui/react-dom@2.1.10": "MIT",
+  "@floating-ui/react@0.19.2": "MIT",
+  "@floating-ui/react@0.26.28": "MIT",
+  "@floating-ui/react@0.27.20": "MIT",
+  "@floating-ui/utils@0.2.13": "MIT",
+  "@fontsource/biz-udpgothic@6.0.0": "OFL-1.1",
+  "@fontsource/biz-udpgothic@6.0.1": "OFL-1.1",
+  "@fontsource/inter@6.0.0": "OFL-1.1",
+  "@fontsource/inter@6.0.1": "OFL-1.1",
+  "@full-ui/headless-calendar@7.2.0": "MIT",
+  "@fullcalendar/core@7.2.0": "MIT",
+  "@fullcalendar/react@7.2.0": "MIT",
+  "@headlessui/react@2.2.0": "MIT",
+  "@heroui/react@3.2.9": "Apache-2.0",
+  "@heroui/styles@3.2.9": "Apache-2.0",
+  "@internationalized/date@3.12.4": "Apache-2.0",
+  "@internationalized/number@3.6.10": "Apache-2.0",
+  "@internationalized/string@3.2.10": "Apache-2.0",
+  "@isaacs/nonrecursive-glob-match@1.1.14": "BlueOak-1.0.0",
+  "@jridgewell/gen-mapping@0.3.13": "MIT",
+  "@jridgewell/remapping@2.3.5": "MIT",
+  "@jridgewell/resolve-uri@3.1.3": "MIT",
+  "@jridgewell/sourcemap-codec@1.6.0": "MIT",
+  "@jridgewell/trace-mapping@0.3.31": "MIT",
+  "@mantine/charts@9.9.3": "MIT",
+  "@mantine/core@9.9.3": "MIT",
+  "@mantine/dates@9.9.3": "MIT",
+  "@mantine/dropzone@9.9.3": "MIT",
+  "@mantine/hooks@9.9.3": "MIT",
+  "@mantine/modals@9.9.3": "MIT",
+  "@mantine/notifications@9.9.3": "MIT",
+  "@mantine/schedule@9.9.3": "MIT",
+  "@mantine/spotlight@9.9.3": "MIT",
+  "@mantine/store@9.9.3": "MIT",
+  "@modelcontextprotocol/core@2.6.0": "Apache-2.0",
+  "@modelcontextprotocol/server@2.6.0": "Apache-2.0",
+  "@mui/core-downloads-tracker@9.6.0": "MIT",
+  "@mui/material@9.6.0": "MIT",
+  "@mui/private-theming@9.6.0": "MIT",
+  "@mui/styled-engine@9.6.0": "MIT",
+  "@mui/system@9.6.0": "MIT",
+  "@mui/types@9.6.0": "MIT",
+  "@mui/utils@9.6.0": "MIT",
+  "@mui/x-data-grid@9.20.0": "MIT",
+  "@mui/x-internals@9.19.0": "MIT",
+  "@mui/x-virtualizer@0.8.0": "MIT",
+  "@napi-rs/wasm-runtime@1.2.2": "MIT",
+  "@nodelib/fs.scandir@2.1.5": "MIT",
+  "@nodelib/fs.stat@2.0.5": "MIT",
+  "@nodelib/fs.walk@1.2.8": "MIT",
+  "@number-flow/react@0.6.2": "MIT",
+  "@opentelemetry/api@1.9.1": "Apache-2.0",
+  "@oxc-project/types@0.164.0": "MIT",
+  "@popperjs/core@2.11.8": "MIT",
+  "@preact/signals-core@1.15.0": "MIT",
+  "@radix-ui/react-accessible-icon@1.2.6": "MIT",
+  "@radix-ui/react-accessible-icon@1.2.7": "MIT",
+  "@radix-ui/react-accordion@1.3.7": "MIT",
+  "@radix-ui/react-accordion@1.3.8": "MIT",
+  "@radix-ui/react-alert-dialog@1.2.7": "MIT",
+  "@radix-ui/react-alert-dialog@1.2.8": "MIT",
+  "@radix-ui/react-arrow@1.1.22": "MIT",
+  "@radix-ui/react-arrow@1.1.23": "MIT",
+  "@radix-ui/react-aspect-ratio@1.2.5": "MIT",
+  "@radix-ui/react-aspect-ratio@1.2.6": "MIT",
+  "@radix-ui/react-avatar@1.3.6": "MIT",
+  "@radix-ui/react-avatar@1.3.7": "MIT",
+  "@radix-ui/react-checkbox@1.4.7": "MIT",
+  "@radix-ui/react-checkbox@1.4.8": "MIT",
+  "@radix-ui/react-collapsible@1.2.7": "MIT",
+  "@radix-ui/react-collapsible@1.2.8": "MIT",
+  "@radix-ui/react-collection@1.2.5": "MIT",
+  "@radix-ui/react-collection@1.2.6": "MIT",
+  "@radix-ui/react-compose-refs@1.1.7": "MIT",
+  "@radix-ui/react-context-menu@2.5.2": "MIT",
+  "@radix-ui/react-context-menu@2.5.3": "MIT",
+  "@radix-ui/react-context@1.3.2": "MIT",
+  "@radix-ui/react-dialog@1.3.7": "MIT",
+  "@radix-ui/react-dialog@1.3.8": "MIT",
+  "@radix-ui/react-direction@1.2.2": "MIT",
+  "@radix-ui/react-dismissable-layer@1.3.0": "MIT",
+  "@radix-ui/react-dismissable-layer@1.3.1": "MIT",
+  "@radix-ui/react-dropdown-menu@2.3.2": "MIT",
+  "@radix-ui/react-dropdown-menu@2.3.3": "MIT",
+  "@radix-ui/react-focus-guards@1.2.3": "MIT",
+  "@radix-ui/react-focus-guards@1.2.4": "MIT",
+  "@radix-ui/react-focus-scope@1.4.0": "MIT",
+  "@radix-ui/react-focus-scope@1.4.1": "MIT",
+  "@radix-ui/react-form@0.3.6": "MIT",
+  "@radix-ui/react-form@0.3.7": "MIT",
+  "@radix-ui/react-hover-card@1.3.2": "MIT",
+  "@radix-ui/react-hover-card@1.3.3": "MIT",
+  "@radix-ui/react-icons@1.3.2": "MIT",
+  "@radix-ui/react-id@1.1.8": "MIT",
+  "@radix-ui/react-id@1.1.9": "MIT",
+  "@radix-ui/react-label@2.1.22": "MIT",
+  "@radix-ui/react-label@2.1.23": "MIT",
+  "@radix-ui/react-menu@2.3.2": "MIT",
+  "@radix-ui/react-menu@2.3.3": "MIT",
+  "@radix-ui/react-menubar@1.3.2": "MIT",
+  "@radix-ui/react-menubar@1.3.3": "MIT",
+  "@radix-ui/react-navigation-menu@1.4.7": "MIT",
+  "@radix-ui/react-navigation-menu@1.4.8": "MIT",
+  "@radix-ui/react-one-time-password-field@0.3.0": "MIT",
+  "@radix-ui/react-one-time-password-field@0.3.1": "MIT",
+  "@radix-ui/react-password-toggle-field@0.2.7": "MIT",
+  "@radix-ui/react-password-toggle-field@0.2.8": "MIT",
+  "@radix-ui/react-popover@1.5.0": "MIT",
+  "@radix-ui/react-popover@1.5.1": "MIT",
+  "@radix-ui/react-popper@1.5.2": "MIT",
+  "@radix-ui/react-popper@1.5.3": "MIT",
+  "@radix-ui/react-portal@1.3.2": "MIT",
+  "@radix-ui/react-portal@1.3.3": "MIT",
+  "@radix-ui/react-presence@1.1.16": "MIT",
+  "@radix-ui/react-presence@1.1.17": "MIT",
+  "@radix-ui/react-primitive@2.2.5": "MIT",
+  "@radix-ui/react-primitive@2.2.6": "MIT",
+  "@radix-ui/react-progress@1.2.6": "MIT",
+  "@radix-ui/react-progress@1.2.7": "MIT",
+  "@radix-ui/react-radio-group@1.5.7": "MIT",
+  "@radix-ui/react-radio-group@1.5.8": "MIT",
+  "@radix-ui/react-roving-focus@1.3.0": "MIT",
+  "@radix-ui/react-roving-focus@1.3.1": "MIT",
+  "@radix-ui/react-scroll-area@1.4.6": "MIT",
+  "@radix-ui/react-scroll-area@1.4.7": "MIT",
+  "@radix-ui/react-select@2.5.2": "MIT",
+  "@radix-ui/react-select@2.5.3": "MIT",
+  "@radix-ui/react-separator@1.2.5": "MIT",
+  "@radix-ui/react-separator@1.2.6": "MIT",
+  "@radix-ui/react-slider@1.7.2": "MIT",
+  "@radix-ui/react-slider@1.7.3": "MIT",
+  "@radix-ui/react-slot@1.5.5": "MIT",
+  "@radix-ui/react-slot@1.5.6": "MIT",
+  "@radix-ui/react-switch@1.4.7": "MIT",
+  "@radix-ui/react-switch@1.4.8": "MIT",
+  "@radix-ui/react-tabs@1.2.7": "MIT",
+  "@radix-ui/react-tabs@1.2.8": "MIT",
+  "@radix-ui/react-toast@1.3.7": "MIT",
+  "@radix-ui/react-toast@1.3.8": "MIT",
+  "@radix-ui/react-toggle-group@1.2.7": "MIT",
+  "@radix-ui/react-toggle-group@1.2.8": "MIT",
+  "@radix-ui/react-toggle@1.2.6": "MIT",
+  "@radix-ui/react-toggle@1.2.7": "MIT",
+  "@radix-ui/react-toolbar@1.2.7": "MIT",
+  "@radix-ui/react-toolbar@1.2.8": "MIT",
+  "@radix-ui/react-tooltip@1.5.2": "MIT",
+  "@radix-ui/react-tooltip@1.5.3": "MIT",
+  "@radix-ui/react-use-callback-ref@1.1.8": "MIT",
+  "@radix-ui/react-use-callback-ref@1.1.9": "MIT",
+  "@radix-ui/react-use-controllable-state@1.3.5": "MIT",
+  "@radix-ui/react-use-controllable-state@1.3.6": "MIT",
+  "@radix-ui/react-use-effect-event@0.0.8": "MIT",
+  "@radix-ui/react-use-effect-event@0.0.9": "MIT",
+  "@radix-ui/react-use-escape-keydown@1.1.10": "MIT",
+  "@radix-ui/react-use-escape-keydown@1.1.9": "MIT",
+  "@radix-ui/react-use-is-hydrated@0.1.5": "MIT",
+  "@radix-ui/react-use-layout-effect@1.1.7": "MIT",
+  "@radix-ui/react-use-layout-effect@1.1.8": "MIT",
+  "@radix-ui/react-use-previous@1.1.6": "MIT",
+  "@radix-ui/react-use-size@1.1.10": "MIT",
+  "@radix-ui/react-use-size@1.1.9": "MIT",
+  "@radix-ui/react-visually-hidden@1.2.18": "MIT",
+  "@radix-ui/react-visually-hidden@1.2.19": "MIT",
+  "@radix-ui/utils@0.0.7": "MIT",
+  "@radix-ui/utils@0.0.8": "MIT",
+  "@react-aria/focus@3.22.1": "Apache-2.0",
+  "@react-aria/interactions@3.28.1": "Apache-2.0",
+  "@react-types/shared@3.37.1": "Apache-2.0",
+  "@reduxjs/toolkit@2.17.0": "MIT",
+  "@restart/hooks@0.4.16": "MIT",
+  "@rolldown/binding-android-arm-eabi@1.6.0": "MIT",
+  "@rolldown/binding-android-arm64@1.6.0": "MIT",
+  "@rolldown/binding-darwin-arm64@1.6.0": "MIT",
+  "@rolldown/binding-darwin-x64@1.6.0": "MIT",
+  "@rolldown/binding-freebsd-x64@1.6.0": "MIT",
+  "@rolldown/binding-linux-arm-gnueabihf@1.6.0": "MIT",
+  "@rolldown/binding-linux-arm64-gnu@1.6.0": "MIT",
+  "@rolldown/binding-linux-arm64-musl@1.6.0": "MIT",
+  "@rolldown/binding-linux-ppc64-gnu@1.6.0": "MIT",
+  "@rolldown/binding-linux-s390x-gnu@1.6.0": "MIT",
+  "@rolldown/binding-linux-x64-gnu@1.6.0": "MIT",
+  "@rolldown/binding-linux-x64-musl@1.6.0": "MIT",
+  "@rolldown/binding-openharmony-arm64@1.6.0": "MIT",
+  "@rolldown/binding-wasm32-wasi@1.6.0": "MIT",
+  "@rolldown/binding-win32-arm64-msvc@1.6.0": "MIT",
+  "@rolldown/binding-win32-x64-msvc@1.6.0": "MIT",
+  "@rolldown/pluginutils@1.1.2": "MIT",
+  "@sec-ant/readable-stream@0.4.1": "MIT",
+  "@shadcn/react@0.3.1": "MIT",
+  "@shadcn/registry@0.3.1": "MIT",
+  "@shikijs/core@4.8.3": "MIT",
+  "@shikijs/engine-javascript@4.8.3": "MIT",
+  "@shikijs/engine-oniguruma@4.8.3": "MIT",
+  "@shikijs/langs@4.8.3": "MIT",
+  "@shikijs/primitive@4.8.3": "MIT",
+  "@shikijs/themes@4.8.3": "MIT",
+  "@shikijs/transformers@4.8.3": "MIT",
+  "@shikijs/types@4.8.3": "MIT",
+  "@shikijs/vscode-textmate@10.1.0": "MIT",
+  "@sindresorhus/merge-streams@4.0.0": "MIT",
+  "@standard-schema/spec@1.1.0": "MIT",
+  "@standard-schema/utils@0.3.0": "MIT",
+  "@swc/helpers@0.5.24": "Apache-2.0",
+  "@tailwindcss/node@4.3.5": "MIT",
+  "@tailwindcss/oxide-android-arm64@4.3.5": "MIT",
+  "@tailwindcss/oxide-darwin-arm64@4.3.5": "MIT",
+  "@tailwindcss/oxide-darwin-x64@4.3.5": "MIT",
+  "@tailwindcss/oxide-freebsd-x64@4.3.5": "MIT",
+  "@tailwindcss/oxide-linux-arm-gnueabihf@4.3.5": "MIT",
+  "@tailwindcss/oxide-linux-arm64-gnu@4.3.5": "MIT",
+  "@tailwindcss/oxide-linux-arm64-musl@4.3.5": "MIT",
+  "@tailwindcss/oxide-linux-x64-gnu@4.3.5": "MIT",
+  "@tailwindcss/oxide-linux-x64-musl@4.3.5": "MIT",
+  "@tailwindcss/oxide-wasm32-wasi@4.3.5": "MIT",
+  "@tailwindcss/oxide-win32-arm64-msvc@4.3.5": "MIT",
+  "@tailwindcss/oxide-win32-x64-msvc@4.3.5": "MIT",
+  "@tailwindcss/oxide@4.3.5": "MIT",
+  "@tailwindcss/vite@4.3.5": "MIT",
+  "@tanstack/react-store@0.11.4": "MIT",
+  "@tanstack/react-table@9.3.8": "MIT",
+  "@tanstack/react-virtual@3.15.6": "MIT",
+  "@tanstack/store@0.11.3": "MIT",
+  "@tanstack/table-core@9.3.8": "MIT",
+  "@tanstack/virtual-core@3.22.4": "MIT",
+  "@tremor/react@3.18.7": "Apache 2.0",
+  "@ts-morph/common@0.29.1": "MIT",
+  "@tybys/wasm-util@0.10.3": "MIT",
+  "@types/canvas-confetti@1.9.0": "MIT",
+  "@types/d3-array@3.2.2": "MIT",
+  "@types/d3-color@3.1.3": "MIT",
+  "@types/d3-drag@3.0.7": "MIT",
+  "@types/d3-ease@3.0.2": "MIT",
+  "@types/d3-interpolate@3.0.4": "MIT",
+  "@types/d3-path@3.1.1": "MIT",
+  "@types/d3-scale@4.0.9": "MIT",
+  "@types/d3-selection@3.0.14": "MIT",
+  "@types/d3-shape@3.2.0": "MIT",
+  "@types/d3-time@3.0.4": "MIT",
+  "@types/d3-timer@3.0.2": "MIT",
+  "@types/d3-transition@3.0.9": "MIT",
+  "@types/d3-zoom@3.0.9": "MIT",
+  "@types/date-arithmetic@4.1.4": "MIT",
+  "@types/emscripten@1.41.6": "MIT",
+  "@types/hammerjs@2.0.46": "MIT",
+  "@types/hast@3.0.5": "MIT",
+  "@types/mdast@4.0.4": "MIT",
+  "@types/node@26.6.12": "MIT",
+  "@types/papaparse@5.5.3": "MIT",
+  "@types/prop-types@15.7.15": "MIT",
+  "@types/react-big-calendar@1.16.3": "MIT",
+  "@types/react-dom@19.3.0": "MIT",
+  "@types/react-reconciler@0.28.9": "MIT",
+  "@types/react-reconciler@0.34.0": "MIT",
+  "@types/react-transition-group@4.4.12": "MIT",
+  "@types/react@19.3.4": "MIT",
+  "@types/signature_pad@2.3.6": "MIT",
+  "@types/unist@3.0.3": "MIT",
+  "@types/validate-npm-package-name@4.0.2": "MIT",
+  "@types/warning@3.0.4": "MIT",
+  "@typescript/typescript-aix-ppc64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-android-arm64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-darwin-arm64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-darwin-x64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-freebsd-arm64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-freebsd-x64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-linux-arm64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-linux-arm@7.1.2": "Apache-2.0",
+  "@typescript/typescript-linux-loong64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-linux-mips64el@7.1.2": "Apache-2.0",
+  "@typescript/typescript-linux-ppc64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-linux-riscv64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-linux-s390x@7.1.2": "Apache-2.0",
+  "@typescript/typescript-linux-x64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-netbsd-arm64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-netbsd-x64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-openbsd-arm64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-openbsd-x64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-sunos-x64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-win32-arm64@7.1.2": "Apache-2.0",
+  "@typescript/typescript-win32-x64@7.1.2": "Apache-2.0",
+  "@ungap/structured-clone@1.4.1": "ISC",
+  "@vitejs/plugin-react@6.4.0": "MIT",
+  "@xyflow/react@13.1.0": "MIT",
+  "@xyflow/system@1.0.2": "MIT",
+  "@yudiel/react-qr-scanner@2.6.0": "MIT",
+  "@zxing/browser@0.2.1": "MIT",
+  "@zxing/library@0.23.0": "Apache-2.0",
+  "@zxing/text-encoding@0.9.0": "(Unlicense OR Apache-2.0)",
+  "ag-charts-types@15.0.0": "MIT",
+  "ag-grid-community@37.0.0": "MIT",
+  "ag-grid-react@37.0.0": "MIT",
+  "ag-stack@37.0.0": "MIT",
+  "ajv-formats@2.1.1": "MIT",
+  "ajv@8.21.0": "MIT",
+  "ansi-colors@4.1.3": "MIT",
+  "ansi-regex@5.0.1": "MIT",
+  "ansi-regex@6.6.0": "MIT",
+  "aria-hidden@1.2.6": "MIT",
+  "ast-types@0.16.4": "MIT",
+  "atomically@1.7.0": "MIT",
+  "attr-accept@4.0.1": "MIT",
+  "balanced-match@4.0.4": "MIT",
+  "barcode-detector@3.2.6": "MIT",
+  "baseline-browser-mapping@2.11.46": "Apache-2.0",
+  "bezier-easing@3.2.0": "MIT",
+  "brace-expansion@5.1.6": "MIT",
+  "braces@3.0.3": "MIT",
+  "browserslist@4.30.0": "MIT",
+  "bundle-name@4.1.1": "MIT",
+  "caniuse-lite@1.0.30001835": "CC-BY-4.0",
+  "canvas-confetti@1.9.4": "ISC",
+  "ccount@2.0.1": "MIT",
+  "chalk@5.6.2": "MIT",
+  "character-entities-html4@2.1.0": "MIT",
+  "character-entities-legacy@3.0.0": "MIT",
+  "class-variance-authority@0.7.1": "Apache-2.0",
+  "classcat@5.0.5": "MIT",
+  "cldrjs@0.5.5": "MIT",
+  "cli-cursor@5.0.0": "MIT",
+  "cli-spinners@2.9.2": "MIT",
+  "client-only@0.0.1": "MIT",
+  "clsx@2.1.1": "MIT",
+  "cmdk@1.1.1": "MIT",
+  "cn@0.2.6": "MIT",
+  "cn@0.5.2": "MIT",
+  "cobe@0.6.5": "MIT",
+  "code-block-writer@13.1.1": "MIT",
+  "comma-separated-tokens@2.0.3": "MIT",
+  "commander@11.1.0": "MIT",
+  "commander@14.0.3": "MIT",
+  "commander@2.20.3": "MIT",
+  "component-emitter@1.3.1": "MIT",
+  "component-emitter@2.0.0": "MIT",
+  "conf@10.2.0": "MIT",
+  "convert-source-map@2.0.0": "MIT",
+  "cross-spawn@7.1.2": "MIT",
+  "cssfilter@0.0.10": "MIT",
+  "csstype@3.2.4": "MIT",
+  "d3-array@3.2.5": "ISC",
+  "d3-color@3.1.1": "ISC",
+  "d3-dispatch@3.0.2": "ISC",
+  "d3-drag@3.0.1": "ISC",
+  "d3-ease@3.0.2": "BSD-3-Clause",
+  "d3-format@3.1.3": "ISC",
+  "d3-interpolate@3.0.2": "ISC",
+  "d3-path@3.1.1": "ISC",
+  "d3-scale@4.0.3": "ISC",
+  "d3-selection@3.0.1": "ISC",
+  "d3-shape@3.2.1": "ISC",
+  "d3-time-format@4.1.1": "ISC",
+  "d3-time@3.1.1": "ISC",
+  "d3-timer@3.0.2": "ISC",
+  "d3-transition@3.0.2": "ISC",
+  "d3-zoom@3.0.1": "ISC",
+  "date-arithmetic@4.1.0": "MIT",
+  "date-fns@3.6.0": "MIT",
+  "date-fns@4.4.0": "MIT",
+  "dayjs@1.11.23": "MIT",
+  "debounce-fn@4.0.0": "MIT",
+  "debug@4.4.3": "MIT",
+  "decimal.js-light@2.5.1": "MIT",
+  "dedent@1.7.2": "MIT",
+  "deepmerge@4.3.1": "MIT",
+  "default-browser-id@5.0.1": "MIT",
+  "default-browser@5.5.1": "MIT",
+  "define-lazy-prop@2.0.0": "MIT",
+  "define-lazy-prop@3.0.0": "MIT",
+  "dequal@2.0.3": "MIT",
+  "detect-libc@2.1.2": "Apache-2.0",
+  "detect-node-es@1.1.0": "MIT",
+  "devlop@1.1.0": "MIT",
+  "diff@8.0.4": "BSD-3-Clause",
+  "dom-helpers@5.2.1": "MIT",
+  "dom-helpers@6.0.1": "MIT",
+  "dot-prop@6.0.1": "MIT",
+  "dotenv@17.4.2": "BSD-2-Clause",
+  "echarts@6.1.0": "Apache-2.0",
+  "electron-to-chromium@1.5.517": "ISC",
+  "embla-carousel-react@8.6.0": "MIT",
+  "embla-carousel-reactive-utils@8.6.0": "MIT",
+  "embla-carousel@8.6.0": "MIT",
+  "emoji-regex@10.6.0": "MIT",
+  "enhanced-resolve@5.27.3": "MIT",
+  "enquirer@2.4.1": "MIT",
+  "env-paths@2.2.1": "MIT",
+  "es-toolkit@1.54.0": "MIT",
+  "escalade@3.2.0": "MIT",
+  "esm-env@1.2.2": "MIT",
+  "esprima@4.0.1": "BSD-2-Clause",
+  "eventemitter3@4.0.7": "MIT",
+  "eventemitter3@5.0.4": "MIT",
+  "execa@5.1.1": "MIT",
+  "execa@9.6.1": "MIT",
+  "fast-deep-equal@3.1.5": "MIT",
+  "fast-equals@5.4.8": "MIT",
+  "fast-glob@3.3.3": "MIT",
+  "fast-uri@3.1.9": "BSD-3-Clause",
+  "fastq@1.20.5": "ISC",
+  "fdir@6.5.0": "MIT",
+  "figures@6.1.0": "MIT",
+  "file-selector@5.0.3": "MIT",
+  "fill-range@7.1.1": "MIT",
+  "find-up@3.0.0": "MIT",
+  "framer-motion@15.0.4": "MIT",
+  "frappe-gantt@1.4.2": "MIT",
+  "fs-extra@11.4.1": "MIT",
+  "fsevents@2.3.3": "MIT",
+  "fuzzysort@3.1.0": "MIT",
+  "gensync@1.0.0-beta.2": "MIT",
+  "get-east-asian-width@1.7.0": "MIT",
+  "get-nonce@1.0.1": "MIT",
+  "get-own-enumerable-keys@1.0.0": "MIT",
+  "get-stream@6.0.1": "MIT",
+  "get-stream@9.0.1": "MIT",
+  "glob-parent@5.1.2": "ISC",
+  "globalize@1.7.1": "MIT",
+  "graceful-fs@4.2.12": "BlueOak-1.0.0",
+  "hast-util-to-html@9.0.7": "MIT",
+  "hast-util-whitespace@3.0.0": "MIT",
+  "html-void-elements@3.0.0": "MIT",
+  "human-signals@2.1.0": "Apache-2.0",
+  "human-signals@8.0.1": "Apache-2.0",
+  "ignore@5.3.2": "MIT",
+  "immer@11.2.26": "MIT",
+  "input-otp@1.5.0": "MIT",
+  "internmap@2.0.3": "ISC",
+  "invariant@2.2.4": "MIT",
+  "ip-address@10.7.8": "MIT",
+  "is-docker@2.2.1": "MIT",
+  "is-docker@3.0.0": "MIT",
+  "is-extglob@2.1.1": "MIT",
+  "is-glob@4.0.3": "MIT",
+  "is-in-ssh@1.0.0": "MIT",
+  "is-inside-container@1.0.0": "MIT",
+  "is-interactive@2.0.0": "MIT",
+  "is-number@7.0.0": "MIT",
+  "is-obj@2.0.0": "MIT",
+  "is-obj@3.0.0": "MIT",
+  "is-plain-obj@4.1.0": "MIT",
+  "is-regexp@3.1.0": "MIT",
+  "is-stream@2.0.1": "MIT",
+  "is-stream@4.0.1": "MIT",
+  "is-unicode-supported@1.3.0": "MIT",
+  "is-unicode-supported@2.1.0": "MIT",
+  "is-wsl@2.2.0": "MIT",
+  "is-wsl@3.1.1": "MIT",
+  "isexe@2.0.0": "ISC",
+  "isexe@3.1.5": "BlueOak-1.0.0",
+  "its-fine@2.1.1": "MIT",
+  "jiti@2.7.0": "MIT",
+  "js-tokens@4.0.0": "MIT",
+  "jsbarcode@3.12.3": "MIT",
+  "jsesc@3.1.0": "MIT",
+  "json-schema-traverse@1.1.0": "MIT",
+  "json-schema-typed@7.0.3": "BSD-2-Clause",
+  "json5@2.2.3": "MIT",
+  "jsonfile@6.2.1": "MIT",
+  "keycharm@0.4.0": "(Apache-2.0 OR MIT)",
+  "kleur@3.0.3": "MIT",
+  "kleur@4.1.5": "MIT",
+  "konva@10.14.0": "MIT",
+  "lightningcss-android-arm64@1.33.0": "MPL-2.0",
+  "lightningcss-darwin-arm64@1.33.0": "MPL-2.0",
+  "lightningcss-darwin-x64@1.33.0": "MPL-2.0",
+  "lightningcss-freebsd-x64@1.33.0": "MPL-2.0",
+  "lightningcss-linux-arm-gnueabihf@1.33.0": "MPL-2.0",
+  "lightningcss-linux-arm64-gnu@1.33.0": "MPL-2.0",
+  "lightningcss-linux-arm64-musl@1.33.0": "MPL-2.0",
+  "lightningcss-linux-x64-gnu@1.33.0": "MPL-2.0",
+  "lightningcss-linux-x64-musl@1.33.0": "MPL-2.0",
+  "lightningcss-win32-arm64-msvc@1.33.0": "MPL-2.0",
+  "lightningcss-win32-x64-msvc@1.33.0": "MPL-2.0",
+  "lightningcss@1.33.0": "MPL-2.0",
+  "locate-path@3.0.0": "MIT",
+  "lodash-es@4.18.1": "MIT",
+  "lodash@4.18.1": "MIT",
+  "log-symbols@6.0.0": "MIT",
+  "loose-envify@1.4.0": "MIT",
+  "lru-cache@5.1.1": "ISC",
+  "lucide-react@1.96.0": "ISC",
+  "lucide-react@1.97.0": "ISC",
+  "luxon@3.7.2": "MIT",
+  "magic-string@1.5.3": "MIT",
+  "mdast-util-to-hast@13.2.2": "MIT",
+  "memoize-one@6.0.0": "MIT",
+  "merge-stream@2.0.0": "MIT",
+  "merge2@1.4.1": "MIT",
+  "micromark-util-character@2.1.1": "MIT",
+  "micromark-util-encode@2.0.1": "MIT",
+  "micromark-util-sanitize-uri@2.0.1": "MIT",
+  "micromark-util-symbol@2.0.1": "MIT",
+  "micromark-util-types@2.0.3": "MIT",
+  "micromatch@4.0.8": "MIT",
+  "mimic-fn@2.1.0": "MIT",
+  "mimic-fn@3.1.0": "MIT",
+  "mimic-function@5.0.1": "MIT",
+  "minimatch@11.0.31": "BlueOak-1.0.0",
+  "minimist@1.2.8": "MIT",
+  "minisearch@7.3.0": "MIT",
+  "moment-timezone@0.5.48": "MIT",
+  "moment@2.31.0": "MIT",
+  "motion-dom@15.0.4": "MIT",
+  "motion-utils@15.0.4": "MIT",
+  "motion@15.0.4": "MIT",
+  "ms@2.1.3": "MIT",
+  "nanoid@3.3.20": "MIT",
+  "napi-windows-process-start-time@0.1.0": "MIT",
+  "node-releases@2.0.71": "MIT",
+  "npm-run-path@4.0.1": "MIT",
+  "npm-run-path@6.0.0": "MIT",
+  "number-flow@0.6.2": "MIT",
+  "object-assign@4.1.1": "MIT",
+  "object-treeify@1.1.33": "MIT",
+  "onetime@5.1.2": "MIT",
+  "onetime@7.0.0": "MIT",
+  "oniguruma-parser@0.12.2": "MIT",
+  "oniguruma-to-es@4.3.6": "MIT",
+  "open@11.0.4": "MIT",
+  "open@8.4.2": "MIT",
+  "ora@8.2.0": "MIT",
+  "p-limit@2.3.0": "MIT",
+  "p-locate@3.0.0": "MIT",
+  "p-try@2.2.0": "MIT",
+  "papaparse@5.7.2": "MIT",
+  "parse-ms@4.0.0": "MIT",
+  "path-browserify@1.0.1": "MIT",
+  "path-exists@3.0.0": "MIT",
+  "path-key@3.1.1": "MIT",
+  "path-key@4.0.0": "MIT",
+  "phenomenon@1.6.0": "MIT",
+  "picocolors@1.1.1": "ISC",
+  "picomatch@2.3.2": "MIT",
+  "picomatch@4.0.7": "MIT",
+  "pkg-up@3.1.0": "MIT",
+  "playwright-core@1.66.1": "Apache-2.0",
+  "postcss-selector-parser@7.2.1": "MIT",
+  "postcss@8.5.35": "MIT",
+  "powershell-utils@0.2.1": "MIT",
+  "pretty-ms@9.3.1": "MIT",
+  "prompts@2.4.2": "MIT",
+  "prop-types@15.8.1": "MIT",
+  "propagating-hammerjs@3.0.0": "MIT",
+  "property-information@7.2.0": "MIT",
+  "qrcode.react@4.2.0": "ISC",
+  "queue-microtask@1.2.3": "MIT",
+  "radix-ui@1.10.0": "MIT",
+  "radix-ui@1.10.1": "MIT",
+  "react-aria-components@1.23.0": "Apache-2.0",
+  "react-aria@3.54.0": "Apache-2.0",
+  "react-big-calendar@1.20.0": "MIT",
+  "react-compiler-runtime@1.0.0": "MIT",
+  "react-day-picker@10.0.3": "MIT",
+  "react-day-picker@8.10.2": "MIT",
+  "react-dom@19.3.1": "MIT",
+  "react-draggable@5.0.0": "MIT",
+  "react-dropzone@20.2.1": "MIT",
+  "react-dropzone@20.2.3": "MIT",
+  "react-error-boundary@6.1.7": "MIT",
+  "react-grid-layout@3.1.0": "MIT",
+  "react-hook-form@7.94.0": "MIT",
+  "react-is@16.13.1": "MIT",
+  "react-is@18.3.1": "MIT",
+  "react-is@19.3.1": "MIT",
+  "react-konva@19.3.2": "MIT",
+  "react-lifecycles-compat@3.0.4": "MIT",
+  "react-number-format@5.4.5": "MIT",
+  "react-overlays@5.2.1": "MIT",
+  "react-reconciler@0.34.0": "MIT",
+  "react-redux@9.3.3": "MIT",
+  "react-remove-scroll-bar@2.3.9": "MIT",
+  "react-remove-scroll@2.7.2": "MIT",
+  "react-resizable-panels@4.28.2": "MIT",
+  "react-resizable@5.0.0": "MIT",
+  "react-signature-canvas@1.1.0-alpha.2": "Apache-2.0",
+  "react-smooth@4.0.4": "MIT",
+  "react-stately@3.52.0": "Apache-2.0",
+  "react-style-singleton@2.2.3": "MIT",
+  "react-to-print@3.3.0": "MIT",
+  "react-transition-group@4.4.5": "BSD-3-Clause",
+  "react-transition-state@2.4.2": "MIT",
+  "react-tweet@3.3.1": "MIT",
+  "react-use-measure@2.1.7": "MIT",
+  "react-zoom-pan-pinch@4.4.0": "MIT",
+  "react@18.3.1": "MIT",
+  "react@19.3.1": "MIT",
+  "recast@0.23.21": "MIT",
+  "recharts-scale@0.4.5": "MIT",
+  "recharts@2.15.4": "MIT",
+  "recharts@3.11.3": "MIT",
+  "redux-thunk@3.1.0": "MIT",
+  "redux@5.0.1": "MIT",
+  "regex-recursion@6.0.2": "MIT",
+  "regex-utilities@2.3.0": "MIT",
+  "regex@6.1.0": "MIT",
+  "require-from-string@2.0.2": "MIT",
+  "reselect@5.2.0": "MIT",
+  "reselect@5.4.0": "MIT",
+  "restore-cursor@5.1.0": "MIT",
+  "reusify@1.1.0": "MIT",
+  "rolldown@1.6.0": "MIT",
+  "rough-notation@0.5.1": "MIT",
+  "rrule@2.8.1": "BSD-3-Clause",
+  "run-applescript@7.1.0": "MIT",
+  "run-parallel@1.2.0": "MIT",
+  "scheduler@0.28.0": "MIT",
+  "sdp@3.2.3": "MIT",
+  "semver@6.3.2": "ISC",
+  "semver@7.8.6": "ISC",
+  "shadcn@4.24.1": "MIT",
+  "shebang-command@2.0.0": "MIT",
+  "shebang-regex@3.0.0": "MIT",
+  "shiki@4.8.3": "MIT",
+  "signal-exit@3.0.7": "ISC",
+  "signal-exit@4.1.0": "ISC",
+  "signature_pad@2.3.2": "MIT",
+  "sisteransi@1.0.5": "MIT",
+  "smart-buffer@4.2.0": "MIT",
+  "socks@2.8.11": "MIT",
+  "sonner@2.0.8": "MIT",
+  "source-map-js@1.3.0": "BSD-3-Clause",
+  "source-map@0.6.1": "BSD-3-Clause",
+  "space-separated-tokens@2.0.2": "MIT",
+  "stdin-discarder@0.2.2": "MIT",
+  "string-width@7.2.0": "MIT",
+  "stringify-entities@4.0.5": "MIT",
+  "stringify-object@5.0.0": "BSD-2-Clause",
+  "strip-ansi@6.0.1": "MIT",
+  "strip-ansi@7.2.0": "MIT",
+  "strip-bom@3.0.0": "MIT",
+  "strip-final-newline@2.0.0": "MIT",
+  "strip-final-newline@4.0.0": "MIT",
+  "stylis@4.2.0": "MIT",
+  "svg-dotted-map@2.1.0": null,
+  "swr@2.5.1": "MIT",
+  "systeminformation@5.33.47": "MIT",
+  "tabbable@6.5.3": "MIT",
+  "tagged-tag@1.0.0": "MIT",
+  "tailwind-merge@2.6.2": "MIT",
+  "tailwind-merge@3.7.3": "MIT",
+  "tailwind-variants@4.1.0": "MIT",
+  "tailwind-variants@4.2.2": "MIT",
+  "tailwindcss@4.3.5": "MIT",
+  "tapable@2.3.6": "MIT",
+  "temporal-polyfill@1.0.9": "MIT",
+  "temporal-spec@1.0.1": "Apache-2.0",
+  "temporal-utils@1.0.5": "MIT",
+  "tiny-invariant@1.3.3": "MIT",
+  "tinyglobby@0.2.17": "MIT",
+  "to-regex-range@5.0.1": "MIT",
+  "trim-canvas@0.1.2": "Apache-2.0",
+  "trim-lines@3.0.1": "MIT",
+  "ts-custom-error@3.3.1": "MIT",
+  "ts-morph@28.0.0": "MIT",
+  "tsconfig-paths@4.2.0": "MIT",
+  "tslib@2.3.0": "0BSD",
+  "tslib@2.8.1": "0BSD",
+  "tslib@2.9.1": "0BSD",
+  "tw-animate-css@1.4.0": "MIT",
+  "type-fest@4.41.0": "(MIT OR CC0-1.0)",
+  "type-fest@5.10.0": "(MIT OR CC0-1.0)",
+  "typescript@7.1.2": "Apache-2.0",
+  "uncontrollable@7.2.1": "MIT",
+  "undici-types@8.9.0": "MIT",
+  "undici@7.30.5": "MIT",
+  "unicorn-magic@0.3.0": "MIT",
+  "unist-util-is@6.0.2": "MIT",
+  "unist-util-position@5.0.0": "MIT",
+  "unist-util-stringify-position@4.0.0": "MIT",
+  "unist-util-visit-parents@6.1.0": "MIT",
+  "unist-util-visit@5.2.0": "MIT",
+  "universalify@2.0.1": "MIT",
+  "update-browserslist-db@1.4.1": "MIT",
+  "uplot@1.6.32": "MIT",
+  "use-callback-ref@1.3.3": "MIT",
+  "use-sidecar@1.1.3": "MIT",
+  "use-sync-external-store@1.7.0": "MIT",
+  "util-deprecate@1.0.2": "MIT",
+  "uuid@14.0.3": "MIT",
+  "validate-npm-package-name@7.0.2": "ISC",
+  "vaul@1.1.2": "MIT",
+  "vfile-message@4.0.4": "MIT",
+  "vfile@6.0.4": "MIT",
+  "victory-vendor@36.9.2": "MIT AND ISC",
+  "victory-vendor@38.2.1": "MIT AND ISC AND BSD-3-Clause",
+  "vis-data@8.0.10": "(Apache-2.0 OR MIT)",
+  "vis-data@8.0.8": "(Apache-2.0 OR MIT)",
+  "vis-timeline@8.8.5": "(Apache-2.0 OR MIT)",
+  "vis-util@6.1.0": "(Apache-2.0 OR MIT)",
+  "vite@8.4.6": "MIT",
+  "warning@4.0.3": "MIT",
+  "webrtc-adapter@9.0.6": "BSD-3-Clause",
+  "which@2.0.2": "ISC",
+  "which@4.0.0": "ISC",
+  "wsl-utils@1.0.1": "MIT",
+  "xss@1.0.17": "MIT",
+  "yallist@3.1.1": "ISC",
+  "yocto-spinner@1.2.2": "MIT",
+  "yoctocolors@2.2.0": "MIT",
+  "zod@4.6.7": "MIT",
+  "zrender@6.1.0": "BSD-3-Clause",
+  "zundo@2.3.0": "MIT",
+  "zustand@5.1.1": "MIT",
+  "zwitch@2.0.4": "MIT",
+  "zxing-wasm@3.1.9": "MIT"
+ },
+ "catalog": {
+  "ag-grid-community": {
+   "spec": "ag-grid-community@37.0.0",
+   "closure": [
+    "ag-charts-types@15.0.0",
+    "ag-grid-community@37.0.0",
+    "ag-stack@37.0.0"
+   ]
+  },
+  "ag-grid-react": {
+   "spec": "ag-grid-react@37.0.0",
+   "closure": [
+    "ag-charts-types@15.0.0",
+    "ag-grid-community@37.0.0",
+    "ag-grid-react@37.0.0",
+    "ag-stack@37.0.0",
+    "js-tokens@4.0.0",
+    "loose-envify@1.4.0",
+    "object-assign@4.1.1",
+    "prop-types@15.8.1",
+    "react-dom@19.3.1",
+    "react-is@16.13.1",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "base-ui": {
+   "spec": "@base-ui/react@1.10.0",
+   "closure": [
+    "@babel/runtime@8.1.8",
+    "@base-ui/react@1.10.0",
+    "@base-ui/utils@0.6.0",
+    "@floating-ui/core@1.8.1",
+    "@floating-ui/dom@1.8.1",
+    "@floating-ui/react-dom@2.1.10",
+    "@floating-ui/utils@0.2.13",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "reselect@5.4.0",
+    "scheduler@0.28.0",
+    "use-sync-external-store@1.7.0"
+   ]
+  },
+  "bezier-easing": {
+   "spec": "bezier-easing@3.2.0",
+   "closure": [
+    "bezier-easing@3.2.0"
+   ]
+  },
+  "canvas-confetti": {
+   "spec": "canvas-confetti@1.9.4",
+   "closure": [
+    "canvas-confetti@1.9.4"
+   ]
+  },
+  "clsx": {
+   "spec": "clsx@2.1.1",
+   "closure": [
+    "clsx@2.1.1"
+   ]
+  },
+  "cmdk": {
+   "spec": "cmdk@1.1.1",
+   "closure": [
+    "@radix-ui/react-compose-refs@1.1.7",
+    "@radix-ui/react-context@1.3.2",
+    "@radix-ui/react-dialog@1.3.8",
+    "@radix-ui/react-dismissable-layer@1.3.1",
+    "@radix-ui/react-focus-guards@1.2.4",
+    "@radix-ui/react-focus-scope@1.4.1",
+    "@radix-ui/react-id@1.1.9",
+    "@radix-ui/react-portal@1.3.3",
+    "@radix-ui/react-presence@1.1.17",
+    "@radix-ui/react-primitive@2.2.6",
+    "@radix-ui/react-slot@1.5.6",
+    "@radix-ui/react-use-callback-ref@1.1.9",
+    "@radix-ui/react-use-controllable-state@1.3.6",
+    "@radix-ui/react-use-effect-event@0.0.9",
+    "@radix-ui/react-use-layout-effect@1.1.8",
+    "@radix-ui/utils@0.0.8",
+    "cmdk@1.1.1",
+    "detect-node-es@1.1.0",
+    "get-nonce@1.0.1",
+    "react-dom@19.3.1",
+    "react-remove-scroll-bar@2.3.9",
+    "react-remove-scroll@2.7.2",
+    "react-style-singleton@2.2.3",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "tslib@2.9.1",
+    "use-callback-ref@1.3.3",
+    "use-sidecar@1.1.3"
+   ]
+  },
+  "cn": {
+   "spec": "cn@0.5.2",
+   "closure": [
+    "cn@0.5.2"
+   ]
+  },
+  "cobe": {
+   "spec": "cobe@0.6.5",
+   "closure": [
+    "cobe@0.6.5",
+    "phenomenon@1.6.0"
+   ]
+  },
+  "component-emitter": {
+   "spec": "component-emitter@2.0.0",
+   "closure": [
+    "component-emitter@2.0.0"
+   ]
+  },
+  "cva": {
+   "spec": "class-variance-authority@0.7.1",
+   "closure": [
+    "class-variance-authority@0.7.1",
+    "clsx@2.1.1"
+   ]
+  },
+  "d3-scale": {
+   "spec": "d3-scale@4.0.3",
+   "closure": [
+    "d3-array@3.2.5",
+    "d3-color@3.1.1",
+    "d3-format@3.1.3",
+    "d3-interpolate@3.0.2",
+    "d3-scale@4.0.3",
+    "d3-time-format@4.1.1",
+    "d3-time@3.1.1",
+    "internmap@2.0.3"
+   ]
+  },
+  "date-fns": {
+   "spec": "date-fns@4.4.0",
+   "closure": [
+    "date-fns@4.4.0"
+   ]
+  },
+  "dayjs": {
+   "spec": "dayjs@1.11.23",
+   "closure": [
+    "dayjs@1.11.23"
+   ]
+  },
+  "dnd-kit-core": {
+   "spec": "@dnd-kit/core@6.3.1",
+   "closure": [
+    "@dnd-kit/accessibility@3.1.1",
+    "@dnd-kit/core@6.3.1",
+    "@dnd-kit/utilities@3.2.2",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "tslib@2.9.1"
+   ]
+  },
+  "dnd-kit-react": {
+   "spec": "@dnd-kit/react@0.5.4",
+   "closure": [
+    "@dnd-kit/abstract@0.5.4",
+    "@dnd-kit/collision@0.5.4",
+    "@dnd-kit/dom@0.5.4",
+    "@dnd-kit/geometry@0.5.4",
+    "@dnd-kit/react@0.5.4",
+    "@dnd-kit/state@0.5.4",
+    "@preact/signals-core@1.15.0",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "tslib@2.9.1"
+   ]
+  },
+  "dnd-kit-sortable": {
+   "spec": "@dnd-kit/sortable@10.0.0",
+   "closure": [
+    "@dnd-kit/accessibility@3.1.1",
+    "@dnd-kit/core@6.3.1",
+    "@dnd-kit/sortable@10.0.0",
+    "@dnd-kit/utilities@3.2.2",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "tslib@2.9.1"
+   ]
+  },
+  "dnd-kit-utilities": {
+   "spec": "@dnd-kit/utilities@3.2.2",
+   "closure": [
+    "@dnd-kit/utilities@3.2.2",
+    "react@19.3.1",
+    "tslib@2.9.1"
+   ]
+  },
+  "echarts": {
+   "spec": "echarts@6.1.0",
+   "closure": [
+    "echarts@6.1.0",
+    "tslib@2.3.0",
+    "zrender@6.1.0"
+   ]
+  },
+  "egjs-hammerjs": {
+   "spec": "@egjs/hammerjs@2.0.17",
+   "closure": [
+    "@egjs/hammerjs@2.0.17",
+    "@types/hammerjs@2.0.46"
+   ]
+  },
+  "embla-carousel-react": {
+   "spec": "embla-carousel-react@8.6.0",
+   "closure": [
+    "embla-carousel-react@8.6.0",
+    "embla-carousel-reactive-utils@8.6.0",
+    "embla-carousel@8.6.0",
+    "react@19.3.1"
+   ]
+  },
+  "fontsource-biz-udpgothic": {
+   "spec": "@fontsource/biz-udpgothic@6.0.1",
+   "closure": [
+    "@fontsource/biz-udpgothic@6.0.1"
+   ]
+  },
+  "fontsource-inter": {
+   "spec": "@fontsource/inter@6.0.1",
+   "closure": [
+    "@fontsource/inter@6.0.1"
+   ]
+  },
+  "frappe-gantt": {
+   "spec": "frappe-gantt@1.4.2",
+   "closure": [
+    "frappe-gantt@1.4.2"
+   ]
+  },
+  "fullcalendar": {
+   "spec": "@fullcalendar/react@7.2.0",
+   "closure": [
+    "@full-ui/headless-calendar@7.2.0",
+    "@fullcalendar/core@7.2.0",
+    "@fullcalendar/react@7.2.0",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "temporal-polyfill@1.0.9",
+    "temporal-spec@1.0.1",
+    "temporal-utils@1.0.5"
+   ]
+  },
+  "heroui": {
+   "spec": "@heroui/react@3.2.9",
+   "closure": [
+    "@heroui/react@3.2.9",
+    "@heroui/styles@3.2.9",
+    "@internationalized/date@3.12.4",
+    "@internationalized/number@3.6.10",
+    "@internationalized/string@3.2.10",
+    "@react-types/shared@3.37.1",
+    "@swc/helpers@0.5.24",
+    "aria-hidden@1.2.6",
+    "client-only@0.0.1",
+    "clsx@2.1.1",
+    "input-otp@1.5.0",
+    "react-aria-components@1.23.0",
+    "react-aria@3.54.0",
+    "react-dom@19.3.1",
+    "react-stately@3.52.0",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "tailwind-variants@4.1.0",
+    "tailwindcss@4.3.5",
+    "tslib@2.9.1",
+    "tw-animate-css@1.4.0",
+    "use-sync-external-store@1.7.0"
+   ]
+  },
+  "heroui-styles": {
+   "spec": "@heroui/styles@3.2.9",
+   "closure": [
+    "@heroui/styles@3.2.9",
+    "tailwind-variants@4.1.0",
+    "tailwindcss@4.3.5",
+    "tw-animate-css@1.4.0"
+   ]
+  },
+  "input-otp": {
+   "spec": "input-otp@1.5.0",
+   "closure": [
+    "input-otp@1.5.0",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "internationalized-date": {
+   "spec": "@internationalized/date@3.12.4",
+   "closure": [
+    "@internationalized/date@3.12.4",
+    "@swc/helpers@0.5.24"
+   ]
+  },
+  "jsbarcode": {
+   "spec": "jsbarcode@3.12.3",
+   "closure": [
+    "jsbarcode@3.12.3"
+   ]
+  },
+  "keycharm": {
+   "spec": "keycharm@0.4.0",
+   "closure": [
+    "keycharm@0.4.0"
+   ]
+  },
+  "konva": {
+   "spec": "konva@10.14.0",
+   "closure": [
+    "konva@10.14.0"
+   ]
+  },
+  "lucide-react": {
+   "spec": "lucide-react@1.97.0",
+   "closure": [
+    "lucide-react@1.97.0",
+    "react@19.3.1"
+   ]
+  },
+  "mantine": {
+   "spec": "@mantine/core@9.9.3",
+   "closure": [
+    "@floating-ui/core@1.8.1",
+    "@floating-ui/dom@1.8.1",
+    "@floating-ui/react-dom@2.1.10",
+    "@floating-ui/react@0.27.20",
+    "@floating-ui/utils@0.2.13",
+    "@mantine/core@9.9.3",
+    "@mantine/hooks@9.9.3",
+    "clsx@2.1.1",
+    "detect-node-es@1.1.0",
+    "get-nonce@1.0.1",
+    "react-dom@19.3.1",
+    "react-number-format@5.4.5",
+    "react-remove-scroll-bar@2.3.9",
+    "react-remove-scroll@2.7.2",
+    "react-style-singleton@2.2.3",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "tabbable@6.5.3",
+    "tagged-tag@1.0.0",
+    "tslib@2.9.1",
+    "type-fest@5.10.0",
+    "use-callback-ref@1.3.3",
+    "use-sidecar@1.1.3"
+   ]
+  },
+  "mantine-charts": {
+   "spec": "@mantine/charts@9.9.3",
+   "closure": [
+    "@floating-ui/core@1.8.1",
+    "@floating-ui/dom@1.8.1",
+    "@floating-ui/react-dom@2.1.10",
+    "@floating-ui/react@0.27.20",
+    "@floating-ui/utils@0.2.13",
+    "@mantine/charts@9.9.3",
+    "@mantine/core@9.9.3",
+    "@mantine/hooks@9.9.3",
+    "@reduxjs/toolkit@2.17.0",
+    "@standard-schema/spec@1.1.0",
+    "@standard-schema/utils@0.3.0",
+    "@types/d3-array@3.2.2",
+    "@types/d3-color@3.1.3",
+    "@types/d3-ease@3.0.2",
+    "@types/d3-interpolate@3.0.4",
+    "@types/d3-path@3.1.1",
+    "@types/d3-scale@4.0.9",
+    "@types/d3-shape@3.2.0",
+    "@types/d3-time@3.0.4",
+    "@types/d3-timer@3.0.2",
+    "clsx@2.1.1",
+    "d3-array@3.2.5",
+    "d3-color@3.1.1",
+    "d3-ease@3.0.2",
+    "d3-format@3.1.3",
+    "d3-interpolate@3.0.2",
+    "d3-path@3.1.1",
+    "d3-scale@4.0.3",
+    "d3-shape@3.2.1",
+    "d3-time-format@4.1.1",
+    "d3-time@3.1.1",
+    "d3-timer@3.0.2",
+    "decimal.js-light@2.5.1",
+    "detect-node-es@1.1.0",
+    "es-toolkit@1.54.0",
+    "eventemitter3@5.0.4",
+    "get-nonce@1.0.1",
+    "immer@11.2.26",
+    "internmap@2.0.3",
+    "react-dom@19.3.1",
+    "react-is@19.3.1",
+    "react-number-format@5.4.5",
+    "react-redux@9.3.3",
+    "react-remove-scroll-bar@2.3.9",
+    "react-remove-scroll@2.7.2",
+    "react-style-singleton@2.2.3",
+    "react@19.3.1",
+    "recharts@3.11.3",
+    "redux-thunk@3.1.0",
+    "redux@5.0.1",
+    "reselect@5.2.0",
+    "reselect@5.4.0",
+    "scheduler@0.28.0",
+    "tabbable@6.5.3",
+    "tagged-tag@1.0.0",
+    "tiny-invariant@1.3.3",
+    "tslib@2.9.1",
+    "type-fest@5.10.0",
+    "use-callback-ref@1.3.3",
+    "use-sidecar@1.1.3",
+    "use-sync-external-store@1.7.0",
+    "victory-vendor@38.2.1"
+   ]
+  },
+  "mantine-dates": {
+   "spec": "@mantine/dates@9.9.3",
+   "closure": [
+    "@floating-ui/core@1.8.1",
+    "@floating-ui/dom@1.8.1",
+    "@floating-ui/react-dom@2.1.10",
+    "@floating-ui/react@0.27.20",
+    "@floating-ui/utils@0.2.13",
+    "@mantine/core@9.9.3",
+    "@mantine/dates@9.9.3",
+    "@mantine/hooks@9.9.3",
+    "clsx@2.1.1",
+    "dayjs@1.11.23",
+    "detect-node-es@1.1.0",
+    "get-nonce@1.0.1",
+    "react-dom@19.3.1",
+    "react-number-format@5.4.5",
+    "react-remove-scroll-bar@2.3.9",
+    "react-remove-scroll@2.7.2",
+    "react-style-singleton@2.2.3",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "tabbable@6.5.3",
+    "tagged-tag@1.0.0",
+    "tslib@2.9.1",
+    "type-fest@5.10.0",
+    "use-callback-ref@1.3.3",
+    "use-sidecar@1.1.3"
+   ]
+  },
+  "mantine-dropzone": {
+   "spec": "@mantine/dropzone@9.9.3",
+   "closure": [
+    "@floating-ui/core@1.8.1",
+    "@floating-ui/dom@1.8.1",
+    "@floating-ui/react-dom@2.1.10",
+    "@floating-ui/react@0.27.20",
+    "@floating-ui/utils@0.2.13",
+    "@mantine/core@9.9.3",
+    "@mantine/dropzone@9.9.3",
+    "@mantine/hooks@9.9.3",
+    "attr-accept@4.0.1",
+    "clsx@2.1.1",
+    "detect-node-es@1.1.0",
+    "file-selector@5.0.3",
+    "get-nonce@1.0.1",
+    "react-dom@19.3.1",
+    "react-dropzone@20.2.1",
+    "react-number-format@5.4.5",
+    "react-remove-scroll-bar@2.3.9",
+    "react-remove-scroll@2.7.2",
+    "react-style-singleton@2.2.3",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "tabbable@6.5.3",
+    "tagged-tag@1.0.0",
+    "tslib@2.9.1",
+    "type-fest@5.10.0",
+    "use-callback-ref@1.3.3",
+    "use-sidecar@1.1.3"
+   ]
+  },
+  "mantine-hooks": {
+   "spec": "@mantine/hooks@9.9.3",
+   "closure": [
+    "@mantine/hooks@9.9.3",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "mantine-modals": {
+   "spec": "@mantine/modals@9.9.3",
+   "closure": [
+    "@floating-ui/core@1.8.1",
+    "@floating-ui/dom@1.8.1",
+    "@floating-ui/react-dom@2.1.10",
+    "@floating-ui/react@0.27.20",
+    "@floating-ui/utils@0.2.13",
+    "@mantine/core@9.9.3",
+    "@mantine/hooks@9.9.3",
+    "@mantine/modals@9.9.3",
+    "clsx@2.1.1",
+    "detect-node-es@1.1.0",
+    "get-nonce@1.0.1",
+    "react-dom@19.3.1",
+    "react-number-format@5.4.5",
+    "react-remove-scroll-bar@2.3.9",
+    "react-remove-scroll@2.7.2",
+    "react-style-singleton@2.2.3",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "tabbable@6.5.3",
+    "tagged-tag@1.0.0",
+    "tslib@2.9.1",
+    "type-fest@5.10.0",
+    "use-callback-ref@1.3.3",
+    "use-sidecar@1.1.3"
+   ]
+  },
+  "mantine-notifications": {
+   "spec": "@mantine/notifications@9.9.3",
+   "closure": [
+    "@babel/runtime@7.29.20",
+    "@floating-ui/core@1.8.1",
+    "@floating-ui/dom@1.8.1",
+    "@floating-ui/react-dom@2.1.10",
+    "@floating-ui/react@0.27.20",
+    "@floating-ui/utils@0.2.13",
+    "@mantine/core@9.9.3",
+    "@mantine/hooks@9.9.3",
+    "@mantine/notifications@9.9.3",
+    "@mantine/store@9.9.3",
+    "clsx@2.1.1",
+    "csstype@3.2.4",
+    "detect-node-es@1.1.0",
+    "dom-helpers@5.2.1",
+    "get-nonce@1.0.1",
+    "js-tokens@4.0.0",
+    "loose-envify@1.4.0",
+    "object-assign@4.1.1",
+    "prop-types@15.8.1",
+    "react-dom@19.3.1",
+    "react-is@16.13.1",
+    "react-number-format@5.4.5",
+    "react-remove-scroll-bar@2.3.9",
+    "react-remove-scroll@2.7.2",
+    "react-style-singleton@2.2.3",
+    "react-transition-group@4.4.5",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "tabbable@6.5.3",
+    "tagged-tag@1.0.0",
+    "tslib@2.9.1",
+    "type-fest@5.10.0",
+    "use-callback-ref@1.3.3",
+    "use-sidecar@1.1.3"
+   ]
+  },
+  "mantine-schedule": {
+   "spec": "@mantine/schedule@9.9.3",
+   "closure": [
+    "@floating-ui/core@1.8.1",
+    "@floating-ui/dom@1.8.1",
+    "@floating-ui/react-dom@2.1.10",
+    "@floating-ui/react@0.27.20",
+    "@floating-ui/utils@0.2.13",
+    "@mantine/core@9.9.3",
+    "@mantine/dates@9.9.3",
+    "@mantine/hooks@9.9.3",
+    "@mantine/schedule@9.9.3",
+    "clsx@2.1.1",
+    "dayjs@1.11.23",
+    "detect-node-es@1.1.0",
+    "get-nonce@1.0.1",
+    "react-dom@19.3.1",
+    "react-number-format@5.4.5",
+    "react-remove-scroll-bar@2.3.9",
+    "react-remove-scroll@2.7.2",
+    "react-style-singleton@2.2.3",
+    "react@19.3.1",
+    "rrule@2.8.1",
+    "scheduler@0.28.0",
+    "tabbable@6.5.3",
+    "tagged-tag@1.0.0",
+    "tslib@2.9.1",
+    "type-fest@5.10.0",
+    "use-callback-ref@1.3.3",
+    "use-sidecar@1.1.3"
+   ]
+  },
+  "mantine-spotlight": {
+   "spec": "@mantine/spotlight@9.9.3",
+   "closure": [
+    "@floating-ui/core@1.8.1",
+    "@floating-ui/dom@1.8.1",
+    "@floating-ui/react-dom@2.1.10",
+    "@floating-ui/react@0.27.20",
+    "@floating-ui/utils@0.2.13",
+    "@mantine/core@9.9.3",
+    "@mantine/hooks@9.9.3",
+    "@mantine/spotlight@9.9.3",
+    "@mantine/store@9.9.3",
+    "clsx@2.1.1",
+    "detect-node-es@1.1.0",
+    "get-nonce@1.0.1",
+    "react-dom@19.3.1",
+    "react-number-format@5.4.5",
+    "react-remove-scroll-bar@2.3.9",
+    "react-remove-scroll@2.7.2",
+    "react-style-singleton@2.2.3",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "tabbable@6.5.3",
+    "tagged-tag@1.0.0",
+    "tslib@2.9.1",
+    "type-fest@5.10.0",
+    "use-callback-ref@1.3.3",
+    "use-sidecar@1.1.3"
+   ]
+  },
+  "minisearch": {
+   "spec": "minisearch@7.3.0",
+   "closure": [
+    "minisearch@7.3.0"
+   ]
+  },
+  "moment": {
+   "spec": "moment@2.31.0",
+   "closure": [
+    "moment@2.31.0"
+   ]
+  },
+  "motion": {
+   "spec": "motion@15.0.4",
+   "closure": [
+    "framer-motion@15.0.4",
+    "motion-dom@15.0.4",
+    "motion-utils@15.0.4",
+    "motion@15.0.4"
+   ]
+  },
+  "mui-x-data-grid": {
+   "spec": "@mui/x-data-grid@9.20.0",
+   "closure": [
+    "@babel/runtime@7.29.20",
+    "@babel/runtime@8.1.8",
+    "@base-ui/utils@0.5.0",
+    "@emotion/cache@11.14.0",
+    "@emotion/hash@0.9.2",
+    "@emotion/memoize@0.9.0",
+    "@emotion/serialize@1.3.3",
+    "@emotion/sheet@1.4.0",
+    "@emotion/unitless@0.10.0",
+    "@emotion/utils@1.4.2",
+    "@emotion/weak-memoize@0.4.0",
+    "@floating-ui/utils@0.2.13",
+    "@mui/core-downloads-tracker@9.6.0",
+    "@mui/material@9.6.0",
+    "@mui/private-theming@9.6.0",
+    "@mui/styled-engine@9.6.0",
+    "@mui/system@9.6.0",
+    "@mui/types@9.6.0",
+    "@mui/utils@9.6.0",
+    "@mui/x-data-grid@9.20.0",
+    "@mui/x-internals@9.19.0",
+    "@mui/x-virtualizer@0.8.0",
+    "@popperjs/core@2.11.8",
+    "@types/prop-types@15.7.15",
+    "@types/react-transition-group@4.4.12",
+    "@types/react@19.3.4",
+    "clsx@2.1.1",
+    "csstype@3.2.4",
+    "dom-helpers@5.2.1",
+    "js-tokens@4.0.0",
+    "loose-envify@1.4.0",
+    "object-assign@4.1.1",
+    "prop-types@15.8.1",
+    "react-dom@19.3.1",
+    "react-is@16.13.1",
+    "react-is@19.3.1",
+    "react-transition-group@4.4.5",
+    "react@19.3.1",
+    "reselect@5.4.0",
+    "scheduler@0.28.0",
+    "stylis@4.2.0",
+    "use-sync-external-store@1.7.0"
+   ]
+  },
+  "number-flow": {
+   "spec": "@number-flow/react@0.6.2",
+   "closure": [
+    "@number-flow/react@0.6.2",
+    "esm-env@1.2.2",
+    "number-flow@0.6.2",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "papaparse": {
+   "spec": "papaparse@5.7.2",
+   "closure": [
+    "papaparse@5.7.2"
+   ]
+  },
+  "playwright-core": {
+   "spec": "playwright-core@1.66.1",
+   "closure": [
+    "playwright-core@1.66.1"
+   ]
+  },
+  "prop-types": {
+   "spec": "prop-types@15.8.1",
+   "closure": [
+    "js-tokens@4.0.0",
+    "loose-envify@1.4.0",
+    "object-assign@4.1.1",
+    "prop-types@15.8.1",
+    "react-is@16.13.1"
+   ]
+  },
+  "propagating-hammerjs": {
+   "spec": "propagating-hammerjs@3.0.0",
+   "closure": [
+    "@egjs/hammerjs@2.0.17",
+    "@types/hammerjs@2.0.46",
+    "propagating-hammerjs@3.0.0"
+   ]
+  },
+  "qrcode-react": {
+   "spec": "qrcode.react@4.2.0",
+   "closure": [
+    "qrcode.react@4.2.0",
+    "react@19.3.1"
+   ]
+  },
+  "radix-react-accordion": {
+   "spec": "@radix-ui/react-accordion@1.3.8",
+   "closure": [
+    "@radix-ui/react-accordion@1.3.8",
+    "@radix-ui/react-collapsible@1.2.8",
+    "@radix-ui/react-collection@1.2.6",
+    "@radix-ui/react-compose-refs@1.1.7",
+    "@radix-ui/react-context@1.3.2",
+    "@radix-ui/react-direction@1.2.2",
+    "@radix-ui/react-id@1.1.9",
+    "@radix-ui/react-presence@1.1.17",
+    "@radix-ui/react-primitive@2.2.6",
+    "@radix-ui/react-slot@1.5.6",
+    "@radix-ui/react-use-controllable-state@1.3.6",
+    "@radix-ui/react-use-effect-event@0.0.9",
+    "@radix-ui/react-use-layout-effect@1.1.8",
+    "@radix-ui/utils@0.0.8",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "radix-react-checkbox": {
+   "spec": "@radix-ui/react-checkbox@1.4.8",
+   "closure": [
+    "@radix-ui/react-checkbox@1.4.8",
+    "@radix-ui/react-compose-refs@1.1.7",
+    "@radix-ui/react-context@1.3.2",
+    "@radix-ui/react-presence@1.1.17",
+    "@radix-ui/react-primitive@2.2.6",
+    "@radix-ui/react-slot@1.5.6",
+    "@radix-ui/react-use-callback-ref@1.1.9",
+    "@radix-ui/react-use-controllable-state@1.3.6",
+    "@radix-ui/react-use-effect-event@0.0.9",
+    "@radix-ui/react-use-is-hydrated@0.1.5",
+    "@radix-ui/react-use-layout-effect@1.1.8",
+    "@radix-ui/react-use-size@1.1.10",
+    "@radix-ui/utils@0.0.8",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "radix-react-hover-card": {
+   "spec": "@radix-ui/react-hover-card@1.3.3",
+   "closure": [
+    "@floating-ui/core@1.8.1",
+    "@floating-ui/dom@1.8.1",
+    "@floating-ui/react-dom@2.1.10",
+    "@floating-ui/utils@0.2.13",
+    "@radix-ui/react-arrow@1.1.23",
+    "@radix-ui/react-compose-refs@1.1.7",
+    "@radix-ui/react-context@1.3.2",
+    "@radix-ui/react-dismissable-layer@1.3.1",
+    "@radix-ui/react-focus-scope@1.4.1",
+    "@radix-ui/react-hover-card@1.3.3",
+    "@radix-ui/react-popper@1.5.3",
+    "@radix-ui/react-portal@1.3.3",
+    "@radix-ui/react-presence@1.1.17",
+    "@radix-ui/react-primitive@2.2.6",
+    "@radix-ui/react-slot@1.5.6",
+    "@radix-ui/react-use-callback-ref@1.1.9",
+    "@radix-ui/react-use-controllable-state@1.3.6",
+    "@radix-ui/react-use-effect-event@0.0.9",
+    "@radix-ui/react-use-layout-effect@1.1.8",
+    "@radix-ui/react-use-size@1.1.10",
+    "@radix-ui/utils@0.0.8",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "radix-react-icons": {
+   "spec": "@radix-ui/react-icons@1.3.2",
+   "closure": [
+    "@radix-ui/react-icons@1.3.2",
+    "react@19.3.1"
+   ]
+  },
+  "radix-react-label": {
+   "spec": "@radix-ui/react-label@2.1.23",
+   "closure": [
+    "@radix-ui/react-compose-refs@1.1.7",
+    "@radix-ui/react-label@2.1.23",
+    "@radix-ui/react-primitive@2.2.6",
+    "@radix-ui/react-slot@1.5.6",
+    "@radix-ui/utils@0.0.8",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "radix-react-popover": {
+   "spec": "@radix-ui/react-popover@1.5.1",
+   "closure": [
+    "@floating-ui/core@1.8.1",
+    "@floating-ui/dom@1.8.1",
+    "@floating-ui/react-dom@2.1.10",
+    "@floating-ui/utils@0.2.13",
+    "@radix-ui/react-arrow@1.1.23",
+    "@radix-ui/react-compose-refs@1.1.7",
+    "@radix-ui/react-context@1.3.2",
+    "@radix-ui/react-dismissable-layer@1.3.1",
+    "@radix-ui/react-focus-guards@1.2.4",
+    "@radix-ui/react-focus-scope@1.4.1",
+    "@radix-ui/react-id@1.1.9",
+    "@radix-ui/react-popover@1.5.1",
+    "@radix-ui/react-popper@1.5.3",
+    "@radix-ui/react-portal@1.3.3",
+    "@radix-ui/react-presence@1.1.17",
+    "@radix-ui/react-primitive@2.2.6",
+    "@radix-ui/react-slot@1.5.6",
+    "@radix-ui/react-use-callback-ref@1.1.9",
+    "@radix-ui/react-use-controllable-state@1.3.6",
+    "@radix-ui/react-use-effect-event@0.0.9",
+    "@radix-ui/react-use-layout-effect@1.1.8",
+    "@radix-ui/react-use-size@1.1.10",
+    "@radix-ui/react-visually-hidden@1.2.19",
+    "@radix-ui/utils@0.0.8",
+    "detect-node-es@1.1.0",
+    "get-nonce@1.0.1",
+    "react-dom@19.3.1",
+    "react-remove-scroll-bar@2.3.9",
+    "react-remove-scroll@2.7.2",
+    "react-style-singleton@2.2.3",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "tslib@2.9.1",
+    "use-callback-ref@1.3.3",
+    "use-sidecar@1.1.3"
+   ]
+  },
+  "radix-react-radio-group": {
+   "spec": "@radix-ui/react-radio-group@1.5.8",
+   "closure": [
+    "@radix-ui/react-collection@1.2.6",
+    "@radix-ui/react-compose-refs@1.1.7",
+    "@radix-ui/react-context@1.3.2",
+    "@radix-ui/react-direction@1.2.2",
+    "@radix-ui/react-id@1.1.9",
+    "@radix-ui/react-presence@1.1.17",
+    "@radix-ui/react-primitive@2.2.6",
+    "@radix-ui/react-radio-group@1.5.8",
+    "@radix-ui/react-roving-focus@1.3.1",
+    "@radix-ui/react-slot@1.5.6",
+    "@radix-ui/react-use-callback-ref@1.1.9",
+    "@radix-ui/react-use-controllable-state@1.3.6",
+    "@radix-ui/react-use-effect-event@0.0.9",
+    "@radix-ui/react-use-is-hydrated@0.1.5",
+    "@radix-ui/react-use-layout-effect@1.1.8",
+    "@radix-ui/react-use-size@1.1.10",
+    "@radix-ui/utils@0.0.8",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "radix-react-slider": {
+   "spec": "@radix-ui/react-slider@1.7.3",
+   "closure": [
+    "@radix-ui/react-collection@1.2.6",
+    "@radix-ui/react-compose-refs@1.1.7",
+    "@radix-ui/react-context@1.3.2",
+    "@radix-ui/react-direction@1.2.2",
+    "@radix-ui/react-primitive@2.2.6",
+    "@radix-ui/react-slider@1.7.3",
+    "@radix-ui/react-slot@1.5.6",
+    "@radix-ui/react-use-callback-ref@1.1.9",
+    "@radix-ui/react-use-controllable-state@1.3.6",
+    "@radix-ui/react-use-effect-event@0.0.9",
+    "@radix-ui/react-use-layout-effect@1.1.8",
+    "@radix-ui/react-use-size@1.1.10",
+    "@radix-ui/utils@0.0.8",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "radix-react-slot": {
+   "spec": "@radix-ui/react-slot@1.5.6",
+   "closure": [
+    "@radix-ui/react-compose-refs@1.1.7",
+    "@radix-ui/react-slot@1.5.6",
+    "@radix-ui/utils@0.0.8",
+    "react@19.3.1"
+   ]
+  },
+  "radix-react-switch": {
+   "spec": "@radix-ui/react-switch@1.4.8",
+   "closure": [
+    "@radix-ui/react-compose-refs@1.1.7",
+    "@radix-ui/react-context@1.3.2",
+    "@radix-ui/react-primitive@2.2.6",
+    "@radix-ui/react-slot@1.5.6",
+    "@radix-ui/react-switch@1.4.8",
+    "@radix-ui/react-use-callback-ref@1.1.9",
+    "@radix-ui/react-use-controllable-state@1.3.6",
+    "@radix-ui/react-use-effect-event@0.0.9",
+    "@radix-ui/react-use-is-hydrated@0.1.5",
+    "@radix-ui/react-use-layout-effect@1.1.8",
+    "@radix-ui/react-use-size@1.1.10",
+    "@radix-ui/utils@0.0.8",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "radix-react-tabs": {
+   "spec": "@radix-ui/react-tabs@1.2.8",
+   "closure": [
+    "@radix-ui/react-collection@1.2.6",
+    "@radix-ui/react-compose-refs@1.1.7",
+    "@radix-ui/react-context@1.3.2",
+    "@radix-ui/react-direction@1.2.2",
+    "@radix-ui/react-id@1.1.9",
+    "@radix-ui/react-presence@1.1.17",
+    "@radix-ui/react-primitive@2.2.6",
+    "@radix-ui/react-roving-focus@1.3.1",
+    "@radix-ui/react-slot@1.5.6",
+    "@radix-ui/react-tabs@1.2.8",
+    "@radix-ui/react-use-callback-ref@1.1.9",
+    "@radix-ui/react-use-controllable-state@1.3.6",
+    "@radix-ui/react-use-effect-event@0.0.9",
+    "@radix-ui/react-use-is-hydrated@0.1.5",
+    "@radix-ui/react-use-layout-effect@1.1.8",
+    "@radix-ui/utils@0.0.8",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "radix-react-toggle": {
+   "spec": "@radix-ui/react-toggle@1.2.7",
+   "closure": [
+    "@radix-ui/react-compose-refs@1.1.7",
+    "@radix-ui/react-primitive@2.2.6",
+    "@radix-ui/react-slot@1.5.6",
+    "@radix-ui/react-toggle@1.2.7",
+    "@radix-ui/react-use-controllable-state@1.3.6",
+    "@radix-ui/react-use-effect-event@0.0.9",
+    "@radix-ui/react-use-layout-effect@1.1.8",
+    "@radix-ui/utils@0.0.8",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "radix-react-toggle-group": {
+   "spec": "@radix-ui/react-toggle-group@1.2.8",
+   "closure": [
+    "@radix-ui/react-collection@1.2.6",
+    "@radix-ui/react-compose-refs@1.1.7",
+    "@radix-ui/react-context@1.3.2",
+    "@radix-ui/react-direction@1.2.2",
+    "@radix-ui/react-id@1.1.9",
+    "@radix-ui/react-primitive@2.2.6",
+    "@radix-ui/react-roving-focus@1.3.1",
+    "@radix-ui/react-slot@1.5.6",
+    "@radix-ui/react-toggle-group@1.2.8",
+    "@radix-ui/react-toggle@1.2.7",
+    "@radix-ui/react-use-callback-ref@1.1.9",
+    "@radix-ui/react-use-controllable-state@1.3.6",
+    "@radix-ui/react-use-effect-event@0.0.9",
+    "@radix-ui/react-use-is-hydrated@0.1.5",
+    "@radix-ui/react-use-layout-effect@1.1.8",
+    "@radix-ui/utils@0.0.8",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "radix-react-tooltip": {
+   "spec": "@radix-ui/react-tooltip@1.5.3",
+   "closure": [
+    "@floating-ui/core@1.8.1",
+    "@floating-ui/dom@1.8.1",
+    "@floating-ui/react-dom@2.1.10",
+    "@floating-ui/utils@0.2.13",
+    "@radix-ui/react-arrow@1.1.23",
+    "@radix-ui/react-compose-refs@1.1.7",
+    "@radix-ui/react-context@1.3.2",
+    "@radix-ui/react-dismissable-layer@1.3.1",
+    "@radix-ui/react-focus-scope@1.4.1",
+    "@radix-ui/react-id@1.1.9",
+    "@radix-ui/react-popper@1.5.3",
+    "@radix-ui/react-portal@1.3.3",
+    "@radix-ui/react-presence@1.1.17",
+    "@radix-ui/react-primitive@2.2.6",
+    "@radix-ui/react-slot@1.5.6",
+    "@radix-ui/react-tooltip@1.5.3",
+    "@radix-ui/react-use-callback-ref@1.1.9",
+    "@radix-ui/react-use-controllable-state@1.3.6",
+    "@radix-ui/react-use-effect-event@0.0.9",
+    "@radix-ui/react-use-layout-effect@1.1.8",
+    "@radix-ui/react-use-size@1.1.10",
+    "@radix-ui/react-visually-hidden@1.2.19",
+    "@radix-ui/utils@0.0.8",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "radix-ui": {
+   "spec": "radix-ui@1.10.1",
+   "closure": [
+    "@floating-ui/core@1.8.1",
+    "@floating-ui/dom@1.8.1",
+    "@floating-ui/react-dom@2.1.10",
+    "@floating-ui/utils@0.2.13",
+    "@radix-ui/react-accessible-icon@1.2.7",
+    "@radix-ui/react-accordion@1.3.8",
+    "@radix-ui/react-alert-dialog@1.2.8",
+    "@radix-ui/react-arrow@1.1.23",
+    "@radix-ui/react-aspect-ratio@1.2.6",
+    "@radix-ui/react-avatar@1.3.7",
+    "@radix-ui/react-checkbox@1.4.8",
+    "@radix-ui/react-collapsible@1.2.8",
+    "@radix-ui/react-collection@1.2.6",
+    "@radix-ui/react-compose-refs@1.1.7",
+    "@radix-ui/react-context-menu@2.5.3",
+    "@radix-ui/react-context@1.3.2",
+    "@radix-ui/react-dialog@1.3.8",
+    "@radix-ui/react-direction@1.2.2",
+    "@radix-ui/react-dismissable-layer@1.3.1",
+    "@radix-ui/react-dropdown-menu@2.3.3",
+    "@radix-ui/react-focus-guards@1.2.4",
+    "@radix-ui/react-focus-scope@1.4.1",
+    "@radix-ui/react-form@0.3.7",
+    "@radix-ui/react-hover-card@1.3.3",
+    "@radix-ui/react-id@1.1.9",
+    "@radix-ui/react-label@2.1.23",
+    "@radix-ui/react-menu@2.3.3",
+    "@radix-ui/react-menubar@1.3.3",
+    "@radix-ui/react-navigation-menu@1.4.8",
+    "@radix-ui/react-one-time-password-field@0.3.1",
+    "@radix-ui/react-password-toggle-field@0.2.8",
+    "@radix-ui/react-popover@1.5.1",
+    "@radix-ui/react-popper@1.5.3",
+    "@radix-ui/react-portal@1.3.3",
+    "@radix-ui/react-presence@1.1.17",
+    "@radix-ui/react-primitive@2.2.6",
+    "@radix-ui/react-progress@1.2.7",
+    "@radix-ui/react-radio-group@1.5.8",
+    "@radix-ui/react-roving-focus@1.3.1",
+    "@radix-ui/react-scroll-area@1.4.7",
+    "@radix-ui/react-select@2.5.3",
+    "@radix-ui/react-separator@1.2.6",
+    "@radix-ui/react-slider@1.7.3",
+    "@radix-ui/react-slot@1.5.6",
+    "@radix-ui/react-switch@1.4.8",
+    "@radix-ui/react-tabs@1.2.8",
+    "@radix-ui/react-toast@1.3.8",
+    "@radix-ui/react-toggle-group@1.2.8",
+    "@radix-ui/react-toggle@1.2.7",
+    "@radix-ui/react-toolbar@1.2.8",
+    "@radix-ui/react-tooltip@1.5.3",
+    "@radix-ui/react-use-callback-ref@1.1.9",
+    "@radix-ui/react-use-controllable-state@1.3.6",
+    "@radix-ui/react-use-effect-event@0.0.9",
+    "@radix-ui/react-use-escape-keydown@1.1.10",
+    "@radix-ui/react-use-is-hydrated@0.1.5",
+    "@radix-ui/react-use-layout-effect@1.1.8",
+    "@radix-ui/react-use-previous@1.1.6",
+    "@radix-ui/react-use-size@1.1.10",
+    "@radix-ui/react-visually-hidden@1.2.19",
+    "@radix-ui/utils@0.0.8",
+    "detect-node-es@1.1.0",
+    "get-nonce@1.0.1",
+    "radix-ui@1.10.1",
+    "react-dom@19.3.1",
+    "react-remove-scroll-bar@2.3.9",
+    "react-remove-scroll@2.7.2",
+    "react-style-singleton@2.2.3",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "tslib@2.9.1",
+    "use-callback-ref@1.3.3",
+    "use-sidecar@1.1.3"
+   ]
+  },
+  "react-aria": {
+   "spec": "react-aria@3.54.0",
+   "closure": [
+    "@internationalized/date@3.12.4",
+    "@internationalized/number@3.6.10",
+    "@internationalized/string@3.2.10",
+    "@react-types/shared@3.37.1",
+    "@swc/helpers@0.5.24",
+    "aria-hidden@1.2.6",
+    "clsx@2.1.1",
+    "react-aria@3.54.0",
+    "react-dom@19.3.1",
+    "react-stately@3.52.0",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "tslib@2.9.1",
+    "use-sync-external-store@1.7.0"
+   ]
+  },
+  "react-aria-components": {
+   "spec": "react-aria-components@1.23.0",
+   "closure": [
+    "@internationalized/date@3.12.4",
+    "@internationalized/number@3.6.10",
+    "@internationalized/string@3.2.10",
+    "@react-types/shared@3.37.1",
+    "@swc/helpers@0.5.24",
+    "aria-hidden@1.2.6",
+    "client-only@0.0.1",
+    "clsx@2.1.1",
+    "react-aria-components@1.23.0",
+    "react-aria@3.54.0",
+    "react-dom@19.3.1",
+    "react-stately@3.52.0",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "tslib@2.9.1",
+    "use-sync-external-store@1.7.0"
+   ]
+  },
+  "react-big-calendar": {
+   "spec": "react-big-calendar@1.20.0",
+   "closure": [
+    "@babel/runtime@7.29.20",
+    "@popperjs/core@2.11.8",
+    "@restart/hooks@0.4.16",
+    "@types/react@19.3.4",
+    "@types/warning@3.0.4",
+    "cldrjs@0.5.5",
+    "clsx@2.1.1",
+    "csstype@3.2.4",
+    "date-arithmetic@4.1.0",
+    "dayjs@1.11.23",
+    "dequal@2.0.3",
+    "dom-helpers@5.2.1",
+    "dom-helpers@6.0.1",
+    "globalize@1.7.1",
+    "invariant@2.2.4",
+    "js-tokens@4.0.0",
+    "lodash-es@4.18.1",
+    "lodash@4.18.1",
+    "loose-envify@1.4.0",
+    "luxon@3.7.2",
+    "memoize-one@6.0.0",
+    "moment-timezone@0.5.48",
+    "moment@2.31.0",
+    "object-assign@4.1.1",
+    "prop-types@15.8.1",
+    "react-big-calendar@1.20.0",
+    "react-dom@19.3.1",
+    "react-is@16.13.1",
+    "react-lifecycles-compat@3.0.4",
+    "react-overlays@5.2.1",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "uncontrollable@7.2.1",
+    "warning@4.0.3"
+   ]
+  },
+  "react-day-picker": {
+   "spec": "react-day-picker@10.0.3",
+   "closure": [
+    "@date-fns/tz@1.5.0",
+    "date-fns@4.4.0",
+    "react-day-picker@10.0.3",
+    "react@19.3.1"
+   ]
+  },
+  "react-dropzone": {
+   "spec": "react-dropzone@20.2.3",
+   "closure": [
+    "attr-accept@4.0.1",
+    "file-selector@5.0.3",
+    "react-dropzone@20.2.3",
+    "react@19.3.1"
+   ]
+  },
+  "react-error-boundary": {
+   "spec": "react-error-boundary@6.1.7",
+   "closure": [
+    "react-error-boundary@6.1.7",
+    "react@19.3.1"
+   ]
+  },
+  "react-grid-layout": {
+   "spec": "react-grid-layout@3.1.0",
+   "closure": [
+    "react-dom@19.3.1",
+    "react-draggable@5.0.0",
+    "react-grid-layout@3.1.0",
+    "react-resizable@5.0.0",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "react-hook-form": {
+   "spec": "react-hook-form@7.94.0",
+   "closure": [
+    "react-hook-form@7.94.0",
+    "react@19.3.1"
+   ]
+  },
+  "react-is": {
+   "spec": "react-is@19.3.1",
+   "closure": [
+    "react-is@19.3.1"
+   ]
+  },
+  "react-konva": {
+   "spec": "react-konva@19.3.2",
+   "closure": [
+    "@types/react-reconciler@0.28.9",
+    "@types/react-reconciler@0.34.0",
+    "@types/react@19.3.4",
+    "csstype@3.2.4",
+    "its-fine@2.1.1",
+    "konva@10.14.0",
+    "react-dom@19.3.1",
+    "react-konva@19.3.2",
+    "react-reconciler@0.34.0",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "react-qr-scanner": {
+   "spec": "@yudiel/react-qr-scanner@2.6.0",
+   "closure": [
+    "@types/emscripten@1.41.6",
+    "@yudiel/react-qr-scanner@2.6.0",
+    "barcode-detector@3.2.6",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "sdp@3.2.3",
+    "webrtc-adapter@9.0.6",
+    "zxing-wasm@3.1.9"
+   ]
+  },
+  "react-resizable-panels": {
+   "spec": "react-resizable-panels@4.28.2",
+   "closure": [
+    "react-dom@19.3.1",
+    "react-resizable-panels@4.28.2",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "react-signature-canvas": {
+   "spec": "react-signature-canvas@1.1.0-alpha.2",
+   "closure": [
+    "@babel/runtime@7.29.20",
+    "@types/signature_pad@2.3.6",
+    "js-tokens@4.0.0",
+    "loose-envify@1.4.0",
+    "object-assign@4.1.1",
+    "prop-types@15.8.1",
+    "react-dom@19.3.1",
+    "react-is@16.13.1",
+    "react-signature-canvas@1.1.0-alpha.2",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "signature_pad@2.3.2",
+    "trim-canvas@0.1.2"
+   ]
+  },
+  "react-to-print": {
+   "spec": "react-to-print@3.3.0",
+   "closure": [
+    "react-to-print@3.3.0",
+    "react@19.3.1"
+   ]
+  },
+  "react-tweet": {
+   "spec": "react-tweet@3.3.1",
+   "closure": [
+    "@swc/helpers@0.5.24",
+    "clsx@2.1.1",
+    "dequal@2.0.3",
+    "react-dom@19.3.1",
+    "react-tweet@3.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "swr@2.5.1",
+    "use-sync-external-store@1.7.0"
+   ]
+  },
+  "react-use-measure": {
+   "spec": "react-use-measure@2.1.7",
+   "closure": [
+    "react-use-measure@2.1.7",
+    "react@19.3.1"
+   ]
+  },
+  "react-zoom-pan-pinch": {
+   "spec": "react-zoom-pan-pinch@4.4.0",
+   "closure": [
+    "react-dom@19.3.1",
+    "react-zoom-pan-pinch@4.4.0",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "recharts": {
+   "spec": "recharts@3.11.3",
+   "closure": [
+    "@reduxjs/toolkit@2.17.0",
+    "@standard-schema/spec@1.1.0",
+    "@standard-schema/utils@0.3.0",
+    "@types/d3-array@3.2.2",
+    "@types/d3-color@3.1.3",
+    "@types/d3-ease@3.0.2",
+    "@types/d3-interpolate@3.0.4",
+    "@types/d3-path@3.1.1",
+    "@types/d3-scale@4.0.9",
+    "@types/d3-shape@3.2.0",
+    "@types/d3-time@3.0.4",
+    "@types/d3-timer@3.0.2",
+    "d3-array@3.2.5",
+    "d3-color@3.1.1",
+    "d3-ease@3.0.2",
+    "d3-format@3.1.3",
+    "d3-interpolate@3.0.2",
+    "d3-path@3.1.1",
+    "d3-scale@4.0.3",
+    "d3-shape@3.2.1",
+    "d3-time-format@4.1.1",
+    "d3-time@3.1.1",
+    "d3-timer@3.0.2",
+    "decimal.js-light@2.5.1",
+    "es-toolkit@1.54.0",
+    "eventemitter3@5.0.4",
+    "immer@11.2.26",
+    "internmap@2.0.3",
+    "react-dom@19.3.1",
+    "react-is@19.3.1",
+    "react-redux@9.3.3",
+    "react@19.3.1",
+    "recharts@3.11.3",
+    "redux-thunk@3.1.0",
+    "redux@5.0.1",
+    "reselect@5.2.0",
+    "reselect@5.4.0",
+    "scheduler@0.28.0",
+    "tiny-invariant@1.3.3",
+    "use-sync-external-store@1.7.0",
+    "victory-vendor@38.2.1"
+   ]
+  },
+  "rough-notation": {
+   "spec": "rough-notation@0.5.1",
+   "closure": [
+    "rough-notation@0.5.1"
+   ]
+  },
+  "shadcn": {
+   "spec": "shadcn@4.24.1",
+   "closure": [
+    "@babel/code-frame@7.29.20",
+    "@babel/compat-data@7.29.17",
+    "@babel/core@7.29.21",
+    "@babel/generator@7.29.21",
+    "@babel/helper-annotate-as-pure@7.29.17",
+    "@babel/helper-compilation-targets@7.29.17",
+    "@babel/helper-create-class-features-plugin@7.29.20",
+    "@babel/helper-globals@7.29.17",
+    "@babel/helper-member-expression-to-functions@7.29.18",
+    "@babel/helper-module-imports@7.29.17",
+    "@babel/helper-module-transforms@7.29.20",
+    "@babel/helper-optimise-call-expression@7.29.17",
+    "@babel/helper-plugin-utils@7.29.17",
+    "@babel/helper-replace-supers@7.29.17",
+    "@babel/helper-skip-transparent-expression-wrappers@7.29.17",
+    "@babel/helper-string-parser@7.29.20",
+    "@babel/helper-validator-identifier@7.29.20",
+    "@babel/helper-validator-option@7.29.17",
+    "@babel/helpers@7.29.20",
+    "@babel/parser@7.29.21",
+    "@babel/plugin-syntax-jsx@7.29.17",
+    "@babel/plugin-syntax-typescript@7.29.17",
+    "@babel/plugin-transform-modules-commonjs@7.29.17",
+    "@babel/plugin-transform-typescript@7.29.20",
+    "@babel/preset-typescript@7.29.17",
+    "@babel/template@7.29.17",
+    "@babel/traverse@7.29.20",
+    "@babel/types@7.29.20",
+    "@dotenvx/dotenvx@1.75.1",
+    "@dotenvx/primitives@0.8.0",
+    "@isaacs/nonrecursive-glob-match@1.1.14",
+    "@jridgewell/gen-mapping@0.3.13",
+    "@jridgewell/remapping@2.3.5",
+    "@jridgewell/resolve-uri@3.1.3",
+    "@jridgewell/sourcemap-codec@1.6.0",
+    "@jridgewell/trace-mapping@0.3.31",
+    "@modelcontextprotocol/core@2.6.0",
+    "@modelcontextprotocol/server@2.6.0",
+    "@nodelib/fs.scandir@2.1.5",
+    "@nodelib/fs.stat@2.0.5",
+    "@nodelib/fs.walk@1.2.8",
+    "@opentelemetry/api@1.9.1",
+    "@sec-ant/readable-stream@0.4.1",
+    "@shadcn/registry@0.3.1",
+    "@sindresorhus/merge-streams@4.0.0",
+    "@ts-morph/common@0.29.1",
+    "@types/validate-npm-package-name@4.0.2",
+    "ajv-formats@2.1.1",
+    "ajv@8.21.0",
+    "ansi-colors@4.1.3",
+    "ansi-regex@5.0.1",
+    "ansi-regex@6.6.0",
+    "ast-types@0.16.4",
+    "atomically@1.7.0",
+    "balanced-match@4.0.4",
+    "baseline-browser-mapping@2.11.46",
+    "brace-expansion@5.1.6",
+    "braces@3.0.3",
+    "browserslist@4.30.0",
+    "bundle-name@4.1.1",
+    "caniuse-lite@1.0.30001835",
+    "chalk@5.6.2",
+    "cli-cursor@5.0.0",
+    "cli-spinners@2.9.2",
+    "cn@0.2.6",
+    "code-block-writer@13.1.1",
+    "commander@11.1.0",
+    "commander@14.0.3",
+    "conf@10.2.0",
+    "convert-source-map@2.0.0",
+    "cross-spawn@7.1.2",
+    "debounce-fn@4.0.0",
+    "debug@4.4.3",
+    "dedent@1.7.2",
+    "deepmerge@4.3.1",
+    "default-browser-id@5.0.1",
+    "default-browser@5.5.1",
+    "define-lazy-prop@2.0.0",
+    "define-lazy-prop@3.0.0",
+    "diff@8.0.4",
+    "dot-prop@6.0.1",
+    "dotenv@17.4.2",
+    "electron-to-chromium@1.5.517",
+    "emoji-regex@10.6.0",
+    "enquirer@2.4.1",
+    "env-paths@2.2.1",
+    "escalade@3.2.0",
+    "esprima@4.0.1",
+    "execa@5.1.1",
+    "execa@9.6.1",
+    "fast-deep-equal@3.1.5",
+    "fast-glob@3.3.3",
+    "fast-uri@3.1.9",
+    "fastq@1.20.5",
+    "fdir@6.5.0",
+    "figures@6.1.0",
+    "fill-range@7.1.1",
+    "find-up@3.0.0",
+    "fs-extra@11.4.1",
+    "fuzzysort@3.1.0",
+    "gensync@1.0.0-beta.2",
+    "get-east-asian-width@1.7.0",
+    "get-own-enumerable-keys@1.0.0",
+    "get-stream@6.0.1",
+    "get-stream@9.0.1",
+    "glob-parent@5.1.2",
+    "graceful-fs@4.2.12",
+    "human-signals@2.1.0",
+    "human-signals@8.0.1",
+    "ignore@5.3.2",
+    "ip-address@10.7.8",
+    "is-docker@2.2.1",
+    "is-docker@3.0.0",
+    "is-extglob@2.1.1",
+    "is-glob@4.0.3",
+    "is-in-ssh@1.0.0",
+    "is-inside-container@1.0.0",
+    "is-interactive@2.0.0",
+    "is-number@7.0.0",
+    "is-obj@2.0.0",
+    "is-obj@3.0.0",
+    "is-plain-obj@4.1.0",
+    "is-regexp@3.1.0",
+    "is-stream@2.0.1",
+    "is-stream@4.0.1",
+    "is-unicode-supported@1.3.0",
+    "is-unicode-supported@2.1.0",
+    "is-wsl@2.2.0",
+    "is-wsl@3.1.1",
+    "isexe@2.0.0",
+    "isexe@3.1.5",
+    "js-tokens@4.0.0",
+    "jsesc@3.1.0",
+    "json-schema-traverse@1.1.0",
+    "json-schema-typed@7.0.3",
+    "json5@2.2.3",
+    "jsonfile@6.2.1",
+    "kleur@3.0.3",
+    "kleur@4.1.5",
+    "locate-path@3.0.0",
+    "log-symbols@6.0.0",
+    "lru-cache@5.1.1",
+    "merge-stream@2.0.0",
+    "merge2@1.4.1",
+    "micromatch@4.0.8",
+    "mimic-fn@2.1.0",
+    "mimic-fn@3.1.0",
+    "mimic-function@5.0.1",
+    "minimatch@11.0.31",
+    "minimist@1.2.8",
+    "ms@2.1.3",
+    "nanoid@3.3.20",
+    "node-releases@2.0.71",
+    "npm-run-path@4.0.1",
+    "npm-run-path@6.0.0",
+    "object-treeify@1.1.33",
+    "onetime@5.1.2",
+    "onetime@7.0.0",
+    "open@11.0.4",
+    "open@8.4.2",
+    "ora@8.2.0",
+    "p-limit@2.3.0",
+    "p-locate@3.0.0",
+    "p-try@2.2.0",
+    "parse-ms@4.0.0",
+    "path-browserify@1.0.1",
+    "path-exists@3.0.0",
+    "path-key@3.1.1",
+    "path-key@4.0.0",
+    "picocolors@1.1.1",
+    "picomatch@2.3.2",
+    "picomatch@4.0.7",
+    "pkg-up@3.1.0",
+    "postcss-selector-parser@7.2.1",
+    "postcss@8.5.35",
+    "powershell-utils@0.2.1",
+    "pretty-ms@9.3.1",
+    "prompts@2.4.2",
+    "queue-microtask@1.2.3",
+    "recast@0.23.21",
+    "require-from-string@2.0.2",
+    "restore-cursor@5.1.0",
+    "reusify@1.1.0",
+    "run-applescript@7.1.0",
+    "run-parallel@1.2.0",
+    "semver@6.3.2",
+    "semver@7.8.6",
+    "shadcn@4.24.1",
+    "shebang-command@2.0.0",
+    "shebang-regex@3.0.0",
+    "signal-exit@3.0.7",
+    "signal-exit@4.1.0",
+    "sisteransi@1.0.5",
+    "smart-buffer@4.2.0",
+    "socks@2.8.11",
+    "source-map-js@1.3.0",
+    "source-map@0.6.1",
+    "stdin-discarder@0.2.2",
+    "string-width@7.2.0",
+    "stringify-object@5.0.0",
+    "strip-ansi@6.0.1",
+    "strip-ansi@7.2.0",
+    "strip-bom@3.0.0",
+    "strip-final-newline@2.0.0",
+    "strip-final-newline@4.0.0",
+    "systeminformation@5.33.47",
+    "tiny-invariant@1.3.3",
+    "tinyglobby@0.2.17",
+    "to-regex-range@5.0.1",
+    "ts-morph@28.0.0",
+    "tsconfig-paths@4.2.0",
+    "tslib@2.9.1",
+    "type-fest@4.41.0",
+    "undici@7.30.5",
+    "unicorn-magic@0.3.0",
+    "universalify@2.0.1",
+    "update-browserslist-db@1.4.1",
+    "util-deprecate@1.0.2",
+    "validate-npm-package-name@7.0.2",
+    "which@2.0.2",
+    "which@4.0.0",
+    "wsl-utils@1.0.1",
+    "yallist@3.1.1",
+    "yocto-spinner@1.2.2",
+    "yoctocolors@2.2.0",
+    "zod@4.6.7"
+   ]
+  },
+  "shadcn-react": {
+   "spec": "@shadcn/react@0.3.1",
+   "closure": [
+    "@shadcn/react@0.3.1"
+   ]
+  },
+  "shiki": {
+   "spec": "shiki@4.8.3",
+   "closure": [
+    "@shikijs/core@4.8.3",
+    "@shikijs/engine-javascript@4.8.3",
+    "@shikijs/engine-oniguruma@4.8.3",
+    "@shikijs/langs@4.8.3",
+    "@shikijs/primitive@4.8.3",
+    "@shikijs/themes@4.8.3",
+    "@shikijs/types@4.8.3",
+    "@shikijs/vscode-textmate@10.1.0",
+    "@types/hast@3.0.5",
+    "@types/mdast@4.0.4",
+    "@types/unist@3.0.3",
+    "@ungap/structured-clone@1.4.1",
+    "ccount@2.0.1",
+    "character-entities-html4@2.1.0",
+    "character-entities-legacy@3.0.0",
+    "comma-separated-tokens@2.0.3",
+    "dequal@2.0.3",
+    "devlop@1.1.0",
+    "hast-util-to-html@9.0.7",
+    "hast-util-whitespace@3.0.0",
+    "html-void-elements@3.0.0",
+    "mdast-util-to-hast@13.2.2",
+    "micromark-util-character@2.1.1",
+    "micromark-util-encode@2.0.1",
+    "micromark-util-sanitize-uri@2.0.1",
+    "micromark-util-symbol@2.0.1",
+    "micromark-util-types@2.0.3",
+    "oniguruma-parser@0.12.2",
+    "oniguruma-to-es@4.3.6",
+    "property-information@7.2.0",
+    "regex-recursion@6.0.2",
+    "regex-utilities@2.3.0",
+    "regex@6.1.0",
+    "shiki@4.8.3",
+    "space-separated-tokens@2.0.2",
+    "stringify-entities@4.0.5",
+    "trim-lines@3.0.1",
+    "unist-util-is@6.0.2",
+    "unist-util-position@5.0.0",
+    "unist-util-stringify-position@4.0.0",
+    "unist-util-visit-parents@6.1.0",
+    "unist-util-visit@5.2.0",
+    "vfile-message@4.0.4",
+    "vfile@6.0.4",
+    "zwitch@2.0.4"
+   ]
+  },
+  "shikijs-transformers": {
+   "spec": "@shikijs/transformers@4.8.3",
+   "closure": [
+    "@shikijs/core@4.8.3",
+    "@shikijs/primitive@4.8.3",
+    "@shikijs/transformers@4.8.3",
+    "@shikijs/types@4.8.3",
+    "@shikijs/vscode-textmate@10.1.0",
+    "@types/hast@3.0.5",
+    "@types/mdast@4.0.4",
+    "@types/unist@3.0.3",
+    "@ungap/structured-clone@1.4.1",
+    "ccount@2.0.1",
+    "character-entities-html4@2.1.0",
+    "character-entities-legacy@3.0.0",
+    "comma-separated-tokens@2.0.3",
+    "dequal@2.0.3",
+    "devlop@1.1.0",
+    "hast-util-to-html@9.0.7",
+    "hast-util-whitespace@3.0.0",
+    "html-void-elements@3.0.0",
+    "mdast-util-to-hast@13.2.2",
+    "micromark-util-character@2.1.1",
+    "micromark-util-encode@2.0.1",
+    "micromark-util-sanitize-uri@2.0.1",
+    "micromark-util-symbol@2.0.1",
+    "micromark-util-types@2.0.3",
+    "property-information@7.2.0",
+    "space-separated-tokens@2.0.2",
+    "stringify-entities@4.0.5",
+    "trim-lines@3.0.1",
+    "unist-util-is@6.0.2",
+    "unist-util-position@5.0.0",
+    "unist-util-stringify-position@4.0.0",
+    "unist-util-visit-parents@6.1.0",
+    "unist-util-visit@5.2.0",
+    "vfile-message@4.0.4",
+    "vfile@6.0.4",
+    "zwitch@2.0.4"
+   ]
+  },
+  "sonner": {
+   "spec": "sonner@2.0.8",
+   "closure": [
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "sonner@2.0.8"
+   ]
+  },
+  "svg-dotted-map": {
+   "spec": "svg-dotted-map@2.1.0",
+   "closure": [
+    "svg-dotted-map@2.1.0"
+   ]
+  },
+  "tailwind-merge": {
+   "spec": "tailwind-merge@3.7.3",
+   "closure": [
+    "tailwind-merge@3.7.3"
+   ]
+  },
+  "tailwind-variants": {
+   "spec": "tailwind-variants@4.2.2",
+   "closure": [
+    "tailwind-variants@4.2.2"
+   ]
+  },
+  "tailwindcss": {
+   "spec": "tailwindcss@4.3.5",
+   "closure": [
+    "tailwindcss@4.3.5"
+   ]
+  },
+  "tanstack-table": {
+   "spec": "@tanstack/react-table@9.3.8",
+   "closure": [
+    "@tanstack/react-store@0.11.4",
+    "@tanstack/react-table@9.3.8",
+    "@tanstack/store@0.11.3",
+    "@tanstack/table-core@9.3.8",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "use-sync-external-store@1.7.0"
+   ]
+  },
+  "tanstack-virtual": {
+   "spec": "@tanstack/react-virtual@3.15.6",
+   "closure": [
+    "@tanstack/react-virtual@3.15.6",
+    "@tanstack/virtual-core@3.22.4",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0"
+   ]
+  },
+  "temporal-polyfill": {
+   "spec": "temporal-polyfill@1.0.9",
+   "closure": [
+    "temporal-polyfill@1.0.9",
+    "temporal-spec@1.0.1",
+    "temporal-utils@1.0.5"
+   ]
+  },
+  "tremor": {
+   "spec": "@tremor/react@3.18.7",
+   "closure": [
+    "@babel/runtime@7.29.20",
+    "@floating-ui/core@1.8.1",
+    "@floating-ui/dom@1.8.1",
+    "@floating-ui/react-dom@1.3.0",
+    "@floating-ui/react-dom@2.1.10",
+    "@floating-ui/react@0.19.2",
+    "@floating-ui/react@0.26.28",
+    "@floating-ui/utils@0.2.13",
+    "@headlessui/react@2.2.0",
+    "@internationalized/date@3.12.4",
+    "@internationalized/number@3.6.10",
+    "@internationalized/string@3.2.10",
+    "@react-aria/focus@3.22.1",
+    "@react-aria/interactions@3.28.1",
+    "@react-types/shared@3.37.1",
+    "@swc/helpers@0.5.24",
+    "@tanstack/react-virtual@3.15.6",
+    "@tanstack/virtual-core@3.22.4",
+    "@tremor/react@3.18.7",
+    "@types/d3-array@3.2.2",
+    "@types/d3-color@3.1.3",
+    "@types/d3-ease@3.0.2",
+    "@types/d3-interpolate@3.0.4",
+    "@types/d3-path@3.1.1",
+    "@types/d3-scale@4.0.9",
+    "@types/d3-shape@3.2.0",
+    "@types/d3-time@3.0.4",
+    "@types/d3-timer@3.0.2",
+    "aria-hidden@1.2.6",
+    "clsx@2.1.1",
+    "csstype@3.2.4",
+    "d3-array@3.2.5",
+    "d3-color@3.1.1",
+    "d3-ease@3.0.2",
+    "d3-format@3.1.3",
+    "d3-interpolate@3.0.2",
+    "d3-path@3.1.1",
+    "d3-scale@4.0.3",
+    "d3-shape@3.2.1",
+    "d3-time-format@4.1.1",
+    "d3-time@3.1.1",
+    "d3-timer@3.0.2",
+    "date-fns@3.6.0",
+    "decimal.js-light@2.5.1",
+    "dom-helpers@5.2.1",
+    "eventemitter3@4.0.7",
+    "fast-equals@5.4.8",
+    "internmap@2.0.3",
+    "js-tokens@4.0.0",
+    "lodash@4.18.1",
+    "loose-envify@1.4.0",
+    "object-assign@4.1.1",
+    "prop-types@15.8.1",
+    "react-aria@3.54.0",
+    "react-day-picker@8.10.2",
+    "react-dom@19.3.1",
+    "react-is@16.13.1",
+    "react-is@18.3.1",
+    "react-smooth@4.0.4",
+    "react-stately@3.52.0",
+    "react-transition-group@4.4.5",
+    "react-transition-state@2.4.2",
+    "react@18.3.1",
+    "recharts-scale@0.4.5",
+    "recharts@2.15.4",
+    "scheduler@0.28.0",
+    "tabbable@6.5.3",
+    "tailwind-merge@2.6.2",
+    "tiny-invariant@1.3.3",
+    "tslib@2.9.1",
+    "use-sync-external-store@1.7.0",
+    "victory-vendor@36.9.2"
+   ]
+  },
+  "types-canvas-confetti": {
+   "spec": "@types/canvas-confetti@1.9.0",
+   "closure": [
+    "@types/canvas-confetti@1.9.0"
+   ]
+  },
+  "types-papaparse": {
+   "spec": "@types/papaparse@5.5.3",
+   "closure": [
+    "@types/node@26.6.12",
+    "@types/papaparse@5.5.3",
+    "undici-types@8.9.0"
+   ]
+  },
+  "types-react-big-calendar": {
+   "spec": "@types/react-big-calendar@1.16.3",
+   "closure": [
+    "@types/date-arithmetic@4.1.4",
+    "@types/prop-types@15.7.15",
+    "@types/react-big-calendar@1.16.3",
+    "@types/react@19.3.4",
+    "csstype@3.2.4"
+   ]
+  },
+  "uplot": {
+   "spec": "uplot@1.6.32",
+   "closure": [
+    "uplot@1.6.32"
+   ]
+  },
+  "uuid": {
+   "spec": "uuid@14.0.3",
+   "closure": [
+    "uuid@14.0.3"
+   ]
+  },
+  "vaul": {
+   "spec": "vaul@1.1.2",
+   "closure": [
+    "@radix-ui/react-compose-refs@1.1.7",
+    "@radix-ui/react-context@1.3.2",
+    "@radix-ui/react-dialog@1.3.8",
+    "@radix-ui/react-dismissable-layer@1.3.1",
+    "@radix-ui/react-focus-guards@1.2.4",
+    "@radix-ui/react-focus-scope@1.4.1",
+    "@radix-ui/react-id@1.1.9",
+    "@radix-ui/react-portal@1.3.3",
+    "@radix-ui/react-presence@1.1.17",
+    "@radix-ui/react-primitive@2.2.6",
+    "@radix-ui/react-slot@1.5.6",
+    "@radix-ui/react-use-callback-ref@1.1.9",
+    "@radix-ui/react-use-controllable-state@1.3.6",
+    "@radix-ui/react-use-effect-event@0.0.9",
+    "@radix-ui/react-use-layout-effect@1.1.8",
+    "@radix-ui/utils@0.0.8",
+    "detect-node-es@1.1.0",
+    "get-nonce@1.0.1",
+    "react-dom@19.3.1",
+    "react-remove-scroll-bar@2.3.9",
+    "react-remove-scroll@2.7.2",
+    "react-style-singleton@2.2.3",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "tslib@2.9.1",
+    "use-callback-ref@1.3.3",
+    "use-sidecar@1.1.3",
+    "vaul@1.1.2"
+   ]
+  },
+  "vis-data": {
+   "spec": "vis-data@8.0.8",
+   "closure": [
+    "@egjs/hammerjs@2.0.17",
+    "@types/hammerjs@2.0.46",
+    "component-emitter@2.0.0",
+    "uuid@14.0.3",
+    "vis-data@8.0.8",
+    "vis-util@6.1.0"
+   ]
+  },
+  "vis-timeline": {
+   "spec": "vis-timeline@8.8.5",
+   "closure": [
+    "@egjs/hammerjs@2.0.17",
+    "@types/hammerjs@2.0.46",
+    "commander@2.20.3",
+    "component-emitter@1.3.1",
+    "cssfilter@0.0.10",
+    "keycharm@0.4.0",
+    "moment@2.31.0",
+    "propagating-hammerjs@3.0.0",
+    "uuid@14.0.3",
+    "vis-data@8.0.10",
+    "vis-timeline@8.8.5",
+    "vis-util@6.1.0",
+    "xss@1.0.17"
+   ]
+  },
+  "vis-util": {
+   "spec": "vis-util@6.1.0",
+   "closure": [
+    "@egjs/hammerjs@2.0.17",
+    "@types/hammerjs@2.0.46",
+    "component-emitter@2.0.0",
+    "vis-util@6.1.0"
+   ]
+  },
+  "xss": {
+   "spec": "xss@1.0.17",
+   "closure": [
+    "commander@2.20.3",
+    "cssfilter@0.0.10",
+    "xss@1.0.17"
+   ]
+  },
+  "xyflow": {
+   "spec": "@xyflow/react@13.1.0",
+   "closure": [
+    "@types/d3-color@3.1.3",
+    "@types/d3-drag@3.0.7",
+    "@types/d3-interpolate@3.0.4",
+    "@types/d3-selection@3.0.14",
+    "@types/d3-transition@3.0.9",
+    "@types/d3-zoom@3.0.9",
+    "@xyflow/react@13.1.0",
+    "@xyflow/system@1.0.2",
+    "classcat@5.0.5",
+    "d3-color@3.1.1",
+    "d3-dispatch@3.0.2",
+    "d3-drag@3.0.1",
+    "d3-ease@3.0.2",
+    "d3-interpolate@3.0.2",
+    "d3-selection@3.0.1",
+    "d3-timer@3.0.2",
+    "d3-transition@3.0.2",
+    "d3-zoom@3.0.1",
+    "react-compiler-runtime@1.0.0",
+    "react-dom@19.3.1",
+    "react@19.3.1",
+    "scheduler@0.28.0",
+    "zustand@5.1.1"
+   ]
+  },
+  "zundo": {
+   "spec": "zundo@2.3.0",
+   "closure": [
+    "zundo@2.3.0",
+    "zustand@5.1.1"
+   ]
+  },
+  "zxing-browser": {
+   "spec": "@zxing/browser@0.2.1",
+   "closure": [
+    "@zxing/browser@0.2.1",
+    "@zxing/library@0.23.0",
+    "@zxing/text-encoding@0.9.0",
+    "ts-custom-error@3.3.1"
+   ]
+  },
+  "zxing-library": {
+   "spec": "@zxing/library@0.23.0",
+   "closure": [
+    "@zxing/library@0.23.0",
+    "@zxing/text-encoding@0.9.0",
+    "ts-custom-error@3.3.1"
+   ]
+  }
+ },
+ "copyright": {
+  "@floating-ui/core@1.8.1": [
+   "Copyright (c) 2021-present Floating UI contributors"
+  ],
+  "@floating-ui/dom@1.8.1": [
+   "Copyright (c) 2021-present Floating UI contributors"
+  ],
+  "@floating-ui/react-dom@2.1.10": [
+   "Copyright (c) 2021-present Floating UI contributors"
+  ],
+  "@floating-ui/utils@0.2.13": [
+   "Copyright (c) 2021-present Floating UI contributors"
+  ],
+  "@fontsource/biz-udpgothic@6.0.0": [
+   "Copyright 2022 The BIZ UDGothic Project Authors (https://github.com/googlefonts/morisawa-biz-ud-mincho)"
+  ],
+  "@fontsource/inter@6.0.0": [
+   "Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)"
+  ],
+  "@number-flow/react@0.6.2": [
+   "Copyright (c) 2024 Maxwell Barvian"
+  ],
+  "@radix-ui/react-accessible-icon@1.2.6": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-accordion@1.3.7": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-alert-dialog@1.2.7": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-arrow@1.1.22": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-aspect-ratio@1.2.5": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-avatar@1.3.6": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-checkbox@1.4.7": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-collapsible@1.2.7": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-collection@1.2.5": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-compose-refs@1.1.7": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-context-menu@2.5.2": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-context@1.3.2": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-dialog@1.3.7": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-direction@1.2.2": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-dismissable-layer@1.3.0": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-dropdown-menu@2.3.2": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-focus-guards@1.2.3": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-focus-scope@1.4.0": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-form@0.3.6": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-hover-card@1.3.2": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-id@1.1.8": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-label@2.1.22": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-menu@2.3.2": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-menubar@1.3.2": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-navigation-menu@1.4.7": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-one-time-password-field@0.3.0": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-password-toggle-field@0.2.7": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-popover@1.5.0": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-popper@1.5.2": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-portal@1.3.2": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-presence@1.1.16": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-primitive@2.2.5": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-progress@1.2.6": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-radio-group@1.5.7": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-roving-focus@1.3.0": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-scroll-area@1.4.6": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-select@2.5.2": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-separator@1.2.5": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-slider@1.7.2": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-slot@1.5.5": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-switch@1.4.7": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-tabs@1.2.7": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-toast@1.3.7": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-toggle-group@1.2.7": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-toggle@1.2.6": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-toolbar@1.2.7": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-tooltip@1.5.2": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-use-callback-ref@1.1.8": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-use-controllable-state@1.3.5": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-use-effect-event@0.0.8": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-use-escape-keydown@1.1.9": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-use-is-hydrated@0.1.5": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-use-layout-effect@1.1.7": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-use-previous@1.1.6": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-use-size@1.1.9": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/react-visually-hidden@1.2.18": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@radix-ui/utils@0.0.7": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "@tailwindcss/vite@4.3.5": [
+   "Copyright (c) Tailwind Labs, Inc"
+  ],
+  "@types/node@26.6.12": [
+   "Copyright (c) Microsoft Corporation"
+  ],
+  "@types/react-dom@19.3.0": [
+   "Copyright (c) Microsoft Corporation"
+  ],
+  "@types/react@19.3.4": [
+   "Copyright (c) Microsoft Corporation"
+  ],
+  "@vitejs/plugin-react@6.4.0": [
+   "Copyright (c) 2019-present, Yuxi (Evan) You and Vite contributors"
+  ],
+  "class-variance-authority@0.7.1": [
+   "Copyright 2022 Joe Bell"
+  ],
+  "clsx@2.1.1": [
+   "Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)"
+  ],
+  "csstype@3.2.4": [
+   "Copyright (c) 2017-2018 Fredrik Nicol"
+  ],
+  "detect-node-es@1.1.0": [
+   "Copyright (c) 2017 Ilya Kantor"
+  ],
+  "esm-env@1.2.2": [
+   "Copyright 2022 Benjamin McCann"
+  ],
+  "get-nonce@1.0.1": [
+   "Copyright (c) 2020 Anton Korzunov"
+  ],
+  "lucide-react@1.96.0": [
+   "Copyright (c) 2026 Lucide Icons and Contributors",
+   "Copyright (c) 2013-present Cole Bemis"
+  ],
+  "minisearch@7.3.0": [
+   "Copyright 2022 Luca Ongaro"
+  ],
+  "number-flow@0.6.2": [
+   "Copyright (c) 2024 Maxwell Barvian"
+  ],
+  "playwright-core@1.66.1": [
+   "Copyright (c) Microsoft Corporation"
+  ],
+  "radix-ui@1.10.0": [
+   "Copyright (c) 2022 WorkOS"
+  ],
+  "react-dom@19.3.1": [
+   "Copyright (c) Meta Platforms, Inc. and affiliates"
+  ],
+  "react-remove-scroll-bar@2.3.9": [
+   "Copyright (c) 2025 Anton Korzunov <thekashey@gmail.com>"
+  ],
+  "react-remove-scroll@2.7.2": [
+   "Copyright (c) 2017 Anton Korzunov"
+  ],
+  "react-style-singleton@2.2.3": [
+   "Copyright (c) 2017 Anton Korzunov"
+  ],
+  "react@19.3.1": [
+   "Copyright (c) Meta Platforms, Inc. and affiliates"
+  ],
+  "scheduler@0.28.0": [
+   "Copyright (c) Meta Platforms, Inc. and affiliates"
+  ],
+  "tailwind-merge@3.7.3": [
+   "Copyright (c) 2021 Dany Castillo"
+  ],
+  "tailwindcss@4.3.5": [
+   "Copyright (c) Tailwind Labs, Inc"
+  ],
+  "tslib@2.9.1": [
+   "Copyright (c) Microsoft Corporation"
+  ],
+  "use-callback-ref@1.3.3": [
+   "Copyright (c) 2017 Anton Korzunov"
+  ],
+  "use-sidecar@1.1.3": [
+   "Copyright (c) 2017 Anton Korzunov"
+  ],
+  "vite@8.4.6": [
+   "Copyright (c) 2019-present, VoidZero Inc. and Vite contributors"
+  ]
+ },
+ "notice": {
+  "playwright-core@1.66.1": "Playwright\nCopyright (c) Microsoft Corporation\n\nThis software contains code derived from the Puppeteer project (https://github.com/puppeteer/puppeteer),\navailable under the Apache 2.0 license (https://github.com/puppeteer/puppeteer/blob/master/LICENSE).",
+  "typescript@7.1.2": "NOTICES AND INFORMATION\nDo Not Translate or Localize\n\nThis software incorporates material from third parties.\nMicrosoft makes certain open source code available at https://3rdpartysource.microsoft.com,\nor you may send a check or money order for US $5.00, including the product name,\nthe open source component name, platform, and version number, to:\n\nSource Code Compliance Team\nMicrosoft Corporation\nOne Microsoft Way\nRedmond, WA 98052\nUSA\n\nNotwithstanding any other terms, you may reverse engineer this software to the extent\nrequired to debug changes to any libraries licensed under the GNU Lesser General Public License.\n\n\n------------------- DefinitelyTyped --------------------\nThis file is based on or incorporates material from the projects listed below (collectively \"Third Party Code\"). Microsoft is not the original author of the Third Party Code. The original copyright notice and the license, under which Microsoft received such Third Party Code, are set forth below. Such licenses and notices are provided for informational purposes only. Microsoft, not the third party, licenses the Third Party Code to you under the terms set forth in the EULA for the Microsoft Product. Microsoft reserves all other rights not expressly granted under this agreement, whether by implication, estoppel or otherwise.\nDefinitelyTyped\nThis project is licensed under the MIT license. Copyrights are respective of each contributor listed at the beginning of each definition file. Provided for Informational Purposes Only\n\nMIT License\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"\"Software\"\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n--------------------------------------------------------------------------------------\n\n------------------- Unicode --------------------\nUNICODE, INC. LICENSE AGREEMENT - DATA FILES AND SOFTWARE\n\nUnicode Data Files include all data files under the directories\nhttp://www.unicode.org/Public/, http://www.unicode.org/reports/,\nhttp://www.unicode.org/cldr/data/, http://source.icu-project.org/repos/icu/, and\nhttp://www.unicode.org/utility/trac/browser/.\n\nUnicode Data Files do not include PDF online code charts under the\ndirectory http://www.unicode.org/Public/.\n\nSoftware includes any source code published in the Unicode Standard\nor under the directories\nhttp://www.unicode.org/Public/, http://www.unicode.org/reports/,\nhttp://www.unicode.org/cldr/data/, http://source.icu-project.org/repos/icu/, and\nhttp://www.unicode.org/utility/trac/browser/.\n\nNOTICE TO USER: Carefully read the following legal agreement.\nBY DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING UNICODE INC.'S\nDATA FILES (\"DATA FILES\"), AND/OR SOFTWARE (\"SOFTWARE\"),\nYOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE\nTERMS AND CONDITIONS OF THIS AGREEMENT.\nIF YOU DO NOT AGREE, DO NOT DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE\nTHE DATA FILES OR SOFTWARE.\n\nCOPYRIGHT AND PERMISSION NOTICE\n\nCopyright (c) 1991-2017 Unicode, Inc. All rights reserved.\nDistributed under the Terms of Use in http://www.unicode.org/copyright.html.\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Unicode data files and any associated documentation\n(the \"Data Files\") or Unicode software and any associated documentation\n(the \"Software\") to deal in the Data Files or Software\nwithout restriction, including without limitation the rights to use,\ncopy, modify, merge, publish, distribute, and/or sell copies of\nthe Data Files or Software, and to permit persons to whom the Data Files\nor Software are furnished to do so, provided that either\n(a) this copyright and permission notice appear with all copies\nof the Data Files or Software, or\n(b) this copyright and permission notice appear in associated\nDocumentation.\n\nTHE DATA FILES AND SOFTWARE ARE PROVIDED \"AS IS\", WITHOUT WARRANTY OF\nANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE\nWARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\nNONINFRINGEMENT OF THIRD PARTY RIGHTS.\nIN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS\nNOTICE BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL\nDAMAGES, OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,\nDATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER\nTORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR\nPERFORMANCE OF THE DATA FILES OR SOFTWARE.\n\nExcept as contained in this notice, the name of a copyright holder\nshall not be used in advertising or otherwise to promote the sale,\nuse or other dealings in these Data Files or Software without prior\nwritten authorization of the copyright holder.\n-------------------------------------------------------------------------------------\n\n-------------------Document Object Model-----------------------------\nDOM\n\nW3C License\nThis work is being provided by the copyright holders under the following license.\nBy obtaining and/or copying this work, you (the licensee) agree that you have read, understood, and will comply with the following terms and conditions.\nPermission to copy, modify, and distribute this work, with or without modification, for any purpose and without fee or royalty is hereby granted, provided that you include the following\non ALL copies of the work or portions thereof, including modifications:\n* The full text of this NOTICE in a location viewable to users of the redistributed or derivative work.\n* Any pre-existing intellectual property disclaimers, notices, or terms and conditions. If none exist, the W3C Software and Document Short Notice should be included.\n* Notice of any changes or modifications, through a copyright statement on the new code or document such as \"This software or document includes material copied from or derived\nfrom [title and URI of the W3C document]. Copyright © [YEAR] W3C® (MIT, ERCIM, Keio, Beihang).\"\nDisclaimers\nTHIS WORK IS PROVIDED \"AS IS,\" AND COPYRIGHT HOLDERS MAKE NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO, WARRANTIES OF MERCHANTABILITY OR\nFITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE SOFTWARE OR DOCUMENT WILL NOT INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.\nCOPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF ANY USE OF THE SOFTWARE OR DOCUMENT.\nThe name and trademarks of copyright holders may NOT be used in advertising or publicity pertaining to the work without specific, written prior permission.\nTitle to copyright in this work will at all times remain with copyright holders.\n\n---------\n\nDOM\nCopyright © 2018 WHATWG (Apple, Google, Mozilla, Microsoft). This work is licensed under a Creative Commons Attribution 4.0 International License: Attribution 4.0 International\n=======================================================================\nCreative Commons Corporation (\"Creative Commons\") is not a law firm and does not provide legal services or legal advice. Distribution of Creative Commons public licenses does not create a lawyer-client or other relationship. Creative Commons makes its licenses and related information available on an \"as-is\" basis. Creative Commons gives no warranties regarding its licenses, any material licensed under their terms and conditions, or any related information. Creative Commons disclaims all liability for damages resulting from their use to the fullest extent possible. Using Creative Commons Public Licenses Creative Commons public licenses provide a standard set of terms and conditions that creators and other rights holders may use to share original works of authorship and other material subject to copyright and certain other rights specified in the public license below. The following considerations are for informational purposes only, are not exhaustive, and do not form part of our licenses. Considerations for licensors: Our public licenses are intended for use by those authorized to give the public permission to use material in ways otherwise restricted by copyright and certain other rights. Our licenses are irrevocable. Licensors should read and understand the terms and conditions of the license they choose before applying it. Licensors should also secure all rights necessary before applying our licenses so that the public can reuse the material as expected. Licensors should clearly mark any material not subject to the license. This includes other CC- licensed material, or material used under an exception or limitation to copyright. More considerations for licensors:\n\nwiki.creativecommons.org/Considerations_for_licensors Considerations for the public: By using one of our public licenses, a licensor grants the public permission to use the licensed material under specified terms and conditions. If the licensor's permission is not necessary for any reason--for example, because of any applicable exception or limitation to copyright--then that use is not regulated by the license. Our licenses grant only permissions under copyright and certain other rights that a licensor has authority to grant. Use of the licensed material may still be restricted for other reasons, including because others have copyright or other rights in the material. A licensor may make special requests, such as asking that all changes be marked or described. Although not required by our licenses, you are encouraged to respect those requests where reasonable. More_considerations for the public: wiki.creativecommons.org/Considerations_for_licensees =======================================================================\nCreative Commons Attribution 4.0 International Public License By exercising the Licensed Rights (defined below), You accept and agree to be bound by the terms and conditions of this Creative Commons Attribution 4.0 International Public License (\"Public License\"). To the extent this Public License may be interpreted as a contract, You are granted the Licensed Rights in consideration of Your acceptance of these terms and conditions, and the Licensor grants You such rights in consideration of benefits the Licensor receives from making the Licensed Material available under these terms and conditions. Section 1 -- Definitions. a. Adapted Material means material subject to Copyright and Similar Rights that is derived from or based upon the Licensed Material and in which the Licensed Material is translated, altered, arranged, transformed, or otherwise modified in a manner requiring permission under the Copyright and Similar Rights held by the Licensor. For purposes of this Public License, where the Licensed Material is a musical work, performance, or sound recording, Adapted Material is always produced where the Licensed Material is synched in timed relation with a moving image. b. Adapter's License means the license You apply to Your Copyright and Similar Rights in Your contributions to Adapted Material in accordance with the terms and conditions of this Public License. c. Copyright and Similar Rights means copyright and/or similar rights closely related to copyright including, without limitation, performance, broadcast, sound recording, and Sui Generis Database Rights, without regard to how the rights are labeled or categorized. For purposes of this Public License, the rights specified in Section 2(b)(1)-(2) are not Copyright and Similar Rights. d. Effective Technological Measures means those measures that, in the absence of proper authority, may not be circumvented under laws fulfilling obligations under Article 11 of the WIPO Copyright Treaty adopted on December 20, 1996, and/or similar international agreements. e. Exceptions and Limitations means fair use, fair dealing, and/or any other exception or limitation to Copyright and Similar Rights that applies to Your use of the Licensed Material. f. Licensed Material means the artistic or literary work, database, or other material to which the Licensor applied this Public License. g. Licensed Rights means the rights granted to You subject to the terms and conditions of this Public License, which are limited to all Copyright and Similar Rights that apply to Your use of the Licensed Material and that the Licensor has authority to license. h. Licensor means the individual(s) or entity(ies) granting rights under this Public License. i. Share means to provide material to the public by any means or process that requires permission under the Licensed Rights, such as reproduction, public display, public performance, distribution, dissemination, communication, or importation, and to make material available to the public including in ways that members of the public may access the material from a place and at a time individually chosen by them. j. Sui Generis Database Rights means rights other than copyright resulting from Directive 96/9/EC of the European Parliament and of the Council of 11 March 1996 on the legal protection of databases, as amended and/or succeeded, as well as other essentially equivalent rights anywhere in the world. k. You means the individual or entity exercising the Licensed Rights under this Public License. Your has a corresponding meaning. Section 2 -- Scope. a. License grant. 1. Subject to the terms and conditions of this Public License, the Licensor hereby grants You a worldwide, royalty-free, non-sublicensable, non-exclusive, irrevocable license to exercise the Licensed Rights in the Licensed Material to: a. reproduce and Share the Licensed Material, in whole or in part; and b. produce, reproduce, and Share Adapted Material. 2. Exceptions and Limitations. For the avoidance of doubt, where Exceptions and Limitations apply to Your use, this Public License does not apply, and You do not need to comply with its terms and conditions. 3. Term. The term of this Public License is specified in Section 6(a). 4. Media and formats; technical modifications allowed. The Licensor authorizes You to exercise the Licensed Rights in all media and formats whether now known or hereafter created, and to make technical modifications necessary to do so. The Licensor waives and/or agrees not to assert any right or authority to forbid You from making technical modifications necessary to exercise the Licensed Rights, including technical modifications necessary to circumvent Effective Technological Measures. For purposes of this Public License, simply making modifications authorized by this Section 2(a) (4) never produces Adapted Material. 5. Downstream recipients. a. Offer from the Licensor -- Licensed Material. Every recipient of the Licensed Material automatically receives an offer from the Licensor to exercise the Licensed Rights under the terms and conditions of this Public License. b. No downstream restrictions. You may not offer or impose any additional or different terms or conditions on, or apply any Effective Technological Measures to, the Licensed Material if doing so restricts exercise of the Licensed Rights by any recipient of the Licensed Material. 6. No endorsement. Nothing in this Public License constitutes or may be construed as permission to assert or imply that You are, or that Your use of the Licensed Material is, connected with, or sponsored, endorsed, or granted official status by, the Licensor or others designated to receive attribution as provided in Section 3(a)(1)(A)(i). b. Other rights. 1. Moral rights, such as the right of integrity, are not licensed under this Public License, nor are publicity, privacy, and/or other similar personality rights; however, to the extent possible, the Licensor waives and/or agrees not to assert any such rights held by the Licensor to the limited extent necessary to allow You to exercise the Licensed Rights, but not otherwise. 2. Patent and trademark rights are not licensed under this Public License. 3. To the extent possible, the Licensor waives any right to collect royalties from You for the exercise of the Licensed Rights, whether directly or through a collecting society under any voluntary or waivable statutory or compulsory licensing scheme. In all other cases the Licensor expressly reserves any right to collect such royalties. Section 3 -- License Conditions. Your exercise of the Licensed Rights is expressly made subject to the following conditions. a. Attribution. 1. If You Share the Licensed Material (including in modified form), You must: a. retain the following if it is supplied by the Licensor with the Licensed Material: i. identification of the creator(s) of the Licensed Material and any others designated to receive attribution, in any reasonable manner requested by the Licensor (including by pseudonym if designated); ii. a copyright notice; iii. a notice that refers to this Public License; iv. a notice that refers to the disclaimer of warranties; v. a URI or hyperlink to the Licensed Material to the extent reasonably practicable; b. indicate if You modified the Licensed Material and retain an indication of any previous modifications; and c. indicate the Licensed Material is licensed under this Public License, and include the text of, or the URI or hyperlink to, this Public License. 2. You may satisfy the conditions in Section 3(a)(1) in any reasonable manner based on the medium, means, and context in which You Share the Licensed Material. For example, it may be reasonable to satisfy the conditions by providing a URI or hyperlink to a resource that includes the required information. 3. If requested by the Licensor, You must remove any of the information required by Section 3(a)(1)(A) to the extent reasonably practicable. 4. If You Share Adapted Material You produce, the Adapter's License You apply must not prevent recipients of the Adapted Material from complying with this Public License. Section 4 -- Sui Generis Database Rights. Where the Licensed Rights include Sui Generis Database Rights that apply to Your use of the Licensed Material: a. for the avoidance of doubt, Section 2(a)(1) grants You the right to extract, reuse, reproduce, and Share all or a substantial portion of the contents of the database; b. if You include all or a substantial portion of the database contents in a database in which You have Sui Generis Database Rights, then the database in which You have Sui Generis Database Rights (but not its individual contents) is Adapted Material; and c. You must comply with the conditions in Section 3(a) if You Share all or a substantial portion of the contents of the database. For the avoidance of doubt, this Section 4 supplements and does not replace Your obligations under this Public License where the Licensed Rights include other Copyright and Similar Rights. Section 5 -- Disclaimer of Warranties and Limitation of Liability. a. UNLESS OTHERWISE SEPARATELY UNDERTAKEN BY THE LICENSOR, TO THE EXTENT POSSIBLE, THE LICENSOR OFFERS THE LICENSED MATERIAL AS-IS AND AS-AVAILABLE, AND MAKES NO REPRESENTATIONS OR WARRANTIES OF ANY KIND CONCERNING THE LICENSED MATERIAL, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHER. THIS INCLUDES, WITHOUT LIMITATION, WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, ABSENCE OF LATENT OR OTHER DEFECTS, ACCURACY, OR THE PRESENCE OR ABSENCE OF ERRORS, WHETHER OR NOT KNOWN OR DISCOVERABLE. WHERE DISCLAIMERS OF WARRANTIES ARE NOT ALLOWED IN FULL OR IN PART, THIS DISCLAIMER MAY NOT APPLY TO YOU. b. TO THE EXTENT POSSIBLE, IN NO EVENT WILL THE LICENSOR BE LIABLE TO YOU ON ANY LEGAL THEORY (INCLUDING, WITHOUT LIMITATION, NEGLIGENCE) OR OTHERWISE FOR ANY DIRECT, SPECIAL, INDIRECT, INCIDENTAL, CONSEQUENTIAL, PUNITIVE, EXEMPLARY, OR OTHER LOSSES, COSTS, EXPENSES, OR DAMAGES ARISING OUT OF THIS PUBLIC LICENSE OR USE OF THE LICENSED MATERIAL, EVEN IF THE LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH LOSSES, COSTS, EXPENSES, OR DAMAGES. WHERE A LIMITATION OF LIABILITY IS NOT ALLOWED IN FULL OR IN PART, THIS LIMITATION MAY NOT APPLY TO YOU. c. The disclaimer of warranties and limitation of liability provided above shall be interpreted in a manner that, to the extent possible, most closely approximates an absolute disclaimer and waiver of all liability. Section 6 -- Term and Termination. a. This Public License applies for the term of the Copyright and Similar Rights licensed here. However, if You fail to comply with this Public License, then Your rights under this Public License terminate automatically. b. Where Your right to use the Licensed Material has terminated under Section 6(a), it reinstates: 1. automatically as of the date the violation is cured, provided it is cured within 30 days of Your discovery of the violation; or 2. upon express reinstatement by the Licensor. For the avoidance of doubt, this Section 6(b) does not affect any right the Licensor may have to seek remedies for Your violations of this Public License. c. For the avoidance of doubt, the Licensor may also offer the Licensed Material under separate terms or conditions or stop distributing the Licensed Material at any time; however, doing so will not terminate this Public License. d. Sections 1, 5, 6, 7, and 8 survive termination of this Public License. Section 7 -- Other Terms and Conditions. a. The Licensor shall not be bound by any additional or different terms or conditions communicated by You unless expressly agreed. b. Any arrangements, understandings, or agreements regarding the Licensed Material not stated herein are separate from and independent of the terms and conditions of this Public License. Section 8 -- Interpretation. a. For the avoidance of doubt, this Public License does not, and shall not be interpreted to, reduce, limit, restrict, or impose conditions on any use of the Licensed Material that could lawfully be made without permission under this Public License. b. To the extent possible, if any provision of this Public License is deemed unenforceable, it shall be automatically reformed to the minimum extent necessary to make it enforceable. If the provision cannot be reformed, it shall be severed from this Public License without affecting the enforceability of the remaining terms and conditions. c. No term or condition of this Public License will be waived and no failure to comply consented to unless expressly agreed to by the Licensor. d. Nothing in this Public License constitutes or may be interpreted as a limitation upon, or waiver of, any privileges and immunities that apply to the Licensor or You, including from the legal processes of any jurisdiction or authority. ======================================================================= Creative Commons is not a party to its public licenses. Notwithstanding, Creative Commons may elect to apply one of its public licenses to material it publishes and in those instances will be considered the \"Licensor.\" Except for the limited purpose of indicating that material is shared under a Creative Commons public license or as otherwise permitted by the Creative Commons policies published at creativecommons.org/policies, Creative Commons does not authorize the use of the trademark \"Creative Commons\" or any other trademark or logo of Creative Commons without its prior written consent including, without limitation, in connection with any unauthorized modifications to any of its public licenses or any other arrangements, understandings, or agreements concerning use of licensed material. For the avoidance of doubt, this paragraph does not form part of the public licenses. Creative Commons may be contacted at creativecommons.org.\n\n--------------------------------------------------------------------------------\n\n----------------------Web Background Synchronization------------------------------\n\nWeb Background Synchronization Specification\nPortions of spec © by W3C\n\nW3C Community Final Specification Agreement\nTo secure commitments from participants for the full text of a Community or Business Group Report, the group may call for voluntary commitments to the following terms; a \"summary\" is\navailable. See also the related \"W3C Community Contributor License Agreement\".\n1. The Purpose of this Agreement.\nThis Agreement sets forth the terms under which I make certain copyright and patent rights available to you for your implementation of the Specification.\nAny other capitalized terms not specifically defined herein have the same meaning as those terms have in the \"W3C Patent Policy\", and if not defined there, in the \"W3C Process Document\".\n2. Copyrights.\n2.1. Copyright Grant. I grant to you a perpetual (for the duration of the applicable copyright), worldwide, non-exclusive, no-charge, royalty-free, copyright license, without any obligation for accounting to me, to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, distribute, and implement the Specification to the full extent of my copyright interest in the Specification.\n2.2. Attribution. As a condition of the copyright grant, you must include an attribution to the Specification in any derivative work you make based on the Specification. That attribution must include, at minimum, the Specification name and version number.\n3. Patents.\n3.1. Patent Licensing Commitment. I agree to license my Essential Claims under the W3C Community RF Licensing Requirements. This requirement includes Essential Claims that I own and any that I have the right to license without obligation of payment or other consideration to an unrelated third party. W3C Community RF Licensing Requirements obligations made concerning the Specification and described in this policy are binding on me for the life of the patents in question and encumber the patents containing Essential Claims, regardless of changes in participation status or W3C Membership. I also agree to license my Essential Claims under the W3C Community RF Licensing Requirements in derivative works of the Specification so long as all normative portions of the Specification are maintained and that this licensing commitment does not extend to any portion of the derivative work that was not included in the Specification.\n3.2. Optional, Additional Patent Grant. In addition to the provisions of Section 3.1, I may also, at my option, make certain intellectual property rights infringed by implementations of the Specification, including Essential Claims, available by providing those terms via the W3C Web site.\n4. No Other Rights. Except as specifically set forth in this Agreement, no other express or implied patent, trademark, copyright, or other property rights are granted under this Agreement, including by implication, waiver, or estoppel.\n5. Antitrust Compliance. I acknowledge that I may compete with other participants, that I am under no obligation to implement the Specification, that each participant is free to develop competing technologies and standards, and that each party is free to license its patent rights to third parties, including for the purpose of enabling competing technologies and standards.\n6. Non-Circumvention. I agree that I will not intentionally take or willfully assist any third party to take any action for the purpose of circumventing my obligations under this Agreement.\n7. Transition to W3C Recommendation Track. The Specification developed by the Project may transition to the W3C Recommendation Track. The W3C Team is responsible for notifying me that a Corresponding Working Group has been chartered. I have no obligation to join the Corresponding Working Group. If the Specification developed by the Project transitions to the W3C Recommendation Track, the following terms apply:\n7.1. If I join the Corresponding Working Group. If I join the Corresponding Working Group, I will be subject to all W3C rules, obligations, licensing commitments, and policies that govern that Corresponding Working Group.\n7.2. If I Do Not Join the Corresponding Working Group.\n7.2.1. Licensing Obligations to Resulting Specification. If I do not join the Corresponding Working Group, I agree to offer patent licenses according to the W3C Royalty-Free licensing requirements described in Section 5 of the W3C Patent Policy for the portions of the Specification included in the resulting Recommendation. This licensing commitment does not extend to any portion of an implementation of the Recommendation that was not included in the Specification. This licensing commitment may not be revoked but may be modified through the exclusion process defined in Section 4 of the W3C Patent Policy. I am not required to join the Corresponding Working Group to exclude patents from the W3C Royalty-Free licensing commitment, but must otherwise follow the normal exclusion procedures defined by the W3C Patent Policy. The W3C Team will notify me of any Call for Exclusion in the Corresponding Working Group as set forth in Section 4.5 of the W3C Patent Policy.\n7.2.2. No Disclosure Obligation. If I do not join the Corresponding Working Group, I have no patent disclosure obligations outside of those set forth in Section 6 of the W3C Patent Policy.\n8. Conflict of Interest. I will disclose significant relationships when those relationships might reasonably be perceived as creating a conflict of interest with my role. I will notify W3C of any change in my affiliation using W3C-provided mechanisms.\n9. Representations, Warranties and Disclaimers. I represent and warrant that I am legally entitled to grant the rights and promises set forth in this Agreement. IN ALL OTHER RESPECTS THE SPECIFICATION IS PROVIDED “AS IS.” The entire risk as to implementing or otherwise using the Specification is assumed by the implementer and user. Except as stated herein, I expressly disclaim any warranties (express, implied, or otherwise), including implied warranties of merchantability, non-infringement, fitness for a particular purpose, or title, related to the Specification. IN NO EVENT WILL ANY PARTY BE LIABLE TO ANY OTHER PARTY FOR LOST PROFITS OR ANY FORM OF INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES OF ANY CHARACTER FROM ANY CAUSES OF ACTION OF ANY KIND WITH RESPECT TO THIS AGREEMENT, WHETHER BASED ON BREACH OF CONTRACT, TORT (INCLUDING NEGLIGENCE), OR OTHERWISE, AND WHETHER OR NOT THE OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. All of my obligations under Section 3 regarding the transfer, successors in interest, or assignment of Granted Claims will be satisfied if I notify the transferee or assignee of any patent that I know contains Granted Claims of the obligations under Section 3. Nothing in this Agreement requires me to undertake a patent search.\n10. Definitions.\n10.1. Agreement. “Agreement” means this W3C Community Final Specification Agreement.\n10.2. Corresponding Working Group. “Corresponding Working Group” is a W3C Working Group that is chartered to develop a Recommendation, as defined in the W3C Process Document, that takes the Specification as an input.\n10.3. Essential Claims. “Essential Claims” shall mean all claims in any patent or patent application in any jurisdiction in the world that would necessarily be infringed by implementation of the Specification. A claim is necessarily infringed hereunder only when it is not possible to avoid infringing it because there is no non-infringing alternative for implementing the normative portions of the Specification. Existence of a non-infringing alternative shall be judged based on the state of the art at the time of the publication of the Specification. The following are expressly excluded from and shall not be deemed to constitute Essential Claims:\n10.3.1. any claims other than as set forth above even if contained in the same patent as Essential Claims; and\n10.3.2. claims which would be infringed only by:\nportions of an implementation that are not specified in the normative portions of the Specification, or\nenabling technologies that may be necessary to make or use any product or portion thereof that complies with the Specification and are not themselves expressly set forth in the Specification (e.g., semiconductor manufacturing technology, compiler technology, object-oriented technology, basic operating system technology, and the like); or\nthe implementation of technology developed elsewhere and merely incorporated by reference in the body of the Specification.\n10.3.3. design patents and design registrations.\nFor purposes of this definition, the normative portions of the Specification shall be deemed to include only architectural and interoperability requirements. Optional features in the RFC 2119 sense are considered normative unless they are specifically identified as informative. Implementation examples or any other material that merely illustrate the requirements of the Specification are informative, rather than normative.\n10.4. I, Me, or My. “I,” “me,” or “my” refers to the signatory.\n10.5 Project. “Project” means the W3C Community Group or Business Group for which I executed this Agreement.\n10.6. Specification. “Specification” means the Specification identified by the Project as the target of this agreement in a call for Final Specification Commitments. W3C shall provide the authoritative mechanisms for the identification of this Specification.\n10.7. W3C Community RF Licensing Requirements. “W3C Community RF Licensing Requirements” license shall mean a non-assignable, non-sublicensable license to make, have made, use, sell, have sold, offer to sell, import, and distribute and dispose of implementations of the Specification that:\n10.7.1. shall be available to all, worldwide, whether or not they are W3C Members;\n10.7.2. shall extend to all Essential Claims owned or controlled by me;\n10.7.3. may be limited to implementations of the Specification, and to what is required by the Specification;\n10.7.4. may be conditioned on a grant of a reciprocal RF license (as defined in this policy) to all Essential Claims owned or controlled by the licensee. A reciprocal license may be required to be available to all, and a reciprocal license may itself be conditioned on a further reciprocal license from all.\n10.7.5. may not be conditioned on payment of royalties, fees or other consideration;\n10.7.6. may be suspended with respect to any licensee when licensor issued by licensee for infringement of claims essential to implement the Specification or any W3C Recommendation;\n10.7.7. may not impose any further conditions or restrictions on the use of any technology, intellectual property rights, or other restrictions on behavior of the licensee, but may include reasonable, customary terms relating to operation or maintenance of the license relationship such as the following: choice of law and dispute resolution;\n10.7.8. shall not be considered accepted by an implementer who manifests an intent not to accept the terms of the W3C Community RF Licensing Requirements license as offered by the licensor.\n10.7.9. The RF license conforming to the requirements in this policy shall be made available by the licensor as long as the Specification is in effect. The term of such license shall be for the life of the patents in question.\nI am encouraged to provide a contact from which licensing information can be obtained and other relevant licensing information. Any such information will be made publicly available.\n10.8. You or Your. “You,” “you,” or “your” means any person or entity who exercises copyright or patent rights granted under this Agreement, and any person that person or entity controls.\n\n-------------------------------------------------------------------------------------\n\n------------------- WebGL -----------------------------\nCopyright (c) 2018 The Khronos Group Inc.\n\nPermission is hereby granted, free of charge, to any person obtaining a\ncopy of this software and/or associated documentation files (the\n\"Materials\"), to deal in the Materials without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Materials, and to\npermit persons to whom the Materials are furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be included\nin all copies or substantial portions of the Materials.\n\nTHE MATERIALS ARE PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\nIN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,\nTORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\nMATERIALS OR THE USE OR OTHER DEALINGS IN THE MATERIALS.\n------------------------------------------------------\n\n---------------------------------------------------------\n\ngithub.com/zeebo/xxh3 v1.1.0 - BSD-2-Clause\n\n\nCopyright (c) 2019, Jeff Wendling\nCopyright (c) 2012-2014, Yann Collet\n\nCopyright (c) <year> <owner> . All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n   1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\n   2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\n---------------------------------------------------------\n\n---------------------------------------------------------\n\ngolang.org/x/sync v0.23.0 - BSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang\n\n\nCopyright 2009 The Go Authors\nCopyright 2013 The Go Authors\nCopyright 2016 The Go Authors\nCopyright 2017 The Go Authors\nCopyright 2019 The Go Authors\n\nBSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang\n\n---------------------------------------------------------\n\n---------------------------------------------------------\n\ngolang.org/x/sys v0.48.0 - BSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang\n\n\nCopyright 2009 The Go Authors\nCopyright 2010 The Go Authors\nCopyright 2011 The Go Authors\nCopyright 2012 The Go Authors\nCopyright 2013 The Go Authors\nCopyright 2014 The Go Authors\nCopyright 2015 The Go Authors\nCopyright 2016 The Go Authors\nCopyright 2017 The Go Authors\nCopyright 2018 The Go Authors\nCopyright 2019 The Go Authors\nCopyright 2020 The Go Authors\nCopyright 2021 The Go Authors\nCopyright 2022 The Go Authors\nCopyright 2023 The Go Authors\nCopyright 2024 The Go Authors\nCopyright 2025 The Go Authors\nCopyright 2009,2010 The Go Authors\n\nBSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang\n\n---------------------------------------------------------\n\n---------------------------------------------------------\n\ngolang.org/x/term v0.46.0 - BSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang\n\n\nCopyright 2009 The Go Authors\nCopyright 2011 The Go Authors\nCopyright 2013 The Go Authors\nCopyright 2019 The Go Authors\nCopyright 2021 The Go Authors\n\nBSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang\n\n---------------------------------------------------------\n\n---------------------------------------------------------\n\ngolang.org/x/text v0.42.0 - BSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang\n\n\n(c) AeHa (c)\n(c) EeAoq (c)\n(c) EAiE (c) A\n(c) lEEe (c) AE\n(c) (c) AAEE (c)\n(c) oav!A (c) AY\n(c) aA\"AE (c) 1AE (c)\nCopyright 2009 The Go Authors\nCopyright 2011 The Go Authors\nCopyright 2012 The Go Authors\nCopyright 2013 The Go Authors\nCopyright 2014 The Go Authors\nCopyright 2015 The Go Authors\nCopyright 2016 The Go Authors\nCopyright 2017 The Go Authors\nCopyright 2018 The Go Authors\nCopyright 2019 The Go Authors\nCopyright 2021 The Go Authors\nCopyright 2025 The Go Authors\n\nBSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang\n\n---------------------------------------------------------\n\n---------------------------------------------------------\n\ngithub.com/klauspost/cpuid/v2 v2.2.10 - MIT\n\n\nCopyright (c) 2015 Klaus Post\nCopyright (c) 2020 Klaus Post\nCopyright (c) 2021 Klaus Post\nCopyright 2018 The Go Authors\nCopyright (c) 2015- Klaus Post & Contributors\n\nMIT License\n\nCopyright (c) <year> <copyright holders>\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n\n---------------------------------------------------------\n\n---------------------------------------------------------\n\ngithub.com/Microsoft/go-winio v0.6.2 - MIT\n\n\nCopyright (c) 2015 Microsoft\nCopyright 2013 The Go Authors\n\nMIT License\n\nCopyright (c) <year> <copyright holders>\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n\n---------------------------------------------------------\n\n---------------------------------------------------------\n\ngithub.com/mackerelio/go-osstat v0.2.8 - Apache-2.0\n\n\nCopyright 2017-2019 Hatena Co., Ltd.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n\n---------------------------------------------------------\n\n---------------------------------------------------------\n\nparcel-bundler/watcher 8926bb8b281733bbfcaf69bb4e62ab7a1431c42a - MIT\n\n\nCopyright Node.js contributors\nCopyright 2012-2020 Facebook, Inc.\nCopyright (c) 2017-present Devon Govett\n\nMIT License\n\nCopyright (c) 2017-present Devon Govett\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n\n---------------------------------------------------------"
+ }
+}

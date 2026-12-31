@@ -1,0 +1,59 @@
+{
+  "exceptions": [
+    {
+      "name": "tslib",
+      "license": "0BSD",
+      "reason": "radix-ui、dnd kit、cmdk、echarts などが使う TypeScript の補助関数。表示を求めない条件"
+    },
+    {
+      "name": "lightningcss*",
+      "license": "MPL-2.0",
+      "reason": "vite と Tailwind CSS がビルドに使う CSS の変換器。ファイル単位のコピーレフトで、改変せず、配布パッケージに入れない"
+    },
+    {
+      "name": "graceful-fs",
+      "license": "BlueOak-1.0.0",
+      "reason": "ビルドと shadcn の道具が使うファイル操作。配布パッケージに入れない"
+    },
+    {
+      "name": "minimatch",
+      "license": "BlueOak-1.0.0",
+      "reason": "shadcn の道具が使うファイル名の照合。配布パッケージに入れない"
+    },
+    {
+      "name": "isexe",
+      "license": "BlueOak-1.0.0",
+      "reason": "shadcn の道具が使う実行ファイルの判定。配布パッケージに入れない"
+    },
+    {
+      "name": "@isaacs/nonrecursive-glob-match",
+      "license": "BlueOak-1.0.0",
+      "reason": "shadcn の道具が使うファイル名の照合。配布パッケージに入れない"
+    },
+    {
+      "name": "caniuse-lite",
+      "license": "CC-BY-4.0",
+      "reason": "shadcn の道具が使うブラウザの対応表（データ）。配布パッケージに入れない"
+    }
+  ],
+  "manifest": {
+    "@tremor/react@3.18.7": {
+      "license": "Apache-2.0",
+      "declared": "Apache 2.0",
+      "source": "package.json は \"Apache 2.0\"（SPDX の書き方でない）。同梱の License が Apache License 2.0"
+    },
+    "svg-dotted-map@2.1.0": {
+      "license": "MIT",
+      "declared": null,
+      "source": "package.json に license の欄がない。同梱の LICENSE が MIT（Copyright (c) 2025 Jesse Winton）"
+    }
+  },
+  "notes": {
+    "lucide-react": "一部のアイコンは Feather 由来の MIT",
+    "playwright-core": "Puppeteer 由来のコードを含む。同梱の NOTICE",
+    "minisearch": "部品の検索"
+  },
+  "copyright": {
+    "typescript": "Copyright (c) Microsoft Corporation（同梱の NOTICE）"
+  }
+}

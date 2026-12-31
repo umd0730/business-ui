@@ -45,7 +45,7 @@ npm run -s business-ui -- list --category table        # 分類ごとの一覧
 | `--category <分類>` | `table`、`kpi`、`history`、`ordering` など。`list` の見出しと、見つからないときの表示に一覧が出る |
 | `--kind <種類>` | `package`（business-ui の部品）、`oss`、`recipe`（作り方の約束）、`pattern`（業務の組み合わせ） |
 | `--status <状態>` | `recommended`、`conditional`、`reference`、`avoid` |
-| `--source <提供元>` | `business`、`magic-ui`、`affectui` |
+| `--source <提供元>` | `business`、`magic-ui`、`affectui`、`motion-primitives`、`tremor` |
 | `--impression`、`--motion`、`--expression`、`--usage`、`--density` | 見た目の5軸（下の表） |
 | `--all` | 参考と禁止も出す。指定がなければ出さない |
 | `--effects` | 演出も候補に入れる。指定がなければ出さない（下の「実用と演出」） |
@@ -76,7 +76,7 @@ npm run -s business-ui -- list --category table        # 分類ごとの一覧
 - 参考の外部部品の補欠候補（`referenceAlternates`）は、条件を満たすものがないときだけ出す
 - `relaxed` は、条件を満たすものがなく補欠候補だけのこと
 - `list` に条件を指定したときも、満たす全件を出す
-- 「Magic UI」「AffectUI」と言うと、その提供元の部品を探す。両方を言えば両方。言葉の提供元と `--source` が違えば0件
+- 「Magic UI」「AffectUI」「Motion-Primitives」「Tremor」と言うと、その提供元の部品を探す。複数を言えば、そのすべて。言葉の提供元と `--source` が違えば0件
 - 値が `不明` は、確かめていないこと。`該当なし` は、確かめて当てはまらないこと。条件では、どちらも当たらない
 
 ```bash
@@ -85,21 +85,38 @@ npm run -s business-ui -- list --expression ガラス
 npm run -s business-ui -- show magicui-globe affectui-button
 ```
 
+## 扱うライセンス
+
+検索に出る部品、ライブラリ、見本の出典は、MIT、ISC、BSD-2-Clause、BSD-3-Clause、Apache-2.0、OFL-1.1（フォントだけ）のものに限る。一覧の元のリポジトリが検査する。ライブラリが引き込む依存には、これ以外のライセンスが混じることがある（[第三者の権利表示](THIRD_PARTY_NOTICES.md)は配布物の依存だけを載せる）。足す前に、利用するアプリでも確かめる。
+
+## 別の部品体系と、個別の部品
+
+Mantine、HeroUI の部品と、推奨部品と役割が重なる React Aria の部品は、**参考**にして普段の検索には出さない。`--status reference` か `--all` を付けて探す。
+
+ライブラリ名を併記すると、そのライブラリの部品が先に出る（「Mantine ボタン」「shadcn チャート」）。参考の部品を出すには、その場合も `--all` が要る。
+
+```bash
+npm run -s business-ui -- search "円グラフ" --status reference
+npm run -s business-ui -- search "日付の範囲" --all
+npm run -s business-ui -- search "bar list" --source tremor
+```
+
 ## 外部の参考部品
 
-Magic UI の80件と AffectUI の75件（ほかに AffectUI の見た目違いの版53件）を、`catalog/external.json` に持つ。**すべて参考**で、推奨の枠には混ぜず、「参考の外部部品」の枠に出す。
+Magic UI の80件、AffectUI の75件（ほかに AffectUI の見た目違いの版53件）、Motion-Primitives の20件、Tremor Raw の23件を、`catalog/external.json` に持つ。**すべて参考**で、推奨の枠には混ぜず、「参考の外部部品」の枠に出す。
 
 - コードは写していない。出典、固定したコミット、ライセンス、足す依存、導入の命令、このリポジトリで書いた使用例を持つ
-- 有料（Magic UI Pro、テンプレート、AffectUI Pro と Mobile）は収録しない。公式の一覧の全件を、収録、版違い、除外と理由に分けて `catalog/external-inventory.json` に残す
+- MIT（Tremor Raw は Apache-2.0）で公開されている部品だけを扱う。その公式の一覧の全件を、収録、版違い、除外と理由に分けて `catalog/external-inventory.json` に残す
 - 動きと表現は、ソースの行を根拠にする（`show` に出る）。印象、用途、情報密度はソースと公式の説明からの判断。**画面に表示した目視の確認はしていない**
 - 使用例は型検査を通るところまで確かめた。部品は実行していないので、見た目、操作、アクセシビリティは、使う側で確かめる
 - `design/ui` を持つプロジェクトでは `shadcn add` が使えないので、`show` が「写すファイル」「読み込み先の書き換え」「CSS」「導入」を出す。「入るライブラリ」は導入の命令で入るものだけ（`cn` は `design/ui` にあり、`tailwindcss` はアプリに入っている。`shadcn` はコードを写すだけなので、ライセンスと条件に出す）。一緒に写る部品（shadcn の `button` など）も含む。この手順のとおりに写して型検査が通ることまで `verify:external` で確かめる（CSS を書いた後の見た目は未確認）
 - npm の `magic-ui`、`affectui` は別のパッケージ。入れない
+- Tremor Raw はレジストリがないので、どの構成でも固定した版のファイルを写す
 - レジストリは最新を返す。`npm run verify:external` で、一覧、ソース、依存、文書の URL、使用例の型検査を確かめ直す
 
 ## 実用と演出
 
-全部品（業務133件、Magic UI 80件、AffectUI 75件の288件）に、用途 `purpose`（`practical` 実用192件、`effect` 演出96件）と系統 `family` を付けている。ライセンスの扱いと、推奨／参考／禁止の区分は、これと別のまま。
+全部品（業務452件、Magic UI 80件、AffectUI 75件、Motion-Primitives 20件、Tremor Raw 23件の650件）に、用途 `purpose`（`practical` 実用541件、`effect` 演出109件）と系統 `family` を付けている。ライセンスの扱いと、推奨／参考／禁止の区分は、これと別のまま。
 
 - 実用: 状態の知らせ、操作の補助、内容の表示。動きがあっても実用（トースト、長押し、数値の桁送りなど）
 - 演出: 装飾と過剰な演出（背景、文字の演出、紙吹雪、カーソル、端末の枠、紹介ページの区画、図解など）
@@ -113,7 +130,7 @@ npm run -s business-ui -- family                 # 系統の一覧
 npm run -s business-ui -- family confirm         # 似た候補、版違い、公式の見本
 ```
 
-公式の見本は `catalog/samples.json` にリンクだけを持つ（UI Moments、Screenrove、上流の interior.dev、Sonner、Vaul、Motion-Primitives、WAI-ARIA APG）。配布元、作者、ライセンス、固定したコミット、確認日も同じファイルにある。**コード、画像、動画は写していない。** Screenrove の一括取得と、内容の転載はしない。外部への接続は、利用者がリンクを開いたときだけ起きる。
+公式の見本は `catalog/samples.json` にリンクだけを持つ（UI Moments、interior.dev、Sonner、Vaul、Motion-Primitives）。配布元、作者、ライセンス、固定したコミット、確認日も同じファイルにある。**コード、画像、動画は写していない。** 外部への接続は、利用者がリンクを開いたときだけ起きる。
 
 ## 操作の案を比べて、選ぶ
 

@@ -1,0 +1,18 @@
+name: licenses
+# 配布元の新しい版で、ライセンスが変わっていないかを調べる。手元の記録の検査は check.yml が毎回する
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  remote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run licenses -- remote

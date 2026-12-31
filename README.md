@@ -29,6 +29,7 @@ npm run -s business-ui -- search "紙吹雪" --effects # 装飾と演出は、�
 npm run -s business-ui -- batch "担当者を並べ替える" "稼働率" # まとめて探す（起動は1回）
 npm run -s business-ui -- preview confirm-delete # 操作の案を動かして比べるHTMLを作る
 npm run -s business-ui -- decide confirm-delete # 保存済みの案、聞く案、AIが選ぶ案を返す
+npm run licenses # 登録と依存のライセンスを調べる（条件は design/LICENSE_POLICY.md）
 npm run dev     # 参考例のアプリを開く
 npm run check   # 型、ビルド、色と文言、部品の使用、AIスロップを調べる（Chrome か Edge を使う）
 ```
@@ -144,4 +145,4 @@ design/                       デザインシステム。部品、見本、文�
 
 ## ライセンス
 
-[MIT License](LICENSE)。依存するソフトウェアとフォントは、[それぞれのライセンス](design/THIRD_PARTY_NOTICES.md)に従う。
+[MIT License](LICENSE)。依存するソフトウェアとフォントは、[それぞれのライセンス](design/THIRD_PARTY_NOTICES.md)に従う。検索に出るものと配布パッケージの依存は、[許可したライセンス](design/LICENSE_POLICY.md)のものに限る。`npm run new` で作るアプリには、例外として扱う依存が入る（一覧は同じ文書）。

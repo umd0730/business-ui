@@ -40,4 +40,4 @@ node design/packages/init/bin/business-ui.mjs search 並び替え --json
 
 1. 現行は [README](../README.md) の手順で npm run pack:packages を実行。5個の tgz を同じ版でまとめ、チェックサム付きで GitHub Releases に載せる方法が最小変更。init は --from で手元の tgz を使う。外部依存の取得には別途 npm が必要。
 2. npm 公開時はスコープの所有権と各パッケージ名を確認する。変更する場合は import、生成テンプレート、検証も合わせる。全5件の private 設定を見直し、公開範囲を public に指定する。導入処理に公開済みの固定版を取得する経路を追加し、--from も残す。空のアプリで検証後に init を最後に公開する。
-3. [MIT本文](../LICENSE) と [第三者表示](THIRD_PARTY_NOTICES.md) を維持。検索対象を一律 MIT として再配布しない。Screenrove はリンクのみ。UI Moments も対象を独自部品のリンクに限定する。アプリ配布時は実際のバンドルとフォントを照合し、必要なライセンス全文・著作権表示・NOTICE を含める。
+3. [MIT本文](../LICENSE) と [第三者表示](THIRD_PARTY_NOTICES.md) を維持し、[ライセンスの検査](LICENSE_POLICY.md)を通す。検索対象を一律 MIT として再配布しない。UI Moments は対象を独自部品のリンクに限定する。アプリ配布時は実際のバンドルとフォントを照合し、必要なライセンス全文・著作権表示・NOTICE を含める。

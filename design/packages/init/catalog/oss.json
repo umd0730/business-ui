@@ -538,11 +538,10 @@
       "purpose": "部品の参考",
       "usage": "AIエージェントの画面向けの部品を、shadcn の仕組みで1ファイルずつ取り込む",
       "rules": [
-        "取り込む前に、ファイルごとのライセンスと Pro でないことを確かめる",
+        "取り込む前に、ファイルごとのライセンスが MIT であることを確かめる",
         "スタイルが部品の中にあるので、色と寸法をトークンに置き換える"
       ],
       "caveats": [
-        "Pro の部品は別の有料ライセンス",
         "npm の affectui は無関係の別のパッケージ。npm install しない"
       ],
       "version": null,
@@ -564,74 +563,10 @@
       ],
       "caveats": [
         "グラデーションや光の表現は、監査の指摘になる",
-        "Magic UI Pro は有料の別ライセンス",
         "npm の magic-ui は別のパッケージ。npm install しない"
       ],
       "version": null,
       "checkedAt": "2026-12-31"
-    },
-    {
-      "id": "liquid-glass-react",
-      "package": "liquid-glass-react",
-      "repository": "https://github.com/rdev/liquid-glass-react",
-      "license": "MIT",
-      "licenseSource": "repository",
-      "status": "avoid",
-      "distribution": "npm",
-      "purpose": "見た目の効果",
-      "usage": "使わない",
-      "rules": [
-        "業務画面では使わない"
-      ],
-      "caveats": [
-        "すりガラスは読みにくく、監査の指摘になる",
-        "Safari と Firefox は一部だけの対応",
-        "最後の更新は2025年6月"
-      ],
-      "version": "1.1.1",
-      "checkedAt": "2026-12-30"
-    },
-    {
-      "id": "react-bits",
-      "package": null,
-      "repository": "https://github.com/DavidHDev/react-bits",
-      "license": "MIT + Commons Clause",
-      "licenseSource": "repository",
-      "status": "avoid",
-      "distribution": "copy",
-      "purpose": "部品の参考",
-      "usage": "このリポジトリと配布物には入れない",
-      "rules": [
-        "部品のコードを、部品のまま販売、再許諾、再配布しない。移植した版も同じ",
-        "アプリで使う場合は、利用者がライセンスを読んで決める"
-      ],
-      "caveats": [
-        "Commons Clause があるためOSI承認のOSSではない",
-        "npm の react-bits は無関係の別のパッケージ"
-      ],
-      "version": null,
-      "checkedAt": "2026-12-30"
-    },
-    {
-      "id": "animate-ui",
-      "package": null,
-      "repository": "https://github.com/imskyleen/animate-ui",
-      "license": "MIT + Commons Clause",
-      "licenseSource": "repository",
-      "status": "avoid",
-      "distribution": "shadcn-registry",
-      "purpose": "部品の参考",
-      "usage": "このリポジトリと配布物には入れない",
-      "rules": [
-        "部品のコードを、元の形のまま販売、再配布しない",
-        "アプリで使う場合は、利用者がライセンスを読んで決める"
-      ],
-      "caveats": [
-        "Commons Clause があるためOSI承認のOSSではない",
-        "npm の animate-ui は無関係の別のパッケージ"
-      ],
-      "version": null,
-      "checkedAt": "2026-12-30"
     },
     {
       "id": "minisearch",
@@ -799,44 +734,6 @@
         "型は @types/papaparse"
       ],
       "version": "5.7.2",
-      "checkedAt": "2026-12-31"
-    },
-    {
-      "id": "exceljs",
-      "package": "exceljs",
-      "repository": "https://github.com/exceljs/exceljs",
-      "license": "MIT",
-      "licenseSource": "npm",
-      "status": "conditional",
-      "distribution": "npm",
-      "purpose": "入出力",
-      "usage": "xlsx の読み書き",
-      "rules": [
-        "受け取るファイルの大きさを制限する"
-      ],
-      "caveats": [
-        "最新版は2024年12月。古い依存の警告が出る"
-      ],
-      "version": "4.4.0",
-      "checkedAt": "2026-12-31"
-    },
-    {
-      "id": "xlsx-npm",
-      "package": "xlsx",
-      "repository": "https://github.com/SheetJS/sheetjs",
-      "license": "Apache-2.0",
-      "licenseSource": "npm",
-      "status": "avoid",
-      "distribution": "npm",
-      "purpose": "入出力",
-      "usage": "npm の xlsx は入れない",
-      "rules": [
-        "npm の xlsx を入れない。使うと決めたときは、配布元（cdn.sheetjs.com）の版を人に確認して入れる"
-      ],
-      "caveats": [
-        "npm にある 0.18.5 には、公表済みの脆弱性がある（CVE-2023-30533、CVE-2024-22363）"
-      ],
-      "version": "0.18.5",
       "checkedAt": "2026-12-31"
     },
     {
@@ -1026,7 +923,7 @@
       "usage": "工程や流れを、点と線で編集する",
       "rules": [
         "線でつなぐ編集が要るときだけ使う",
-        "Pro の例は有料の条件を確かめる"
+        "MIT で公開されている機能と例だけを使う。Pro の例は使わない"
       ],
       "caveats": [],
       "version": "13.1.0",
@@ -1092,7 +989,7 @@
       "purpose": "工程と予定",
       "usage": "月、週、日の予定表",
       "rules": [
-        "Premium（リソース別のタイムラインなど）は使わない。使うときは有料ライセンスを人に確認する"
+        "Premium（リソース別のタイムラインなど）は使わない"
       ],
       "caveats": [
         "標準は MIT、Premium は別のライセンス"
@@ -1156,44 +1053,6 @@
       "checkedAt": "2026-12-31"
     },
     {
-      "id": "handsontable",
-      "package": "handsontable",
-      "repository": "https://github.com/handsontable/handsontable",
-      "license": "非商用と商用の独自ライセンス",
-      "licenseSource": "npm",
-      "status": "avoid",
-      "distribution": "npm",
-      "purpose": "表",
-      "usage": "入れない",
-      "rules": [
-        "商用では有料ライセンスが要る。業務アプリには、人の確認なしに入れない"
-      ],
-      "caveats": [
-        "OSSではない"
-      ],
-      "version": "19.0.0",
-      "checkedAt": "2026-12-31"
-    },
-    {
-      "id": "highcharts",
-      "package": "highcharts",
-      "repository": "https://github.com/highcharts/highcharts",
-      "license": "Highsoft の独自ライセンス",
-      "licenseSource": "npm",
-      "status": "avoid",
-      "distribution": "npm",
-      "purpose": "図",
-      "usage": "入れない",
-      "rules": [
-        "商用では有料ライセンスが要る。業務アプリには、人の確認なしに入れない"
-      ],
-      "caveats": [
-        "OSSではない"
-      ],
-      "version": "13.1.1",
-      "checkedAt": "2026-12-31"
-    },
-    {
       "id": "mui-x-data-grid",
       "package": "@mui/x-data-grid",
       "repository": "https://github.com/mui/mui-x",
@@ -1205,7 +1064,7 @@
       "usage": "MUI を使う既存アプリでの表",
       "rules": [
         "このデザインシステムのアプリには、別の部品体系を混ぜない",
-        "Pro と Premium の機能は有料"
+        "Pro と Premium の機能は使わない"
       ],
       "caveats": [],
       "version": "9.20.0",
@@ -1224,7 +1083,12 @@
       "rules": [
         "このデザインシステムのアプリには、別の部品体系を混ぜない"
       ],
-      "caveats": [],
+      "caveats": [
+        "MantineProvider で包み、@mantine/core/styles.css を読み込む"
+      ],
+      "peers": [
+        "mantine-hooks"
+      ],
       "version": "9.9.3",
       "checkedAt": "2026-12-31"
     },
@@ -1712,6 +1576,594 @@
       ],
       "caveats": [],
       "version": "1.3.2",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "mantine-hooks",
+      "package": "@mantine/hooks",
+      "repository": "https://github.com/mantinedev/mantine",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "Mantine が要る React のフック",
+      "rules": [
+        "必須の依存。単独では選ばない"
+      ],
+      "caveats": [],
+      "version": "9.9.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "mantine-dates",
+      "package": "@mantine/dates",
+      "repository": "https://github.com/mantinedev/mantine",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "reference",
+      "distribution": "npm",
+      "purpose": "基本の部品",
+      "usage": "Mantine の日付と時刻の部品。考え方の参考",
+      "rules": [
+        "別の部品体系。このデザインシステムのアプリには混ぜない"
+      ],
+      "caveats": [
+        "@mantine/dates/styles.css を読み込む"
+      ],
+      "peers": [
+        "mantine",
+        "mantine-hooks",
+        "dayjs"
+      ],
+      "version": "9.9.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "mantine-charts",
+      "package": "@mantine/charts",
+      "repository": "https://github.com/mantinedev/mantine",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "reference",
+      "distribution": "npm",
+      "purpose": "基本の部品",
+      "usage": "Mantine のグラフの部品。考え方の参考",
+      "rules": [
+        "別の部品体系。このデザインシステムのアプリには混ぜない"
+      ],
+      "caveats": [
+        "@mantine/charts/styles.css を読み込む"
+      ],
+      "peers": [
+        "mantine",
+        "mantine-hooks",
+        "recharts"
+      ],
+      "version": "9.9.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "mantine-notifications",
+      "package": "@mantine/notifications",
+      "repository": "https://github.com/mantinedev/mantine",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "reference",
+      "distribution": "npm",
+      "purpose": "基本の部品",
+      "usage": "Mantine の通知の管理。考え方の参考",
+      "rules": [
+        "別の部品体系。このデザインシステムのアプリには混ぜない"
+      ],
+      "caveats": [
+        "@mantine/notifications/styles.css を読み込む"
+      ],
+      "peers": [
+        "mantine",
+        "mantine-hooks"
+      ],
+      "version": "9.9.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "mantine-modals",
+      "package": "@mantine/modals",
+      "repository": "https://github.com/mantinedev/mantine",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "reference",
+      "distribution": "npm",
+      "purpose": "基本の部品",
+      "usage": "Mantine の重ねる面の呼び出し。考え方の参考",
+      "rules": [
+        "別の部品体系。このデザインシステムのアプリには混ぜない"
+      ],
+      "caveats": [],
+      "peers": [
+        "mantine",
+        "mantine-hooks"
+      ],
+      "version": "9.9.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "mantine-spotlight",
+      "package": "@mantine/spotlight",
+      "repository": "https://github.com/mantinedev/mantine",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "reference",
+      "distribution": "npm",
+      "purpose": "基本の部品",
+      "usage": "Mantine の検索と命令の面。考え方の参考",
+      "rules": [
+        "別の部品体系。このデザインシステムのアプリには混ぜない"
+      ],
+      "caveats": [
+        "@mantine/spotlight/styles.css を読み込む"
+      ],
+      "peers": [
+        "mantine",
+        "mantine-hooks"
+      ],
+      "version": "9.9.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "mantine-dropzone",
+      "package": "@mantine/dropzone",
+      "repository": "https://github.com/mantinedev/mantine",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "reference",
+      "distribution": "npm",
+      "purpose": "基本の部品",
+      "usage": "Mantine のファイルを落として受ける部品。考え方の参考",
+      "rules": [
+        "別の部品体系。このデザインシステムのアプリには混ぜない"
+      ],
+      "caveats": [
+        "@mantine/dropzone/styles.css を読み込む"
+      ],
+      "peers": [
+        "mantine",
+        "mantine-hooks"
+      ],
+      "version": "9.9.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "mantine-schedule",
+      "package": "@mantine/schedule",
+      "repository": "https://github.com/mantinedev/mantine",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "reference",
+      "distribution": "npm",
+      "purpose": "基本の部品",
+      "usage": "Mantine の予定表の部品。考え方の参考",
+      "rules": [
+        "別の部品体系。このデザインシステムのアプリには混ぜない"
+      ],
+      "caveats": [
+        "@mantine/schedule/styles.css を読み込む"
+      ],
+      "peers": [
+        "mantine",
+        "mantine-hooks",
+        "dayjs",
+        "mantine-dates"
+      ],
+      "version": "9.9.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "dayjs",
+      "package": "dayjs",
+      "repository": "https://github.com/iamkun/dayjs",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "Mantine の日付と予定表が要る日付の処理",
+      "rules": [
+        "必須の依存。単独では選ばない"
+      ],
+      "caveats": [],
+      "version": "1.11.23",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "heroui",
+      "package": "@heroui/react",
+      "repository": "https://github.com/heroui-inc/heroui",
+      "license": "Apache-2.0",
+      "licenseSource": "npm",
+      "status": "reference",
+      "distribution": "npm",
+      "purpose": "基本の部品",
+      "usage": "別の部品体系。考え方の参考",
+      "rules": [
+        "別の部品体系。このデザインシステムのアプリには混ぜない"
+      ],
+      "caveats": [
+        "React 19 と Tailwind CSS v4 が要る",
+        "CSS で @import \"tailwindcss\"; の後に @import \"@heroui/styles\"; を書く"
+      ],
+      "peers": [
+        "react-aria-components",
+        "react-aria",
+        "internationalized-date"
+      ],
+      "version": "3.2.9",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "heroui-styles",
+      "package": "@heroui/styles",
+      "repository": "https://github.com/heroui-inc/heroui",
+      "license": "Apache-2.0",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "HeroUI の見た目の CSS",
+      "rules": [
+        "HeroUI と一緒に使う"
+      ],
+      "caveats": [],
+      "version": "3.2.9",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "react-aria",
+      "package": "react-aria",
+      "repository": "https://github.com/adobe/react-spectrum",
+      "license": "Apache-2.0",
+      "licenseSource": "repository",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "HeroUI が要る操作のフック",
+      "rules": [
+        "必須の依存。単独では選ばない"
+      ],
+      "caveats": [],
+      "version": "3.54.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "internationalized-date",
+      "package": "@internationalized/date",
+      "repository": "https://github.com/adobe/react-spectrum",
+      "license": "Apache-2.0",
+      "licenseSource": "repository",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "必須の依存",
+      "usage": "HeroUI が要る暦と日付の型",
+      "rules": [
+        "必須の依存。単独では選ばない"
+      ],
+      "caveats": [],
+      "version": "3.12.4",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "embla-carousel-react",
+      "package": "embla-carousel-react",
+      "repository": "https://github.com/davidjerleke/embla-carousel",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "配置",
+      "usage": "shadcn の Carousel が使う横送り",
+      "rules": [
+        "自動で送らない"
+      ],
+      "caveats": [],
+      "version": "8.6.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "input-otp",
+      "package": "input-otp",
+      "repository": "https://github.com/guilhermerodz/input-otp",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "入力",
+      "usage": "shadcn の Input OTP が使う桁区切りの入力",
+      "rules": [
+        "貼り付けで入力できることを確かめる"
+      ],
+      "caveats": [],
+      "version": "1.5.0",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "shadcn-react",
+      "package": "@shadcn/react",
+      "repository": "https://github.com/shadcn-ui/ui",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "会話の表示",
+      "usage": "shadcn の Message Scroller が使う送りの制御",
+      "rules": [
+        "会話の表示だけに使う"
+      ],
+      "caveats": [
+        "1.0 未満で、API が変わることがある"
+      ],
+      "version": "0.3.1",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "react-use-measure",
+      "package": "react-use-measure",
+      "repository": "https://github.com/pmndrs/react-use-measure",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Motion-Primitives の一部が使う大きさの計測",
+      "rules": [
+        "参考の部品を使うと決めたときだけ入れる"
+      ],
+      "caveats": [],
+      "version": "2.1.7",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "tailwind-variants",
+      "package": "tailwind-variants",
+      "repository": "https://github.com/heroui-inc/tailwind-variants",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Tremor の部品が使う見た目の分岐",
+      "rules": [
+        "参考の部品を使うと決めたときだけ入れる"
+      ],
+      "caveats": [],
+      "version": "4.2.2",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "radix-react-checkbox",
+      "package": "@radix-ui/react-checkbox",
+      "repository": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Tremor の部品が使う操作の土台",
+      "rules": [
+        "参考の部品を使うと決めたときだけ入れる"
+      ],
+      "caveats": [],
+      "version": "1.4.8",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "radix-react-label",
+      "package": "@radix-ui/react-label",
+      "repository": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Tremor の部品が使う操作の土台",
+      "rules": [
+        "参考の部品を使うと決めたときだけ入れる"
+      ],
+      "caveats": [],
+      "version": "2.1.23",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "radix-react-popover",
+      "package": "@radix-ui/react-popover",
+      "repository": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Tremor の部品が使う操作の土台",
+      "rules": [
+        "参考の部品を使うと決めたときだけ入れる"
+      ],
+      "caveats": [],
+      "version": "1.5.1",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "radix-react-radio-group",
+      "package": "@radix-ui/react-radio-group",
+      "repository": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Tremor の部品が使う操作の土台",
+      "rules": [
+        "参考の部品を使うと決めたときだけ入れる"
+      ],
+      "caveats": [],
+      "version": "1.5.8",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "radix-react-slider",
+      "package": "@radix-ui/react-slider",
+      "repository": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Tremor の部品が使う操作の土台",
+      "rules": [
+        "参考の部品を使うと決めたときだけ入れる"
+      ],
+      "caveats": [],
+      "version": "1.7.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "radix-react-switch",
+      "package": "@radix-ui/react-switch",
+      "repository": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Tremor の部品が使う操作の土台",
+      "rules": [
+        "参考の部品を使うと決めたときだけ入れる"
+      ],
+      "caveats": [],
+      "version": "1.4.8",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "radix-react-tabs",
+      "package": "@radix-ui/react-tabs",
+      "repository": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Tremor の部品が使う操作の土台",
+      "rules": [
+        "参考の部品を使うと決めたときだけ入れる"
+      ],
+      "caveats": [],
+      "version": "1.2.8",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "radix-react-toggle",
+      "package": "@radix-ui/react-toggle",
+      "repository": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Tremor の部品が使う操作の土台",
+      "rules": [
+        "参考の部品を使うと決めたときだけ入れる"
+      ],
+      "caveats": [],
+      "version": "1.2.7",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "radix-react-toggle-group",
+      "package": "@radix-ui/react-toggle-group",
+      "repository": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Tremor の部品が使う操作の土台",
+      "rules": [
+        "参考の部品を使うと決めたときだけ入れる"
+      ],
+      "caveats": [],
+      "version": "1.2.8",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "radix-react-tooltip",
+      "package": "@radix-ui/react-tooltip",
+      "repository": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Tremor の部品が使う操作の土台",
+      "rules": [
+        "参考の部品を使うと決めたときだけ入れる"
+      ],
+      "caveats": [],
+      "version": "1.5.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "radix-react-hover-card",
+      "package": "@radix-ui/react-hover-card",
+      "repository": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "licenseSource": "npm",
+      "status": "conditional",
+      "distribution": "npm",
+      "purpose": "参考の部品の依存",
+      "usage": "Tremor の部品が使う操作の土台",
+      "rules": [
+        "参考の部品を使うと決めたときだけ入れる"
+      ],
+      "caveats": [],
+      "version": "1.3.3",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "motion-primitives",
+      "package": null,
+      "repository": "https://github.com/ibelick/motion-primitives",
+      "license": "MIT",
+      "licenseSource": "repository",
+      "status": "reference",
+      "distribution": "shadcn-registry",
+      "purpose": "部品の参考",
+      "usage": "動きのある部品を、shadcn の仕組みで1ファイルずつ取り込む。部品ごとの一覧は external.json",
+      "rules": [
+        "業務画面には、そのまま使わない",
+        "取り込む前に、利用者に確認する"
+      ],
+      "caveats": [
+        "有料の Motion-Primitives Pro は、このライセンスに含まれない",
+        "npm の motion-primitives は入れない"
+      ],
+      "version": null,
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "tremor-raw",
+      "package": null,
+      "repository": "https://github.com/tremorlabs/tremor",
+      "license": "Apache-2.0",
+      "licenseSource": "repository",
+      "status": "reference",
+      "distribution": "copy",
+      "purpose": "図",
+      "usage": "指標と図の部品を、公開ソースから1ファイルずつ写す。部品ごとの一覧は external.json",
+      "rules": [
+        "取り込む前に、利用者に確認する",
+        "取り込んだコードの著作権表示と Apache-2.0 のライセンス文を残す"
+      ],
+      "caveats": [
+        "@remixicon/react を使う部品は収録していない（新しい版は独自ライセンス）"
+      ],
+      "version": null,
       "checkedAt": "2026-12-31"
     }
   ]

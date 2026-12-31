@@ -55,7 +55,9 @@
           "source": {
             "enum": [
               "magic-ui",
-              "affectui"
+              "affectui",
+              "motion-primitives",
+              "tremor"
             ]
           },
           "listing": {
@@ -81,8 +83,9 @@
             "enum": [
               "example",
               "support",
-              "paid",
-              "legacy"
+              "legacy",
+              "license",
+              "type-error"
             ]
           }
         }

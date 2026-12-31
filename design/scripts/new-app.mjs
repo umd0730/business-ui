@@ -18,7 +18,7 @@ const shared = [
   "design/ui", "design/catalog",
   "design/DESIGN.md", "design/COMPONENT_SPEC.md", "design/ANDON_SPEC.md", "design/AUDIT_CHECKLIST.md", "design/REVIEW.md", "design/REFERENCES.md", "design/githooks", "design/scripts",
   // 検査の本体と、部品の検索。design/scripts と package.json がここを読み込む。ほかの配布パッケージは、アプリには要らない
-  "design/packages/audit", "design/packages/init", "design/THIRD_PARTY_NOTICES.md",
+  "design/packages/audit", "design/packages/init", "design/THIRD_PARTY_NOTICES.md", "design/LICENSE_POLICY.md",
 ]
 for (const f of shared) copy(f)
 copy("design/starter/main.tsx", "src/main.tsx")
@@ -40,7 +40,7 @@ const name = basename(target).toLowerCase().replace(/[^a-z0-9._-]+/g, "-").repla
 edit("package.json", (s) => {
   const p = JSON.parse(s)
   // 配布パッケージを作る命令は、デザインシステムの側だけで使う
-  for (const script of ["new", "build:packages", "pack:packages", "test", "verify:packages", "verify:catalog", "verify:external", "build:index", "bench:search"]) delete p.scripts[script]
+  for (const script of ["new", "build:packages", "pack:packages", "test", "verify:packages", "verify:catalog", "verify:external", "licenses", "build:index", "bench:search"]) delete p.scripts[script]
   delete p.license
   // 後で部品の改良を取り込むとき、どの時点から分かれたかを調べるための記録
   return `${JSON.stringify({ ...p, name, businessUi: revision }, null, 2)}\n`

@@ -4,7 +4,9 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { join, relative } from "node:path"
 import { test } from "node:test"
 import { fileURLToPath } from "node:url"
-import { FEATURE_LIBRARIES, installed, load, normalize, parseQuery, run, search, tokenize } from "../init/bin/business-ui.mjs"
+import { FEATURE_LIBRARIES, createIndex, familyView, installed, load, normalize, parseQuery, run, search, searchExternal, tokenize } from "../init/bin/business-ui.mjs"
+import { baseOf } from "../init/bin/search-core.mjs"
+import { FRESH, HELD, QUALITY } from "./quality.mjs"
 import { tempDir } from "./temp.mjs"
 import { validate } from "./schema.mjs"
 
@@ -63,10 +65,10 @@ test("参考と禁止のライブラリは、推奨として出ない", () => {
 
 test("参考と禁止は、件数を知らせ、指定すれば出る", () => {
   assert.ok(search(records, "Excel 表").hidden > 0)
-  assert.ok(ids("Excel 表", { all: true, limit: 100 }).includes("handsontable"))
-  assert.ok(ids("表", { status: "avoid" }).includes("handsontable"))
-  assert.match(run(["show", "sheetjs-npm"]), /^【禁止】/)
-  assert.doesNotMatch(run(["show", "sheetjs-npm"]), /^導入:/m)
+  assert.ok(ids("Excel 表", { all: true, limit: 100 }).includes("excel-grid"))
+  assert.ok(ids("表", { status: "reference" }).includes("excel-grid"))
+  // design/ui のないプロジェクトでは、配っていない部品は参考になる
+  assert.match(run(["show", "excel-grid"], { cwd: tempDir("bui-search-") }), /^【参考】/)
 })
 
 test("日本語の文、複数の言葉、表記の揺れで探せる", () => {
@@ -243,7 +245,6 @@ test("カタカナの語の中の一部では当てない", () => {
   assert.ok(!ids("タブレット").includes("tabs"))
   assert.equal(ids("キーワード")[0], "search-input")
   assert.ok(!ids("キーワード").includes("kbd"))
-  assert.ok(!ids("セル", { all: true }).includes("excel-file"))
   // カタカナ1語で探した結果は、どれもその語を持つ
   const own = (r) => normalize([r.name.ja, ...r.keywords, r.use, r.categoryName].join("\n"))
   // 「アニメーション」のような見た目の言葉は、語ではなく条件として探す
@@ -320,4 +321,118 @@ test("未公開の名前を、レジストリから実行する書き方で案�
   const targets = [...files(join(root, "design/packages")), ...files(join(root, "design/starter")), join(root, "README.md"), join(root, "AGENTS.md")]
   const found = targets.flatMap((f) => readFileSync(f, "utf8").split("\n").flatMap((line, n) => (/\bnpx\s+(?!--no-install\s)(?:-\S+\s+)*@?business-ui/.test(line) && !/使わない|おそれ/.test(line) ? [`${relative(root, f)}:${n + 1}  ${line.trim()}`] : [])))
   assert.deepEqual(found, [])
+})
+
+test("基本の部品を補う個別の部品は、同じくらい当たるなら基本の部品の後に出る", () => {
+  const found = ids("グラフ", { limit: 10 })
+  const supplement = new Set(catalog.items.filter((i) => i.supplement).map((i) => i.id))
+  const first = found.findIndex((id) => supplement.has(id))
+  assert.ok(first > 0, found.join(" "))
+  assert.ok(found.indexOf("range-chart") < first, found.join(" "))
+  // 名指しされた補う部品は、上に出る
+  assert.ok(ids("円グラフ").includes("recharts-pie-chart"))
+  assert.ok(ids("散布図", { limit: 2 }).includes("recharts-scatter-chart"))
+})
+
+test("参考も含む全部品が、日英の名前とキーワードで --all の結果に出る", () => {
+  const { records, externals } = load()
+  const all = { all: true, effects: true, limit: 1000 }
+  const missed = [[records, (text) => search(records, text, all)], [externals, (text) => searchExternal(externals, records, text, all)]].flatMap(([list, find]) =>
+    list.flatMap((r) => [r.name.ja, r.name.en, ...r.keywords]
+      // 「アニメーション」のような見た目の条件の言葉は、名前ではなく条件として読む
+      .filter((text) => !parseQuery(text).groups.length && !find(text).results.some((x) => x.id === r.id))
+      .map((text) => `${r.id}: ${text}`)))
+  assert.deepEqual(missed, [])
+})
+
+test("参考の足した部品は、基本の部品が強く当たっても脱落せず、件数も知らせる", () => {
+  for (const text of ["日付", "ツールチップ"]) {
+    assert.ok(search(records, text, { all: true, limit: 100 }).results.some((r) => r.status === "reference"), text)
+    assert.ok(search(records, text).hidden > 0, text)
+  }
+})
+
+test("ライブラリや提供元を併記すると、その部品が先に出る", () => {
+  const first = (text) => ids(text, { all: true })[0]
+  assert.equal(first("端末の選択欄（Mantine）"), "mantine-native-select")
+  assert.equal(first("Mantine ボタン"), "mantine-button")
+  assert.equal(first("React Aria テーブル"), "aria-table")
+  assert.equal(first("shadcn チャート"), "chart")
+  assert.equal(first("shadcn/ui チャート"), "chart")
+  for (const text of ["Tremor", "Tremor Raw"]) assert.equal(first(text), "tremor-raw", text)
+  // 部品集そのものの項目は演出なので、--effects で出る
+  assert.equal(ids("Motion-Primitives", { all: true, effects: true })[0], "motion-primitives")
+  const { records, externals } = load()
+  assert.ok(searchExternal(externals, records, "Tremor Raw").results.every((r) => r.sourceId === "tremor"))
+})
+
+test("部品を足しても、追加前の部品の点と順位は変わらない", () => {
+  const { records, externals } = load()
+  const texts = [...QUALITY, ...HELD, ...FRESH].map(([text]) => text).concat("円形の進捗", "表の列を固定", "グラフ", "日付")
+  for (const list of [records, externals]) {
+    const whole = createIndex(list), base = createIndex(baseOf(list))
+    for (const text of texts) assert.deepEqual(whole(text).filter((h) => !h.extra), base(text), text)
+  }
+  // 足す部品が新しい複合語を持ち込んでも、追加前の部品の点は同じ
+  const model = externals.find((r) => r.id === "tremor-progress-circle")
+  const added = Object.defineProperties({ ...model, id: "tremor-added", keywords: ["円の進み具合"] }, { supplement: { value: true }, symbols: { value: [] } })
+  const before = createIndex(baseOf(externals))("円の進み具合"), after = createIndex([...externals, added])("円の進み具合")
+  assert.ok(before.length && after.some((h) => h.id === added.id))
+  assert.deepEqual(after.filter((h) => !h.extra), before)
+})
+
+test("family は、参考の足した業務部品を --all のときだけ並べる", () => {
+  const catalog = load()
+  const without = familyView(catalog, "button"), all = familyView(catalog, "button", { all: true })
+  assert.ok(without.referenceHidden > 0 && !without.members.some((r) => r.id === "mantine-button"))
+  assert.ok(all.referenceHidden === 0 && all.members.some((r) => r.id === "mantine-button"))
+  assert.ok(familyView(catalog, "chart").members.some((r) => r.kind === "external" && r.sourceId === "tremor"))
+})
+
+test("どの言葉でも、既定の結果は --all に含まれ、hidden は --all で増える件数と同じ", () => {
+  const { externals } = load()
+  const words = new Set([...[...records, ...externals].flatMap((r) => [r.name.ja, r.name.en, ...r.keywords]), ...[...QUALITY, ...HELD, ...FRESH].map(([text]) => text)])
+  const every = { limit: 1e4, alternateLimit: 1e4 }
+  const bad = []
+  for (const effects of [false, true]) for (const text of words) {
+    const usual = search(records, text, { ...every, effects }), full = search(records, text, { ...every, effects, all: true })
+    const list = (found) => [...found.results, ...found.alternates].map((r) => r.id)
+    const all = new Set(list(full))
+    if (list(usual).some((id) => !all.has(id)) || usual.hidden !== list(full).length - list(usual).length) bad.push(text)
+  }
+  assert.deepEqual(bad, [])
+  // 状態で絞った結果も、--all に含まれる
+  for (const [text] of [...QUALITY, ...HELD, ...FRESH]) {
+    const all = new Set(ids(text, { ...every, all: true }))
+    for (const status of ["recommended", "conditional", "reference", "avoid"]) assert.deepEqual(ids(text, { ...every, status }).filter((id) => !all.has(id)), [], `${text} ${status}`)
+  }
+})
+
+test("足した部品は、1語がかすっただけでは出ない", () => {
+  for (const all of [false, true]) {
+    const found = (text) => ids(text, { all, limit: 100, alternateLimit: 100 })
+    for (const id of ["input-otp", "recharts-scatter-chart"]) assert.ok(!found("確認ダイアログ").includes(id), id)
+    assert.ok(!found("担当者を並べ替えたい").includes("avatar"))
+    for (const [text, id] of [["散布図", "recharts-scatter-chart"], ["表の列を固定", "table-column-pinning"], ["行をグループ化", "table-grouping"], ["色を選択", "aria-color-picker"]]) assert.ok(found(text).includes(id), `${text}: ${id}`)
+  }
+})
+
+test("同じ名前やキーワードの部品は、追加前の部品を先に出す", () => {
+  const { records, externals } = load()
+  for (const [text, before, after] of [
+    ["Progressive Blur", "magicui-progressive-blur", "motionprimitives-progressive-blur"],
+    ["Dialog", "affectui-dialog", "motionprimitives-dialog"],
+    ["チェックボックス", "affectui-checkbox", "tremor-checkbox"],
+    ["区切り線", "affectui-separator", "tremor-divider"],
+    ["状態の札", "affectui-badge", "tremor-badge"],
+    ["複数行の入力欄", "affectui-text-area", "tremor-textarea"],
+    ["独自のカーソル", "magicui-pointer", "motionprimitives-cursor"],
+    ["流れ続ける帯", "magicui-marquee", "motionprimitives-infinite-slider"],
+  ]) {
+    const found = searchExternal(externals, records, text, { effects: true, limit: 100, alternateLimit: 100 }).results.map((r) => r.id)
+    assert.equal(found[0], before, text)
+    assert.ok(found.includes(after), `${text}: ${after}`)
+  }
+  // id をそのまま指定したときは、その部品が先頭
+  assert.equal(searchExternal(externals, records, "tremor-checkbox").results[0].id, "tremor-checkbox")
 })

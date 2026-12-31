@@ -130,6 +130,10 @@
               "avoid"
             ]
           },
+          "supplement": {
+            "type": "boolean",
+            "description": "基本の部品を補う個別の部品。同じ言葉なら基本の部品を先に出し、参考のものは family で --all のときだけ並べる"
+          },
           "repositoryOnly": {
             "type": "boolean"
           },

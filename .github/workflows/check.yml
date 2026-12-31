@@ -16,6 +16,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # デザインシステム側だけで動く。許可外と不明のライセンス、記録と第三者表示のずれを見つける
+      - if: hashFiles('design/packages/licenses.mjs') != ''
+        run: npm run licenses
       - run: npm run audit:slop -- --self-test
       - run: npm run verify
       # デザインシステム側だけで動く。配布パッケージを、空のプロジェクトへ入れて確かめる

@@ -6,10 +6,11 @@
 
 - 文書には、普遍的な考え方、構造、見本を書く。細かな禁止事項は監査（`design/packages/audit`）に入れて機械で調べる
 - 部品を足す、変えるときは、`design/catalog/samples` の見本、`design/COMPONENT_SPEC.md` の表、分類 `design/packages/init/catalog/parts.json`、検索用の `components.json` も同時に直す
+- 検索に出るものと配布パッケージは、`design/LICENSE_POLICY.md` の許可したライセンスに限る。依存や登録を変えたら `npm run licenses -- update` で記録と第三者表示を作り直し、`npm run licenses` を通す。例外は人の合意なしに足さない
 - `components.json` に部品やライブラリを足すときは、版とライセンスを宣言元で確かめて `oss.json` に書き（必須の依存は `peers`、`shadcn add` が入れるものは `components.json` の `shadcn`）、`npm run verify:catalog` で実装例を確かめる。外部のコードは写さない
 - `external.json`（外部の参考部品）を直すときは、`external-inventory.json` も合わせ、`npm run verify:external` で公式の一覧、固定したソース、使用例を確かめる。属性は `facets.json` の基準で判断し、確かめていないものは `unknown` にする
 - 配るパッケージは `design/packages` に置く。`tokens`、`business`、`input` は `design/ui` からビルドし、コードを複製しない。汎用の部品はパッケージに入れない。変えたら `npm test` と `npm run verify:packages` を通す
-- 依存を足すときは、`design/THIRD_PARTY_NOTICES.md` と `oss.json` にライセンスを書く
+- 依存を足すときは、`oss.json` にライセンスを書き、第三者表示は `npm run licenses -- update` で作る（印の間は手で直さない）
 - `src/apps/{plc,design,exec}` は、部品を組み合わせた参考例。部品は参考例に依存させず、参考例はアプリに入れない
 - `src/` はアプリの画面だけ。部品は `design/ui`、見本は `design/catalog`。画面まるごとの見本は置かない。どのアプリも同じ形になってしまうため
 - `design/starter/` は新しいアプリに入るファイル。`npm run new` で作ったアプリの `npm run check` が通ることを確かめる

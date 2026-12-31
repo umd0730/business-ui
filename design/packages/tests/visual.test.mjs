@@ -41,9 +41,8 @@ test("公式の一覧に載るものが、漏れも重なりもなく、収録�
   assert.equal(new Set(keys).size, keys.length, "同じ行が2回ある")
   const of = (source, list) => entries.filter((e) => e.source === source && list.includes(e.listing))
   const total = (source, part) => listings[source].find((l) => l.url.includes(part)).total
-  // Magic UI: registry の全件、Pro の全ページ、旧版だけの部品
+  // Magic UI: registry の全件と、旧版だけの部品
   assert.equal(of("magic-ui", ["registry"]).length, total("magic-ui", "magicui.design/r/registry.json"))
-  assert.equal(of("magic-ui", ["pro-sections", "pro-templates"]).length, total("magic-ui", "pro.magicui.design"))
   assert.equal(of("magic-ui", ["registry"]).filter((e) => e.disposition === "included").length, total("magic-ui", "component-index"))
   // AffectUI: llms.txt の全件は収録か除外、registry の全件は収録か版違い
   const listed = of("affectui", ["components", "screens", "blocks", "illustrations", "motion"])
@@ -65,13 +64,12 @@ test("公式の一覧に載るものが、漏れも重なりもなく、収録�
     assert.equal(count.included + count.variant + count.excluded, mine.length)
   }
   // 件数を変えるときは、公式の一覧を確かめ直す（npm run verify:catalog）
-  assert.deepEqual(Object.fromEntries(Object.entries(counts).map(([s, c]) => [s, [c.total, c.included, c.variant, c.excluded]])), { "magic-ui": [332, 80, 0, 252], affectui: [443, 75, 53, 315] })
+  assert.deepEqual(Object.fromEntries(Object.entries(counts).map(([s, c]) => [s, [c.total, c.included, c.variant, c.excluded]])), { "magic-ui": [304, 80, 0, 224], affectui: [128, 75, 53, 0], "motion-primitives": [33, 20, 0, 13], tremor: [39, 23, 0, 16] })
 })
 
-test("有料の部品は、収録していない", () => {
-  const paid = new Set(inventory.entries.filter((e) => e.source === "affectui" && e.reason === "paid" && e.listing !== "mobile").map((e) => e.name))
-  assert.equal(paid.size > 200, true)
-  for (const item of external.items.filter((i) => i.source === "affectui")) for (const v of every(item)) assert.ok(!paid.has(v.name.replace(/-clean$/, "")), v.name)
+test("有料の部品は、収録も記録もしていない", () => {
+  assert.ok(!inventory.entries.some((e) => e.reason === "paid" || /^(pro-|mobile$)/.test(e.listing)))
+  assert.ok(!Object.hasOwn(inventory.reasons, "paid"))
   for (const item of external.items) assert.doesNotMatch(item.example.join("\n"), /AFFECTUI_TOKEN|pro\.magicui/)
 })
 
@@ -186,11 +184,23 @@ test("外部の部品は、詳細に出典、条件、ライセンス、導入�
   assert.match(run(["show", "affectui-integration-beam"]), /第三者の権利と注意:\n {2}- 他社のロゴや商標/)
   assert.equal(JSON.parse(run(["list", "--source", "magic-ui", "--json", "--effects"])).referenceTotal, 80)
   assert.equal(JSON.parse(run(["list", "--source", "affectui", "--json", "--effects"])).referenceTotal, 75)
-  assert.match(run(["list", "--effects"], { cwd: external }), /参考の外部部品155件は、--source/)
+  assert.match(run(["list", "--effects"], { cwd: external }), /参考の外部部品198件は、--source magic-ui か affectui か motion-primitives か tremor で出す/)
   assert.match(run(["list", "--category", "background", "--effects"], { cwd: external }), /magicui-particles/)
-  for (const r of externals) for (const command of r.install ?? []) assert.match(command, /^npx shadcn@4 add (@magicui\/|https:\/\/www\.affectui\.com\/r\/)/, r.id)
+  // Tremor はレジストリがないので、ライブラリを入れてファイルを写す
+  for (const r of externals) for (const command of r.install ?? []) assert.match(command, r.id.startsWith("tremor-") ? /^npm install / : /^npm install [^ ]+@\^[\d.]+$|^npx shadcn@4 add (@magicui\/|https:\/\/www\.affectui\.com\/r\/|https:\/\/motion-primitives\.com\/c\/)/, r.id)
   // npm の同じ名前の別のパッケージを入れる命令は出さない
-  for (const r of [...externals, ...load({ local: true, cwd: root }).externals]) assert.doesNotMatch((r.install ?? []).join(" "), /npm install.* (magicui|magic-ui|affectui)\b/, r.id)
+  for (const r of [...externals, ...load({ local: true, cwd: root }).externals]) assert.doesNotMatch((r.install ?? []).join(" "), /npm install.* (magicui|magic-ui|affectui|motion-primitives|@tremor\/react)(?![\w-])/, r.id)
+})
+
+test("Motion-Primitives と Tremor は、提供元で絞れて、出典と導入の手順が出る", () => {
+  const cwd = tempDir("bui-visual-")
+  assert.equal(JSON.parse(run(["list", "--source", "motion-primitives", "--json", "--effects"])).referenceTotal, 20)
+  assert.equal(JSON.parse(run(["list", "--source", "tremor", "--json", "--effects"])).referenceTotal, 23)
+  const dialog = run(["show", "motionprimitives-dialog"], { cwd })
+  for (const word of ["【参考】", "Motion-Primitives", "Copyright (c) 2024 ibelick", "npx shadcn@4 add https://motion-primitives.com/c/dialog.json", "実装例:"]) assert.ok(dialog.includes(word), word)
+  const list = run(["show", "tremor-bar-list"], { cwd })
+  for (const word of ["【参考】", "Apache-2.0", "写すファイル:", "src/external/tremor/BarList.tsx", "ca4d588f47820ff3d514d37fa4ee08a4222dec11"]) assert.ok(list.includes(word), word)
+  assert.doesNotMatch(list, /shadcn@|@tremor\/react/)
 })
 
 test("design/ui のあるプロジェクトには、shadcn add を出さない", () => {
@@ -249,7 +259,7 @@ test("飾りの言葉は語の単位で除き、ほかの言葉を壊さない",
 test("出さない部品や言葉に合わない部品が、条件を満たしても、候補を消さない", () => {
   for (const text of ["滑らかなExcel", "高密度のExcel"]) {
     const found = search(records, text)
-    assert.ok([...found.results, ...found.alternates].some((r) => r.id === "excel-file"), text)
+    assert.ok([...found.results, ...found.alternates].some((r) => r.id === "japanese-input"), text)
     assert.ok(found.hidden > 0, text)
   }
   const cards = searchExternal(externals, records, "半透明のカード")
@@ -402,10 +412,37 @@ test("提供元の名前にひらがなの条件を足しても、条件が消�
 test("提供元の名前だけなら、その提供元の全部", () => {
   const cwd = tempDir("bui-visual-")
   const read = (text) => JSON.parse(run(["search", text, "--json", "--effects"], { cwd }))
-  for (const [total, texts] of [[80, ["Magic UI", "magicui", "magic-ui", "Magic UI の部品", "Magic UIの"]], [75, ["AffectUI", "affect ui", "AffectUI のコンポーネント", "AffectUI だけ"]], [155, ["Magic UI と AffectUI"]]]) {
+  for (const [total, texts] of [[80, ["Magic UI", "magicui", "magic-ui", "Magic UI の部品", "Magic UIの"]], [75, ["AffectUI", "affect ui", "AffectUI のコンポーネント", "AffectUI だけ"]], [155, ["Magic UI と AffectUI"]], [20, ["Motion-Primitives", "motion primitives の部品"]], [23, ["Tremor", "Tremor Raw", "tremor-raw の部品"]]]) {
     for (const text of texts) {
       const found = read(text)
       assert.deepEqual([found.facets, found.referenceTotal], [[], total], text)
     }
   }
+})
+
+// レジストリの依存に出ないものを足す欄。版の系列とライセンスは oss.json で確かめ、入るライブラリの一覧にも出す
+test("unlisted の命令は、oss.json で確かめた版の系列で、libraries にも書いてある", () => {
+  const listed = external.items.flatMap((item) => (item.unlisted ?? []).map((command) => [item, command]))
+  assert.ok(listed.length)
+  for (const [item, command] of listed) {
+    const [, name, version] = /^npm install (.+)@\^([\d.]+)$/.exec(command) ?? assert.fail(`${item.id}: ${command}`)
+    const library = oss.items.find((o) => o.package === name) ?? assert.fail(`${item.id}: oss.json にない ${name}`)
+    assert.ok(library.version === version || library.version.startsWith(`${version}.`), `${item.id}: ${command}（確かめた版 ${library.version}）`)
+    assert.ok(item.libraries.includes(library.id), `${item.id}: libraries に ${library.id} がない`)
+  }
+})
+
+test("外部部品の必須の依存も、ライセンスと導入に出る", () => {
+  for (const [local, cwd] of [[false, undefined], [true, root]]) {
+    const chart = load({ local, cwd }).externals.find((r) => r.id === "tremor-spark-chart")
+    assert.ok(chart.libraries.some((l) => l.package === "react-is" && l.installs), "libraries")
+    assert.ok(chart.licenses.some((l) => l.name === "react-is"), "licenses")
+    if (local) assert.match(chart.install.join("\n"), /react-is@\^/)
+  }
+})
+
+test("動きが未確認の部品に、動きを減らす設定の条件を足さない", () => {
+  const unverified = externals.filter((r) => r.attributes.motion === "unknown")
+  assert.ok(unverified.some((r) => r.id === "tremor-divider"))
+  for (const r of unverified) assert.ok(!r.conditions.some((c) => c.startsWith("動きを減らす設定への対応が")), r.id)
 })

@@ -5,7 +5,7 @@ import { join, resolve } from "node:path"
 import { pathToFileURL } from "node:url"
 import { parseArgs } from "node:util"
 import { CHOICE_COMMANDS, runChoices, topicsFor } from "./choices.mjs"
-import { STATUS, ORDER, contains, createIndex, normalize, segmenter, tokenize } from "./search-core.mjs"
+import { STATUS, ORDER, contains, createIndex, isExtra, normalize, segmenter, tokenize } from "./search-core.mjs"
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../catalog/${file}`, import.meta.url), "utf8"))
 
@@ -34,9 +34,9 @@ export const PURPOSE = { practical: "実用", effect: "演出" }
 function samplesByTarget() {
   const { sources, links } = read("samples.json")
   const map = new Map()
-  for (const { targets, source, upstream, ...link } of links) {
-    const origin = sources[upstream ?? source]
-    const sample = { ...link, via: sources[source].name, origin: origin.name, author: origin.author, license: origin.license ?? "記載なし", checkedAt: origin.checkedAt }
+  for (const { targets, source, ...link } of links) {
+    const { name, author, license, checkedAt } = sources[source]
+    const sample = { ...link, origin: name, author, license, checkedAt }
     for (const id of targets) map.set(id, [...(map.get(id) ?? []), sample])
   }
   return map
@@ -175,7 +175,8 @@ export function load({ local = false, cwd = process.cwd() } = {}) {
     if (!local) delete record.parts
     if (links.has(record.id)) record.samples = links.get(record.id)
     // 部品の名前は、出力に出さない環境でも検索に使う
-    return Object.defineProperty(record, "symbols", { value: (source.parts ?? []).map((p) => p.split("#")[1]) })
+    // direct は、その項目が直接使うライブラリ。検索でライブラリを名指ししたときに使う
+    return Object.defineProperties(record, { symbols: { value: (source.parts ?? []).map((p) => p.split("#")[1]) }, direct: { value: source.oss ?? [] } })
   })
   const externals = loadExternal({ categories, libraries, local, links })
   return { categories, ...indexed(records, externals, local) }
@@ -188,6 +189,9 @@ function indexed(records, externals, local) {
   Object.defineProperties(externals, { indexName: { value: `external${suffix}` }, byId: { value: new Map(externals.map((r) => [r.id, r])) } })
   return { records, externals }
 }
+
+/** 後から足した提供元。先にあった提供元の順位を変えないように、検索では別の段にする */
+const ADDED_SOURCES = ["motion-primitives", "tremor"]
 
 /** shadcn add が写す部品の中身。files[0].content がファイル */
 const SHADCN_FILE = "https://ui.shadcn.com/r/styles/new-york-v4/{name}.json"
@@ -207,12 +211,17 @@ function loadExternal({ categories, libraries, local, links }) {
     const siblings = dependencies.filter((d) => d.startsWith("@magicui/")).map((d) => magic.get(d.slice("@magicui/".length)))
     const copied = dependencies.filter((d) => !d.startsWith("@"))
     // design/ui には cn がある。used はコードに要るもの、added は導入で入るもの
-    const used = uniq([...[item, ...siblings].flatMap((i) => i.libraries), ...(copied.length ? ["shadcn"] : [])])
-      .filter((id) => !(local && id === "cn")).map((id) => libraries.get(id))
+    const ids = uniq([...[item, ...siblings].flatMap((i) => i.libraries), ...(copied.length ? ["shadcn"] : [])])
+      .filter((id) => !(local && id === "cn"))
+    // 必須の依存（peer）も、ライセンスと導入に出す
+    for (const id of ids) for (const peer of libraries.get(id).peers ?? []) if (!ids.includes(peer)) ids.push(peer)
+    const used = ids.map((id) => libraries.get(id))
     // shadcn はコードを写すだけで入れない。tailwindcss はアプリに入っている
     const added = used.filter((o) => !(local && ["shadcn", "tailwindcss"].includes(o.id)))
     const styled = [item, ...siblings].filter((i) => i.registryCss).map((i) => i.name)
     const version = (v) => ({ ...v, code: fill(source.code, v.name, v.file) })
+    // shadcn のレジストリがない提供元は、固定した版のファイルを写す。design/ui を持つプロジェクトも、shadcn add を使えないので写す
+    const copying = local || !source.install
     const record = {
       id: item.id,
       name: item.title,
@@ -231,7 +240,7 @@ function loadExternal({ categories, libraries, local, links }) {
       avoid: item.avoid,
       attributes: item.attributes,
       evidence: item.evidence,
-      variants: (item.variants ?? []).map((v) => ({ ...version(v), install: local ? undefined : fill(source.install, v.name, v.file) })),
+      variants: (item.variants ?? []).map((v) => ({ ...version(v), install: copying ? undefined : fill(source.install, v.name, v.file) })),
       reducedMotion: item.reducedMotion,
       notes: item.notes,
       dependencies: [...copied.map((n) => `shadcn の ${n}`), ...siblings.map((i) => `@magicui/${i.name}`)],
@@ -239,40 +248,52 @@ function loadExternal({ categories, libraries, local, links }) {
       licenses: [{ name: `${source.name} のコード（${source.copyright}）`, license: source.license }, ...[...added, ...used.filter((o) => o.id === "shadcn" && !added.includes(o))].map((o) => ({ name: o.id === "shadcn" ? `shadcn から写すコード（${copied.join("、")}）` : o.package ?? o.id, license: o.license }))],
       conditions: uniq([
         ...source.conditions.filter((c) => !(local && c.includes("shadcn の設定"))),
-        ...(!item.reducedMotion && item.attributes.motion.length ? ["動きを減らす設定への対応が、部品のソースにない。足してから使う"] : []),
+        ...(!item.reducedMotion && Array.isArray(item.attributes.motion) && item.attributes.motion.length ? ["動きを減らす設定への対応が、部品のソースにない。足してから使う"] : []),
         ...(item.attributes.expression !== "unknown" && item.attributes.expression.length ? ["装飾の上の文字のコントラストと、描画の重さを確かめる"] : []),
         // 通信、版、ライセンスの注意は、ライブラリの記録にある。design/ui では shadcn の設定の注意は当たらない
         ...used.flatMap((o) => [...o.rules, ...(local && o.id === "shadcn" ? [] : o.caveats)]),
       ]),
-      install: [fill(source.install, item.name, item.file)],
+      install: copying ? [] : [fill(source.install, item.name, item.file), ...(item.unlisted ?? [])],
       docs: [item.docs ?? fill(source.docs, item.name, item.file), fill(source.code, item.name, item.file)],
       example: item.example,
     }
-    if (local) {
+    if (copying) {
       // 型だけのパッケージは開発の依存
       const specs = added.map((o) => `${o.package}@^${series(o.version)}`)
       const types = specs.filter((spec) => spec.startsWith("@types/")), runtime = specs.filter((spec) => !spec.startsWith("@types/"))
       record.install = [...(runtime.length ? [`npm install ${runtime.join(" ")}`] : []), ...(types.length ? [`npm install --save-dev ${types.join(" ")}`] : [])]
       const folder = `src/external/${item.source}`
+      // 部品と一緒に写るファイルは、同じフォルダに名前だけで並べる
+      const files = [...[item, ...siblings].map((i) => [`${i.name}.tsx`, i.file]), ...(item.support ?? []).map((file) => [file.split("/").at(-1), file])]
+      // Tremor のファイル名は、公式のソースの名前（BarList.tsx）のままにする。読み込み先が合う
       record.copy = [
-        ...[item, ...siblings].map((i) => ({ to: `${folder}/${i.name}.tsx`, from: `${source.repository}/raw/${source.commit}/${i.file}` })),
+        ...files.map(([name, file]) => ({ to: `${folder}/${item.source === "tremor" ? file.split("/").at(-1) : name}`, from: `${source.repository}/raw/${source.commit}/${file}` })),
         ...copied.map((n) => ({ to: `${folder}/${n}.tsx`, from: SHADCN_FILE.replace("{name}", n), field: "files[0].content" })),
       ]
-      if (item.source === "magic-ui") record.rewrites = [
-        { from: "@/lib/utils と cn", to: "@ui/lib/utils" },
-        { from: "@/components/ui/<名前> と @/registry/magicui/<名前>", to: "./<名前>" },
-      ]
+      // design/ui を持つプロジェクトは、手元の cn を使う
+      const cn = local ? "@ui/lib/utils" : "@/lib/utils"
+      const rewrites = {
+        "magic-ui": [{ from: "@/lib/utils と cn", to: cn }, { from: "@/components/ui/<名前> と @/registry/magicui/<名前>", to: "./<名前>" }],
+        "motion-primitives": [{ from: "@/lib/utils", to: cn }, { from: "@/components/ui/<名前> と @/hooks/<名前>", to: "./<名前>" }],
+        tremor: [{ from: "../../utils/<名前>、../../hooks/<名前>、../<名前>/<名前>", to: "./<名前>" }],
+      }[item.source]
+      if (rewrites) record.rewrites = rewrites
       if (styled.length) record.css = `${source.repository}/raw/${source.commit}/registry.json の ${styled.join("、")} の項目にある css と cssVars を、アプリの CSS に書く（cssVars.theme は @theme inline の中）。書かないと動きか見た目が欠ける`
-      record.conditions.push("shadcn add は使わない。下の「写すファイル」を写し、読み込み先を直す", "写したコードは、そのままでは audit:ui に不適合になることがある")
-      record.example = ["// 使うと決めたら、部品のファイルを写して読み込む。この例は、写した先と同じフォルダに置く", ...item.example.map((line) => line.replace(/"@\/components\/(?:ui\/)?([^"]+)"/, '"./$1"'))]
+      record.conditions.push(local ? "shadcn add は使わない。下の「写すファイル」を写し、読み込み先を直す" : "下の「写すファイル」を写し、読み込み先を直す", ...(local ? ["写したコードは、そのままでは audit:ui に不適合になることがある"] : []))
+      record.example = ["// 使うと決めたら、部品のファイルを写して読み込む。この例は、写した先と同じフォルダに置く", ...item.example.map((line) => line.replace(/"@\/components\/(?:ui\/|tremor\/)?([^"]+)"/, '"./$1"'))]
     }
     for (const key of ["style", "install", "dependencies"]) if (!record[key]?.length) delete record[key]
     if (links.has(record.id)) record.samples = links.get(record.id)
-    return Object.defineProperty(record, "symbols", { value: [] })
+    return Object.defineProperties(record, { symbols: { value: [] }, supplement: { value: ADDED_SOURCES.includes(item.source) } })
   })
 }
 
 /* ---------- 検索 ---------- */
+/** 文の中で名指ししたライブラリ */
+const LIBRARY_NAMES = [["mantine", "mantine"], ["hero[ -]?ui", "heroui"], ["react[ -]?aria", "react-aria-components"], ["shadcn(?:[ /-]?ui)?", "shadcn"], ["recharts", "recharts"], ["tanstack(?:[ -]?table)?", "tanstack-table"]]
+  .map(([word, id]) => [new RegExp(`(?<![a-z0-9])(?:${word})(?![a-z0-9])`), id])
+/** 足した部品は、一番強い候補の2割に届かない一致（1語がかすっただけ）を出さない */
+const ADDED_THRESHOLD = 0.2
 const indexes = new WeakMap()
 /** 索引は、使う側（業務か参考）だけを、最初の検索で用意する */
 function indexOf(records) {
@@ -285,16 +306,45 @@ function indexOf(records) {
  * 見本の点は一番上の点にそろえる。索引には足さず、足切りの基準も変えないので、ほかの候補は増えも減りもしない
  */
 function ranked(records, text) {
+  const q = normalize(text).trim()
+  const hits = rankedByScore(records, text)
+  // 同じ名前やキーワードを持つ部品は、追加前の部品を先に出す。id で探したときは、その部品が先頭のまま
+  const same = (h) => hasWord(h.record, q)
+  const last = hits.findLastIndex((h) => !isExtra(h.record) && same(h))
+  const early = hits.slice(0, Math.max(0, last)).filter((h) => isExtra(h.record) && h.record.id !== q && same(h))
+  if (!early.length) return hits
+  const rest = hits.filter((h) => !early.includes(h))
+  rest.splice(rest.indexOf(hits[last]) + 1, 0, ...early)
+  return rest
+}
+
+/** 名前かキーワードが、言葉そのものか */
+const hasWord = (record, q) => [record.name.ja, record.name.en, ...record.keywords].some((n) => normalize(n) === q)
+
+function rankedByScore(records, text) {
   const byId = records.byId ?? new Map(records.map((r) => [r.id, r]))
   const q = normalize(text).trim()
-  const hits = indexOf(records)(text).map((h) => ({ record: byId.get(h.id), score: h.score }))
+  let hits = indexOf(records)(text).map((h) => ({ record: byId.get(h.id), score: h.score, strength: h.strength, extra: h.extra === true }))
+  // 足した部品は、基本の部品と言葉を分け合うので点が低い。日英の名前そのもので探したものは、先頭にする
+  const taken = records.some((r) => !isExtra(r) && hasWord(r, q))
+  const titled = taken ? [] : records.filter((r) => isExtra(r) && [r.name.ja, r.name.en].some((n) => normalize(n) === q))
   const exact = byId.get(q)
-  if (exact) return [{ record: exact, score: Infinity }, ...hits.filter((h) => h.record !== exact)]
+  const first = exact ? [exact] : titled
+  if (first.length) return [...first.map((record) => ({ record, score: Infinity, extra: isExtra(record) })), ...hits.filter((h) => !first.includes(h.record))]
+  const named = LIBRARY_NAMES.filter(([pattern]) => pattern.test(q)).map(([, id]) => id)
+  if (named.length) {
+    const uses = (r) => r.direct?.some((id) => named.includes(id)) === true
+    hits = hits.sort((a, b) => uses(b.record) - uses(a.record))
+    // 「Mantine ボタン」のように残りが部品の名前かキーワードなら、そのライブラリの部品を先頭にする
+    const rest = LIBRARY_NAMES.reduce((t, [pattern]) => t.replace(pattern, " "), q).replace(/^[\sの]+|[\sの]+$/g, "")
+    const own = records.filter((r) => uses(r) && [r.name.ja, ...r.keywords].some((n) => normalize(n).replace(/\(.*\)$/, "") === rest)).sort((a, b) => isExtra(a) - isExtra(b))
+    if (own.length) return [...own.map((record) => ({ record, score: Infinity, extra: isExtra(record) })), ...hits.filter((h) => !own.includes(h.record))]
+  }
   const scores = new Map(hits.map((h) => [h.record, h.score]))
   const targets = records.filter((r) => r.samples?.some((s) => normalize(s.title) === q)).sort((a, b) => (scores.get(b) ?? 0) - (scores.get(a) ?? 0))
   if (!targets.length) return hits
   const top = hits[0]?.score ?? 1
-  return [...targets.map((record) => ({ record, score: top, sample: true })), ...hits.filter((h) => !targets.includes(h.record))]
+  return [...targets.map((record) => ({ record, score: top, sample: true, extra: isExtra(record) })), ...hits.filter((h) => !targets.includes(h.record))]
 }
 
 /* ---------- 見た目の5軸 ---------- */
@@ -383,7 +433,9 @@ function isName(records, q) {
 }
 
 /** 「Magic UI」のように提供元の名前を言ったら、その提供元の部品を探す。id（magicui-globe）は含めない */
-const SOURCE_NAMES = [["magic-ui", /(?<![a-z0-9])magic[ -]?ui(?![a-z0-9-])/], ["affectui", /(?<![a-z0-9])affect[ -]?ui(?![a-z0-9-])/]]
+const SOURCE_NAMES = [["magic-ui", /(?<![a-z0-9])magic[ -]?ui(?![a-z0-9-])/], ["affectui", /(?<![a-z0-9])affect[ -]?ui(?![a-z0-9-])/], ["motion-primitives", /(?<![a-z0-9])motion[ -]?primitives(?![a-z0-9-])/], ["tremor", /(?<![a-z0-9])tremor(?:[ -]?raw)?(?![a-z0-9-])/]]
+/** 提供元を名指ししたときに、業務の一覧から出すライブラリの項目。先に書いたものを先に出す */
+const SOURCE_ITEMS = { "motion-primitives": ["motion-primitives"], tremor: ["tremor-raw", "tremor"] }
 
 const PARTICLES = new Set(["の", "と", "や", "も", "を", "は", "が", "に", "で", "な", "から", "まで", "より", "へ", "だけ"])
 /** 助詞と飾りの言葉しかないか。分かち書き（tokenize）はひらがなの語を落とすので、探す言葉がないことの判定には使わない */
@@ -405,16 +457,23 @@ function intent(records, text) {
  * 見せないもの（visible）と、言葉に合わないもの（relevant、threshold）は、分ける前に除く。
  * 先に分けると、出さないものが条件を満たしたことになり、ほかの候補まで消える
  */
-function select(records, { groups, rest, weak }, { keep, required, visible, threshold, relevant, rank = ranked }) {
+function select(records, { groups, rest, weak }, { keep, required, visible, primary = visible, threshold, relevant, rank = ranked }) {
   const match = (hits) => hits.filter((h) => keep(h.record)).flatMap((h, order) => {
     const matched = matchFacets(h.record, groups, required)
     return matched ? [{ ...h, ...matched, order }] : []
   })
   const byWords = (words) => {
     const hits = match(rank(records, words))
-    const shown = hits.filter((h) => visible(h.record))
-    const top = Math.max(0, ...(shown.length ? shown : hits).map((h) => h.score).filter((s) => s !== Infinity))
-    return hits.filter((h) => h.score >= top * threshold && (h.sample || relevant(h.record, words, h.score)))
+    // 足切りの基準は、--all や状態の指定に左右されないように、既定で見える候補から決める
+    const usual = hits.filter((h) => !hiddenByDefault(h.record))
+    const top = (list, key) => Math.max(0, ...list.map((h) => h[key]).filter((s) => s !== Infinity))
+    // 追加前の部品は、追加前の部品の中の点で切る
+    const baseTop = top((usual.some((h) => !h.extra) ? usual : hits).filter((h) => !h.extra), "score")
+    // 足した部品は、重みを除いた一致の強さで、追加前の部品も含めた一番上と比べて切る
+    const strongest = top(usual.length ? usual : hits, "strength")
+    const enough = (h) => (h.extra ? h.strength >= strongest * Math.max(threshold, ADDED_THRESHOLD) : h.score >= baseTop * threshold)
+    const q = normalize(words).trim()
+    return hits.filter((h) => h.score === Infinity || hasWord(h.record, q) || (enough(h) && (h.sample || relevant(h.record, words, h.score))))
   }
   const full = (h) => h.count === groups.length
   if (rest) {
@@ -443,7 +502,7 @@ function select(records, { groups, rest, weak }, { keep, required, visible, thre
   const matched = hits.filter(full).sort(order)
   const byName = words.filter((h) => !full(h))
   // 代わりを出すかは、見せるものがあるかで決める。見せないものは、隠した件数を数えるために残す
-  const seen = (list) => list.some((h) => visible(h.record))
+  const seen = (list) => list.some((h) => primary(h.record))
   if (seen(byName) || seen(matched) || !groups.length) return { full: matched, others: byName }
   const listed = new Set(byName.map((h) => h.record.id))
   return { full: matched, others: [...byName, ...hits.filter((h) => h.count > 0 && !full(h) && !listed.has(h.record.id)).sort(order)] }
@@ -481,14 +540,19 @@ const effectsOf = (excluded, kept) => ({ effectsHidden: excluded.length, effects
 export function search(records, text, { category, kind, status, family, all = false, effects = false, limit = 8, alternateLimit = Math.min(limit, 5), facets: required = [] } = {}) {
   const query = intent(records, text)
   const visible = (r) => (status ? r.status === status : all || !hiddenByDefault(r))
+  const named = query.sources.flatMap((source) => SOURCE_ITEMS[source] ?? [source])
   const { full, others, excluded } = selectByPurpose(records, query, {
     // 提供元を名指ししたら、業務の一覧からは、その提供元のライブラリの項目だけを見る
-    keep: (r) => (!category || r.category === category) && (!kind || r.kind === kind) && (!family || r.family === family) && (!query.sources.length || query.sources.includes(r.id)),
+    keep: (r) => (!category || r.category === category) && (!kind || r.kind === kind) && (!family || r.family === family) && (!query.sources.length || named.includes(r.id)),
     required, visible, effects,
+    // 条件の代わりを出すかは、--all に左右されないように、既定で見える候補で決める
+    primary: status ? visible : (r) => !hiddenByDefault(r),
     // 1語がかすっただけのものは出さない
     threshold: 0.15, relevant: () => true,
   })
-  const shown = full.filter((h) => visible(h.record)), alternates = others.filter((h) => visible(h.record))
+  // 名指ししただけのときは、今の部品集を先に出す
+  const ordered = (hits) => (query.sources.length && !query.rest ? [...hits].sort((a, b) => named.indexOf(a.record.id) - named.indexOf(b.record.id)) : hits)
+  const shown = ordered(full).filter((h) => visible(h.record)), alternates = others.filter((h) => visible(h.record))
   const hidden = status || all ? 0 : [...full, ...others].filter((h) => hiddenByDefault(h.record)).length
   return {
     results: shown.slice(0, limit).map(asResult), total: shown.length,
@@ -522,7 +586,7 @@ export function searchExternal(externals, records, text, { category, kind, statu
 }
 
 /* ---------- 検索の要求 ---------- */
-const SOURCES = ["business", "magic-ui", "affectui"]
+const SOURCES = ["business", "magic-ui", "affectui", "motion-primitives", "tremor"]
 const REQUEST_KEYS = ["command", "query", "category", "kind", "status", "source", "family", "all", "effects", "group", "limit", "facets"]
 /** 「演出」「派手な装飾」のように、演出そのものだけを頼む言い方 */
 const EFFECT_ASK = /^(?:派手|演出|装飾|飾り|エフェクト|effects?|decorations?)+$/
@@ -662,11 +726,13 @@ export function familyView(catalog, id, { effects = false, all = false } = {}) {
   const { families } = read("families.json")
   if (!Object.hasOwn(families, id)) throw new Error(`知らない系統: ${id}（family で一覧を見る）`)
   const members = [...catalog.records, ...catalog.externals].filter((r) => r.family === id)
-  const visible = members.filter((r) => all || r.status !== "avoid")
+  const allowed = members.filter((r) => all || r.status !== "avoid")
+  // 別の部品体系の個別の部品は数が多いので、--all のときだけ並べる
+  const visible = allowed.filter((r) => all || r.kind === "external" || !(r.supplement && r.status === "reference"))
   const shown = visible.filter((r) => effects || r.purpose !== "effect")
   // 業務の部品、参考の外部部品の順。同じ中では、状態の良い順
   shown.sort((a, b) => (a.kind === "external") - (b.kind === "external") || ORDER.indexOf(a.status) - ORDER.indexOf(b.status))
-  return { family: { id, ...families[id] }, members: shown, effectsHidden: visible.length - shown.length, avoidHidden: members.length - visible.length }
+  return { family: { id, ...families[id] }, members: shown, effectsHidden: visible.length - shown.length, avoidHidden: members.length - allowed.length, referenceHidden: allowed.length - visible.length }
 }
 
 function familyList(catalog, { effects }) {
@@ -690,9 +756,7 @@ const describe = (attributes) => AXES.map((axis) => {
 
 const BASIS = { "local-source": "design/ui のソース", "shadcn-source": "shadcn の生成コード", purpose: "用途の説明", "no-visual": "見た目を持たない", "not-inspected": "見た目は確かめていない" }
 
-// 掲載元と配布元が違うときは、作者とライセンスが配布元のものだと分かるように書く
-const sampleRights = (s) => (s.origin === s.via ? `${s.via}、作者 ${s.author}、ライセンス ${s.license}` : `${s.via} に掲載。配布元 ${s.origin} の作者 ${s.author}、配布元のライセンス ${s.license}`)
-const sampleLine = (s) => `${s.title}（${sampleRights(s)}、確認 ${s.checkedAt}）${s.summary ? ` ${s.summary}` : ""}${s.reducedMotion ? "" : "。動きを減らす設定への対応なし"}\n      見本: ${s.url}${s.upstreamUrl ? `\n      配布元: ${s.upstreamUrl}` : ""}`
+const sampleLine = (s) => `${s.title}（${s.origin}、作者 ${s.author}、ライセンス ${s.license}、確認 ${s.checkedAt}）${s.summary ? ` ${s.summary}` : ""}${s.reducedMotion ? "" : "。動きを減らす設定への対応なし"}\n      見本: ${s.url}`
 
 export function format(r, { local = false } = {}) {
   const external = r.kind === "external"
@@ -750,7 +814,7 @@ function formatSearch(catalog, { response, q, skipBusiness, reference, found }, 
   } else if (response.referenceAlternates.length) {
     output.push("参考の外部部品の補欠候補（使う前に利用者に確認する。条件をすべて満たすと確かめていない）:")
     output.push(...response.referenceAlternates.map(alternate), ...more(response.referenceAlternateTotal, response.referenceAlternates.length, "--source と --limit で増やす"))
-  } else if (q.command === "list" && !detailed && !q.family && reference.total) output.push(`参考の外部部品${reference.total}件は、--source magic-ui か affectui で出す`)
+  } else if (q.command === "list" && !detailed && !q.family && reference.total) output.push(`参考の外部部品${reference.total}件は、--source ${SOURCES.slice(1).join(" か ")} で出す`)
   const shown = [...response.results, ...response.alternates, ...response.references, ...response.referenceAlternates]
   if (response.groups?.length) output.push("系統ごと:", ...response.groups.map((g) => `  ${g.family}（${g.label}）: ${g.members.join("、")}`))
   if (response.effects.notice) output.push(response.effects.notice)
@@ -845,14 +909,14 @@ export function run(argv, { cwd = process.cwd(), input } = {}) {
     }
     const views = rest.map((id) => familyView(catalog, id, { effects: values.effects, all: values.all }))
     if (values.json) return JSON.stringify(views, null, 2)
-    return views.map(({ family, members, effectsHidden }) => {
+    return views.map(({ family, members, effectsHidden, referenceHidden }) => {
       const rows = members.flatMap((r) => [
         line(r), `    ${r.use}`,
         ...(r.variants?.length ? [`    版違い: ${r.variants.map((v) => `${v.name}（${v.style}）`).join("、")}`] : []),
-        ...(r.samples?.length ? r.samples.map((s) => `    見本: ${s.title}（${s.via}） ${s.url}`) : []),
+        ...(r.samples?.length ? r.samples.map((s) => `    見本: ${s.title}（${s.origin}） ${s.url}`) : []),
       ])
       const topics = [...new Set(members.flatMap((r) => topicsFor(r.id)))]
-      return [`系統 ${family.id}: ${family.label}。${family.use}`, ...rows, ...(topics.length ? [`手元で比べる: ${COMMAND} preview ${topics.join(" ")}`] : []), ...(effectsHidden ? [`演出の${effectsHidden}件は出していない（--effects で出す）`] : [])].join("\n")
+      return [`系統 ${family.id}: ${family.label}。${family.use}`, ...rows, ...(topics.length ? [`手元で比べる: ${COMMAND} preview ${topics.join(" ")}`] : []), ...(effectsHidden ? [`演出の${effectsHidden}件は出していない（--effects で出す）`] : []), ...(referenceHidden ? [`別の部品体系の${referenceHidden}件は出していない（--all で出す）`] : [])].join("\n")
     }).join("\n\n")
   }
 

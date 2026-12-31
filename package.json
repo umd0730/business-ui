@@ -28,6 +28,7 @@
     "verify:packages": "node design/packages/verify.mjs",
     "verify:catalog": "node design/packages/check-catalog.mjs",
     "verify:external": "node design/packages/check-external.mjs",
+    "licenses": "node design/packages/licenses.mjs",
     "bench:search": "node design/bench/search-bench.mjs"
   },
   "dependencies": {
