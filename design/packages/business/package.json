@@ -1,7 +1,7 @@
 {
   "name": "@business-ui/react",
   "version": "0.1.0",
-  "private": true,
+  "publishConfig": { "access": "public" },
   "description": "製造業の業務に特化した部品。現場表示（アンドン）、時間軸、管理値の図",
   "license": "MIT",
   "type": "module",

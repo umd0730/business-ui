@@ -36,8 +36,46 @@ node design/packages/init/bin/business-ui.mjs search 並び替え --json
 | 選択 | [topics.json](packages/init/catalog/topics.json) の8テーマ24案を preview で比較。[samples.json](packages/init/catalog/samples.json) はリンク。選択は利用側の business-ui.choices.json |
 | 配布後 | node_modules/@business-ui/init/catalog/ に同梱。利用側が init を更新すると検索データも更新される。既存アプリに写した例は自動更新されない |
 
-## 公開まで
+## npm への公開
 
-1. 現行は [README](../README.md) の手順で npm run pack:packages を実行。5個の tgz を同じ版でまとめ、チェックサム付きで GitHub Releases に載せる方法が最小変更。init は --from で手元の tgz を使う。外部依存の取得には別途 npm が必要。
-2. npm 公開時はスコープの所有権と各パッケージ名を確認する。変更する場合は import、生成テンプレート、検証も合わせる。全5件の private 設定を見直し、公開範囲を public に指定する。導入処理に公開済みの固定版を取得する経路を追加し、--from も残す。空のアプリで検証後に init を最後に公開する。
-3. [MIT本文](../LICENSE) と [第三者表示](THIRD_PARTY_NOTICES.md) を維持し、[ライセンスの検査](LICENSE_POLICY.md)を通す。検索対象を一律 MIT として再配布しない。UI Moments は対象を独自部品のリンクに限定する。アプリ配布時は実際のバンドルとフォントを照合し、必要なライセンス全文・著作権表示・NOTICE を含める。
+`@business-ui` の所有権と5件の公開権限を確認する。全パッケージを同じ版でそろえる。`init` は新しく登録する `@business-ui` の依存に自身と同じ版を指定し、`npm install` でその版を取得する。
+
+公開前に、依存のライセンス、テスト、空のアプリへの導入を確かめる。同じ tgz をドライランと公開に使う。
+
+```bash
+npm ci
+npm run licenses
+npm test
+npm run verify:packages
+version=0.1.0
+release_dir="$(mktemp -d)"
+npm run pack:packages -- "$release_dir"
+(
+  set -e
+  for name in audit tokens react input init; do
+    npm publish "$release_dir/business-ui-$name-$version.tgz" --access public --dry-run --offline
+  done
+)
+```
+
+5件ともドライランが通ったら、`audit`、`tokens`、`react`、`input` を先に公開する。4件の固定版を取得できることを確かめてから `init` を公開する。
+
+```bash
+(
+  set -e
+  registry=https://registry.npmjs.org/
+  for name in audit tokens react input; do
+    npm publish "$release_dir/business-ui-$name-$version.tgz" --access public --registry "$registry"
+  done
+  for name in audit tokens react input; do
+    test "$(npm view "@business-ui/$name@$version" version --registry "$registry" --prefer-online)" = "$version"
+  done
+  npm publish "$release_dir/business-ui-init-$version.tgz" --access public --registry "$registry"
+)
+```
+
+途中で止まった場合は、公開された版の `npm view @business-ui/<パッケージ>@<版> dist.integrity` と、対応する tgz の `npm publish --dry-run --offline --json` に出る `integrity` を照合する。一致した公開済みのものを飛ばして再開する。公開後は [README の npm 導入手順](../README.md#npm公開後に入れる) を空のアプリで確かめる。
+
+GitHub Releases などで tgz をまとめて配る場合は、5件を同じ版でそろえ、チェックサムを添える。`init --from` は手元の tgz を使う。第三者の依存は npm で取得する。
+
+[MIT本文](../LICENSE) と [第三者表示](THIRD_PARTY_NOTICES.md) を維持する。検索対象ごとの利用条件は [ライセンスの方針](LICENSE_POLICY.md) に従う。UI Moments は対象を独自部品のリンクに限定する。アプリ配布時には実際のバンドルとフォントに対応するライセンス全文・著作権表示・NOTICE を含める。

@@ -12,6 +12,10 @@
 
 React 19、Tailwind CSS v4、`@business-ui/tokens` が要る。日本語の入力を受ける関数は、React に依存しない [`@business-ui/input`](../input/README.md) に分けている。
 
+```bash
+npm install --save-exact @business-ui/react@0.1.0 @business-ui/tokens@0.1.0
+```
+
 ```css
 @import "tailwindcss";
 @import "@business-ui/tokens/tokens.css";

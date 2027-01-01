@@ -889,6 +889,7 @@ export function format(r, { local = false } = {}) {
     list("入るライブラリ（この先の依存は、各パッケージの LICENSE）", libraries(true)),
     list(r.install && r.status !== "avoid" ? "ほかの候補（下の導入では入らない）" : "置き換えの候補", libraries(false)),
     r.status === "avoid" ? "" : list("導入", r.install),
+    r.status !== "avoid" && r.install?.some((cmd) => cmd.startsWith("npx --no-install business-ui-init ")) ? "tgz から導入する場合は business-ui-init の末尾に --from <tgzのフォルダ> を追加する\n" : "",
     list("写すファイル", r.copy?.map((c) => `${c.to} ← ${c.from}${c.field ? `（JSON の ${c.field}）` : ""}`)),
     list("読み込み先の書き換え", r.rewrites?.map((w) => `${w.from} → ${w.to}`)),
     r.css ? list("CSS", [r.css]) : "",

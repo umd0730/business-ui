@@ -2,6 +2,10 @@
 
 日本語の入力と、Excelとのやり取りを受ける関数。依存はなく、React がないプロジェクトでも使える。
 
+```bash
+npm install --save-exact @business-ui/input@0.1.0
+```
+
 | 名前 | 内容 |
 |---|---|
 | `isComposing` | 日本語の変換中かどうか。React と DOM のキーイベントを受け取る |

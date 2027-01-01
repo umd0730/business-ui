@@ -3,13 +3,26 @@
 今あるプロジェクトか空のフォルダに、選んだ機能だけを足す。**アプリの種類は聞かない。** 画面、画面の枠、ビルドの設定は作らない。
 部品を探すコマンド `business-ui` も、このパッケージに入っている。
 
-まだ公開していないので、レジストリの名前では実行しない（`npx business-ui-init` は、同じ名前の別のパッケージを取るおそれがある）。`npm pack` で作った tgz を、アプリの外の道具用フォルダに入れて実行する。
+### npm公開後に入れる
+
+Node.js 20 以降で、スコープと版を指定して実行する。新しく足す `@business-ui` の依存は、`init` と同じ固定版になる。
 
 ```bash
-npm install --prefix ./init-tool <tgzのフォルダ>/business-ui-init-0.1.0.tgz
-./init-tool/node_modules/.bin/business-ui-init ./app --features audit,tokens,andon --from <tgzのフォルダ>
+npm exec --package=@business-ui/init@0.1.0 -- business-ui-init ./app --features audit,tokens,andon
 cd app && npm install
 ```
+
+### 手元の tgz から入れる
+
+公開前の版を試すときは、同じ版の tgz をそろえ、`--from` にそのフォルダを渡す。次の例では、アプリの外の道具用フォルダに `init` を入れて実行する。
+
+```bash
+npm install --prefix ./init-tool ./tarballs/business-ui-init-0.1.0.tgz
+./init-tool/node_modules/.bin/business-ui-init ./app --features audit,tokens,andon --from ./tarballs
+cd app && npm install
+```
+
+### 機能を選ぶ
 
 機能を指定せずに端末で実行すると、一覧から選べる。`--dry-run` は、書く予定だけを出す。
 
@@ -24,12 +37,13 @@ cd app && npm install
 | `guide` | `business-ui/` にAI実装ガイド、部品の分類、推奨OSS一覧。`@business-ui/init`（部品の検索。開発の依存）と `business-ui` の命令。`AGENTS.md` に読み込みと検索の指示 |
 
 - `audit` を入れると、画面を作ったAIとは別のAIの審査まで通す命令が入る。`screen.pages` に手元のデモの画面を書き、手順は [`@business-ui/audit` の README](../audit/README.md) の「独立レビュー」
-- 後から機能を足すときは、同じように実行する。入っている機能は `package.json` の `businessUiFeatures` に残る
+- 後から機能を足すときも、導入時と同じ方法で実行する。入っている機能は `package.json` の `businessUiFeatures` に残り、既存の依存宣言は保持される
 - `andon` と `charts` は React 19、`tokens` は Tailwind CSS v4 が要る。古い版が入っているプロジェクトでは、何も書かずに止まる
 - `tokens` を入れると、`variables` の内容は `tokens` に含まれる
 - 自分で書いた内容は上書きしない。`business-ui:start` と `business-ui:end` の間だけを書き直す。印を消したファイルは、以後は書き直さない
 - 監査の組を減らすときは、`business-ui.audit.config.mjs` の範囲の外で除く（例: `presets: presets.filter((p) => p !== "tokens")`）
-- パッケージはまだ公開していないので、`--from` の tgz を `business-ui/vendor/` に写し、`file:` で参照する。レジストリからは取らない。第三者のライブラリ（検索の `minisearch` など）は npm から取る。もう一度実行したときに `--from` の tgz と写した tgz の中身が違えば、入れ直す命令を知らせる（書き換えない）
+- `--from` を指定すると、新しく足す `@business-ui` の tgz を `business-ui/vendor/` に写し、`file:` で参照する。再実行で写した tgz との違いを見つけたときは、入れ直す命令を表示する
+- どちらの方法でも、検索の `minisearch` などの第三者のライブラリは `npm install` で取得する
 
 ## 部品を探す
 

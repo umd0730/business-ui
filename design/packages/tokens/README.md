@@ -2,6 +2,10 @@
 
 製造業の業務アプリ向けのデザイントークン。部品やフレームワークに依存しない。
 
+```bash
+npm install --save-exact @business-ui/tokens@0.1.0
+```
+
 | ファイル | 内容 | 使う場面 |
 |---|---|---|
 | `tokens.css` | Tailwind CSS v4 の `@theme` | Tailwind を使うアプリ |

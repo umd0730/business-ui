@@ -2,7 +2,13 @@
 
 AIが作った業務画面を、ソースコードと実際の画面の両方から調べる監査。アプリの構成、フレームワーク、部品を問わない。指摘の文は日本語。
 
-パッケージはまだ公開していない。tgz から入れたプロジェクトで実行する。`--no-install` は、入っていないときにレジストリの同じ名前のパッケージを実行しないための指定。
+公開後、アプリのフォルダで監査パッケージを入れる。`business-ui-init --features audit` を使うと、設定のひな形と npm スクリプトも入る。
+
+```bash
+npm install --save-dev --save-exact @business-ui/audit@0.1.0
+```
+
+`--no-install` を付けて、アプリに入れたコマンドを実行する。
 
 ```bash
 npx --no-install business-ui-audit code src
@@ -134,7 +140,13 @@ review: {
 
 ### 道具を入れ替えるとき
 
-版の番号が同じまま中身が変わるので、`business-ui-init` を `--from` で実行すると、写した tgz が古ければ知らせる（書き換えない）。新しい tgz を `business-ui/vendor/` に写してから入れ直す。
+npm から導入した場合は、監査と `init` を使う版にそろえる。たとえば両方を `0.1.0` にそろえる場合は次のように実行する。
+
+```bash
+npm install --save-dev --save-exact @business-ui/audit@0.1.0 @business-ui/init@0.1.0
+```
+
+手元で同じ版の tgz を詰め直したときは、`business-ui-init` を `--from` で実行すると、写した tgz との違いを知らせる。新しい tgz を `business-ui/vendor/` に写してから入れ直す。
 
 ```bash
 cp <tgzのフォルダ>/business-ui-{audit,init}-0.1.0.tgz business-ui/vendor/

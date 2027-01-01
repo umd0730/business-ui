@@ -14,6 +14,7 @@ for (const name of ["audit", "tokens", "react", "input", "init"]) writeFileSync(
 const run = (dir, features) => { const p = plan(dir, features, { from }); apply(dir, p.writes); return p }
 const read = (dir, f) => readFileSync(join(dir, f), "utf8")
 const pkg = (dir) => JSON.parse(read(dir, "package.json"))
+const version = JSON.parse(readFileSync(new URL("../init/package.json", import.meta.url), "utf8")).version
 
 test("部品を選ぶと、必要なトークンも入る", () => {
   assert.deepEqual(resolveFeatures(["andon"]), ["tokens", "andon"])
@@ -29,6 +30,30 @@ test("空のフォルダに足し、もう一度実行しても何も変わら�
   // 画面も構成も作らない
   assert.deepEqual(readdirSync(dir).sort(), ["AGENTS.md", "CLAUDE.md", "business-ui", "business-ui.audit.config.mjs", "business-ui.choices.json", "business-ui.css", "package.json"])
   assert.deepEqual(run(dir, ["audit", "andon", "guide"]).writes, [])
+})
+
+test("--from を省くと、レジストリから取る依存に init と同じ固定版を指定する", () => {
+  const dir = temp(), args = [cli, dir, "--features", "audit,charts,input,guide"]
+  const first = spawnSync(process.execPath, args, { encoding: "utf8" })
+  assert.equal(first.status, 0, first.stderr)
+  const { dependencies, devDependencies } = pkg(dir)
+  for (const name of ["tokens", "react", "input"]) assert.equal(dependencies[`@business-ui/${name}`], version)
+  for (const name of ["audit", "init"]) assert.equal(devDependencies[`@business-ui/${name}`], version)
+  assert.ok(!existsSync(join(dir, "business-ui/vendor")))
+  assert.deepEqual(plan(dir, ["audit", "charts", "input", "guide"]).writes, [])
+})
+
+test("途中で取得元を変えても、既存の依存の取得元と版は維持する", () => {
+  const dir = temp()
+  run(dir, ["guide"])
+  apply(dir, plan(dir, ["input"]).writes)
+  run(dir, ["audit"])
+  assert.deepEqual(pkg(dir).dependencies, { "@business-ui/input": version })
+  assert.deepEqual(pkg(dir).devDependencies, {
+    "@business-ui/init": "file:business-ui/vendor/business-ui-init-0.1.0.tgz",
+    "@business-ui/audit": "file:business-ui/vendor/business-ui-audit-0.1.0.tgz",
+  })
+  assert.deepEqual(readdirSync(join(dir, "business-ui/vendor")).sort(), ["business-ui-audit-0.1.0.tgz", "business-ui-init-0.1.0.tgz"])
 })
 
 test("後から機能を足すと組み合わさり、手で書いた内容は残る", () => {
@@ -72,7 +97,7 @@ test("書けない指定では、何も書かない", () => {
   const broken = temp()
   writeFileSync(join(broken, "package.json"), "{")
   const cases = [
-    [temp(), ["--features", "audit"]], // --from がない。レジストリからは取らない
+    [temp(), ["--features", "audit", "--from="]], // 空の --from をレジストリに読み替えない
     [temp(), ["--features", "audit", "--from", temp()]], // tgz がない
     [temp(), ["--features", "nope", "--from", from]],
     [temp(), []], // 端末でなければ、機能の指定が要る
@@ -183,8 +208,7 @@ test("guide を入れると、部品の検索が開発の依存に入り、AGENT
   assert.equal(pkg(dir).scripts["business-ui"], "business-ui")
   assert.match(read(dir, "AGENTS.md"), /npm run -s business-ui -- search/)
   assert.match(read(dir, "AGENTS.md"), /npm run -s business-ui -- show/)
-  // 未公開の名前をレジストリから取らないので、tgz がなければ何も書かない
-  assert.throws(() => plan(temp(), ["guide"]), /--from/)
+  assert.throws(() => plan(temp(), ["guide"], { from: temp() }), /--from .*business-ui-init/)
 })
 
 test("前に写した tgz が --from のものと違えば、どのパッケージも知らせる", () => {

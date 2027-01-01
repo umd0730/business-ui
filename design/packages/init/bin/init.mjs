@@ -60,6 +60,7 @@ function assertWritable(target, file) {
 
 /** 書く内容をすべて決めてから返す。ここではファイルを変えない */
 export function plan(target, requested, { from, choiceMode } = {}) {
+  if (from === "") throw new Error("--from には tgz のあるフォルダを指定する")
   if (choiceMode !== undefined && !Object.hasOwn(MODES, choiceMode)) throw new Error(`--choice-mode は ${Object.keys(MODES).join("、")} のどれか`)
   const writes = [], notes = [], kept = []
   const at = (f) => join(target, f)
@@ -85,20 +86,21 @@ export function plan(target, requested, { from, choiceMode } = {}) {
   const declared = (name) => ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"].some((k) => pkg[k]?.[name])
   const depend = (kind, name, version) => { if (!declared(name)) pkg[kind] = { ...pkg[kind], [name]: version } }
   const ours = (kind, name) => {
-    // 未公開の名前をレジストリから取ると、他人が同じ名前で出したものが入るおそれがある。手元の tgz だけを使う
+    if (!from) {
+      depend(kind, name, own.version)
+      return
+    }
     const file = `${name.slice(1).replace("/", "-")}-${own.version}.tgz`
+    const latest = join(from, file), vendored = `business-ui/vendor/${file}`
     if (declared(name)) {
-      // 版の番号が同じまま中身が変わる。利用者の依存は書き換えず、古いことを知らせる
-      const vendored = `business-ui/vendor/${file}`, latest = from && join(from, file)
-      if (latest && existsSync(latest) && existsSync(at(vendored)) && !readFileSync(at(vendored)).equals(readFileSync(latest)))
+      // 手元で同じ版を詰め直した場合、利用者が入れ直せるよう違いを知らせる
+      if (existsSync(latest) && existsSync(at(vendored)) && !readFileSync(at(vendored)).equals(readFileSync(latest)))
         notes.push(`${vendored} が --from のものと違う。新しい tgz をそこへ写し、「npm install ${pkg.devDependencies?.[name] ? "--save-dev " : ""}./${vendored}」を実行する`)
       return
     }
-    if (!from) throw new Error(`${name} はまだ公開していない。npm pack で作った tgz のあるフォルダを --from で指定する`)
-    if (!existsSync(join(from, file))) throw new Error(`--from のフォルダに ${file} がない`)
-    const to = `business-ui/vendor/${file}`
-    writes.push({ file: to, content: readFileSync(join(from, file)) })
-    depend(kind, name, `file:${to}`)
+    if (!existsSync(latest)) throw new Error(`--from のフォルダに ${file} がない`)
+    writes.push({ file: vendored, content: readFileSync(latest) })
+    depend(kind, name, `file:${vendored}`)
   }
   const script = (name, command) => {
     if (!pkg.scripts?.[name]) pkg.scripts = { ...pkg.scripts, [name]: command }
@@ -250,7 +252,10 @@ export function apply(target, writes) {
 }
 
 const list = () => Object.entries(FEATURES).map(([name, f], i) => `  ${i + 1}. ${name.padEnd(10)}${f.label}${f.needs ? `（${f.needs.join("、")} も入る）` : ""}`).join("\n")
-const usage = () => `使い方: business-ui-init [フォルダ] --features <機能,機能> --from <tgzのフォルダ> [--choice-mode smart|ask|auto] [--dry-run]
+const usage = () => `使い方: business-ui-init [フォルダ] --features <機能,機能> [--from <tgzのフォルダ>] [--choice-mode smart|ask|auto] [--dry-run]
+
+--from を省くと、@business-ui の依存に init と同じ版（${own.version}）を指定する。npm install でレジストリから取得する
+--from を指定すると、同じ版の tgz を business-ui/vendor/ に写して使う
 
 --choice-mode は、操作の案の決め方（guide と一緒に使う。既定は smart。非対話でも聞かない）:
 ${Object.entries(MODES).map(([id, text]) => `  ${id.padEnd(6)}${text}`).join("\n")}

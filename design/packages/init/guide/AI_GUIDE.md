@@ -154,7 +154,7 @@ npm run -s business-ui -- decide confirm-delete quantity --screen 出荷入力  
 ## 終える前に
 
 1. アプリの型検査、テスト、ビルドを通す
-2. `npm run audit:ui` を通す。`audit` を入れていないプロジェクトには、監査のコマンドがない。利用者に確かめてから、`npx --no-install business-ui-init . --features audit --from <tgzのフォルダ>` と `npm install` で足す。足さないときは、監査していないと報告する
+2. `npm run audit:ui` を通す。`audit` を入れていない場合は、利用者に確かめてから足す。npm から導入したアプリでは `npx --no-install business-ui-init . --features audit`、tgz から導入したアプリでは `npx --no-install business-ui-init . --features audit --from <tgzのフォルダ>` を実行し、続けて `npm install` を実行する。足さないときは、監査していないと報告する
 3. アプリを起動し、`npm run audit:screen -- <URL>` を通す。本番のデータにつながる画面には向けない
 4. 画面を実際に操作し、キーボードだけで主な作業が終わることを確かめる
 5. 指摘を消すために、規則を外したり `audit-ignore` を足したりしない。意図した表現は、利用者にとって何が良くなるかを理由に書く

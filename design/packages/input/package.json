@@ -1,7 +1,7 @@
 {
   "name": "@business-ui/input",
   "version": "0.1.0",
-  "private": true,
+  "publishConfig": { "access": "public" },
   "description": "日本語の入力と、Excelとのやり取りを受ける関数。依存なし",
   "license": "MIT",
   "type": "module",

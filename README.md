@@ -67,14 +67,30 @@ AIが画面を作る → 機械の検査 → 画面を撮る → 別のAIが審�
 | [`@business-ui/input`](design/packages/input/README.md) | 日本語の入力と、Excelとのやり取りを受ける関数。React がなくても使える |
 | [`@business-ui/init`](design/packages/init/README.md) | 選んだ機能を足す。AI実装ガイド、部品の検索、部品の分類、推奨OSS一覧 |
 
-**まだ npm に公開していない。** tgz を作り、init に場所を渡す。
+### npm公開後に入れる
+
+Node.js 20 以降で、必要な機能を指定する。新しく足す `@business-ui` の依存は、指定した `init` と同じ固定版になる。
+
+```bash
+npm exec --package=@business-ui/init@0.1.0 -- business-ui-init ../既存アプリ --features audit,guide
+cd ../既存アプリ
+npm install
+```
+
+### 手元の tgz から入れる
+
+公開前の版を試すときは、5つの tgz を作り、`--from` にそのフォルダを渡す。新しく足す `@business-ui` の依存は、プロジェクトに写した tgz を参照する。
 
 ```bash
 npm ci
 npm run pack:packages -- ../business-ui-packages
 npm install --prefix ../init-tool ../business-ui-packages/business-ui-init-0.1.0.tgz
 ../init-tool/node_modules/.bin/business-ui-init ../既存アプリ --features audit,guide --from ../business-ui-packages
+cd ../既存アプリ
+npm install
 ```
+
+どちらの方法でも、既存の依存宣言は保持される。tgz を使うアプリに後から機能を足す場合も `--from` を指定する。
 
 `audit` を入れたアプリは、`audit:review:prepare`（全画面と開いた状態の画像、全文言、採点の基準を作る）→ 別のAIが審査 → `audit:review:record` → `audit:verify` の順で、作ったAIとは別の目を通してから終える。審査は `off`、`agent`（新しいアプリの既定）、`strict`（信頼するCIの署名）の3段。基準は、文章、見た目、情報設計、操作性に、段階的開示、目的に応じた表現、認知負荷・作業分離を加えた8つ。詳しくは [監査の README](design/packages/audit/README.md#独立レビュー)。
 
@@ -82,17 +98,11 @@ npm install --prefix ../init-tool ../business-ui-packages/business-ui-init-0.1.0
 
 ### 空の React アプリから始めて、部品を足す
 
-[Vite](https://vite.dev/guide/) の空のアプリに入れる手順。`npm run new` と違い、見本と審査の仕組みは入らない。
+[Vite](https://vite.dev/guide/) の空のアプリに、公開されたパッケージを入れる。公開前は `init` の実行を上の tgz の手順に置き換える。
 
 ```bash
-# business-ui のリポジトリで
-npm ci
-npm run pack:packages -- /path/to/tgz
-
-# 作業するフォルダで
 npm create vite@latest app -- --template react-ts --no-interactive
-npm install --prefix ./init-tool /path/to/tgz/business-ui-init-0.1.0.tgz
-./init-tool/node_modules/.bin/business-ui-init ./app --features audit,tokens,guide,input,andon,charts --from /path/to/tgz
+npm exec --package=@business-ui/init@0.1.0 -- business-ui-init ./app --features audit,tokens,guide,input,andon,charts
 cd app
 npm install
 npm install --save-dev @tailwindcss/vite@^4

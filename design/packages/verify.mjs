@@ -41,6 +41,7 @@ assert.deepEqual(checkLicenses().problems, [])
 
 step("pack")
 const out = dir("tarballs"), tarballs = pack(out)
+const releaseVersion = JSON.parse(readFileSync(join(root, "design/packages/init/package.json"), "utf8")).version
 assert.equal(tarballs.length, PACKAGES.length)
 for (const file of tarballs) {
   const list = tar(file, "-tzf").split(/\r?\n/).filter(Boolean)
@@ -50,6 +51,10 @@ for (const file of tarballs) {
   assert.deepEqual(list.filter((f) => /(^|\/)node_modules\/|\.(woff2?|ttf|otf|png|jpe?g|gif|webp|mp4|webm|tgz)$/i.test(f)), [], `${file} に同梱してはいけないファイルがある`)
   const manifest = JSON.parse(tar(file, "-xOzf", "package/package.json"))
   assert.equal(manifest.license, "MIT", file)
+  assert.equal(tar(file, "-xOzf", "package/LICENSE"), readFileSync(join(root, "LICENSE"), "utf8"), file)
+  assert.equal(manifest.version, releaseVersion, file)
+  assert.ok(!manifest.private, file)
+  assert.equal(manifest.publishConfig?.access, "public", file)
   assert.ok(!manifest.bundleDependencies && !manifest.bundledDependencies, `${file} が依存を同梱している`)
   // 第三者表示は、記録から作ったものがそのまま入る
   const folder = manifest.name === "@business-ui/react" ? "business" : manifest.name.split("/")[1]
@@ -63,7 +68,7 @@ for (const file of tarballs) {
 step("init を、空のフォルダから使う")
 const tool = dir("tool"), app = dir("新しい アプリ")
 writeFileSync(join(tool, "package.json"), '{ "private": true }\n')
-npm(tool, "install", join(out, "business-ui-init-0.1.0.tgz"))
+npm(tool, "install", join(out, `business-ui-init-${releaseVersion}.tgz`))
 const init = bin(tool, "@business-ui/init", "bin/init.mjs")
 const features = "audit,tokens,andon,charts,input,guide"
 assert.ok(existsSync(join(tool, "node_modules/.bin", windows ? "business-ui-init.cmd" : "business-ui-init")))
@@ -435,7 +440,7 @@ writeFileSync(join(later, "src/app.js"), 'document.body.textContent = "見積を
 await ok(work, init, later, "--features", "guide", "--from", out)
 npm(later, "install")
 assert.ok(!existsSync(join(later, "node_modules/@business-ui/audit")))
-const [, add] = /`npx --no-install (business-ui-init [^`]+)`/.exec(readFileSync(join(later, "business-ui/AI_GUIDE.md"), "utf8"))
+const [, add] = /`npx --no-install (business-ui-init [^`]+ --from <tgzのフォルダ>)`/.exec(readFileSync(join(later, "business-ui/AI_GUIDE.md"), "utf8"))
 runNpm(later, ["exec", "--offline", "--no", "--", ...add.split(" ").map((w) => (w === "<tgzのフォルダ>" ? out : w))], ["ignore", "ignore", "inherit"])
 npm(later, "install")
 console.log(runNpm(later, ["run", "-s", "audit:ui"], ["ignore", "pipe", "inherit"]).toString().trim())

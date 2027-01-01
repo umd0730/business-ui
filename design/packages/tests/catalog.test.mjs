@@ -84,6 +84,7 @@ test("依存はすべて、権利表示に載っている", () => {
 
 test("各パッケージに MIT のライセンス文があり、配布物に入る", () => {
   const license = readFileSync(join(root, "LICENSE"), "utf8")
+  assert.equal(json("package.json").private, true)
   for (const name of PACKAGES) {
     const dir = `design/packages/${name}`, pkg = json(`${dir}/package.json`)
     assert.equal(readFileSync(join(root, dir, "LICENSE"), "utf8"), license, name)
@@ -94,7 +95,14 @@ test("各パッケージに MIT のライセンス文があり、配布物に入
     // 同じ組織の自分のパッケージは、第三者ではない
     for (const d of Object.keys({ ...pkg.dependencies, ...pkg.peerDependencies })) if (!d.startsWith("@business-ui/")) assert.ok(notices.includes(d), `${name}: ${d}`)
     assert.ok(existsSync(join(root, dir, "README.md")))
-    // 公開は、名前とスコープを決めてから
-    assert.equal(pkg.private, true)
+    assert.notEqual(pkg.private, true, name)
+    assert.equal(pkg.publishConfig?.access, "public", name)
   }
+})
+
+test("部品の標準導入コマンドはローカルのtgzを必要としない", () => {
+  const items = Object.values(json("design/packages/init/catalog/components.json").items)
+  const commands = items.flatMap(item => item.install ?? []).filter(cmd => cmd.includes("business-ui-init "))
+  assert.ok(commands.length >= 14)
+  for (const cmd of commands) assert.doesNotMatch(cmd, /--from/)
 })

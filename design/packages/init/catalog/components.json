@@ -270,7 +270,7 @@
         "node_modules/@business-ui/react/README.md"
       ],
       "install": [
-        "npx --no-install business-ui-init . --features andon --from <tgzのフォルダ>",
+        "npx --no-install business-ui-init . --features andon",
         "npm install"
       ],
       "example": [
@@ -334,7 +334,7 @@
         "node_modules/@business-ui/react/README.md"
       ],
       "install": [
-        "npx --no-install business-ui-init . --features andon --from <tgzのフォルダ>",
+        "npx --no-install business-ui-init . --features andon",
         "npm install"
       ],
       "example": [
@@ -397,7 +397,7 @@
         "node_modules/@business-ui/react/README.md"
       ],
       "install": [
-        "npx --no-install business-ui-init . --features andon --from <tgzのフォルダ>",
+        "npx --no-install business-ui-init . --features andon",
         "npm install"
       ],
       "example": [
@@ -460,7 +460,7 @@
         "node_modules/@business-ui/react/README.md"
       ],
       "install": [
-        "npx --no-install business-ui-init . --features charts --from <tgzのフォルダ>",
+        "npx --no-install business-ui-init . --features charts",
         "npm install"
       ],
       "example": [
@@ -533,7 +533,7 @@
         "node_modules/@business-ui/react/README.md"
       ],
       "install": [
-        "npx --no-install business-ui-init . --features charts --from <tgzのフォルダ>",
+        "npx --no-install business-ui-init . --features charts",
         "npm install"
       ],
       "example": [
@@ -594,7 +594,7 @@
         "node_modules/@business-ui/react/README.md"
       ],
       "install": [
-        "npx --no-install business-ui-init . --features charts --from <tgzのフォルダ>",
+        "npx --no-install business-ui-init . --features charts",
         "npm install"
       ],
       "example": [
@@ -657,7 +657,7 @@
         "node_modules/@business-ui/react/README.md"
       ],
       "install": [
-        "npx --no-install business-ui-init . --features charts --from <tgzのフォルダ>",
+        "npx --no-install business-ui-init . --features charts",
         "npm install"
       ],
       "example": [
@@ -737,7 +737,7 @@
         "node_modules/@business-ui/input/README.md"
       ],
       "install": [
-        "npx --no-install business-ui-init . --features input --from <tgzのフォルダ>",
+        "npx --no-install business-ui-init . --features input",
         "npm install"
       ],
       "example": [
@@ -805,7 +805,7 @@
         "https://www.w3.org/WAI/ARIA/apg/patterns/grid/"
       ],
       "install": [
-        "npx --no-install business-ui-init . --features input --from <tgzのフォルダ>",
+        "npx --no-install business-ui-init . --features input",
         "npm install",
         "npm install @tanstack/react-table@^9"
       ],
@@ -4082,7 +4082,7 @@
       ],
       "docs": [],
       "install": [
-        "npx --no-install business-ui-init . --features input --from <tgzのフォルダ>",
+        "npx --no-install business-ui-init . --features input",
         "npm install"
       ],
       "example": [
@@ -4329,7 +4329,7 @@
       ],
       "docs": [],
       "install": [
-        "npx --no-install business-ui-init . --features input --from <tgzのフォルダ>",
+        "npx --no-install business-ui-init . --features input",
         "npm install"
       ],
       "example": [
@@ -4393,7 +4393,7 @@
         "https://react-aria.adobe.com/TagGroup"
       ],
       "install": [
-        "npx --no-install business-ui-init . --features input --from <tgzのフォルダ>",
+        "npx --no-install business-ui-init . --features input",
         "npm install"
       ],
       "example": [
@@ -4455,7 +4455,7 @@
       ],
       "docs": [],
       "install": [
-        "npx --no-install business-ui-init . --features input --from <tgzのフォルダ>",
+        "npx --no-install business-ui-init . --features input",
         "npm install"
       ],
       "example": [
@@ -4769,7 +4769,7 @@
       ],
       "docs": [],
       "install": [
-        "npx --no-install business-ui-init . --features input --from <tgzのフォルダ>",
+        "npx --no-install business-ui-init . --features input",
         "npm install"
       ],
       "example": [
