@@ -17,6 +17,9 @@
     "$schema": {
       "type": "string"
     },
+    "$comment": {
+      "type": "string"
+    },
     "version": {
       "const": 1
     },

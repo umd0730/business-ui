@@ -7,6 +7,7 @@
     "note",
     "intents",
     "displays",
+    "showcase",
     "families",
     "items"
   ],
@@ -140,6 +141,15 @@
           "type": "string",
           "minLength": 1
         }
+      }
+    },
+    "showcase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["experience", "first-impression"],
+      "properties": {
+        "experience": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+        "first-impression": { "type": "array", "uniqueItems": true, "items": { "type": "string" } }
       }
     },
     "families": {

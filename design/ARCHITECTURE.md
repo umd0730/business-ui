@@ -32,7 +32,7 @@ node design/packages/init/bin/business-ui.mjs search 並び替え --json
 | 部品・利用条件・例 | [components.json](packages/init/catalog/components.json) と [oss.json](packages/init/catalog/oss.json)、[parts.json](packages/init/catalog/parts.json) を [CLI](packages/init/bin/business-ui.mjs) が結合 |
 | 外部参考 | [external.json](packages/init/catalog/external.json) は参考枠。[external-inventory.json](packages/init/catalog/external-inventory.json) は調査記録 |
 | 検索 | [search-core.mjs](packages/init/bin/search-core.mjs) が日英の名前、用途、別名等を索引化。索引が合わなければ実行時に再生成。変更後は npm run build:index |
-| 絞り込み・比較 | [facets.json](packages/init/catalog/facets.json) はデザイン属性、[families.json](packages/init/catalog/families.json) は系統。演出は --effects で追加。参考の扱いは変わらない |
+| 絞り込み・比較 | 部品の `tier` で通常、演出のみ、全件を切り替える。[facets.json](packages/init/catalog/facets.json) はデザイン属性、[families.json](packages/init/catalog/families.json) は系統、[intents.json](packages/init/catalog/intents.json) は用途と紹介の優先候補 |
 | 選択 | [topics.json](packages/init/catalog/topics.json) の8テーマ24案を preview で比較。[samples.json](packages/init/catalog/samples.json) はリンク。選択は利用側の business-ui.choices.json |
 | 配布後 | node_modules/@business-ui/init/catalog/ に同梱。利用側が init を更新すると検索データも更新される。既存アプリに写した例は自動更新されない |
 

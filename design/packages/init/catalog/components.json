@@ -243,6 +243,7 @@
       },
       "category": "andon",
       "purpose": "practical",
+      "tier": "standard",
       "family": "andon",
       "kind": "package",
       "keywords": [
@@ -307,6 +308,7 @@
       },
       "category": "andon",
       "purpose": "practical",
+      "tier": "standard",
       "family": "andon",
       "kind": "package",
       "keywords": [
@@ -366,6 +368,7 @@
       },
       "category": "andon",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "andon",
       "kind": "package",
       "keywords": [
@@ -430,6 +433,7 @@
       },
       "category": "history",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "schedule",
       "kind": "package",
       "keywords": [
@@ -498,6 +502,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "package",
       "keywords": [
@@ -561,6 +566,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "metric",
       "kind": "package",
       "keywords": [
@@ -621,6 +627,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "chart",
       "kind": "package",
       "keywords": [
@@ -691,6 +698,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "kind": "package",
       "keywords": [
@@ -760,6 +768,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "table",
       "kind": "recipe",
       "keywords": [
@@ -833,6 +842,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -915,6 +925,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -975,6 +986,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -1040,6 +1052,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -1102,6 +1115,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -1164,6 +1178,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "table",
       "kind": "recipe",
       "keywords": [
@@ -1225,6 +1240,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "table",
       "kind": "recipe",
       "keywords": [
@@ -1287,6 +1303,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -1350,6 +1367,7 @@
       },
       "category": "ordering",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "reorder",
       "kind": "oss",
       "keywords": [
@@ -1431,6 +1449,7 @@
       },
       "category": "ordering",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "reorder",
       "kind": "oss",
       "keywords": [
@@ -1491,6 +1510,7 @@
       },
       "category": "ordering",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "reorder",
       "kind": "oss",
       "keywords": [
@@ -1552,6 +1572,7 @@
       },
       "category": "ordering",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "reorder",
       "kind": "oss",
       "keywords": [
@@ -1615,6 +1636,7 @@
       },
       "category": "ordering",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "reorder",
       "kind": "recipe",
       "keywords": [
@@ -1669,6 +1691,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "utility",
       "kind": "recipe",
       "keywords": [
@@ -1718,6 +1741,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "metric",
       "kind": "oss",
       "keywords": [
@@ -1788,6 +1812,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "metric",
       "kind": "pattern",
       "keywords": [
@@ -1847,6 +1872,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -1914,6 +1940,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -1978,6 +2005,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -2046,6 +2074,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -2107,6 +2136,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "metric",
       "kind": "oss",
       "keywords": [
@@ -2165,6 +2195,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "metric",
       "kind": "oss",
       "keywords": [
@@ -2227,6 +2258,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "progress",
       "kind": "oss",
       "keywords": [
@@ -2288,6 +2320,7 @@
       },
       "category": "history",
       "purpose": "practical",
+      "tier": "standard",
       "family": "history",
       "kind": "pattern",
       "keywords": [
@@ -2359,6 +2392,7 @@
       },
       "category": "history",
       "purpose": "practical",
+      "tier": "standard",
       "family": "history",
       "kind": "recipe",
       "keywords": [
@@ -2413,6 +2447,7 @@
       },
       "category": "history",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "confirm",
       "kind": "recipe",
       "keywords": [
@@ -2481,6 +2516,7 @@
       },
       "category": "history",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "history",
       "kind": "recipe",
       "keywords": [
@@ -2527,6 +2563,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "recipe",
       "keywords": [
@@ -2588,6 +2625,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "notification",
       "kind": "recipe",
       "keywords": [
@@ -2638,6 +2676,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -2692,6 +2731,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "progress",
       "kind": "oss",
       "keywords": [
@@ -2745,6 +2785,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "progress",
       "kind": "oss",
       "keywords": [
@@ -2800,6 +2841,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "notification",
       "kind": "oss",
       "keywords": [
@@ -2853,6 +2895,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "notification",
       "kind": "oss",
       "keywords": [
@@ -2923,6 +2966,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -2977,6 +3021,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "notification",
       "kind": "pattern",
       "keywords": [
@@ -3046,6 +3091,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "standard",
       "family": "button",
       "kind": "oss",
       "keywords": [
@@ -3112,6 +3158,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "copy",
       "kind": "recipe",
       "keywords": [
@@ -3169,6 +3216,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "confirm",
       "kind": "recipe",
       "keywords": [
@@ -3230,6 +3278,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "standard",
       "family": "button",
       "kind": "recipe",
       "keywords": [
@@ -3296,6 +3345,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "search",
       "kind": "oss",
       "keywords": [
@@ -3368,6 +3418,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "utility",
       "kind": "oss",
       "keywords": [
@@ -3423,6 +3474,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "check",
       "kind": "oss",
       "keywords": [
@@ -3480,6 +3532,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "check",
       "kind": "oss",
       "keywords": [
@@ -3545,6 +3598,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -3610,6 +3664,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "toggle",
       "kind": "oss",
       "keywords": [
@@ -3668,6 +3723,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -3731,6 +3787,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -3798,6 +3855,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -3849,6 +3907,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -3931,6 +3990,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "kind": "oss",
       "keywords": [
@@ -3992,6 +4052,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "number-input",
       "kind": "recipe",
       "keywords": [
@@ -4066,6 +4127,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "number-input",
       "kind": "oss",
       "keywords": [
@@ -4125,6 +4187,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "number-input",
       "kind": "recipe",
       "keywords": [
@@ -4182,6 +4245,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "number-input",
       "kind": "recipe",
       "keywords": [
@@ -4246,6 +4310,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "search",
       "kind": "recipe",
       "keywords": [
@@ -4305,6 +4370,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "multi-input",
       "kind": "recipe",
       "keywords": [
@@ -4371,6 +4437,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "form",
       "kind": "recipe",
       "keywords": [
@@ -4430,6 +4497,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "recipe",
       "keywords": [
@@ -4493,6 +4561,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -4552,6 +4621,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -4612,6 +4682,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -4676,6 +4747,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "recipe",
       "keywords": [
@@ -4735,6 +4807,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "recipe",
       "keywords": [
@@ -4804,6 +4877,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -4862,6 +4936,7 @@
       },
       "category": "schedule",
       "purpose": "practical",
+      "tier": "standard",
       "family": "schedule",
       "kind": "oss",
       "keywords": [
@@ -4926,6 +5001,7 @@
       },
       "category": "schedule",
       "purpose": "practical",
+      "tier": "standard",
       "family": "schedule",
       "kind": "oss",
       "keywords": [
@@ -4988,6 +5064,7 @@
       },
       "category": "schedule",
       "purpose": "practical",
+      "tier": "standard",
       "family": "schedule",
       "kind": "oss",
       "keywords": [
@@ -5046,6 +5123,7 @@
       },
       "category": "schedule",
       "purpose": "practical",
+      "tier": "standard",
       "family": "schedule",
       "kind": "oss",
       "keywords": [
@@ -5101,6 +5179,7 @@
       },
       "category": "schedule",
       "purpose": "practical",
+      "tier": "standard",
       "family": "schedule",
       "kind": "recipe",
       "keywords": [
@@ -5151,6 +5230,7 @@
       },
       "category": "drawing",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "drawing",
       "kind": "oss",
       "keywords": [
@@ -5202,6 +5282,7 @@
       },
       "category": "drawing",
       "purpose": "practical",
+      "tier": "standard",
       "family": "drawing",
       "kind": "oss",
       "keywords": [
@@ -5261,6 +5342,7 @@
       },
       "category": "drawing",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "drawing",
       "kind": "oss",
       "keywords": [
@@ -5319,6 +5401,7 @@
       },
       "category": "file",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "file",
       "kind": "oss",
       "keywords": [
@@ -5387,6 +5470,7 @@
       },
       "category": "file",
       "purpose": "practical",
+      "tier": "standard",
       "family": "file",
       "kind": "oss",
       "keywords": [
@@ -5441,6 +5525,7 @@
       },
       "category": "device",
       "purpose": "practical",
+      "tier": "standard",
       "family": "device",
       "kind": "oss",
       "keywords": [
@@ -5502,6 +5587,7 @@
       },
       "category": "device",
       "purpose": "practical",
+      "tier": "standard",
       "family": "device",
       "kind": "oss",
       "keywords": [
@@ -5550,6 +5636,7 @@
       },
       "category": "device",
       "purpose": "practical",
+      "tier": "standard",
       "family": "device",
       "kind": "oss",
       "keywords": [
@@ -5596,6 +5683,7 @@
       },
       "category": "device",
       "purpose": "practical",
+      "tier": "standard",
       "family": "device",
       "kind": "oss",
       "keywords": [
@@ -5648,6 +5736,7 @@
       },
       "category": "device",
       "purpose": "practical",
+      "tier": "standard",
       "family": "device",
       "kind": "oss",
       "keywords": [
@@ -5701,6 +5790,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "dialog",
       "kind": "oss",
       "keywords": [
@@ -5764,6 +5854,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "confirm",
       "kind": "oss",
       "keywords": [
@@ -5829,6 +5920,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "dialog",
       "kind": "oss",
       "keywords": [
@@ -5886,6 +5978,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "dialog",
       "kind": "oss",
       "keywords": [
@@ -5942,6 +6035,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "popover",
       "kind": "oss",
       "keywords": [
@@ -5999,6 +6093,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "menu",
       "kind": "oss",
       "keywords": [
@@ -6059,6 +6154,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "menu",
       "kind": "oss",
       "keywords": [
@@ -6111,6 +6207,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "popover",
       "kind": "oss",
       "keywords": [
@@ -6171,6 +6268,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "popover",
       "kind": "oss",
       "keywords": [
@@ -6225,6 +6323,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "tabs",
       "kind": "oss",
       "keywords": [
@@ -6286,6 +6385,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "navigation",
       "kind": "oss",
       "keywords": [
@@ -6344,6 +6444,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "navigation",
       "kind": "recipe",
       "keywords": [
@@ -6399,6 +6500,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "navigation",
       "kind": "oss",
       "keywords": [
@@ -6450,6 +6552,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "tree",
       "kind": "oss",
       "keywords": [
@@ -6517,6 +6620,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "layout",
       "kind": "recipe",
       "keywords": [
@@ -6572,6 +6676,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "recipe",
       "keywords": [
@@ -6622,6 +6727,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -6674,6 +6780,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -6728,6 +6835,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -6782,6 +6890,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -6840,6 +6949,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "recipe",
       "keywords": [
@@ -6887,6 +6997,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -6938,6 +7049,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -6990,6 +7102,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -7047,6 +7160,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "utility",
       "kind": "recipe",
       "keywords": [
@@ -7096,6 +7210,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "utility",
       "kind": "oss",
       "keywords": [
@@ -7148,6 +7263,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "utility",
       "kind": "recipe",
       "keywords": [
@@ -7197,6 +7313,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "utility",
       "kind": "recipe",
       "keywords": [
@@ -7259,6 +7376,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "utility",
       "kind": "recipe",
       "keywords": [
@@ -7310,6 +7428,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "utility",
       "kind": "recipe",
       "keywords": [
@@ -7359,6 +7478,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "tabs",
       "kind": "recipe",
       "keywords": [
@@ -7410,6 +7530,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "search",
       "kind": "oss",
       "keywords": [
@@ -7466,6 +7587,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -7511,6 +7633,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "library",
       "kind": "oss",
       "keywords": [
@@ -7549,6 +7672,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "library",
       "kind": "oss",
       "keywords": [
@@ -7591,6 +7715,7 @@
       },
       "category": "utility",
       "purpose": "effect",
+      "tier": "standard",
       "family": "library",
       "kind": "oss",
       "keywords": [
@@ -7633,6 +7758,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "library",
       "kind": "oss",
       "keywords": [
@@ -7672,6 +7798,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "standard",
       "family": "button",
       "kind": "oss",
       "keywords": [
@@ -7719,6 +7846,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -7764,6 +7892,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -7809,6 +7938,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "notification",
       "kind": "oss",
       "keywords": [
@@ -7854,6 +7984,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "number-input",
       "kind": "oss",
       "keywords": [
@@ -7899,6 +8030,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "navigation",
       "kind": "oss",
       "keywords": [
@@ -7944,6 +8076,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "navigation",
       "kind": "oss",
       "keywords": [
@@ -7989,6 +8122,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -8034,6 +8168,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -8079,6 +8214,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -8124,6 +8260,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -8169,6 +8306,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -8214,6 +8352,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "navigation",
       "kind": "oss",
       "keywords": [
@@ -8259,6 +8398,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "menu",
       "kind": "oss",
       "keywords": [
@@ -8304,6 +8444,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "standard",
       "family": "button",
       "kind": "oss",
       "keywords": [
@@ -8349,6 +8490,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -8394,6 +8536,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -8439,6 +8582,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "check",
       "kind": "oss",
       "keywords": [
@@ -8484,6 +8628,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "check",
       "kind": "oss",
       "keywords": [
@@ -8529,6 +8674,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "standard",
       "family": "button",
       "kind": "oss",
       "keywords": [
@@ -8574,6 +8720,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "code",
       "kind": "oss",
       "keywords": [
@@ -8619,6 +8766,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -8664,6 +8812,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -8709,6 +8858,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -8754,6 +8904,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -8799,6 +8950,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -8856,6 +9008,7 @@
       },
       "category": "drawing",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "drawing",
       "kind": "oss",
       "keywords": [
@@ -8901,6 +9054,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "standard",
       "family": "copy",
       "kind": "oss",
       "keywords": [
@@ -8946,6 +9100,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -8991,6 +9146,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "dialog",
       "kind": "oss",
       "keywords": [
@@ -9036,6 +9192,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -9081,6 +9238,7 @@
       },
       "category": "file",
       "purpose": "practical",
+      "tier": "standard",
       "family": "file",
       "kind": "oss",
       "keywords": [
@@ -9126,6 +9284,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "dialog",
       "kind": "oss",
       "keywords": [
@@ -9171,6 +9330,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -9216,6 +9376,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -9261,6 +9422,7 @@
       },
       "category": "file",
       "purpose": "practical",
+      "tier": "standard",
       "family": "file",
       "kind": "oss",
       "keywords": [
@@ -9306,6 +9468,7 @@
       },
       "category": "file",
       "purpose": "practical",
+      "tier": "standard",
       "family": "file",
       "kind": "oss",
       "keywords": [
@@ -9351,6 +9514,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "tabs",
       "kind": "oss",
       "keywords": [
@@ -9404,6 +9568,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "dialog",
       "kind": "oss",
       "keywords": [
@@ -9449,6 +9614,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "utility",
       "kind": "oss",
       "keywords": [
@@ -9494,6 +9660,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "search",
       "kind": "oss",
       "keywords": [
@@ -9539,6 +9706,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "popover",
       "kind": "oss",
       "keywords": [
@@ -9584,6 +9752,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -9629,6 +9798,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -9674,6 +9844,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "kind": "oss",
       "keywords": [
@@ -9719,6 +9890,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "utility",
       "kind": "oss",
       "keywords": [
@@ -9764,6 +9936,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -9809,6 +9982,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "progress",
       "kind": "oss",
       "keywords": [
@@ -9854,6 +10028,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "progress",
       "kind": "oss",
       "keywords": [
@@ -9899,6 +10074,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -9944,6 +10120,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "kind": "oss",
       "keywords": [
@@ -9989,6 +10166,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -10034,6 +10212,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "menu",
       "kind": "oss",
       "keywords": [
@@ -10079,6 +10258,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "menu",
       "kind": "oss",
       "keywords": [
@@ -10124,6 +10304,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "dialog",
       "kind": "oss",
       "keywords": [
@@ -10169,6 +10350,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -10214,6 +10396,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -10259,6 +10442,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "navigation",
       "kind": "oss",
       "keywords": [
@@ -10304,6 +10488,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "notification",
       "kind": "oss",
       "keywords": [
@@ -10349,6 +10534,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "metric",
       "kind": "oss",
       "keywords": [
@@ -10394,6 +10580,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "number-input",
       "kind": "oss",
       "keywords": [
@@ -10439,6 +10626,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -10484,6 +10672,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -10529,6 +10718,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "kind": "oss",
       "keywords": [
@@ -10574,6 +10764,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -10619,6 +10810,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "kind": "oss",
       "keywords": [
@@ -10664,6 +10856,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "multi-input",
       "kind": "oss",
       "keywords": [
@@ -10709,6 +10902,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "multi-input",
       "kind": "oss",
       "keywords": [
@@ -10754,6 +10948,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "kind": "oss",
       "keywords": [
@@ -10799,6 +10994,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "popover",
       "kind": "oss",
       "keywords": [
@@ -10844,6 +11040,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "progress",
       "kind": "oss",
       "keywords": [
@@ -10889,6 +11086,7 @@
       },
       "category": "device",
       "purpose": "practical",
+      "tier": "standard",
       "family": "device",
       "kind": "oss",
       "keywords": [
@@ -10934,6 +11132,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -10979,6 +11178,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "number-input",
       "kind": "oss",
       "keywords": [
@@ -11024,6 +11224,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "number-input",
       "kind": "oss",
       "keywords": [
@@ -11069,6 +11270,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "metric",
       "kind": "oss",
       "keywords": [
@@ -11114,6 +11316,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "metric",
       "kind": "oss",
       "keywords": [
@@ -11159,6 +11362,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -11204,6 +11408,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -11249,6 +11454,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -11294,6 +11500,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -11339,6 +11546,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "metric",
       "kind": "oss",
       "keywords": [
@@ -11384,6 +11592,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "progress",
       "kind": "oss",
       "keywords": [
@@ -11429,6 +11638,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "number-input",
       "kind": "oss",
       "keywords": [
@@ -11474,6 +11684,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -11519,6 +11730,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -11564,6 +11776,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "metric",
       "kind": "oss",
       "keywords": [
@@ -11609,6 +11822,7 @@
       },
       "category": "schedule",
       "purpose": "practical",
+      "tier": "standard",
       "family": "schedule",
       "kind": "oss",
       "keywords": [
@@ -11654,6 +11868,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "toggle",
       "kind": "oss",
       "keywords": [
@@ -11699,6 +11914,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -11744,6 +11960,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "navigation",
       "kind": "oss",
       "keywords": [
@@ -11789,6 +12006,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "tabs",
       "kind": "oss",
       "keywords": [
@@ -11834,6 +12052,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "multi-input",
       "kind": "oss",
       "keywords": [
@@ -11879,6 +12098,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "kind": "oss",
       "keywords": [
@@ -11924,6 +12144,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "kind": "oss",
       "keywords": [
@@ -11969,6 +12190,7 @@
       },
       "category": "history",
       "purpose": "practical",
+      "tier": "standard",
       "family": "history",
       "kind": "oss",
       "keywords": [
@@ -12014,6 +12236,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "standard",
       "family": "button",
       "kind": "oss",
       "keywords": [
@@ -12059,6 +12282,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "popover",
       "kind": "oss",
       "keywords": [
@@ -12104,6 +12328,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "popover",
       "kind": "oss",
       "keywords": [
@@ -12149,6 +12374,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "tree",
       "kind": "oss",
       "keywords": [
@@ -12194,6 +12420,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -12239,6 +12466,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -12284,6 +12512,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -12331,6 +12560,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -12378,6 +12608,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -12425,6 +12656,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -12472,6 +12704,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -12519,6 +12752,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -12566,6 +12800,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -12613,6 +12848,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -12660,6 +12896,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -12707,6 +12944,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -12754,6 +12992,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -12801,6 +13040,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -12848,6 +13088,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -12895,6 +13136,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -12942,6 +13184,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -12989,6 +13232,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -13036,6 +13280,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13086,6 +13331,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13136,6 +13382,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13186,6 +13433,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13235,6 +13483,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13282,6 +13531,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13329,6 +13579,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13376,6 +13627,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13423,6 +13675,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13472,6 +13725,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13521,6 +13775,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13570,6 +13825,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13617,6 +13873,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13664,6 +13921,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13711,6 +13969,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13761,6 +14020,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13810,6 +14070,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13857,6 +14118,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13904,6 +14166,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13951,6 +14214,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -13998,6 +14262,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -14047,6 +14312,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -14096,6 +14362,7 @@
       },
       "category": "schedule",
       "purpose": "practical",
+      "tier": "standard",
       "family": "schedule",
       "kind": "oss",
       "keywords": [
@@ -14145,6 +14412,7 @@
       },
       "category": "schedule",
       "purpose": "practical",
+      "tier": "standard",
       "family": "schedule",
       "kind": "oss",
       "keywords": [
@@ -14194,6 +14462,7 @@
       },
       "category": "schedule",
       "purpose": "practical",
+      "tier": "standard",
       "family": "schedule",
       "kind": "oss",
       "keywords": [
@@ -14243,6 +14512,7 @@
       },
       "category": "schedule",
       "purpose": "practical",
+      "tier": "standard",
       "family": "schedule",
       "kind": "oss",
       "keywords": [
@@ -14292,6 +14562,7 @@
       },
       "category": "schedule",
       "purpose": "practical",
+      "tier": "standard",
       "family": "schedule",
       "kind": "oss",
       "keywords": [
@@ -14341,6 +14612,7 @@
       },
       "category": "schedule",
       "purpose": "practical",
+      "tier": "standard",
       "family": "schedule",
       "kind": "oss",
       "keywords": [
@@ -14390,6 +14662,7 @@
       },
       "category": "schedule",
       "purpose": "practical",
+      "tier": "standard",
       "family": "schedule",
       "kind": "oss",
       "keywords": [
@@ -14439,6 +14712,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "notification",
       "kind": "oss",
       "keywords": [
@@ -14492,6 +14766,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "confirm",
       "kind": "oss",
       "keywords": [
@@ -14543,6 +14818,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "search",
       "kind": "oss",
       "keywords": [
@@ -14596,6 +14872,7 @@
       },
       "category": "file",
       "purpose": "practical",
+      "tier": "standard",
       "family": "file",
       "kind": "oss",
       "keywords": [
@@ -14648,6 +14925,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -14693,6 +14971,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "confirm",
       "kind": "oss",
       "keywords": [
@@ -14738,6 +15017,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "notification",
       "kind": "oss",
       "keywords": [
@@ -14783,6 +15063,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -14828,6 +15109,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -14873,6 +15155,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -14918,6 +15201,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -14963,6 +15247,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "navigation",
       "kind": "oss",
       "keywords": [
@@ -15008,6 +15293,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "standard",
       "family": "button",
       "kind": "oss",
       "keywords": [
@@ -15053,6 +15339,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "standard",
       "family": "button",
       "kind": "oss",
       "keywords": [
@@ -15098,6 +15385,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -15143,6 +15431,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -15203,6 +15492,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -15248,6 +15538,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "check",
       "kind": "oss",
       "keywords": [
@@ -15293,6 +15584,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "check",
       "kind": "oss",
       "keywords": [
@@ -15338,6 +15630,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -15383,6 +15676,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "standard",
       "family": "button",
       "kind": "oss",
       "keywords": [
@@ -15428,6 +15722,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -15474,6 +15769,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -15519,6 +15815,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -15564,6 +15861,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -15610,6 +15908,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -15655,6 +15954,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -15700,6 +16000,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -15745,6 +16046,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -15790,6 +16092,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -15835,6 +16138,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -15880,6 +16184,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -15925,6 +16230,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -15970,6 +16276,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "dialog",
       "kind": "oss",
       "keywords": [
@@ -16015,6 +16322,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "menu",
       "kind": "oss",
       "keywords": [
@@ -16060,6 +16368,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -16105,6 +16414,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -16150,6 +16460,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -16195,6 +16506,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -16240,6 +16552,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "kind": "oss",
       "keywords": [
@@ -16285,6 +16598,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "kind": "oss",
       "keywords": [
@@ -16330,6 +16644,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "kind": "oss",
       "keywords": [
@@ -16375,6 +16690,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "utility",
       "kind": "oss",
       "keywords": [
@@ -16420,6 +16736,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "navigation",
       "kind": "oss",
       "keywords": [
@@ -16465,6 +16782,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -16510,6 +16828,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "menu",
       "kind": "oss",
       "keywords": [
@@ -16555,6 +16874,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "metric",
       "kind": "oss",
       "keywords": [
@@ -16600,6 +16920,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "dialog",
       "kind": "oss",
       "keywords": [
@@ -16645,6 +16966,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "number-input",
       "kind": "oss",
       "keywords": [
@@ -16690,6 +17012,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -16735,6 +17058,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "popover",
       "kind": "oss",
       "keywords": [
@@ -16780,6 +17104,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "progress",
       "kind": "oss",
       "keywords": [
@@ -16825,6 +17150,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "progress",
       "kind": "oss",
       "keywords": [
@@ -16870,6 +17196,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -16915,6 +17242,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -16960,6 +17288,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -17005,6 +17334,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "search",
       "kind": "oss",
       "keywords": [
@@ -17050,6 +17380,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -17095,6 +17426,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -17140,6 +17472,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "dialog",
       "kind": "oss",
       "keywords": [
@@ -17185,6 +17518,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "progress",
       "kind": "oss",
       "keywords": [
@@ -17230,6 +17564,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "number-input",
       "kind": "oss",
       "keywords": [
@@ -17275,6 +17610,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "progress",
       "kind": "oss",
       "keywords": [
@@ -17320,6 +17656,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -17365,6 +17702,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "toggle",
       "kind": "oss",
       "keywords": [
@@ -17410,6 +17748,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "toggle",
       "kind": "oss",
       "keywords": [
@@ -17455,6 +17794,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -17500,6 +17840,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "tabs",
       "kind": "oss",
       "keywords": [
@@ -17545,6 +17886,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "multi-input",
       "kind": "oss",
       "keywords": [
@@ -17590,6 +17932,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -17635,6 +17978,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "kind": "oss",
       "keywords": [
@@ -17680,6 +18024,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -17725,6 +18070,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "notification",
       "kind": "oss",
       "keywords": [
@@ -17770,6 +18116,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "toggle",
       "kind": "oss",
       "keywords": [
@@ -17815,6 +18162,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -17860,6 +18208,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "standard",
       "family": "button",
       "kind": "oss",
       "keywords": [
@@ -17905,6 +18254,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "popover",
       "kind": "oss",
       "keywords": [
@@ -17950,6 +18300,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -17995,6 +18346,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -18050,6 +18402,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "navigation",
       "kind": "oss",
       "keywords": [
@@ -18095,6 +18448,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "standard",
       "family": "button",
       "kind": "oss",
       "keywords": [
@@ -18140,6 +18494,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -18185,6 +18540,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -18230,6 +18586,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "check",
       "kind": "oss",
       "keywords": [
@@ -18275,6 +18632,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "check",
       "kind": "oss",
       "keywords": [
@@ -18320,6 +18678,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -18365,6 +18724,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -18409,6 +18769,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -18456,6 +18817,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -18501,6 +18863,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -18545,6 +18908,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -18589,6 +18953,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -18633,6 +18998,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -18678,6 +19044,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -18723,6 +19090,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -18768,6 +19136,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "standard",
       "family": "date",
       "kind": "oss",
       "keywords": [
@@ -18815,6 +19184,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "dialog",
       "kind": "oss",
       "keywords": [
@@ -18860,6 +19230,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -18905,6 +19276,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -18950,6 +19322,7 @@
       },
       "category": "file",
       "purpose": "practical",
+      "tier": "standard",
       "family": "file",
       "kind": "oss",
       "keywords": [
@@ -18995,6 +19368,7 @@
       },
       "category": "file",
       "purpose": "practical",
+      "tier": "standard",
       "family": "file",
       "kind": "oss",
       "keywords": [
@@ -19039,6 +19413,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -19084,6 +19459,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -19128,6 +19504,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "navigation",
       "kind": "oss",
       "keywords": [
@@ -19172,6 +19549,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -19216,6 +19594,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "menu",
       "kind": "oss",
       "keywords": [
@@ -19261,6 +19640,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "metric",
       "kind": "oss",
       "keywords": [
@@ -19306,6 +19686,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "number-input",
       "kind": "oss",
       "keywords": [
@@ -19351,6 +19732,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "popover",
       "kind": "oss",
       "keywords": [
@@ -19396,6 +19778,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "popover",
       "kind": "oss",
       "keywords": [
@@ -19440,6 +19823,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "progress",
       "kind": "oss",
       "keywords": [
@@ -19485,6 +19869,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "progress",
       "kind": "oss",
       "keywords": [
@@ -19529,6 +19914,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -19574,6 +19960,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "search",
       "kind": "oss",
       "keywords": [
@@ -19619,6 +20006,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -19664,6 +20052,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -19708,6 +20097,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "dialog",
       "kind": "oss",
       "keywords": [
@@ -19753,6 +20143,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "number-input",
       "kind": "oss",
       "keywords": [
@@ -19798,6 +20189,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "toggle",
       "kind": "oss",
       "keywords": [
@@ -19843,6 +20235,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -19887,6 +20280,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "tabs",
       "kind": "oss",
       "keywords": [
@@ -19932,6 +20326,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "multi-input",
       "kind": "oss",
       "keywords": [
@@ -19976,6 +20371,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -20021,6 +20417,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "multi-input",
       "kind": "oss",
       "keywords": [
@@ -20065,6 +20462,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "toggle",
       "kind": "oss",
       "keywords": [
@@ -20110,6 +20508,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "kind": "oss",
       "keywords": [
@@ -20155,6 +20554,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "standard",
       "family": "button",
       "kind": "oss",
       "keywords": [
@@ -20199,6 +20599,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "popover",
       "kind": "oss",
       "keywords": [
@@ -20244,6 +20645,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "tree",
       "kind": "oss",
       "keywords": [
@@ -20288,6 +20690,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -20333,6 +20736,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -20377,6 +20781,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -20422,6 +20827,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "kind": "oss",
       "keywords": [
@@ -20467,6 +20873,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "standard",
       "family": "button",
       "kind": "oss",
       "keywords": [
@@ -20515,6 +20922,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -20564,6 +20972,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -20623,6 +21032,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "kind": "oss",
       "keywords": [
@@ -20670,6 +21080,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "kind": "oss",
       "keywords": [
@@ -20717,6 +21128,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -20764,6 +21176,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "kind": "oss",
       "keywords": [
@@ -20809,6 +21222,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "menu",
       "kind": "oss",
       "keywords": [
@@ -20856,6 +21270,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "navigation",
       "kind": "oss",
       "keywords": [
@@ -20904,6 +21319,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "kind": "oss",
       "keywords": [
@@ -20949,6 +21365,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "toggle",
       "kind": "oss",
       "keywords": [
@@ -20996,6 +21413,7 @@
       },
       "category": "agent",
       "purpose": "practical",
+      "tier": "standard",
       "family": "agent",
       "kind": "oss",
       "keywords": [
@@ -21043,6 +21461,7 @@
       },
       "category": "agent",
       "purpose": "practical",
+      "tier": "standard",
       "family": "agent",
       "kind": "oss",
       "keywords": [
@@ -21090,6 +21509,7 @@
       },
       "category": "agent",
       "purpose": "practical",
+      "tier": "standard",
       "family": "agent",
       "kind": "oss",
       "keywords": [
@@ -21137,6 +21557,7 @@
       },
       "category": "agent",
       "purpose": "practical",
+      "tier": "standard",
       "family": "agent",
       "kind": "oss",
       "keywords": [
@@ -21181,6 +21602,7 @@
       },
       "category": "agent",
       "purpose": "practical",
+      "tier": "standard",
       "family": "agent",
       "kind": "oss",
       "keywords": [
@@ -21230,6 +21652,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -21281,6 +21704,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -21332,6 +21756,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -21392,6 +21817,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -21441,6 +21867,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -21492,6 +21919,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -21544,6 +21972,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -21593,6 +22022,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -21642,6 +22072,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -21691,6 +22122,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -21740,6 +22172,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -21789,6 +22222,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -21838,6 +22272,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "metric",
       "kind": "oss",
       "keywords": [
@@ -21891,6 +22326,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -21942,6 +22378,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -21993,6 +22430,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "kind": "oss",
       "keywords": [
@@ -22042,6 +22480,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -22114,6 +22553,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -22188,6 +22628,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -22259,6 +22700,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -22331,6 +22773,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -22403,6 +22846,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -22475,6 +22919,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -22549,6 +22994,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -22621,6 +23067,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -22693,6 +23140,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -22765,6 +23213,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -22838,6 +23287,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "kind": "oss",
       "keywords": [
@@ -22909,6 +23359,7 @@
       },
       "category": "utility",
       "purpose": "effect",
+      "tier": "standard",
       "family": "library",
       "kind": "oss",
       "keywords": [
@@ -22947,6 +23398,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "library",
       "kind": "oss",
       "keywords": [

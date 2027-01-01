@@ -18,8 +18,10 @@ const cwd = tempDir("bui-effects-")
 const read = (...args) => JSON.parse(run([...args, "--json"], { cwd }))
 const parts = (found) => [found.results, found.alternates, found.references, found.referenceAlternates].flat()
 
-test("全650件に、用途と系統が1つずつある", () => {
+test("全650件に段階と系統が1つずつあり、従来の用途も読める", () => {
   assert.equal(all.length, 650)
+  const counts = Object.fromEntries([...Map.groupBy(all, (item) => item.tier)].map(([tier, items]) => [tier, items.length]))
+  assert.deepEqual(counts, { standard: 443, enhanced: 117, expressive: 90 })
   for (const item of all) {
     assert.ok(["practical", "effect"].includes(item.purpose), item.id)
     assert.ok(Object.hasOwn(families, item.family), `${item.id}: ${item.family}`)
@@ -30,33 +32,73 @@ test("全650件に、用途と系統が1つずつある", () => {
   validate(json("families.schema.json"), json("families.json"))
 })
 
-test("状態の知らせと操作の補助は、動いても実用。装飾は演出", () => {
-  const purpose = (id) => all.find((i) => i.id === id).purpose
-  for (const id of ["toast", "hold-button", "copy-button", "rolling-number", "change-trace", "skeleton", "spinner", "progress", "affectui-number-ticker", "magicui-animated-circular-progress-bar", "magicui-scroll-progress"]) assert.equal(purpose(id), "practical", id)
-  for (const id of ["magicui-confetti", "magicui-particles", "magicui-aurora-text", "magicui-border-beam", "magicui-smooth-cursor", "magicui-iphone", "affectui-cover-flow", "magicui-marquee"]) assert.equal(purpose(id), "effect", id)
+test("操作や状態を伝える表現と、印象を作る表現は別の段階になる", () => {
+  const tier = (id) => all.find((i) => i.id === id).tier
+  for (const id of ["button", "basic-table", "input", "badge"]) assert.equal(tier(id), "standard", id)
+  for (const id of ["toast", "hold-button", "copy-button", "rolling-number", "sortable-list", "row-reorder-animation", "change-trace", "skeleton", "spinner", "progress", "affectui-number-ticker", "magicui-animated-circular-progress-bar", "magicui-scroll-progress", "motionprimitives-transition-panel", "magicui-iphone", "magicui-hero-video-dialog"]) assert.equal(tier(id), "enhanced", id)
+  for (const id of ["magicui-confetti", "magicui-particles", "magicui-aurora-text", "magicui-border-beam", "magicui-smooth-cursor", "affectui-cover-flow", "magicui-marquee", "magicui-noise-texture", "magicui-dotted-map"]) assert.equal(tier(id), "expressive", id)
+})
+
+test("選択位置の移動、待機、幅の変更、開閉の動きは提供元をまたいで Enhanced にする", () => {
+  const tiers = new Map(all.map((r) => [r.id, r.tier]))
+  for (const id of [
+    "motion-highlight", "mantine-floating-indicator", "mantine-segmented-control", "heroui-tabs", "motionprimitives-animated-background",
+    "spinner", "mantine-loader", "heroui-spinner", "affectui-spinner",
+    "resizable-panels", "mantine-splitter", "affectui-resizable", "table-column-resizing", "aria-resizable-table",
+    "recharts-brush-chart", "table-column-ordering", "aria-sheet", "heroui-sheet", "heroui-accordion", "heroui-disclosure",
+  ]) assert.equal(tiers.get(id), "enhanced", id)
+  for (const id of ["mantine-tabs", "aria-tabs", "tremor-tabs", "mantine-indicator"]) assert.equal(tiers.get(id), "standard", id)
 })
 
 test("用途は、推奨や禁止の区分を変えない", () => {
   for (const item of external.items) assert.equal(externals.find((r) => r.id === item.id).status, "reference", item.id)
   // 演出を含めても、参考と禁止は推奨の枠に出ない
-  for (const text of ["アニメーション", "装飾", "ガラス"]) for (const r of [...search(records, text, { effects: true, limit: 500, alternateLimit: 500 }).results]) assert.ok(!["reference", "avoid"].includes(r.status), r.id)
+  for (const text of ["アニメーション", "装飾", "ガラス"]) for (const r of search(records, text, { withEffects: true, limit: 500, alternateLimit: 500 }).results) assert.ok(!["reference", "avoid"].includes(r.status), r.id)
 })
 
-test("既定の検索、一覧、補欠候補、JSONに、演出が出ない。--effects で出る", () => {
+test("既定、演出専用、全段階の絞り込みが検索、一覧、補欠候補にかかる", () => {
   const texts = [...QUALITY.map(([t]) => t), ...HELD.map(([t]) => t), ...FRESH.map(([t]) => t), ...LOOKS.map((l) => l + NOUNS[0]), "紙吹雪", "背景", "文字", "光", "カーソル", "Magic UI", "AffectUI", "アニメーション"]
   for (const text of texts) for (const extra of [[], ["--all"]]) {
     const found = read("search", text, "--limit", "500", ...extra)
-    for (const r of parts(found)) assert.equal(r.purpose, "practical", `${text}: ${r.id}`)
+    for (const r of parts(found)) assert.notEqual(r.tier, "expressive", `${text}: ${r.id}`)
     assert.equal(found.effects.included, false)
+    assert.equal(found.effects.mode, "practical")
+    for (const r of parts(read("search", text, "--effects", "--limit", "500", ...extra))) assert.equal(r.tier, "expressive", `${text}: ${r.id}`)
   }
   for (const args of [["list"], ["list", "--all"], ["list", "--source", "magic-ui"], ["list", "--category", "background"], ["list", "--motion", "smooth"], ["list", "--family", "light"]]) {
     const found = read(...args)
-    for (const r of parts(found)) assert.equal(r.purpose, "practical", `${args.join(" ")}: ${r.id}`)
-    const withEffects = read(...args, "--effects")
-    assert.equal(withEffects.effects.included, true)
-    assert.equal(withEffects.total + withEffects.referenceTotal, found.total + found.referenceTotal + found.effects.hidden, args.join(" "))
+    for (const r of parts(found)) assert.notEqual(r.tier, "expressive", `${args.join(" ")}: ${r.id}`)
+    const expressive = read(...args, "--effects")
+    const combined = read(...args, "--with-effects")
+    assert.deepEqual(expressive.effects, { mode: "expressive", included: true, hidden: 0 })
+    assert.deepEqual(combined.effects, { mode: "all", included: true, hidden: 0 })
+    for (const r of parts(expressive)) assert.equal(r.tier, "expressive", r.id)
+    assert.equal(combined.total + combined.referenceTotal, found.total + found.referenceTotal + expressive.total + expressive.referenceTotal, args.join(" "))
+    assert.equal(found.effects.hidden, expressive.total + expressive.referenceTotal)
   }
-  assert.ok(parts(read("search", "紙吹雪", "--effects")).some((r) => r.id === "magicui-confetti"))
+  for (const [text, id] of [["紙吹雪", "magicui-confetti"], ["点描の地図", "magicui-dotted-map"], ["演出", "magicui-noise-texture"]]) {
+    assert.ok(parts(read("search", text, "--effects", "--limit", "100")).some((r) => r.id === id), text)
+  }
+  for (const [text, id] of [["NumberFlow", "rolling-number"], ["スマホ枠", "magicui-iphone"], ["動画を開く見出し画像", "magicui-hero-video-dialog"], ["transition-panel", "motionprimitives-transition-panel"]]) {
+    assert.ok(parts(read("search", text)).some((r) => r.id === id && r.tier === "enhanced"), text)
+    assert.ok(!parts(read("search", text, "--effects")).some((r) => r.id === id), text)
+  }
+  assert.throws(() => read("search", "紙吹雪", "--effects", "--with-effects"), /同時に指定できない/)
+})
+
+test("参考・禁止と系統の非表示件数は、同じ段階で --all にすると増える候補を数える", () => {
+  for (const flags of [[], ["--effects"], ["--with-effects"]]) {
+    const args = ["list", ...flags]
+    const found = read(...args)
+    const expanded = read(...args, "--all")
+    assert.equal(found.hidden, expanded.total - found.total, flags.join(" "))
+    const [family] = read("family", "button", ...flags)
+    const [withAll] = read("family", "button", ...flags, "--all")
+    assert.equal(family.referenceHidden + family.avoidHidden, withAll.members.length - family.members.length, flags.join(" "))
+  }
+  for (const args of [["list", "--effects"], ["search", "--effects"], ["family", "button", "--effects"]]) assert.doesNotMatch(run(args, { cwd }), /--all で出す/, args.join(" "))
+  assert.throws(() => read("search", "--with-effects"), /list --with-effects/)
+  assert.ok(read("list", "--with-effects", "--all").references.length)
 })
 
 test("演出だけを頼む言い方と、演出が中心の言葉には、--effects を案内する", () => {
@@ -76,7 +118,7 @@ test("演出だけを頼む言い方と、演出が中心の言葉には、--eff
 })
 
 test("実用だけの検索でも、業務の問いの上位5件は変わらない", () => {
-  const practical = new Set(all.filter((i) => i.purpose === "practical").map((i) => i.id))
+  const practical = new Set(all.filter((i) => i.tier !== "expressive").map((i) => i.id))
   const missed = QUALITY.flatMap(([text, main, reference]) => {
     const found = [search(records, text, { limit: 5 }), searchExternal(externals, records, text, { limit: 5 })].map((f) => [...f.results, ...f.alternates].slice(0, 5).map((r) => r.id))
     return [[main, found[0]], [reference, found[1]]].filter(([id, ids]) => id && practical.has(id) && !ids.includes(id)).map(([id]) => `${text}: ${id}`)
@@ -90,12 +132,18 @@ test("系統から、似た候補、版違い、見本が引ける", () => {
   assert.ok(view[0].members.every((r) => r.family === "confirm"))
   const text = run(["family", "confirm", "copy"], { cwd })
   for (const word of ["版違い: decision-inbox（classic）", "見本: Hold to Confirm（UI Moments） https://guanmo-ai.github.io/ui-moments/#hold-confirm", "系統 copy:", "preview confirm-delete"]) assert.ok(text.includes(word), word)
-  assert.match(run(["family"], { cwd }), /^button +ボタン（実用 \d+件、演出 \d+件）/m)
+  assert.match(run(["family"], { cwd }), /^button +ボタン（Standard \d+件、Enhanced \d+件）/m)
   assert.match(run(["family"], { cwd }), /演出だけの系統\d+件は出していない/)
   assert.doesNotMatch(run(["family"], { cwd }), /^background /m)
-  assert.match(run(["family", "--effects"], { cwd }), /^background .*演出 \d+件/m)
+  assert.match(run(["family", "--effects"], { cwd }), /^background .*Expressive \d+件/m)
   assert.match(run(["family", "background"], { cwd }), /演出の\d+件は出していない/)
   assert.throws(() => run(["family", "nope"], { cwd }), /知らない系統/)
+  const [practical] = read("family", "button")
+  const [expressive] = read("family", "button", "--effects")
+  const [combined] = read("family", "button", "--with-effects")
+  assert.ok(practical.members.every((r) => r.tier !== "expressive"))
+  assert.ok(expressive.members.length && expressive.members.every((r) => r.tier === "expressive" && r.status === "reference"))
+  assert.deepEqual(combined.members.map((r) => r.id).sort(), [...practical.members, ...expressive.members].map((r) => r.id).sort())
   for (const r of parts(read("search", "ボタン", "--family", "confirm"))) assert.equal(r.family, "confirm", r.id)
   const grouped = read("search", "ボタン", "--group")
   assert.deepEqual(grouped.groups.flatMap((g) => g.members).sort(), parts(grouped).map((r) => r.id).sort())

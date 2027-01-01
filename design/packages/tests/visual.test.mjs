@@ -16,7 +16,7 @@ const catalog = json("components.json"), external = json("external.json"), inven
 const { records, externals } = load()
 // 検索の精度と条件の扱いは、演出も含めた全部の候補で確かめる。既定（実用だけ）の扱いは choices.test.mjs と effects.test.mjs
 const find = (text, options) => {
-  const all = { effects: true, ...options }
+  const all = { withEffects: true, ...options }
   const main = search(records, text, all), reference = searchExternal(externals, records, text, all)
   // 画面に出る順（条件に合うもの、補欠候補）
   const ids = (found) => [...found.results, ...found.alternates].slice(0, options?.limit ?? Infinity).map((r) => r.id)
@@ -154,14 +154,14 @@ test("参考と禁止は推奨の枠に混ざらず、禁止は参考の枠に�
 
 test("5軸の指定で絞れる。「,」はどれか、重ねるとすべて", () => {
   const read = (...args) => JSON.parse(run([...args, "--json"], { cwd: tempDir("bui-visual-") }))
-  const glass = read("list", "--expression", "ガラス", "--limit", "100", "--effects")
+  const glass = read("list", "--expression", "ガラス", "--limit", "100", "--with-effects")
   assert.equal(glass.total, 0)
   assert.ok(glass.references.length >= 5)
   for (const r of glass.references) assert.ok(every(r).some((v) => v.attributes.expression?.includes("glass")), r.id)
-  const both = read("list", "--motion", "bounce", "--motion", "follow", "--source", "affectui", "--limit", "100", "--effects")
+  const both = read("list", "--motion", "bounce", "--motion", "follow", "--source", "affectui", "--limit", "100", "--with-effects")
   assert.deepEqual(both.results, [])
   for (const r of both.references) assert.ok(r.attributes.motion.includes("bounce") && r.attributes.motion.includes("follow"), r.id)
-  const either = read("list", "--motion", "bounce,follow", "--source", "affectui", "--limit", "100", "--effects")
+  const either = read("list", "--motion", "bounce,follow", "--source", "affectui", "--limit", "100", "--with-effects")
   assert.ok(either.referenceTotal > both.referenceTotal)
   const dense = read("search", "表", "--density", "dense", "--usage", "dashboard", "--source", "business")
   assert.ok(dense.results.length && !dense.references.length)
@@ -182,10 +182,10 @@ test("外部の部品は、詳細に出典、条件、ライセンス、導入�
   const button = run(["show", "affectui-button"], { cwd: external })
   for (const word of ["https://www.affectui.com/r/button-clean.json", "別の版:", "https://www.affectui.com/r/button.json", "npm の affectui は無関係"]) assert.ok(button.includes(word), word)
   assert.match(run(["show", "affectui-integration-beam"]), /第三者の権利と注意:\n {2}- 他社のロゴや商標/)
-  assert.equal(JSON.parse(run(["list", "--source", "magic-ui", "--json", "--effects"])).referenceTotal, 80)
-  assert.equal(JSON.parse(run(["list", "--source", "affectui", "--json", "--effects"])).referenceTotal, 75)
-  assert.match(run(["list", "--effects"], { cwd: external }), /参考の外部部品198件は、--source magic-ui か affectui か motion-primitives か tremor で出す/)
-  assert.match(run(["list", "--category", "background", "--effects"], { cwd: external }), /magicui-particles/)
+  assert.equal(JSON.parse(run(["list", "--source", "magic-ui", "--json", "--with-effects"])).referenceTotal, 80)
+  assert.equal(JSON.parse(run(["list", "--source", "affectui", "--json", "--with-effects"])).referenceTotal, 75)
+  assert.match(run(["list", "--with-effects"], { cwd: external }), /参考の外部部品198件は、--source magic-ui か affectui か motion-primitives か tremor で出す/)
+  assert.match(run(["list", "--category", "background", "--with-effects"], { cwd: external }), /magicui-particles/)
   // Tremor はレジストリがないので、ライブラリを入れてファイルを写す
   for (const r of externals) for (const command of r.install ?? []) assert.match(command, r.id.startsWith("tremor-") ? /^npm install / : /^npm install [^ ]+@\^[\d.]+$|^npx shadcn@4 add (@magicui\/|https:\/\/www\.affectui\.com\/r\/|https:\/\/motion-primitives\.com\/c\/)/, r.id)
   // npm の同じ名前の別のパッケージを入れる命令は出さない
@@ -194,8 +194,8 @@ test("外部の部品は、詳細に出典、条件、ライセンス、導入�
 
 test("Motion-Primitives と Tremor は、提供元で絞れて、出典と導入の手順が出る", () => {
   const cwd = tempDir("bui-visual-")
-  assert.equal(JSON.parse(run(["list", "--source", "motion-primitives", "--json", "--effects"])).referenceTotal, 20)
-  assert.equal(JSON.parse(run(["list", "--source", "tremor", "--json", "--effects"])).referenceTotal, 23)
+  assert.equal(JSON.parse(run(["list", "--source", "motion-primitives", "--json", "--with-effects"])).referenceTotal, 20)
+  assert.equal(JSON.parse(run(["list", "--source", "tremor", "--json", "--with-effects"])).referenceTotal, 23)
   const dialog = run(["show", "motionprimitives-dialog"], { cwd })
   for (const word of ["【参考】", "Motion-Primitives", "Copyright (c) 2024 ibelick", "npx shadcn@4 add https://motion-primitives.com/c/dialog.json", "実装例:"]) assert.ok(dialog.includes(word), word)
   const list = run(["show", "tremor-bar-list"], { cwd })
@@ -284,7 +284,7 @@ test("指定した条件は緩めない。確かめていない値は、当た�
 
 test("提供元を指定しても条件を示し、list は全件を出し、名前は分解しない", () => {
   const cwd = tempDir("bui-visual-")
-  const read = (...args) => JSON.parse(run([...args, "--json", "--effects"], { cwd }))
+  const read = (...args) => JSON.parse(run([...args, "--json", "--with-effects"], { cwd }))
   assert.equal(read("search", "おしゃれ", "--source", "magic-ui").facets[0].axis, "impression")
   assert.match(run(["search", "おしゃれ", "--source", "affectui"], { cwd }), /^条件: 印象=/)
   const all = read("list", "--motion", "smooth", "--source", "affectui")
@@ -368,11 +368,11 @@ test("design/ui のあるプロジェクトでは、入るライブラリが導�
 
 test("言葉で名指しした提供元と --source が違えば、0件", () => {
   const cwd = tempDir("bui-visual-")
-  const read = (...args) => JSON.parse(run([...args, "--json", "--effects"], { cwd }))
+  const read = (...args) => JSON.parse(run([...args, "--json", "--with-effects"], { cwd }))
   for (const [text, source] of [["Magic UI", "affectui"], ["AffectUI のカード", "magic-ui"]]) {
     const found = read("search", text, "--source", source)
     assert.deepEqual([found.results, found.alternates, found.references, found.referenceAlternates], [[], [], [], []], text)
-    assert.match(run(["search", text, "--source", source, "--effects"], { cwd }), /--source（[a-z-]+）が違う/)
+    assert.match(run(["search", text, "--source", source, "--with-effects"], { cwd }), /--source（[a-z-]+）が違う/)
   }
   assert.equal(read("search", "Magic UI", "--source", "magic-ui").referenceTotal, 80)
   // 名前のほかが飾りの言葉だけなら、その提供元の全部
@@ -382,7 +382,7 @@ test("言葉で名指しした提供元と --source が違えば、0件", () => 
 
 test("提供元の名前にひらがなの条件を足しても、条件が消えない", () => {
   const cwd = tempDir("bui-visual-")
-  const read = (...args) => JSON.parse(run([...args, "--json", "--effects"], { cwd }))
+  const read = (...args) => JSON.parse(run([...args, "--json", "--with-effects"], { cwd }))
   const totals = { "Magic UI": 80, AffectUI: 75 }
   const conditions = (found) => found.facets.map((f) => f.word).filter(Boolean)
   // 条件の言葉のうち、ひらがなだけのものすべて。分かち書きはひらがなの語を落とすので、先に条件として読む
@@ -411,7 +411,7 @@ test("提供元の名前にひらがなの条件を足しても、条件が消�
 
 test("提供元の名前だけなら、その提供元の全部", () => {
   const cwd = tempDir("bui-visual-")
-  const read = (text) => JSON.parse(run(["search", text, "--json", "--effects"], { cwd }))
+  const read = (text) => JSON.parse(run(["search", text, "--json", "--with-effects"], { cwd }))
   for (const [total, texts] of [[80, ["Magic UI", "magicui", "magic-ui", "Magic UI の部品", "Magic UIの"]], [75, ["AffectUI", "affect ui", "AffectUI のコンポーネント", "AffectUI だけ"]], [155, ["Magic UI と AffectUI"]], [20, ["Motion-Primitives", "motion primitives の部品"]], [23, ["Tremor", "Tremor Raw", "tremor-raw の部品"]]]) {
     for (const text of texts) {
       const found = read(text)

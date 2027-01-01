@@ -51,6 +51,7 @@
           "notes",
           "example",
           "purpose",
+          "tier",
           "family"
         ],
         "properties": {
@@ -435,6 +436,9 @@
           },
           "registryCss": {
             "const": true
+          },
+          "tier": {
+            "enum": ["standard", "enhanced", "expressive"]
           },
           "purpose": {
             "enum": [

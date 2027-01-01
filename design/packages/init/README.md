@@ -49,12 +49,14 @@ npm run -s business-ui -- list --category table        # 分類ごとの一覧
 | `--source <提供元>` | `business`、`magic-ui`、`affectui`、`motion-primitives`、`tremor` |
 | `--impression`、`--motion`、`--expression`、`--usage`、`--density` | 見た目の5軸（下の表） |
 | `--all` | 参考と禁止も出す。指定がなければ出さない |
-| `--effects` | 演出も候補に入れる。指定がなければ出さない（下の「実用と演出」） |
+| `--effects` | 強い動きや独創的な装飾を持つ Expressive に絞る（下の「部品の3段階」） |
+| `--with-effects` | Standard、Enhanced、Expressive の全段階を候補に入れる。以前の `--effects` の使い方 |
 | `--intent <意図>` | `showcase`、`monitor`、`input`、`browse`。画面の主な作業に向く候補を先に出す（下の「主な作業から探す」） |
+| `--focus <役割>` | `--intent showcase` と併用し、`first-impression` または `experience` に絞る |
 | `--family <系統>`、`--group` | 系統で絞る。系統ごとにもまとめて出す |
 | `--limit <件>`、`--json` | 件数と、機械で読む出力 |
 
-`search --json` と `list --json` は `{ results, total, alternates, alternateTotal, hidden, facets, relaxed, references, referenceTotal, referenceAlternates, referenceAlternateTotal, referencesRelaxed, effects: { included, hidden, notice? } }`（`--group` で `groups` も）、`show --json` は部品の配列。1件には、id、日英の名前、用途、避ける用途、利用条件、状態、ライセンス、ライブラリの確認した版と日付、導入の命令、公式の文書、実装例、満たす振る舞いが入る。
+`search --json` と `list --json` は `{ results, total, alternates, alternateTotal, hidden, facets, relaxed, references, referenceTotal, referenceAlternates, referenceAlternateTotal, referencesRelaxed, effects: { mode, included, hidden, notice? } }`（`--group` で `groups` も）、`show --json` は部品の配列。1件には、id、日英の名前、段階 `tier`、用途、避ける用途、利用条件、状態、ライセンス、ライブラリの確認した版と日付、導入の命令、公式の文書、実装例、満たす振る舞いが入る。
 ライセンスとライブラリには、導入の命令で直接入るものと必須の依存が出る（`installs: true`）。その先の依存は、各パッケージの LICENSE で確かめる。
 
 `design/ui` を持つプロジェクト（business-ui と `npm run new` のアプリ）では、配布パッケージの代わりに手元の部品を指す。`shadcn add` はこの構成の別名を解決できないので、案内しない。
@@ -65,22 +67,24 @@ npm run -s business-ui -- list --category table        # 分類ごとの一覧
 
 ```bash
 npm run -s business-ui -- search "グラフ" --intent monitor
-npm run -s business-ui -- search --intent showcase       # 言葉を省くと、向く候補の一覧
+npm run -s business-ui -- search --intent showcase
+npm run -s business-ui -- search "背景" --intent showcase --focus first-impression
+npm run -s business-ui -- search "動画" --intent showcase --focus experience
 npm run -s business-ui -- list --intent input
 ```
 
 | 意図 | 向く候補 |
 |---|---|
-| `showcase` 紹介・体験を見せる | 端末の枠、図解、動く数値、画像の見比べ、背景や文字の演出。演出の部品も候補に入る |
+| `showcase` 紹介・体験を見せる | 第一印象は文字の演出、背景、図解。製品体験は端末の枠、デモ動画、比較や触れる見本 |
 | `monitor` 状態を見張る | 現場表示、時間軸、指標、グラフ、状態と通知 |
 | `input` 入力する | 入力欄、選択、並べ替え、確定と取り消し |
 | `browse` 探して比べる | 表、一覧、移動、詳しい内容の参照 |
 
 - 言葉を付けると、合う候補を先にして、合わない候補も後ろに残す。言葉を省くと、合う候補だけを、系統が偏らないように並べる
-- `showcase` は `--effects` と同じく演出も検索する。API と `batch` は `"effects": false` で外せる
-- 参考の外部部品は、これまでどおり別の枠に出る。使う前に利用者に確認する。使う数の決まりはない
-- `--json` には `intent` と、候補ごとの `fitsIntent`、`intents`、`display`（`always` 常時、`conditional` 条件付き、`reference` 参照時、`first` 初回）が入る。`batch` と `createSearcher` では `intent` を指定する
-- 用途の意図と表示方法は `catalog/intents.json` に、系統ごとの目安と部品ごとの上書きで持つ。分類からの判断で、画面で確かめたものではない
+- `showcase` は全段階を検索し、第一印象と製品体験にそれぞれ `--limit` を適用する。参考の外部部品は各枠で利用者の確認を案内する。通常の操作は、操作に合う検索語と `input`、`browse` などを使って別に探す
+- `--json` には `intent` と、候補ごとの `fitsIntent`、`intents`、`display`（`always` 常時、`conditional` 条件付き、`reference` 参照時、`first` 初回）が入る。紹介の候補は `showcaseRole` も持つ
+- `showcase` の JSON では、従来の `results` と `references` に加え、`showcase` 配列の各枠に `role`、`label`、`results`、`references`、補欠と件数が入る。`batch` と `createSearcher` では `{ "intent": "showcase", "focus": "experience" }` のように指定する
+- 用途の意図、表示方法、紹介での優先候補は `catalog/intents.json` にある。分類はカタログの説明と根拠からの判断
 
 ## 見た目で探す
 
@@ -137,14 +141,19 @@ Magic UI の80件、AffectUI の75件（ほかに AffectUI の見た目違いの
 - Tremor Raw はレジストリがないので、どの構成でも固定した版のファイルを写す
 - レジストリは最新を返す。`npm run verify:external` で、一覧、ソース、依存、文書の URL、使用例の型検査を確かめ直す
 
-## 実用と演出
+## 部品の3段階
 
-全部品（業務452件、Magic UI 80件、AffectUI 75件、Motion-Primitives 20件、Tremor Raw 23件の650件）に、用途 `purpose`（`practical` 実用541件、`effect` 演出109件）と系統 `family` を付けている。ライセンスの扱いと、推奨／参考／禁止の区分は、これと別のまま。
+カタログ650件を、主な用途と表現で分類する。参考部品の承認、ライセンス、導入の条件も確認する。
 
-- 実用: 状態の知らせ、操作の補助、内容の表示。動きがあっても実用（トースト、長押し、数値の桁送りなど）
-- 演出: 装飾と過剰な演出（背景、文字の演出、紙吹雪、カーソル、端末の枠、紹介ページの区画、図解など）
-- 既定の `search`、`list`、`--json`、補欠候補は実用だけ。`--effects` で演出も入る。除いた件数は `effects.hidden` と、出力の1行に出る。演出が中心の言葉には、`--effects` を案内する
-- `show <id>` は、id を指定すれば演出も出す（【演出】を添える）
+| 段階と `tier` の値 | 件数 | 分類の目安 |
+|---|---:|---|
+| Standard（`standard`） | 443 | 基本的な表示、情報整理、入力、操作。通常の押下やフォーカスの反応を含む |
+| Enhanced（`enhanced`） | 117 | 変化や位置関係を伝える動き、並べ替え、状態遷移、数値の桁送り、比較やデモの枠 |
+| Expressive（`expressive`） | 90 | 見せることが中心の強い動きや独創的な装飾。紙吹雪、流れる文字、点描の地図など |
+
+通常の `search`、`list`、`family` は Standard と Enhanced が対象。`--effects` は Expressive に絞り、`--with-effects` は全段階を対象にする。指定は補欠候補と JSON にも適用する。`--all` は推奨・参考・禁止の表示に関する指定。出さなかった Expressive の件数は `effects.hidden`、対象段階は `effects.mode`（`practical`、`expressive`、`all`）で確認できる。`show <id>` や `preview <id>` では、検索の段階に関係なく指定した部品を参照できる。
+
+以前の `--effects` のように演出を実用候補へ追加する検索は `--with-effects` に置き換える。API と `batch` の `"effects": true` も演出専用になったため、追加動作には `"withEffects": true` を指定する。紹介の既定から演出を外す指定は `"effects": false` または `"withEffects": false`。CLI で製品体験だけを探す場合は `--focus experience` を使う。候補の `purpose` は従来の値を互換用に返す。段階による絞り込みには `tier` を使う。
 
 ## 系統と見本
 
@@ -178,10 +187,14 @@ npm run -s business-ui -- choices --check
 
 ```bash
 npm run -s business-ui -- batch "担当者を並べ替える" "稼働率" "異常履歴"
-echo '[{"query":"稼働率"},{"query":"紙吹雪","effects":true},{"command":"list","family":"copy"}]' | npm run -s business-ui -- batch -
+echo '[{"query":"稼働率"},{"query":"紙吹雪","effects":true},{"query":"利用者の声","intent":"showcase","focus":"experience"},{"command":"list","source":"magic-ui","withEffects":true}]' | npm run -s business-ui -- batch -
 ```
 
-出力は `{ results: [{ request, ...search --json と同じ項目 }] }`。指定は `command`（`search`、`list`）、`query`、`category`、`kind`、`status`、`source`、`family`、`all`、`effects`、`group`、`limit`、`facets`（`{"motion":["smooth"]}`）。命令の後ろに付けた指定は全件に効き、各件の指定が優先する。`facets` は軸ごとに重なり、同じ軸は各件の指定を使う。値の型は読み替えない（`"false"` は誤り）。どれかが誤っていれば、何も検索せずに終了コード2で止まる。
+出力は `{ results: [{ request, ...search --json と同じ項目 }] }`。指定は `command`（`search`、`list`）、`query`、`category`、`kind`、`status`、`source`、`family`、`all`、`effects`、`withEffects`、`intent`、`focus`、`group`、`limit`、`facets`（`{"motion":["smooth"]}`）。
+
+- `effects: true` は Expressive だけ、`withEffects: true` は全段階を対象にする。検索語も意図も属性も指定せずに全段階を見る場合は、`command: "list"`（CLI では `list --with-effects`）を使う。参考の外部部品を一覧に出すには `source` か `all` を指定する。
+- `intent: "showcase"` は紹介の2枠を出す。`focus` で `first-impression` または `experience` に絞れる。
+- 命令の後ろに付けた指定は全件に効き、各件の指定が優先する。`facets` は軸ごとに重なり、同じ軸は各件の指定を使う。値の型は読み替えない（`"false"` は誤り）。どれかが誤っていれば、何も検索せずに終了コード2で止まる。
 
 プログラムからは、読み込みと索引を使い回す。
 

@@ -180,9 +180,10 @@ export default {
   }
   if (has("guide")) {
     const guide = read("business-ui/AI_GUIDE.md")
-    // 残した古いガイドには審査の手順がないので、取り直し方を知らせる
+    // 加筆したガイドは残し、古い検索や審査の手順の更新を知らせる
     if (has("audit") && guide !== null && !guide.includes("別のAIに審査してもらう")) notes.push("business-ui/AI_GUIDE.md に独立レビューの手順がない。自分で足した内容を控えてから消し、もう一度 business-ui-init を実行すると新しいものが入る")
     else if (guide !== null && !guide.includes("段階的開示")) notes.push("business-ui/AI_GUIDE.md が前の版で、段階的開示と --intent の手順がない。自分で足した内容を控えてから消し、もう一度 business-ui-init を実行すると新しいものが入る")
+    else if (guide !== null && !guide.includes("--focus first-impression")) notes.push("business-ui/AI_GUIDE.md の紹介画面と --effects の手順が前の版。加筆を控えてから消し、business-ui-init を再実行すると更新できる")
     for (const [source, file] of guideFiles) {
       const content = readFileSync(new URL(`../${source}`, import.meta.url), "utf8"), now = read(file)
       if (now === null) writes.push({ file, content })
@@ -203,7 +204,7 @@ export default {
       "- 作る前に、画面や領域ごとの主な作業（見張る、探して比べる、入力する、紹介する）と、常時、条件付き、参照時、初回に見せるものを決める。異常、安全、単位は隠さない。部品は `--intent monitor|browse|input|showcase` でも探せる。アプリの種類は聞かない",
       "- 見た目の言葉（おしゃれ、高級感、ガラス、動きのある）でも探せる。「参考の外部部品」の枠に出るものは、使う前に利用者に確認する",
       ...(has("audit") ? ["- 画面を作った、直した後は、`npm run audit:review:prepare` で資料を作り、実装していない別の会話か別のAIに審査を頼む。`npm run audit:review:record` で記録し、`npm run audit:verify` が通ってから終える。自分で採点しない。手順は `business-ui/AI_GUIDE.md`"] : []),
-      "- 装飾や過剰な演出は、既定では出ない。利用者が演出を求めたときと、紹介する画面を `--intent showcase` で探すときに候補にする。紹介では、製品を使う体験を見せるリッチな表現を積極的に検討する",
+      "- 紹介画面では、第一印象（`--intent showcase --focus first-impression`）、製品体験（`--intent showcase --focus experience`）、機能の操作（検索語と `--intent input` など）を個別に探す。通常検索には実用的な動きも含む。`--effects` は印象を作る演出だけを探す",
       "- 削除、保存、数量の入力、並べ替えなどを作る前に `npm run -s business-ui -- decide <テーマ…> --screen <画面名>` を実行し、出力に従う（テーマは `topics`）。聞くときは `preview` で動く見本を見せてまとめて聞き、答えは `select` で残す。決まっている案は聞き直さない。詳しくは `business-ui/AI_GUIDE.md`",
       "- 命令が動かないときは `npm install` をする。`npx business-ui` は使わない。レジストリにある同じ名前の別のパッケージが入るおそれがある",
       "- 部品の分類は `business-ui/parts.json`、ライブラリは `business-ui/oss.json`",

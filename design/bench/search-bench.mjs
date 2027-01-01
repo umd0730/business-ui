@@ -42,7 +42,7 @@ async function worker(pkg, mode, extra) {
   const start = process.hrtime.bigint()
   const api = await import(pathToFileURL(join(pkg, "bin/business-ui.mjs")))
   const imported = ms(start)
-  const flags = options.effects ? ["--effects"] : []
+  const flags = options.withEffects ? ["--with-effects"] : []
   const once = (q) => api.run(["search", q, "--json", ...flags])
   if (mode === "first") {
     const from = process.hrtime.bigint()
@@ -53,7 +53,7 @@ async function worker(pkg, mode, extra) {
     // 読み込みは1回。以後は、業務と参考の検索だけを繰り返す
     const searcher = api.createSearcher?.({ cwd: process.cwd() })
     let single
-    if (searcher) single = (q) => searcher.search({ query: q, effects: options.effects })
+    if (searcher) single = (q) => searcher.search({ query: q, withEffects: options.withEffects })
     else {
       const { records, externals } = api.load({ cwd: process.cwd() })
       single = (q) => { api.search(records, q); api.searchExternal(externals, records, q) }
@@ -86,10 +86,10 @@ async function main() {
       cpSync(current, runtime, { recursive: true })
       rmSync(join(runtime, "catalog/index"), { recursive: true, force: true })
     }
-    // 変更後は、既定で演出を除く。同じ候補を調べる条件（--effects）でも測る
+    // 全段階を調べる条件（--with-effects）でも測る
     const targets = [
-      { name: "before", pkg: before, effects: false },
-      ...(hasEffects ? [{ name: "after", pkg: current, effects: false }, { name: "after-effects", pkg: current, effects: true }, { name: "after-runtime", pkg: runtime, effects: false }] : []),
+      { name: "before", pkg: before },
+      ...(hasEffects ? [{ name: "after", pkg: current }, { name: "after-with-effects", pkg: current, withEffects: true }, { name: "after-runtime", pkg: runtime }] : []),
     ]
     const collect = () => Object.fromEntries(targets.map((t) => [t.name, []]))
     const bin = (t) => join(t.pkg, "bin/business-ui.mjs")
@@ -99,8 +99,8 @@ async function main() {
       if (result.status !== 0) throw new Error(`${t.name} ${args.join(" ")}\n${result.stderr}`)
       return ms(from)
     }
-    const flags = (t) => (t.effects ? ["--effects"] : [])
-    const inside = (t, mode, options) => JSON.parse(execFileSync(process.execPath, [fileURLToPath(import.meta.url), "--worker", t.pkg, mode, JSON.stringify({ ...options, effects: t.effects })], { cwd: empty, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }))
+    const flags = (t) => (t.withEffects ? ["--with-effects"] : [])
+    const inside = (t, mode, options) => JSON.parse(execFileSync(process.execPath, [fileURLToPath(import.meta.url), "--worker", t.pkg, mode, JSON.stringify({ ...options, withEffects: t.withEffects })], { cwd: empty, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }))
 
     const cold = collect(), startup = [], imported = collect(), first = collect()
     // 順番の偏りを避けるため、回ごとに前後を入れ替える

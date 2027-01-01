@@ -202,12 +202,15 @@ test("部品の利用は、ソースの読み込みと利用者が選んだ案�
 
 test("8基準に、基準ごとの1〜5点の意味と、確認候補の扱いがある", () => {
   assert.equal(CRITERIA.length, 8)
-  assert.equal(rubric().version, 2)
+  assert.equal(rubric().version, 3)
   for (const c of CRITERIA) {
     assert.deepEqual(Object.keys(c.anchors), ["1", "2", "3", "4", "5"], c.id)
     assert.equal(new Set(Object.values(c.anchors)).size, 5, c.id)
   }
   for (const word of [/超えたことだけで減点や指摘をしません/, /異常、安全、単位は隠さない/, /連続して入力する作業/, /不明のときは/]) assert.match(PROMPT, word)
+  const expression = CRITERIA.find((c) => c.id === "expression")
+  for (const word of [/第一印象/, /記憶に残る/, /製品の価値/, /数値のアニメーションだけ/, /文字が読みにくく/, /操作の場所/]) assert.match([expression.question, ...expression.look].join(" "), word)
+  assert.match(PROMPT, /装飾の有無や数で採点せず、可読性と操作性/)
   // 特定の業務やデモの答えを、指示と基準に書かない
   assert.doesNotMatch(`${PROMPT}${JSON.stringify(rubric())}`, /出荷|生産|圧入|アンドン/)
   const result = { schema: "business-ui.review-result/1" }

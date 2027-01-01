@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "note": "部品の用途の意図（intent）と表示方法（display）の目安。系統ごとに決め、違う部品だけ items で上書きする。演出の部品は紹介向け、用途の属性が presentation の部品は紹介向けにも数える。分類からの判断で、画面で確かめたものではない",
+  "note": "部品の用途の意図（intent）と表示方法（display）の目安。系統ごとに決め、違う部品は items で上書きする。紹介の製品体験は showcase.experience、第一印象は Expressive が対象。分類と候補はカタログの説明と記録からの判断",
   "intents": {
-    "showcase": {"label": "紹介・体験を見せる", "description": "製品や機能を使う体験を見せる。実際の画面の見せ方、触れる見本、端末の枠、短い動き", "effects": true},
+    "showcase": {"label": "紹介・体験を見せる", "description": "第一印象を作り、実演や見本で製品を使う体験を見せる", "effects": true},
     "monitor": {"label": "状態を見張る", "description": "異常、進み具合、指標を一目で読む"},
     "input": {"label": "入力する", "description": "値を入れる、選ぶ、確定する"},
     "browse": {"label": "探して比べる", "description": "一覧、絞り込み、移動、詳しい内容の参照"}
@@ -59,6 +59,21 @@
     "illustration": {"intents": ["showcase"], "display": "always"},
     "marketing": {"intents": ["showcase"], "display": "always"}
   },
+  "showcase": {
+    "experience": [
+      "image-zoom", "flow-diagram", "carousel", "range-chart", "inspector", "change-trace",
+      "magicui-hero-video-dialog", "motionprimitives-image-comparison", "magicui-safari",
+      "magicui-code-comparison", "motionprimitives-morphing-dialog", "affectui-integration-grid",
+      "magicui-terminal", "motionprimitives-carousel", "mantine-compare-slider",
+      "magicui-iphone", "magicui-android", "affectui-layer-stack", "magicui-lens",
+      "magicui-bento-grid", "magicui-tweet-card", "magicui-client-tweet-card"
+    ],
+    "first-impression": [
+      "magicui-aurora-text", "magicui-warp-background", "magicui-dotted-map",
+      "affectui-cover-flow", "magicui-noise-texture", "affectui-integration-beam",
+      "motionprimitives-border-trail"
+    ]
+  },
   "items": {
     "accordion": {"intents": ["browse", "input"], "display": "reference"},
     "disclosure": {"intents": ["browse", "input"], "display": "reference"},
@@ -85,15 +100,13 @@
     "mantine-kbd": {"display": "reference"},
     "heroui-kbd": {"display": "reference"},
     "affectui-kbd": {"display": "reference"},
-    "carousel": {"intents": ["showcase", "browse"], "display": "reference"},
-    "motionprimitives-carousel": {"intents": ["showcase", "browse"], "display": "reference"},
-    "rolling-number": {"intents": ["monitor", "showcase"]},
-    "mantine-rolling-number": {"intents": ["monitor", "showcase"]},
-    "affectui-number-ticker": {"intents": ["monitor", "showcase"]},
-    "image-zoom": {"intents": ["browse", "showcase"]},
-    "mantine-compare-slider": {"intents": ["browse", "showcase"]},
-    "motionprimitives-image-comparison": {"intents": ["browse", "showcase"]},
-    "flow-diagram": {"intents": ["browse", "showcase"]},
-    "magicui-code-comparison": {"intents": ["browse", "showcase"]}
+    "carousel": {"display": "reference"},
+    "motionprimitives-carousel": {"display": "reference"},
+    "magicui-highlighter": {"intents": ["browse"]},
+    "magicui-progressive-blur": {"intents": ["browse"]},
+    "motionprimitives-progressive-blur": {"intents": ["browse"]},
+    "affectui-empty-calendar": {"intents": ["monitor", "browse"], "display": "conditional"},
+    "motionprimitives-text-morph": {"intents": ["monitor"]},
+    "motionprimitives-text-shimmer": {"intents": ["monitor"], "display": "conditional"}
   }
 }

@@ -47,6 +47,7 @@
           "attributes",
           "attributesBasis",
           "purpose",
+          "tier",
           "family"
         ],
         "properties": {
@@ -252,6 +253,9 @@
               "no-visual",
               "not-inspected"
             ]
+          },
+          "tier": {
+            "enum": ["standard", "enhanced", "expressive"]
           },
           "purpose": {
             "enum": [

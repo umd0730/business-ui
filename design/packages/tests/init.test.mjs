@@ -216,8 +216,15 @@ test("audit を入れると、独立レビューの命令と agent の設定が�
   assert.match(read(dir, "business-ui/AI_GUIDE.md"), /別のAIに審査してもらう/)
   assert.match(read(dir, "business-ui/AI_GUIDE.md"), /段階的開示[\s\S]*--intent showcase/)
   assert.match(read(dir, "AGENTS.md"), /主な作業[\s\S]*--intent/)
+  assert.match(read(dir, "AGENTS.md"), /--focus first-impression[\s\S]*--focus experience/)
+  assert.match(read(dir, "business-ui/AI_GUIDE.md"), /--focus first-impression[\s\S]*--focus experience[\s\S]*--intent input/)
   assert.ok(existsSync(join(dir, "business-ui/AI_GUIDE.md")))
   assert.ok(notes.some((n) => n.includes("screen.pages")))
+  // 一つ前のガイドを残した導入済みアプリにも、検索の変更を知らせる
+  const installedGuide = read(dir, "business-ui/AI_GUIDE.md").replace("--focus first-impression", "")
+  writeFileSync(join(dir, "business-ui/AI_GUIDE.md"), installedGuide)
+  assert.ok(run(dir, ["audit", "guide"]).notes.some((n) => n.includes("紹介画面と --effects の手順が前の版")))
+  assert.equal(read(dir, "business-ui/AI_GUIDE.md"), installedGuide)
   // audit のないプロジェクトには、審査の指示を書かない
   const guide = temp()
   run(guide, ["guide"])

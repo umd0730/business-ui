@@ -336,7 +336,7 @@ test("基本の部品を補う個別の部品は、同じくらい当たるな�
 
 test("参考も含む全部品が、日英の名前とキーワードで --all の結果に出る", () => {
   const { records, externals } = load()
-  const all = { all: true, effects: true, limit: 1000 }
+  const all = { all: true, withEffects: true, limit: 1000 }
   const missed = [[records, (text) => search(records, text, all)], [externals, (text) => searchExternal(externals, records, text, all)]].flatMap(([list, find]) =>
     list.flatMap((r) => [r.name.ja, r.name.en, ...r.keywords]
       // 「アニメーション」のような見た目の条件の言葉は、名前ではなく条件として読む
@@ -360,8 +360,8 @@ test("ライブラリや提供元を併記すると、その部品が先に出�
   assert.equal(first("shadcn チャート"), "chart")
   assert.equal(first("shadcn/ui チャート"), "chart")
   for (const text of ["Tremor", "Tremor Raw"]) assert.equal(first(text), "tremor-raw", text)
-  // 部品集そのものの項目は演出なので、--effects で出る
-  assert.equal(ids("Motion-Primitives", { all: true, effects: true })[0], "motion-primitives")
+  // 部品集そのものの項目も、提供元の名前で探せる
+  assert.equal(ids("Motion-Primitives", { all: true, withEffects: true })[0], "motion-primitives")
   const { records, externals } = load()
   assert.ok(searchExternal(externals, records, "Tremor Raw").results.every((r) => r.sourceId === "tremor"))
 })
@@ -429,7 +429,7 @@ test("同じ名前やキーワードの部品は、追加前の部品を先に�
     ["独自のカーソル", "magicui-pointer", "motionprimitives-cursor"],
     ["流れ続ける帯", "magicui-marquee", "motionprimitives-infinite-slider"],
   ]) {
-    const found = searchExternal(externals, records, text, { effects: true, limit: 100, alternateLimit: 100 }).results.map((r) => r.id)
+    const found = searchExternal(externals, records, text, { withEffects: true, limit: 100, alternateLimit: 100 }).results.map((r) => r.id)
     assert.equal(found[0], before, text)
     assert.ok(found.includes(after), `${text}: ${after}`)
   }

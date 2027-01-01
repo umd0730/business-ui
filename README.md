@@ -25,7 +25,8 @@ npm run new -- ../在庫管理   # 空のフォルダか、まだないフォル
 npm run catalog # 部品の見本を開く
 npm run -s business-ui -- search "稼働率" # 部品を言葉で探す（show <id> で詳細）
 npm run -s business-ui -- search "おしゃれなダッシュボード" # 見た目の言葉でも探せる
-npm run -s business-ui -- search "紙吹雪" --effects # 装飾と演出は、指定したときだけ候補にする
+npm run -s business-ui -- search "紙吹雪" --effects # 印象を作る演出を探す
+npm run -s business-ui -- search --intent showcase # 第一印象と製品体験の候補を別枠で見る
 npm run -s business-ui -- batch "担当者を並べ替える" "稼働率" # まとめて探す（起動は1回）
 npm run -s business-ui -- preview confirm-delete # 操作の案を動かして比べるHTMLを作る
 npm run -s business-ui -- decide confirm-delete # 保存済みの案、聞く案、AIが選ぶ案を返す
@@ -34,7 +35,7 @@ npm run dev     # 参考例のアプリを開く
 npm run check   # 型、ビルド、色と文言、部品の使用、AIスロップを調べる（Chrome か Edge を使う）
 ```
 
-部品の検索は、業務の状態の知らせと操作の助けになるものを既定で出す。装飾や過剰な演出は `--effects` で足す。主要な操作（削除の確かめ方など）は、`preview` で比べて選んだ案を `business-ui.choices.json` に残し、次から聞き直さない。指定の一覧は [`@business-ui/init` の README](design/packages/init/README.md)。
+通常検索は Standard と Enhanced が対象。数値の桁送り、並べ替え、状態遷移なども探せる。`--effects` は強い動きや独創的な装飾を持つ Expressive に絞る。以前の `--effects` と同じく全段階を対象にするときは `--with-effects` を使う。主要な操作（削除の確かめ方など）は、`preview` で比べて選んだ案を `business-ui.choices.json` に残し、次から聞き直さない。指定の一覧は [`@business-ui/init` の README](design/packages/init/README.md)。
 
 ## AIに確認まで任せる
 

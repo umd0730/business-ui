@@ -1,5 +1,6 @@
 {
   "$schema": "./external-inventory.schema.json",
+  "$comment": "収録・版違い・除外は公式一覧とライセンスの照合結果。収録した部品の検索段階 tier と検索語は external.json に記録し、版違いは親の段階を引き継ぐ",
   "version": 1,
   "checkedAt": "2026-12-31",
   "reasons": {

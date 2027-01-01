@@ -95,6 +95,7 @@
       },
       "category": "decoration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "light",
       "keywords": [
         "スポットライト",
@@ -175,6 +176,7 @@
       },
       "category": "mockup",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "mockup",
       "keywords": [
         "スマホ枠",
@@ -230,6 +232,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "ワープ",
@@ -301,6 +304,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "影文字",
@@ -359,6 +363,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "オーロラ",
@@ -422,6 +427,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "モーフィング",
@@ -478,6 +484,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "progress",
       "keywords": [
         "スクロール進捗",
@@ -549,6 +556,7 @@
       },
       "category": "cursor",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "drawing",
       "keywords": [
         "虫めがね",
@@ -612,6 +620,7 @@
       },
       "category": "cursor",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "cursor",
       "keywords": [
         "カーソル",
@@ -669,6 +678,7 @@
       },
       "category": "cursor",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "cursor",
       "keywords": [
         "カーソル",
@@ -731,6 +741,7 @@
       },
       "category": "decoration",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "light",
       "keywords": [
         "ぼかし",
@@ -795,6 +806,7 @@
       },
       "category": "decoration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "light",
       "keywords": [
         "ネオン",
@@ -868,6 +880,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "ノイズ",
@@ -923,6 +936,7 @@
       },
       "category": "decoration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "流星",
@@ -986,6 +1000,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "方眼",
@@ -1031,6 +1046,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "六角形",
@@ -1076,6 +1092,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "縞",
@@ -1121,6 +1138,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "格子",
@@ -1182,6 +1200,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "ドット",
@@ -1245,6 +1264,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "ちらつき",
@@ -1299,6 +1319,7 @@
       },
       "category": "overlay",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "dialog",
       "keywords": [
         "動画",
@@ -1375,6 +1396,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "code",
       "keywords": [
         "コード",
@@ -1436,6 +1458,7 @@
       },
       "category": "marketing",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "marketing",
       "keywords": [
         "マーキー",
@@ -1494,6 +1517,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "地球儀",
@@ -1578,6 +1602,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "マトリックス",
@@ -1640,6 +1665,7 @@
       },
       "category": "decoration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "light",
       "keywords": [
         "光沢",
@@ -1713,6 +1739,7 @@
       },
       "category": "action",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "button",
       "keywords": [
         "シマー",
@@ -1787,8 +1814,11 @@
       },
       "category": "marketing",
       "purpose": "effect",
+      "tier": "standard",
       "family": "marketing",
       "keywords": [
+        "利用者の声",
+        "導入事例",
         "ツイート",
         "X",
         "投稿",
@@ -1837,8 +1867,11 @@
       },
       "category": "marketing",
       "purpose": "effect",
+      "tier": "standard",
       "family": "marketing",
       "keywords": [
+        "利用者の声",
+        "導入事例",
         "ツイート",
         "X",
         "投稿"
@@ -1890,6 +1923,7 @@
       },
       "category": "layout",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "marketing",
       "keywords": [
         "ベントグリッド",
@@ -1957,6 +1991,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "パーティクル",
@@ -2018,6 +2053,7 @@
       },
       "category": "kpi",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "metric",
       "keywords": [
         "カウントアップ",
@@ -2078,6 +2114,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "波紋",
@@ -2142,6 +2179,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "レトロ",
@@ -2212,6 +2250,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "notification",
       "keywords": [
         "通知の一覧",
@@ -2270,6 +2309,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "シャイン",
@@ -2343,6 +2383,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "格子",
@@ -2407,6 +2448,7 @@
       },
       "category": "decoration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "light",
       "keywords": [
         "光の枠",
@@ -2479,6 +2521,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "連携図",
@@ -2563,6 +2606,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "スクロール",
@@ -2636,6 +2680,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "グラデーション",
@@ -2701,6 +2746,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "スクランブル",
@@ -2759,6 +2805,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "グラデーション",
@@ -2824,6 +2871,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "軌道",
@@ -2881,6 +2929,7 @@
       },
       "category": "navigation",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "navigation",
       "keywords": [
         "ドック",
@@ -2964,6 +3013,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "単語の切替",
@@ -3022,6 +3072,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "people",
       "keywords": [
         "アバター",
@@ -3073,6 +3124,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "タイピング",
@@ -3131,6 +3183,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "きらきら",
@@ -3197,6 +3250,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "円形の文字",
@@ -3254,6 +3308,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "コミック",
@@ -3317,6 +3372,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "タグクラウド",
@@ -3395,6 +3451,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "フェード",
@@ -3461,6 +3518,7 @@
       },
       "category": "marketing",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "marketing",
       "keywords": [
         "マーキー",
@@ -3526,6 +3584,7 @@
       },
       "category": "action",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "button",
       "keywords": [
         "シャイニー",
@@ -3614,6 +3673,7 @@
       },
       "category": "decoration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "light",
       "keywords": [
         "光る枠",
@@ -3685,6 +3745,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "progress",
       "keywords": [
         "円グラフ",
@@ -3746,6 +3807,7 @@
       },
       "category": "decoration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "light",
       "keywords": [
         "紙吹雪",
@@ -3805,6 +3867,7 @@
       },
       "category": "cursor",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "cursor",
       "keywords": [
         "パーティクル",
@@ -3862,6 +3925,7 @@
       },
       "category": "action",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "button",
       "keywords": [
         "脈動",
@@ -3929,6 +3993,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "button",
       "keywords": [
         "リップル",
@@ -3997,6 +4062,7 @@
       },
       "category": "action",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "button",
       "keywords": [
         "シェーダー",
@@ -4065,6 +4131,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "tree",
       "keywords": [
         "フォルダ",
@@ -4132,6 +4199,7 @@
       },
       "category": "utility",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "フェードイン",
@@ -4186,6 +4254,7 @@
       },
       "category": "mockup",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "mockup",
       "keywords": [
         "ブラウザ枠",
@@ -4231,6 +4300,7 @@
       },
       "category": "mockup",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "mockup",
       "keywords": [
         "スマホ枠",
@@ -4286,6 +4356,7 @@
       },
       "category": "action",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "button",
       "keywords": [
         "レインボー",
@@ -4361,6 +4432,7 @@
       },
       "category": "action",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "button",
       "keywords": [
         "ホバー",
@@ -4421,6 +4493,7 @@
       },
       "category": "mockup",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "mockup",
       "keywords": [
         "ターミナル",
@@ -4480,6 +4553,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "動画の文字",
@@ -4538,6 +4612,7 @@
       },
       "category": "utility",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "light",
       "keywords": [
         "ピクセル",
@@ -4591,6 +4666,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "text-effect",
       "keywords": [
         "マーカー",
@@ -4646,6 +4722,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "expressive",
       "family": "toggle",
       "keywords": [
         "ダークモード",
@@ -4706,6 +4783,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "光芒",
@@ -4785,6 +4863,7 @@
       },
       "category": "illustration",
       "purpose": "practical",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "世界地図",
@@ -4838,6 +4917,7 @@
       },
       "category": "decoration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "light",
       "keywords": [
         "バックライト",
@@ -4891,6 +4971,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "可変フォント",
@@ -4955,6 +5036,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "3D",
@@ -5020,6 +5102,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "3D",
@@ -5090,6 +5173,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "ディザ",
@@ -5160,6 +5244,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "people",
       "keywords": [
         "アバター",
@@ -5255,6 +5340,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "keywords": [
         "バッジ",
@@ -5340,6 +5426,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "navigation",
       "keywords": [
         "パンくず",
@@ -5426,6 +5513,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "standard",
       "family": "button",
       "keywords": [
         "ボタン",
@@ -5524,6 +5612,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "keywords": [
         "カード",
@@ -5609,6 +5698,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "metric",
       "keywords": [
         "差分",
@@ -5694,6 +5784,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "check",
       "keywords": [
         "チェック",
@@ -5779,6 +5870,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "code",
       "keywords": [
         "コード",
@@ -5866,6 +5958,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "choice",
       "keywords": [
         "カラーピッカー",
@@ -5965,6 +6058,7 @@
       },
       "category": "history",
       "purpose": "practical",
+      "tier": "standard",
       "family": "history",
       "keywords": [
         "コメント",
@@ -6062,6 +6156,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "menu",
       "keywords": [
         "コンテキストメニュー",
@@ -6163,6 +6258,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "date",
       "keywords": [
         "日付",
@@ -6262,6 +6358,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "confirm",
       "keywords": [
         "承認",
@@ -6359,6 +6456,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "dialog",
       "keywords": [
         "モーダル",
@@ -6453,6 +6551,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "menu",
       "keywords": [
         "ドロップダウン",
@@ -6554,6 +6653,7 @@
       },
       "category": "agent",
       "purpose": "practical",
+      "tier": "standard",
       "family": "agent",
       "keywords": [
         "メール",
@@ -6648,6 +6748,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "keywords": [
         "空の状態",
@@ -6716,6 +6817,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "table",
       "keywords": [
         "フィルター",
@@ -6811,6 +6913,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "keywords": [
         "フォーム",
@@ -6896,6 +6999,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "popover",
       "keywords": [
         "ホバーカード",
@@ -6980,6 +7084,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "standard",
       "family": "button",
       "keywords": [
         "アイコンボタン",
@@ -7076,6 +7181,7 @@
       },
       "category": "utility",
       "purpose": "practical",
+      "tier": "standard",
       "family": "utility",
       "keywords": [
         "ショートカット",
@@ -7144,6 +7250,7 @@
       },
       "category": "agent",
       "purpose": "practical",
+      "tier": "standard",
       "family": "agent",
       "keywords": [
         "コピー",
@@ -7245,6 +7352,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "notification",
       "keywords": [
         "通知",
@@ -7345,6 +7453,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "number-input",
       "keywords": [
         "数値",
@@ -7430,6 +7539,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "text-input",
       "keywords": [
         "認証コード",
@@ -7529,6 +7639,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "keywords": [
         "ページング",
@@ -7613,6 +7724,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "popover",
       "keywords": [
         "ポップオーバー",
@@ -7699,6 +7811,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "menu",
       "keywords": [
         "アカウント",
@@ -7784,6 +7897,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "progress",
       "keywords": [
         "チェックリスト",
@@ -7886,6 +8000,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "keywords": [
         "星",
@@ -7985,6 +8100,7 @@
       },
       "category": "action",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "button",
       "keywords": [
         "いいね",
@@ -8084,6 +8200,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "layout",
       "keywords": [
         "分割",
@@ -8168,6 +8285,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "layout",
       "keywords": [
         "スクロールバー",
@@ -8268,6 +8386,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "choice",
       "keywords": [
         "タブ",
@@ -8369,6 +8488,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "choice",
       "keywords": [
         "プルダウン",
@@ -8468,6 +8588,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "keywords": [
         "区切り",
@@ -8534,6 +8655,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "progress",
       "keywords": [
         "スケルトン",
@@ -8618,6 +8740,7 @@
       },
       "category": "agent",
       "purpose": "practical",
+      "tier": "standard",
       "family": "agent",
       "keywords": [
         "おすすめ",
@@ -8715,6 +8838,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "progress",
       "keywords": [
         "スピナー",
@@ -8801,6 +8925,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "toggle",
       "keywords": [
         "トグル",
@@ -8886,6 +9011,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "multi-input",
       "keywords": [
         "タグ",
@@ -8970,6 +9096,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "keywords": [
         "テキストエリア",
@@ -9055,6 +9182,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "keywords": [
         "テキスト入力",
@@ -9140,6 +9268,7 @@
       },
       "category": "agent",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "agent",
       "keywords": [
         "AI",
@@ -9226,6 +9355,7 @@
       },
       "category": "date",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "date",
       "keywords": [
         "時刻",
@@ -9325,6 +9455,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "notification",
       "keywords": [
         "ヒント",
@@ -9418,6 +9549,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "toggle",
       "keywords": [
         "トグル",
@@ -9505,6 +9637,7 @@
       },
       "category": "agent",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "agent",
       "keywords": [
         "AI",
@@ -9598,6 +9731,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "popover",
       "keywords": [
         "ツールチップ",
@@ -9700,6 +9834,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "tree",
       "keywords": [
         "ツリー",
@@ -9786,6 +9921,7 @@
       },
       "category": "marketing",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "marketing",
       "keywords": [
         "ロゴ",
@@ -9888,6 +10024,7 @@
       },
       "category": "marketing",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "marketing",
       "keywords": [
         "お客様の声",
@@ -10006,6 +10143,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "エージェント",
@@ -10069,6 +10207,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "カバーフロー",
@@ -10146,6 +10285,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "illustration",
       "keywords": [
         "予定がない",
@@ -10201,6 +10341,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "軌道",
@@ -10264,6 +10405,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "雲",
@@ -10355,6 +10497,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "チャット",
@@ -10430,6 +10573,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "雲",
@@ -10514,6 +10658,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "連携",
@@ -10586,6 +10731,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "illustration",
       "keywords": [
         "連携先",
@@ -10657,6 +10803,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "illustration",
       "keywords": [
         "階層",
@@ -10741,6 +10888,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "連携",
@@ -10811,6 +10959,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "ロゴ",
@@ -10873,6 +11022,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "モデル",
@@ -10958,6 +11108,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "ドラム",
@@ -11036,6 +11187,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "地図",
@@ -11108,6 +11260,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "フォルダ",
@@ -11192,6 +11345,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "ウィンドウ",
@@ -11267,6 +11421,7 @@
       },
       "category": "illustration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "illustration",
       "keywords": [
         "招待",
@@ -11320,6 +11475,7 @@
       },
       "category": "background",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "background",
       "keywords": [
         "格子",
@@ -11380,6 +11536,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "metric",
       "keywords": [
         "オドメーター",
@@ -11436,6 +11593,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "progress",
       "keywords": [
         "シマー",
@@ -11498,6 +11656,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "フェードイン",
@@ -11552,6 +11711,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "tabs",
       "keywords": [
         "滑る下地",
@@ -11613,6 +11773,7 @@
       },
       "category": "decoration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "light",
       "keywords": [
         "回る枠線",
@@ -11677,6 +11838,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "layout",
       "keywords": [
         "カルーセル",
@@ -11742,6 +11904,7 @@
       },
       "category": "cursor",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "cursor",
       "keywords": [
         "カーソル置き換え",
@@ -11805,6 +11968,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "dialog",
       "keywords": [
         "モーダル",
@@ -11866,6 +12030,7 @@
       },
       "category": "drawing",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "drawing",
       "keywords": [
         "画像の比較",
@@ -11927,6 +12092,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "表示域に入ると現れる",
@@ -11981,6 +12147,7 @@
       },
       "category": "marketing",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "marketing",
       "keywords": [
         "流れる帯",
@@ -12038,6 +12205,7 @@
       },
       "category": "cursor",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "cursor",
       "keywords": [
         "磁石のボタン",
@@ -12099,6 +12267,7 @@
       },
       "category": "overlay",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "dialog",
       "keywords": [
         "変形して開く",
@@ -12162,6 +12331,7 @@
       },
       "category": "decoration",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "light",
       "keywords": [
         "端のぼかし",
@@ -12225,6 +12395,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "文字の登場",
@@ -12281,6 +12452,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "文字の切り替え",
@@ -12337,6 +12509,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "text-effect",
       "keywords": [
         "文字の変形",
@@ -12393,6 +12566,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "回転する文字",
@@ -12454,6 +12628,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "文字の解読",
@@ -12508,6 +12683,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "enhanced",
       "family": "text-effect",
       "keywords": [
         "光る文字",
@@ -12572,6 +12748,7 @@
       },
       "category": "text",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "text-effect",
       "keywords": [
         "波打つ文字",
@@ -12643,6 +12820,7 @@
       },
       "category": "decoration",
       "purpose": "effect",
+      "tier": "expressive",
       "family": "light",
       "keywords": [
         "傾くカード",
@@ -12711,6 +12889,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "enhanced",
       "family": "tabs",
       "keywords": [
         "内容の切り替え",
@@ -12765,6 +12944,7 @@
       },
       "category": "chart",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "keywords": [
         "横棒の順位",
@@ -12816,6 +12996,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "status",
       "keywords": [
         "状態の札",
@@ -12867,6 +13048,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "notification",
       "keywords": [
         "コールアウト",
@@ -12918,6 +13100,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "keywords": [
         "指標のカード",
@@ -12969,6 +13152,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "metric",
       "keywords": [
         "区分の帯",
@@ -13022,6 +13206,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "check",
       "keywords": [
         "チェックボックス",
@@ -13074,6 +13259,7 @@
       },
       "category": "layout",
       "purpose": "practical",
+      "tier": "standard",
       "family": "layout",
       "keywords": [
         "区切り線",
@@ -13124,6 +13310,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "form",
       "keywords": [
         "項目名",
@@ -13175,6 +13362,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "popover",
       "keywords": [
         "ポップオーバー",
@@ -13226,6 +13414,7 @@
       },
       "category": "feedback",
       "purpose": "practical",
+      "tier": "standard",
       "family": "progress",
       "keywords": [
         "達成の棒",
@@ -13277,6 +13466,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "metric",
       "keywords": [
         "円形の進捗",
@@ -13328,6 +13518,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "keywords": [
         "選択カード",
@@ -13381,6 +13572,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "keywords": [
         "ラジオボタン",
@@ -13433,6 +13625,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "choice",
       "keywords": [
         "ネイティブの選択欄",
@@ -13486,6 +13679,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "number-input",
       "keywords": [
         "スライダー",
@@ -13538,6 +13732,7 @@
       },
       "category": "kpi",
       "purpose": "practical",
+      "tier": "standard",
       "family": "chart",
       "keywords": [
         "スパークライン",
@@ -13591,6 +13786,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "toggle",
       "keywords": [
         "スイッチ",
@@ -13644,6 +13840,7 @@
       },
       "category": "table",
       "purpose": "practical",
+      "tier": "standard",
       "family": "table",
       "keywords": [
         "明細の表",
@@ -13694,6 +13891,7 @@
       },
       "category": "navigation",
       "purpose": "practical",
+      "tier": "standard",
       "family": "tabs",
       "keywords": [
         "タブ",
@@ -13746,6 +13944,7 @@
       },
       "category": "input",
       "purpose": "practical",
+      "tier": "standard",
       "family": "text-input",
       "keywords": [
         "複数行の入力",
@@ -13798,6 +13997,7 @@
       },
       "category": "select",
       "purpose": "practical",
+      "tier": "standard",
       "family": "toggle",
       "keywords": [
         "トグルボタン",
@@ -13851,6 +14051,7 @@
       },
       "category": "overlay",
       "purpose": "practical",
+      "tier": "standard",
       "family": "popover",
       "keywords": [
         "ツールチップ",
@@ -13902,6 +14103,7 @@
       },
       "category": "history",
       "purpose": "practical",
+      "tier": "standard",
       "family": "history",
       "keywords": [
         "稼働の帯",

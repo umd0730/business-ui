@@ -29,21 +29,25 @@ const series = (version) => { const [major, minor] = version.split("."); return 
 
 const facets = read("facets.json")
 export const PURPOSE = { practical: "実用", effect: "演出" }
+const TIER = { standard: "Standard", enhanced: "Enhanced", expressive: "Expressive" }
 const intents = read("intents.json")
 export const INTENTS = Object.keys(intents.intents)
+const SHOWCASE = { "first-impression": "第一印象を作る演出", experience: "製品を使う体験" }
+const showcaseOrder = new Map(Object.values(intents.showcase).flat().map((id, i) => [id, i]))
+const showcaseExperience = new Set(intents.showcase.experience)
 
-/**
- * 部品の用途の意図と表示方法。系統の目安に、部品ごとの上書きを重ねる。演出は紹介向け、
- * 用途の属性が presentation の部品は紹介向けにも数える。intentRank は、意図に合う強さ（2 は分類、1 は属性から）
- */
+/** 系統と部品の用途に、紹介での役割を重ねる */
 function usageOf(item) {
   const family = intents.families[item.family] ?? { intents: [] }, own = intents.items[item.id] ?? {}
-  const declared = own.intents ?? (item.purpose === "effect" ? ["showcase"] : family.intents)
-  const derived = [item.attributes, ...(item.variants ?? []).map((v) => v.attributes)].some((a) => Array.isArray(a?.usage) && a.usage.includes("presentation")) && !declared.includes("showcase") ? ["showcase"] : []
+  const showcaseRole = item.tier === "expressive" ? "first-impression" : showcaseExperience.has(item.id) ? "experience" : undefined
+  const declared = (own.intents ?? family.intents).filter((id) => id !== "showcase")
   const display = own.display ?? family.display
-  return { values: { intents: [...declared, ...derived], ...(display && { display }) }, derived }
+  return {
+    intents: showcaseRole === "first-impression" ? ["showcase"] : [...declared, ...(showcaseRole ? ["showcase"] : [])],
+    ...(showcaseRole && { showcaseRole }), ...(display && { display }),
+  }
 }
-const intentRank = (record, intent) => (record.intents.includes(intent) ? (record.derivedIntents.includes(intent) ? 1 : 2) : 0)
+const intentRank = (record, intent) => Number(record.intents.includes(intent))
 /** 意図に合う候補を先にする。同じ強さの中の順位は変えない */
 const preferIntent = (hits, intent, recordOf = (h) => h.record) => (intent ? [...hits].sort((a, b) => intentRank(recordOf(b), intent) - intentRank(recordOf(a), intent)) : hits)
 /** 件数で切る前に、意図に合うものを先にする。id や名前そのもので探したもの（Infinity）は、先頭のまま */
@@ -193,11 +197,10 @@ export function load({ local = false, cwd = process.cwd() } = {}) {
     if (!record.install) delete record.install
     if (!local) delete record.parts
     if (links.has(record.id)) record.samples = links.get(record.id)
-    const usage = usageOf(source)
-    Object.assign(record, usage.values)
+    Object.assign(record, usageOf(source))
     // 部品の名前は、出力に出さない環境でも検索に使う
     // direct は、その項目が直接使うライブラリ。検索でライブラリを名指ししたときに使う
-    return Object.defineProperties(record, { symbols: { value: (source.parts ?? []).map((p) => p.split("#")[1]) }, direct: { value: source.oss ?? [] }, derivedIntents: { value: usage.derived } })
+    return Object.defineProperties(record, { symbols: { value: (source.parts ?? []).map((p) => p.split("#")[1]) }, direct: { value: source.oss ?? [] } })
   })
   const externals = loadExternal({ categories, libraries, local, links })
   return { categories, ...indexed(records, externals, local) }
@@ -249,6 +252,7 @@ function loadExternal({ categories, libraries, local, links }) {
       category: item.category,
       categoryName: categories[item.category],
       purpose: item.purpose,
+      tier: item.tier,
       family: item.family,
       kind: "external",
       status: libraries.get(source.library).status,
@@ -305,9 +309,8 @@ function loadExternal({ categories, libraries, local, links }) {
     }
     for (const key of ["style", "install", "dependencies"]) if (!record[key]?.length) delete record[key]
     if (links.has(record.id)) record.samples = links.get(record.id)
-    const usage = usageOf(item)
-    Object.assign(record, usage.values)
-    return Object.defineProperties(record, { symbols: { value: [] }, supplement: { value: ADDED_SOURCES.includes(item.source) }, derivedIntents: { value: usage.derived } })
+    Object.assign(record, usageOf(item))
+    return Object.defineProperties(record, { symbols: { value: [] }, supplement: { value: ADDED_SOURCES.includes(item.source) } })
   })
 }
 
@@ -464,14 +467,22 @@ const PARTICLES = new Set(["の", "と", "や", "も", "を", "は", "が", "に
 /** 助詞と飾りの言葉しかないか。分かち書き（tokenize）はひらがなの語を落とすので、探す言葉がないことの判定には使わない */
 const isBlank = (text) => [...segmenter.segment(dropFiller(text))].every((s) => !s.isWordLike || PARTICLES.has(s.segment))
 
-function intent(records, text) {
+function showcaseOverview({ rest, weak }) {
+  // 属性語や提供元の名前を除いた後に残る接続語を取り除く
+  const topic = rest.replace(/^(?:(?:のある|がある|された|な|の|と|や|and\b|[、・,+&/])\s*)+/, "").replace(/\s+/g, "").replace(/の$/, "")
+  return /^(?:(?:製品の?)?紹介(?:ページ|画面)?|製品の?体験|第一印象|ファーストビュー?|ランディングページ|showcase)$/.test(topic)
+    || (/^(?:製品の?)?$/.test(topic) && weak.some((word) => ["紹介ページ", "ランディングページ"].includes(word)))
+}
+
+function parseSearch(records, text, aim) {
   let q = normalize(text).trim()
   const named = SOURCE_NAMES.filter(([, pattern]) => pattern.test(q))
   for (const [, pattern] of named) q = q.replace(pattern, " ").trim()
   const parsed = !q || isName(records.names ?? records, q) ? { groups: [], rest: q, weak: [] } : parseQuery(q)
   // 名前を除いた残りが「の部品」のように助詞と飾りだけなら、その提供元の全部。「おしゃれ」は条件として読んだ後なので残る
   if (named.length && !parsed.groups.length && isBlank(parsed.rest)) parsed.rest = ""
-  return { ...parsed, sources: named.map(([id]) => id) }
+  const overview = aim === "showcase" && showcaseOverview(parsed)
+  return { ...parsed, ...(overview && { rest: "", weak: [] }), overview, sources: named.map(([id]) => id) }
 }
 
 /**
@@ -534,23 +545,27 @@ function select(records, { groups, rest, weak }, { keep, required, visible, prim
 const asResult = (h) => (h.variant ? { ...h.record, matchedVariant: h.variant } : h.record)
 const asAlternate = (h) => ({ ...asResult(h), unmet: h.unmet, unverified: h.unverified })
 
-/** 同じ言葉の順位付けは、1回の検索の中で使い回す */
+/** 同じ候補と言葉の順位付けは、紹介の各枠と演出の件数の計算で使い回す */
 function memoRank() {
-  const memo = new Map()
+  const memo = new WeakMap()
   return (records, text) => {
-    if (!memo.has(text)) memo.set(text, ranked(records, text))
-    return memo.get(text)
+    if (!memo.has(records)) memo.set(records, new Map())
+    const byText = memo.get(records)
+    if (!byText.has(text)) byText.set(text, ranked(records, text))
+    return byText.get(text)
   }
 }
 
-/** 演出は、--effects がなければ候補に入れない。除いた件数は、同じ条件で数える */
-function selectByPurpose(records, query, { effects, ...options }) {
-  const rank = memoRank()
-  if (effects) return { ...select(records, query, { ...options, rank }), excluded: [] }
-  const practical = select(records, query, { ...options, rank, keep: (r) => options.keep(r) && r.purpose !== "effect" })
+const effectMode = ({ effects, withEffects }) => effects ? "expressive" : withEffects ? "all" : "practical"
+const matchesMode = (r, mode) => mode === "all" || (r.tier === "expressive") === (mode === "expressive")
+
+/** 除いた演出の件数は、同じ検索条件で数える */
+function selectByTier(records, query, { mode, rank, ...options }) {
+  const selected = select(records, query, { ...options, rank, keep: (r) => options.keep(r) && matchesMode(r, mode) })
+  if (mode !== "practical") return { ...selected, excluded: [] }
   const every = select(records, query, { ...options, rank })
-  const excluded = [...every.full, ...every.others].filter((h) => h.record.purpose === "effect" && options.visible(h.record))
-  return { ...practical, excluded }
+  const excluded = [...every.full, ...every.others].filter((h) => h.record.tier === "expressive" && options.visible(h.record))
+  return { ...selected, excluded }
 }
 
 /** 除いた演出の件数と、一番上の候補が演出かどうか */
@@ -558,16 +573,19 @@ const effectsOf = (excluded, kept) => ({ effectsHidden: excluded.length, effects
 
 /**
  * results は条件をすべて満たすもの、alternates は補欠候補。relaxed は、補欠候補しかないこと。
- * 参考と禁止は、--all か状態の指定がなければ出さない。演出は、effects を指定しなければ出さない
+ * 参考と禁止は、--all か状態の指定がなければ出さない
  */
-export function search(records, text, { category, kind, status, family, all = false, effects = false, limit = 8, alternateLimit = Math.min(limit, 5), facets: required = [], intent: aim, only } = {}) {
-  const query = intent(records, text)
+export function search(records, text, options = {}) {
+  return searchBusiness(records, parseSearch(records, text, options.intent), options)
+}
+
+function searchBusiness(records, query, { category, kind, status, family, all = false, effects, withEffects, limit = 8, alternateLimit = Math.min(limit, 5), facets: required = [], intent: aim, only = query.overview ? aim : undefined, focus, rank = memoRank() }) {
   const visible = (r) => (status ? r.status === status : all || !hiddenByDefault(r))
   const named = query.sources.flatMap((source) => SOURCE_ITEMS[source] ?? [source])
-  const { full, others, excluded } = selectByPurpose(records, query, {
+  const { full, others, excluded } = selectByTier(records, query, {
     // 提供元を名指ししたら、業務の一覧からは、その提供元のライブラリの項目だけを見る
-    keep: (r) => (!category || r.category === category) && (!kind || r.kind === kind) && (!family || r.family === family) && (!only || r.intents.includes(only)) && (!query.sources.length || named.includes(r.id)),
-    required, visible, effects,
+    keep: (r) => (!category || r.category === category) && (!kind || r.kind === kind) && (!family || r.family === family) && (!only || r.intents.includes(only)) && (!focus || r.showcaseRole === focus) && (!query.sources.length || named.includes(r.id)),
+    required, visible, mode: effectMode({ effects, withEffects }), rank,
     // 条件の代わりを出すかは、--all に左右されないように、既定で見える候補で決める
     primary: status ? visible : (r) => !hiddenByDefault(r),
     // 1語がかすっただけのものは出さない
@@ -585,8 +603,11 @@ export function search(records, text, { category, kind, status, family, all = fa
 }
 
 /** 参考の外部部品。普通の検索でも、言葉か条件に合えば、推奨とは別の枠に出す。補欠候補は、条件を満たすものがないときだけ出す */
-export function searchExternal(externals, records, text, { category, kind, status, source, family, effects = false, limit = 5, alternateLimit = Math.min(limit, 5), facets: required = [], intent: aim, only } = {}) {
-  const query = intent({ names: records.names ?? [...records, ...externals] }, text)
+export function searchExternal(externals, records, text, options = {}) {
+  return searchReferences(externals, parseSearch({ names: records.names ?? [...records, ...externals] }, text, options.intent), options)
+}
+
+function searchReferences(externals, query, { category, kind, status, source, family, effects, withEffects, limit = 5, alternateLimit = Math.min(limit, 5), facets: required = [], intent: aim, only = query.overview ? aim : undefined, focus, rank = memoRank() }) {
   const facetsOf = [...required, ...query.groups]
   const none = { results: [], total: 0, alternates: [], alternateTotal: 0, effectsHidden: 0, effectsFirst: false, facets: facetsOf, relaxed: false }
   if ((kind && kind !== "external") || (status && status !== "reference")) return none
@@ -598,8 +619,11 @@ export function searchExternal(externals, records, text, { category, kind, statu
     const words = tokenize(rest).filter((w) => !FILLER.includes(w))
     return score === Infinity || [r.id, r.name.ja, r.name.en, ...r.keywords].some((n) => tokenize(n).some((w) => words.includes(w)) || contains(normalize(rest), normalize(n)))
   }
-  if (!query.rest && !facetsOf.length && !query.sources.length) return none
-  const { full, others, excluded } = selectByPurpose(externals, query, { keep: (r) => (!category || r.category === category) && (!family || r.family === family) && (!only || r.intents.includes(only)) && (!from.length || from.includes(r.sourceId)), required, visible: () => true, threshold: 0.3, relevant, effects })
+  if (!query.rest && !facetsOf.length && !query.sources.length && !query.overview) return none
+  const { full, others, excluded } = selectByTier(externals, query, {
+    keep: (r) => (!category || r.category === category) && (!family || r.family === family) && (!only || r.intents.includes(only)) && (!focus || r.showcaseRole === focus) && (!from.length || from.includes(r.sourceId)),
+    required, visible: () => true, threshold: 0.3, relevant, mode: effectMode({ effects, withEffects }), rank,
+  })
   const alternates = preferKeepingExact(full.length ? [] : others, aim)
   return {
     results: preferKeepingExact(full, aim).slice(0, limit).map(asResult), total: full.length,
@@ -610,7 +634,7 @@ export function searchExternal(externals, records, text, { category, kind, statu
 
 /* ---------- 検索の要求 ---------- */
 const SOURCES = ["business", "magic-ui", "affectui", "motion-primitives", "tremor"]
-const REQUEST_KEYS = ["command", "query", "category", "kind", "status", "source", "family", "all", "effects", "group", "limit", "facets", "intent"]
+const REQUEST_KEYS = ["command", "query", "category", "kind", "status", "source", "family", "all", "effects", "withEffects", "group", "limit", "facets", "intent", "focus"]
 /** 「演出」「派手な装飾」のように、演出そのものだけを頼む言い方 */
 const EFFECT_ASK = /^(?:派手|演出|装飾|飾り|エフェクト|effects?|decorations?)+$/
 const isEffectAsk = (text) => EFFECT_ASK.test([...segmenter.segment(normalize(text))].map((s) => s.segment).filter((w) => w.trim() && !PARTICLES.has(w)).join(""))
@@ -630,7 +654,7 @@ function readRequest(catalog, request, { common = false } = {}) {
   for (const key of Object.keys(request)) if (!REQUEST_KEYS.includes(key)) throw new Error(`知らない指定: ${key}（使えるのは ${REQUEST_KEYS.join("、")}）`)
   const command = chosenFrom("command", request.command ?? "search", ["search", "list"])
   // 型の違う値は、読み替えない（"false" を true にしない）
-  for (const key of ["all", "effects", "group"]) if (request[key] !== undefined && typeof request[key] !== "boolean") throw new Error(`${key} は true か false`)
+  for (const key of ["all", "effects", "withEffects", "group"]) if (request[key] !== undefined && typeof request[key] !== "boolean") throw new Error(`${key} は true か false`)
   if (request.query !== undefined && typeof request.query !== "string") throw new Error("query は文字列")
   if (request.facets !== undefined && !isPlain(request.facets)) throw new Error('facets は {"motion":["smooth"]} のように、軸ごとの指定')
   const facetValues = Object.fromEntries(Object.entries(request.facets ?? {}).map(([axis, v]) => {
@@ -639,15 +663,24 @@ function readRequest(catalog, request, { common = false } = {}) {
     if (!values.length || values.some((x) => typeof x !== "string")) throw new Error(`facets の ${axis} は、文字列か文字列の配列`)
     return [axis, values]
   }))
-  const query = (request.query ?? "").trim(), limit = request.limit
+  const text = (request.query ?? "").trim(), limit = request.limit
   if (limit !== undefined && !(Number.isInteger(limit) && limit > 0)) throw new Error("--limit は1以上の整数")
   const extra = flagGroups(facetValues)
   const intent = chosenFrom("intent", request.intent, INTENTS)
-  if (!common && command === "search" && !query && !extra.length && !intent) throw new Error("探す言葉を指定する")
-  // 紹介向けは、指定がなければ演出も候補に入れる。"effects": false と指定すれば入れない
-  const effects = request.effects ?? intents.intents[intent]?.effects === true
+  const focus = chosenFrom("focus", request.focus, Object.keys(SHOWCASE))
+  if (focus && !common && intent !== "showcase") throw new Error("--focus は --intent showcase と一緒に指定する")
+  if (request.effects && request.withEffects) throw new Error("--effects と --with-effects は同時に指定できない")
+  const effects = request.effects === true
+  const withEffects = request.withEffects ?? (request.effects === undefined && intents.intents[intent]?.effects === true)
+  const mode = effectMode({ effects, withEffects })
+  if (!common && command === "search" && !text && !extra.length && !intent && !effects) {
+    throw new Error(withEffects ? "探す言葉を指定する。一覧は list --with-effects で出す" : "探す言葉を指定する")
+  }
+  const onlyAskingForEffects = isEffectAsk(text)
+  const query = onlyAskingForEffects && (effects || intent === "showcase") ? "" : text
   return {
-    command, query, limit, extra, intent, all: request.all ?? false, effects, group: request.group ?? false,
+    command, query, limit, extra, intent, focus, all: request.all ?? false, effects, withEffects, mode, group: request.group ?? false,
+    explicit: onlyAskingForEffects && mode === "practical" && command === "search",
     category: chosenFrom("category", request.category, Object.keys(catalog.categories)),
     kind: chosenFrom("kind", request.kind, Object.keys(KIND)),
     status: chosenFrom("status", request.status, ORDER),
@@ -660,74 +693,92 @@ function readRequest(catalog, request, { common = false } = {}) {
  * 言葉も条件もなく、意図だけで探すとき。向く部品を、系統が偏らないように1件ずつ回して並べる
  */
 function fitting(list, intent) {
-  const rank = (r) => intentRank(r, intent)
-  const fit = list.filter((r) => rank(r)).sort((a, b) => rank(b) - rank(a) || ORDER.indexOf(a.status) - ORDER.indexOf(b.status))
-  const turn = new Map(), seen = new Map()
-  for (const r of fit) {
-    const key = `${rank(r)}/${r.family}`
-    turn.set(r, seen.get(key) ?? 0)
-    seen.set(key, turn.get(r) + 1)
-  }
-  return fit.sort((a, b) => rank(b) - rank(a) || turn.get(a) - turn.get(b))
+  const priority = (r) => intent === "showcase" ? (showcaseOrder.get(r.id) ?? showcaseOrder.size) : 0
+  const fit = list.filter((r) => r.intents.includes(intent)).sort((a, b) => priority(a) - priority(b) || ORDER.indexOf(a.status) - ORDER.indexOf(b.status))
+  const turns = new Map([...Map.groupBy(fit, (r) => r.family).values()].flatMap((rows) => rows.map((r, i) => [r, i])))
+  return fit.sort((a, b) => turns.get(a) - turns.get(b))
 }
 
 const emptyResult = (facetsOf) => ({ results: [], total: 0, alternates: [], alternateTotal: 0, hidden: 0, effectsHidden: 0, effectsFirst: false, facets: facetsOf, relaxed: false })
 
-/** 業務の一覧と参考の外部部品を、1つの応答にする。CLI の --json と batch は、この同じ関数を使う */
-function respond(catalog, request) {
+function findCandidates(catalog, q, parsed, rank) {
   const { records, externals } = catalog
-  const q = readRequest(catalog, request)
-  const { query, category, kind, status, source, all, effects, family, extra, intent: aim } = q
+  const { query, category, kind, status, source, all, effects, withEffects, family, extra, intent: aim, focus, mode } = q
   // list は指定がなければ全件。指定した条件（--motion など）は、満たすものだけを出す
   const size = q.command === "list" ? Infinity : undefined
-  // 言葉のない検索と list は、向くものだけを出す。--motion などを重ねても同じ
-  const only = aim && (q.command === "list" || !query) ? aim : undefined
-  // 意図のほかに条件がなければ、系統を回して並べる
-  const aimOnly = only && !extra.length
-  const options = { category, kind, status, source, family, all, effects, limit: q.limit ?? size, alternateLimit: q.limit, facets: extra, intent: aim, only }
+  // 言葉のない検索、紹介全体の検索、list は、意図に向く候補だけを出す
+  const only = aim && (q.command === "list" || !query || parsed.overview) ? aim : undefined
+  const hasTerms = q.command === "search" && query && (!parsed.overview || parsed.groups.length || parsed.sources.length)
+  const usesSearch = hasTerms || extra.length
+  const options = { category, kind, status, source, family, all, effects, withEffects, limit: q.limit ?? size, alternateLimit: q.limit, facets: extra, intent: aim, only, focus, rank }
   const skipBusiness = source && source !== "business", skipExternal = source === "business"
   let found, reference
-  const explicit = !effects && q.command === "search" && isEffectAsk(query)
-  if (explicit) [found, reference] = [emptyResult(extra), emptyResult(extra)]
-  else if (!aimOnly && (q.command === "search" || extra.length)) {
-    const text = q.command === "search" ? query : ""
-    found = skipBusiness ? emptyResult(extra) : search(records, text, options)
-    reference = skipExternal ? emptyResult(extra) : searchExternal(externals, records, text, options)
+  if (q.explicit) [found, reference] = [emptyResult(extra), emptyResult(extra)]
+  else if (usesSearch) {
+    found = skipBusiness ? emptyResult(extra) : searchBusiness(records, parsed, options)
+    reference = skipExternal ? emptyResult(extra) : searchReferences(externals, parsed, options)
   } else {
-    const inside = (r) => (!category || r.category === category) && (!kind || r.kind === kind) && (!family || r.family === family)
-    const suits = (list) => (aimOnly ? fitting(list, aim) : list)
+    const inside = (r) => (!category || r.category === category) && (!kind || r.kind === kind) && (!family || r.family === family) && (!focus || r.showcaseRole === focus)
+    const suits = (list) => (only ? fitting(list, only) : list)
     const matched = skipBusiness ? [] : suits(records.filter(inside))
-    const wanted = matched.filter((r) => (status ? r.status === status : all || !hiddenByDefault(r)))
-    const listedBusiness = wanted.filter((r) => effects || r.purpose !== "effect")
-    const hidden = status || all ? 0 : matched.length - wanted.length
+    const visible = (r) => status ? r.status === status : all || !hiddenByDefault(r)
+    const inScope = matched.filter((r) => matchesMode(r, mode))
+    const listedBusiness = inScope.filter(visible)
+    const hidden = status || all ? 0 : inScope.length - listedBusiness.length
     // search は一覧にしないので、意図だけのときも件数で切る
     const count = q.limit ?? (q.command === "search" ? 8 : undefined)
-    found = { ...emptyResult(extra), results: listedBusiness.slice(0, count), total: listedBusiness.length, hidden, effectsHidden: wanted.length - listedBusiness.length }
+    const effectsHidden = mode === "practical" ? matched.filter((r) => r.tier === "expressive" && visible(r)).length : 0
+    found = { ...emptyResult(extra), results: listedBusiness.slice(0, count), total: listedBusiness.length, hidden, effectsHidden }
     // 外部部品は件数が多いので、提供元、分類、系統、状態を指定したときと --all で出す
-    const listed = !skipExternal && (aimOnly || source || family || kind === "external" || status === "reference" || all || (category && !matched.length))
+    const listed = !skipExternal && (only || effects || source || family || kind === "external" || status === "reference" || all || (category && !inScope.length))
     const others = skipExternal || (status && status !== "reference") ? [] : suits(externals.filter((r) => inside(r) && (!source || r.sourceId === source)))
-    const shown = others.filter((r) => effects || r.purpose !== "effect")
-    reference = { ...emptyResult(extra), results: listed ? shown.slice(0, q.limit ?? (aimOnly && q.command === "search" ? 5 : undefined)) : [], total: shown.length, effectsHidden: others.length - shown.length }
+    const shown = others.filter((r) => matchesMode(r, mode))
+    reference = { ...emptyResult(extra), results: listed ? shown.slice(0, q.limit ?? (q.command === "search" ? 5 : undefined)) : [], total: shown.length, effectsHidden: mode === "practical" ? others.length - shown.length : 0 }
   }
+  return { skipBusiness, found, reference }
+}
+
+function resultFields({ found, reference }, aim) {
+  const marked = (list) => (aim ? list.map((r) => ({ ...r, fitsIntent: r.intents.includes(aim) })) : list)
+  return {
+    results: marked(found.results), total: found.total, alternates: marked(found.alternates), alternateTotal: found.alternateTotal, hidden: found.hidden, relaxed: found.relaxed,
+    references: marked(reference.results), referenceTotal: reference.total, referenceAlternates: marked(reference.alternates), referenceAlternateTotal: reference.alternateTotal, referencesRelaxed: reference.relaxed,
+  }
+}
+const resultItems = (r) => [...r.results, ...r.alternates, ...r.references, ...r.referenceAlternates]
+
+/** CLI の --json と batch は同じ応答を使う。紹介の各枠は独立した件数で取り出す */
+function respond(catalog, request) {
+  const q = readRequest(catalog, request)
+  const { intent: aim, focus, mode } = q
+  const parsed = parseSearch(catalog.records, q.command === "search" ? q.query : "", aim)
+  const rank = memoRank()
+  const candidates = findCandidates(catalog, q, parsed, rank)
+  const { skipBusiness, found, reference } = candidates
   // 業務の一覧を見ないときは、外部の検索が使った条件（指定と言葉の両方）を表示する
   const conditions = skipBusiness ? reference.facets : found.facets
   const hiddenEffects = found.effectsHidden + reference.effectsHidden
   const nothing = !found.results.length && !reference.results.length
   let notice
-  if (explicit) notice = "演出を探すときは --effects を付ける。装飾は既定では出さない"
+  if (q.explicit) notice = "演出を探すときは --effects を付ける"
   else if (hiddenEffects && (found.effectsFirst || reference.effectsFirst || nothing)) notice = `この言葉の候補は演出が中心（${hiddenEffects}件は出していない）。必要なら --effects を付ける`
   else if (hiddenEffects) notice = `演出の${hiddenEffects}件は出していない（--effects で出す）`
-  const { effectsHidden: _a, effectsFirst: _b, ...business } = found
-  // 意図を指定したときは、候補ごとに合うかを添える。合わないものも外さない
-  const marked = (list) => (aim ? list.map((r) => ({ ...r, fitsIntent: r.intents.includes(aim) })) : list)
   const response = {
-    ...business, results: marked(business.results), alternates: marked(business.alternates),
-    facets: conditions, references: marked(reference.results), referenceTotal: reference.total, referenceAlternates: marked(reference.alternates), referenceAlternateTotal: reference.alternateTotal, referencesRelaxed: reference.relaxed,
-    effects: { included: effects, hidden: hiddenEffects, ...(notice ? { notice } : {}) },
+    ...resultFields(candidates, aim), facets: conditions,
+    effects: { mode, included: mode !== "practical", hidden: hiddenEffects, ...(notice ? { notice } : {}) },
     ...(aim && { intent: { id: aim, label: intents.intents[aim].label, note: "合う候補を先に出す。使う数の決まりはなく、画面の主な作業に効くものだけを選ぶ" } }),
   }
-  if (q.group) response.groups = groupByFamily([...response.results, ...response.alternates, ...response.references, ...response.referenceAlternates])
-  return { response, q, skipBusiness, reference, found }
+  if (aim === "showcase") {
+    const roles = focus ? [focus] : Object.keys(SHOWCASE).filter((role) => mode === "all" || (role === "first-impression") === (mode === "expressive"))
+    response.showcase = roles.map((role) => ({
+      role, label: SHOWCASE[role], ...resultFields(focus ? candidates : findCandidates(catalog, { ...q, focus: role }, parsed, rank), aim),
+    }))
+  }
+  if (q.group) {
+    const items = [...(response.showcase ?? []).flatMap(resultItems), ...resultItems(response)]
+    response.groups = groupByFamily([...new Map(items.map((r) => [r.id, r])).values()])
+  }
+  return { response, q, skipBusiness, reference, found, mentioned: parsed.sources }
 }
 
 /** 系統ごとに、最初に出た順でまとめる */
@@ -774,30 +825,34 @@ function createSearcherFrom(catalog) {
 }
 
 /* ---------- 系統 ---------- */
-export function familyView(catalog, id, { effects = false, all = false } = {}) {
+export function familyView(catalog, id, { effects, withEffects, all = false } = {}) {
   const { families } = read("families.json")
   if (!Object.hasOwn(families, id)) throw new Error(`知らない系統: ${id}（family で一覧を見る）`)
   const members = [...catalog.records, ...catalog.externals].filter((r) => r.family === id)
   const allowed = members.filter((r) => all || r.status !== "avoid")
   // 別の部品体系の個別の部品は数が多いので、--all のときだけ並べる
   const visible = allowed.filter((r) => all || r.kind === "external" || !(r.supplement && r.status === "reference"))
-  const shown = visible.filter((r) => effects || r.purpose !== "effect")
+  const mode = effectMode({ effects, withEffects })
+  const inScope = (r) => matchesMode(r, mode)
+  const shown = visible.filter(inScope)
   // 業務の部品、参考の外部部品の順。同じ中では、状態の良い順
   shown.sort((a, b) => (a.kind === "external") - (b.kind === "external") || ORDER.indexOf(a.status) - ORDER.indexOf(b.status))
-  return { family: { id, ...families[id] }, members: shown, effectsHidden: visible.length - shown.length, avoidHidden: members.length - allowed.length, referenceHidden: allowed.length - visible.length }
+  const allowedCount = allowed.filter(inScope).length
+  return { family: { id, ...families[id] }, members: shown, effectsHidden: mode === "practical" ? visible.length - shown.length : 0, avoidHidden: members.filter(inScope).length - allowedCount, referenceHidden: allowedCount - shown.length }
 }
 
-function familyList(catalog, { effects }) {
+function familyList(catalog, mode) {
   const { families } = read("families.json")
   const all = [...catalog.records, ...catalog.externals].filter((r) => r.status !== "avoid")
   return Object.entries(families).map(([id, f]) => {
     const members = all.filter((r) => r.family === id)
-    return { id, ...f, practical: members.filter((r) => r.purpose === "practical").length, effect: members.filter((r) => r.purpose === "effect").length }
-  }).filter((f) => effects || f.practical)
+    const tiers = Object.fromEntries(Object.keys(TIER).map((tier) => [tier, members.filter((r) => r.tier === tier).length]))
+    return { id, ...f, tiers, practical: tiers.standard + tiers.enhanced, effect: tiers.expressive }
+  }).filter((f) => mode === "all" || (mode === "expressive" ? f.effect : f.practical))
 }
 
 /* ---------- 表示 ---------- */
-const line = (r) => `${r.id}  ${r.name.ja}（${r.name.en}）  [${STATUS[r.status]}・${r.source ?? KIND[r.kind]}・${r.categoryName}${r.purpose === "effect" ? "・演出" : ""}]`
+const line = (r) => `${r.id}  ${r.name.ja}（${r.name.en}）  [${STATUS[r.status]}・${r.source ?? KIND[r.kind]}・${r.categoryName}・${TIER[r.tier]}]`
 const list = (title, values) => (values?.length ? `${title}:\n${values.map((v) => `  - ${v}`).join("\n")}\n` : "")
 
 const describe = (attributes) => AXES.map((axis) => {
@@ -812,12 +867,13 @@ const sampleLine = (s) => `${s.title}（${s.origin}、作者 ${s.author}、ラ�
 
 export function format(r, { local = false } = {}) {
   const external = r.kind === "external"
-  const head = `${r.status === "avoid" ? "【禁止】入れない\n" : r.status === "reference" ? "【参考】使う前に利用者に確認する\n" : ""}${r.purpose === "effect" ? "【演出】業務の状態通知や操作の補助ではない。見せるための装飾\n" : ""}`
+  const head = `${r.status === "avoid" ? "【禁止】入れない\n" : r.status === "reference" ? "【参考】使う前に利用者に確認する\n" : ""}${r.tier === "expressive" ? "【演出】動きや装飾を使って印象を作る\n" : ""}`
   const libraries = (installs) => r.libraries.filter((l) => l.installs === installs).map((l) => `${l.package ?? l.id} ${l.license}（${STATUS[l.status]}、確認した版 ${l.version ?? "なし"}、${l.checkedAt}）`)
   const topics = topicsFor(r.id)
   return [
     `${head}${line(r)}\n`,
     `用途: ${r.use}\n`,
+    r.showcaseRole ? `紹介での用途: ${SHOWCASE[r.showcaseRole]}\n` : "",
     r.intents.length ? `用途の意図: ${r.intents.map((i) => intents.intents[i].label).join("・")}\n` : "",
     r.display ? `表示方法: ${intents.displays[r.display]}（分類からの目安）\n` : "",
     `系統: ${r.family}（同じ系統の候補と見本は family ${r.family}）\n`,
@@ -845,37 +901,57 @@ export function format(r, { local = false } = {}) {
   ].join("")
 }
 
-function formatSearch(catalog, { response, q, skipBusiness, reference, found }, rest) {
-  const { categories, records } = catalog
+function formatSearch(catalog, { response, q, skipBusiness, reference, found, mentioned }) {
+  const { categories } = catalog
   const conditions = response.facets
   const detailed = conditions.length > 0
   const aim = response.intent
   const brief = (r, attributes) => `${line(r)}\n    ${r.use}${aim ? `\n    表示方法: ${r.display ? intents.displays[r.display] : "決まりなし"}${r.fitsIntent ? "" : "（この意図向けではない）"}` : ""}${attributes ? `\n    ${describe(r.variants?.find((v) => v.name === r.matchedVariant)?.attributes ?? r.attributes)}${r.matchedVariant ? `（${r.matchedVariant} の版）` : ""}` : ""}`
   const missed = (r) => [["合わない", r.unmet], ["確かめていない", r.unverified]].filter(([, axes]) => axes?.length).map(([title, axes]) => `${title}: ${axes.map((a) => facets.axes[a].label).join("・")}`).join(" / ")
   const alternate = (r) => `${brief(r, detailed)}${detailed && missed(r) ? `\n    ${missed(r)}` : ""}`
-  const more = (total, shown, hint) => (total > shown ? [`ほかに${total - shown}件。${hint}`] : [])
+  const more = (total = 0, shown, hint) => (total > shown ? [`ほかに${total - shown}件。${hint}`] : [])
+  const candidates = (section) => {
+    const rows = [...section.results.map((r) => brief(r, detailed)), ...more(section.total, section.results.length, "--limit で増やす")]
+    if (section.alternates.length) {
+      rows.push("補欠候補（言葉か条件の一部は合うが、条件をすべて満たすと確かめていない）:")
+      rows.push(...section.alternates.map(alternate), ...more(section.alternateTotal, section.alternates.length, "--limit で増やす"))
+    }
+    if (section.references.length) {
+      rows.push("参考の外部部品（使う前に利用者に確認する）:")
+      rows.push(...section.references.map((r) => brief(r, detailed)), ...more(section.referenceTotal, section.references.length, "--source と --limit で増やす"))
+    } else if (section.referenceAlternates.length) {
+      rows.push("参考の外部部品の補欠候補（使う前に利用者に確認する。条件をすべて満たすと確かめていない）:")
+      rows.push(...section.referenceAlternates.map(alternate), ...more(section.referenceAlternateTotal, section.referenceAlternates.length, "--source と --limit で増やす"))
+    }
+    return rows
+  }
   const output = []
   if (aim) output.push(`意図: ${aim.label}（${aim.note}）`)
   if (detailed) output.push(`条件: ${conditions.map((g) => `${facets.axes[g.axis].label}=${g.values.map((v) => label(g.axis, v)).join("か")}${g.word ? `（「${g.word}」）` : ""}`).join("、")}`)
-  if (detailed && !found.results.length && !skipBusiness) output.push("条件をすべて満たすと確かめた推奨と条件つきの部品はない")
-  output.push(...response.results.map((r) => brief(r, detailed)), ...more(response.total, response.results.length, "--limit で増やす"))
-  if (response.alternates.length) {
-    output.push("補欠候補（言葉か条件の一部は合うが、条件をすべて満たすと確かめていない）:")
-    output.push(...response.alternates.map(alternate), ...more(response.alternateTotal, response.alternates.length, "--limit で増やす"))
+  if (response.showcase) {
+    for (const section of response.showcase) {
+      const rows = candidates(section)
+      output.push(`【${section.label}】`, ...(rows.length ? rows : ["該当する候補は見つからない"]))
+    }
+    const fallback = resultItems(response).filter((r) => !r.fitsIntent)
+    if (fallback.length) {
+      const outside = (list) => list.filter((r) => !r.fitsIntent)
+      const candidatesOutside = {
+        results: outside(response.results), alternates: outside(response.alternates),
+        references: outside(response.references), referenceAlternates: outside(response.referenceAlternates),
+      }
+      output.push("【ほかに言葉が合う候補】", ...candidates(candidatesOutside))
+    }
+  } else {
+    if (detailed && !found.results.length && !skipBusiness) output.push("条件をすべて満たすと確かめた推奨と条件つきの部品はない")
+    output.push(...candidates(response))
+    if (q.command === "list" && !detailed && !q.family && reference.total && !response.references.length) output.push(`参考の外部部品${reference.total}件は、--source ${SOURCES.slice(1).join(" か ")} で出す`)
   }
   if (response.hidden) output.push(`参考と禁止の${response.hidden}件は出していない（--all で出す）`)
-  if (response.references.length) {
-    output.push("参考の外部部品（使う前に利用者に確認する）:")
-    output.push(...response.references.map((r) => brief(r, detailed)), ...more(response.referenceTotal, response.references.length, "--source と --limit で増やす"))
-  } else if (response.referenceAlternates.length) {
-    output.push("参考の外部部品の補欠候補（使う前に利用者に確認する。条件をすべて満たすと確かめていない）:")
-    output.push(...response.referenceAlternates.map(alternate), ...more(response.referenceAlternateTotal, response.referenceAlternates.length, "--source と --limit で増やす"))
-  } else if (q.command === "list" && !detailed && !q.family && reference.total) output.push(`参考の外部部品${reference.total}件は、--source ${SOURCES.slice(1).join(" か ")} で出す`)
-  const shown = [...response.results, ...response.alternates, ...response.references, ...response.referenceAlternates]
+  const shown = [...(response.showcase ?? []).flatMap(resultItems), ...resultItems(response)]
   if (response.groups?.length) output.push("系統ごと:", ...response.groups.map((g) => `  ${g.family}（${g.label}）: ${g.members.join("、")}`))
   if (response.effects.notice) output.push(response.effects.notice)
   if (!shown.length) {
-    const mentioned = intent(records, rest).sources
     if (!response.effects.notice) {
       output.push(q.source && q.source !== "business" && mentioned.length && !mentioned.includes(q.source)
         ? `言葉の提供元（${mentioned.join("、")}）と --source（${q.source}）が違うので、当てはまる部品はない`
@@ -906,9 +982,11 @@ const usage = () => `使い方:
   --source <${SOURCES.join("|")}>   提供元
   --family <系統>   family の系統で絞る
   --group           検索結果を系統ごとにもまとめる
-  --effects         演出（装飾や過剰な動き）も候補に入れる。既定では入れない
+  --effects         印象を作る強い動きや装飾（Expressive）だけを探す
+  --with-effects    実用と演出を一緒に探す（以前の --effects）。既定は Standard と Enhanced
   --intent <${INTENTS.map((id) => `${id}=${intents.intents[id].label}`).join("|")}>
-      画面の主な作業に向く候補を先に出す。言葉を省くと、向く候補の一覧。showcase は演出も候補に入れる
+      画面の主な作業に向く候補を先に出す。showcase は第一印象と製品体験を別枠で出す
+  --focus <${Object.keys(SHOWCASE).join("|")}>   showcase の枠を1つ選ぶ。言葉を省くと一覧
 ${AXES.map((axis) => `  --${axis} <${Object.entries(facets.axes[axis].values).map(([id, v]) => `${id}=${v.label}`).join("|")}>`).join("\n")}
       見た目の条件。日本語でもよい。「,」はどれか、指定を重ねるとすべて。指定は緩めない
       「おしゃれ」「ガラス」のような言葉でも絞る。言葉は合うが条件を満たすと確かめていないものは、補欠候補に分ける
@@ -924,7 +1002,7 @@ const CHOICE_OPTIONS = { screen: { type: "string" }, "non-interactive": { type: 
 
 export function run(argv, { cwd = process.cwd(), input } = {}) {
   const facetOptions = Object.fromEntries(AXES.map((axis) => [axis, { type: "string", multiple: true }]))
-  const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: { category: { type: "string" }, kind: { type: "string" }, status: { type: "string" }, source: { type: "string" }, family: { type: "string" }, group: { type: "boolean" }, effects: { type: "boolean" }, intent: { type: "string" }, all: { type: "boolean" }, limit: { type: "string" }, json: { type: "boolean" }, help: { type: "boolean", short: "h" }, ...facetOptions, ...CHOICE_OPTIONS } })
+  const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: { category: { type: "string" }, kind: { type: "string" }, status: { type: "string" }, source: { type: "string" }, family: { type: "string" }, group: { type: "boolean" }, effects: { type: "boolean" }, "with-effects": { type: "boolean" }, intent: { type: "string" }, focus: { type: "string" }, all: { type: "boolean" }, limit: { type: "string" }, json: { type: "boolean" }, help: { type: "boolean", short: "h" }, ...facetOptions, ...CHOICE_OPTIONS } })
   const [command, ...rest] = positionals
   if (values.help || !command) return usage()
   const local = existsSync(join(cwd, "design/ui/grid.tsx"))
@@ -934,7 +1012,7 @@ export function run(argv, { cwd = process.cwd(), input } = {}) {
   const limit = values.limit === undefined ? undefined : Number(values.limit)
   const flags = {
     category: values.category, kind: values.kind, status: values.status, source: values.source, family: values.family,
-    all: values.all, effects: values.effects, group: values.group, limit, intent: values.intent,
+    all: values.all, effects: values.effects, withEffects: values["with-effects"], group: values.group, limit, intent: values.intent, focus: values.focus,
     facets: AXES.some((axis) => values[axis]) ? Object.fromEntries(AXES.filter((axis) => values[axis]).map((axis) => [axis, values[axis]])) : undefined,
   }
   const given = Object.fromEntries(Object.entries(flags).filter(([, v]) => v !== undefined))
@@ -942,7 +1020,7 @@ export function run(argv, { cwd = process.cwd(), input } = {}) {
   if (command === "search" || command === "list") {
     const query = rest.join(" ").trim()
     const result = respond(catalog, { ...given, command, query })
-    return values.json ? JSON.stringify(result.response, null, 2) : formatSearch(catalog, result, query)
+    return values.json ? JSON.stringify(result.response, null, 2) : formatSearch(catalog, result)
   }
 
   if (command === "batch") {
@@ -959,13 +1037,16 @@ export function run(argv, { cwd = process.cwd(), input } = {}) {
   }
 
   if (command === "family") {
+    if (flags.effects && flags.withEffects) throw new Error("--effects と --with-effects は同時に指定できない")
+    const mode = effectMode(flags)
     if (!rest.length) {
-      const families = familyList(catalog, { effects: values.effects })
+      const families = familyList(catalog, mode)
       if (values.json) return JSON.stringify(families, null, 2)
-      const only = values.effects ? 0 : familyList(catalog, { effects: true }).length - families.length
-      return [...families.map((f) => `${f.id.padEnd(14)}${f.label}（実用 ${f.practical}件${f.effect ? `、演出 ${f.effect}件` : ""}） ${f.use}`), ...(only ? [`演出だけの系統${only}件は出していない（--effects で出す）`] : []), `中身: ${COMMAND} family <系統>`].join("\n")
+      const only = mode === "practical" ? familyList(catalog, "all").length - families.length : 0
+      const counts = (f) => Object.entries(f.tiers).filter(([tier, count]) => count && matchesMode({ tier }, mode)).map(([tier, count]) => `${TIER[tier]} ${count}件`).join("、")
+      return [...families.map((f) => `${f.id.padEnd(14)}${f.label}（${counts(f)}） ${f.use}`), ...(only ? [`演出だけの系統${only}件は出していない（--effects で出す）`] : []), `中身: ${COMMAND} family <系統>`].join("\n")
     }
-    const views = rest.map((id) => familyView(catalog, id, { effects: values.effects, all: values.all }))
+    const views = rest.map((id) => familyView(catalog, id, flags))
     if (values.json) return JSON.stringify(views, null, 2)
     return views.map(({ family, members, effectsHidden, referenceHidden }) => {
       const rows = members.flatMap((r) => [
@@ -983,7 +1064,7 @@ export function run(argv, { cwd = process.cwd(), input } = {}) {
     const found = rest.map((id) => {
       const record = records.find((r) => r.id === id) ?? externals.find((r) => r.id === id)
       if (!record) {
-        const business = search(records, id, { all: true, effects: true, limit: 3 }), external = searchExternal(externals, records, id, { effects: true, limit: 3 })
+        const business = search(records, id, { all: true, withEffects: true, limit: 3 }), external = searchExternal(externals, records, id, { withEffects: true, limit: 3 })
         const near = [...business.results, ...business.alternates, ...external.results, ...external.alternates].slice(0, 3).map((r) => r.id)
         throw new Error(`知らない id: ${id}${near.length ? `（近いもの: ${near.join("、")}）` : ""}`)
       }

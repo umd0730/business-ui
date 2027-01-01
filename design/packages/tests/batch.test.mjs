@@ -24,6 +24,9 @@ const CASES = [
   [["search", "担当者を並べ替える"], { query: "担当者を並べ替える" }],
   [["search", "稼働率", "--limit", "3"], { query: "稼働率", limit: 3 }],
   [["search", "紙吹雪", "--effects"], { query: "紙吹雪", effects: true }],
+  [["list", "--source", "magic-ui", "--with-effects", "--limit", "5"], { command: "list", source: "magic-ui", withEffects: true, limit: 5 }],
+  [["search", "動画", "--intent", "showcase", "--limit", "1", "--group"], { query: "動画", intent: "showcase", limit: 1, group: true }],
+  [["search", "--intent", "showcase", "--focus", "experience"], { intent: "showcase", focus: "experience" }],
   [["search", "紙吹雪"], { query: "紙吹雪" }],
   [["search", "ボタン", "--expression", "glass", "--all"], { query: "ボタン", facets: { expression: ["glass"] }, all: true }],
   [["search", "表", "--category", "table", "--status", "conditional"], { query: "表", category: "table", status: "conditional" }],
@@ -60,6 +63,18 @@ test("どれか1件でも誤っていれば、何も返さず終了コード2", 
     assert.equal(r.stdout, "", input)
     assert.match(r.stderr, message, input)
   }
+})
+
+test("無語の --with-effects は、単発と一括で list を案内する", () => {
+  for (const [args, input] of [[["search", "--with-effects"]], [["batch", "-", "--with-effects"], "[{}]"]]) {
+    const result = spawn(args, input)
+    assert.deepEqual([result.status, result.stdout], [2, ""])
+    assert.match(result.stderr, /list --with-effects/)
+  }
+  const options = { withEffects: true }
+  const searcher = createSearcher({ cwd })
+  assert.throws(() => searcher.search(options), /list --with-effects/)
+  assert.equal(searcher.batch([{ command: "list", source: "magic-ui" }], options).results[0].referenceTotal, 80)
 })
 
 test("catalog/index は、今のカタログと検索の作りから作ったもの", () => {
@@ -112,6 +127,7 @@ test("全件への見た目の指定と、各件の指定は軸ごとに重な�
     // 同じ軸は、各件の指定を使う
     [["--motion", "smooth", "--expression", "glass"], { query: "ボタン", facets: { motion: "bounce" } }, ["search", "ボタン", "--motion", "bounce", "--expression", "glass"]],
     [["--effects", "--limit", "3"], { query: "紙吹雪", effects: false }, ["search", "紙吹雪", "--limit", "3"]],
+    [["--with-effects", "--limit", "3"], { query: "ボタン", withEffects: false }, ["search", "ボタン", "--limit", "3"]],
   ]
   for (const [common, request, single] of cases) {
     const [{ request: merged, ...many }] = JSON.parse(spawn(["batch", "-", ...common], JSON.stringify([request])).stdout).results
