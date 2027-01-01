@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { spawnSync } from "node:child_process"
-import { existsSync, lstatSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from "node:fs"
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { test } from "node:test"
 import { fileURLToPath } from "node:url"
@@ -187,10 +187,57 @@ test("guide を入れると、部品の検索が開発の依存に入り、AGENT
   assert.throws(() => plan(temp(), ["guide"]), /--from/)
 })
 
+test("前に写した tgz が --from のものと違えば、どのパッケージも知らせる", () => {
+  const dir = temp()
+  run(dir, ["audit", "guide", "input"])
+  const stale = () => run(dir, ["audit", "guide", "input"]).notes.filter((n) => n.includes("--from のものと違う"))
+  assert.deepEqual(stale(), [])
+  for (const name of ["audit", "init", "input"]) writeFileSync(join(dir, `business-ui/vendor/business-ui-${name}-0.1.0.tgz`), "old")
+  const notes = stale()
+  assert.equal(notes.length, 3)
+  for (const [name, command] of [["audit", "npm install --save-dev ./"], ["init", "npm install --save-dev ./"], ["input", "npm install ./"]]) assert.ok(notes.some((n) => n.includes(`${command}business-ui/vendor/business-ui-${name}-0.1.0.tgz`)), name)
+  assert.equal(read(dir, "business-ui/vendor/business-ui-init-0.1.0.tgz"), "old")
+})
+
 test("--dry-run は書かない", () => {
   const dir = temp()
   const r = spawnSync(process.execPath, [cli, dir, "--features", "guide", "--from", from, "--dry-run"], { encoding: "utf8" })
   assert.equal(r.status, 0, r.stderr)
   assert.match(r.stdout, /business-ui\/AI_GUIDE\.md/)
   assert.deepEqual(readdirSync(dir), [])
+})
+
+test("audit を入れると、独立レビューの命令と agent の設定が入り、AGENTS.md に手順が出る", () => {
+  const dir = temp()
+  const { notes } = run(dir, ["audit", "guide"])
+  assert.deepEqual(Object.keys(pkg(dir).scripts).filter((n) => n.startsWith("audit:")), ["audit:ui", "audit:screen", "audit:review:prepare", "audit:review:record", "audit:verify"])
+  assert.match(read(dir, "business-ui.audit.config.mjs"), /review: \{ mode: "agent" \}/)
+  assert.match(read(dir, "AGENTS.md"), /audit:review:prepare[\s\S]*別のAI[\s\S]*audit:verify/)
+  assert.match(read(dir, "business-ui/AI_GUIDE.md"), /別のAIに審査してもらう/)
+  assert.match(read(dir, "business-ui/AI_GUIDE.md"), /段階的開示[\s\S]*--intent showcase/)
+  assert.match(read(dir, "AGENTS.md"), /主な作業[\s\S]*--intent/)
+  assert.ok(existsSync(join(dir, "business-ui/AI_GUIDE.md")))
+  assert.ok(notes.some((n) => n.includes("screen.pages")))
+  // audit のないプロジェクトには、審査の指示を書かない
+  const guide = temp()
+  run(guide, ["guide"])
+  assert.doesNotMatch(read(guide, "AGENTS.md"), /audit:review/)
+})
+
+test("今あるアプリの設定、古いガイド、古い監査は書き換えず、知らせる", () => {
+  const dir = temp()
+  writeFileSync(join(dir, "package.json"), '{ "devDependencies": { "@business-ui/audit": "file:business-ui/vendor/business-ui-audit-0.1.0.tgz" } }')
+  mkdirSync(join(dir, "business-ui/vendor"), { recursive: true })
+  writeFileSync(join(dir, "business-ui/vendor/business-ui-audit-0.1.0.tgz"), "old")
+  writeFileSync(join(dir, "business-ui/AI_GUIDE.md"), "# 前のガイド\n")
+  writeFileSync(join(dir, "business-ui.audit.config.mjs"), 'export default { code: { include: ["web"] } }\n')
+  const { notes } = run(dir, ["audit", "guide"])
+  assert.equal(read(dir, "business-ui.audit.config.mjs"), 'export default { code: { include: ["web"] } }\n')
+  assert.equal(read(dir, "business-ui/vendor/business-ui-audit-0.1.0.tgz"), "old")
+  assert.equal(read(dir, "business-ui/AI_GUIDE.md"), "# 前のガイド\n")
+  for (const word of ["review がないので", "--from のものと違う", "独立レビューの手順がない"]) assert.ok(notes.some((n) => n.includes(word)), word)
+  // 審査の手順はあるが、段階的開示のない版のガイド
+  writeFileSync(join(dir, "business-ui/AI_GUIDE.md"), "## 別のAIに審査してもらう\n")
+  assert.ok(run(dir, ["audit", "guide"]).notes.some((n) => n.includes("段階的開示")))
+  assert.equal(read(dir, "business-ui/AI_GUIDE.md"), "## 別のAIに審査してもらう\n")
 })

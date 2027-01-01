@@ -60,7 +60,7 @@ AIが画面を作る → 機械の検査 → 画面を撮る → 別のAIが審�
 
 | パッケージ | 内容 |
 |---|---|
-| [`@business-ui/audit`](design/packages/audit/README.md) | 画面の監査。構成や部品を問わない |
+| [`@business-ui/audit`](design/packages/audit/README.md) | 画面の監査と、別のAIによる独立レビュー。構成や部品を問わない |
 | [`@business-ui/tokens`](design/packages/tokens/README.md) | デザイントークン |
 | [`@business-ui/react`](design/packages/business/README.md) | 業務に特化した部品（現場表示、時間軸、管理値の図） |
 | [`@business-ui/input`](design/packages/input/README.md) | 日本語の入力と、Excelとのやり取りを受ける関数。React がなくても使える |
@@ -74,6 +74,8 @@ npm run pack:packages -- ../business-ui-packages
 npm install --prefix ../init-tool ../business-ui-packages/business-ui-init-0.1.0.tgz
 ../init-tool/node_modules/.bin/business-ui-init ../既存アプリ --features audit,guide --from ../business-ui-packages
 ```
+
+`audit` を入れたアプリは、`audit:review:prepare`（全画面と開いた状態の画像、全文言、採点の基準を作る）→ 別のAIが審査 → `audit:review:record` → `audit:verify` の順で、作ったAIとは別の目を通してから終える。審査は `off`、`agent`（新しいアプリの既定）、`strict`（信頼するCIの署名）の3段。基準は、文章、見た目、情報設計、操作性に、段階的開示、目的に応じた表現、認知負荷・作業分離を加えた8つ。詳しくは [監査の README](design/packages/audit/README.md#独立レビュー)。
 
 現状の棚卸しと、部品ごとの分類は [design/INVENTORY.md](design/INVENTORY.md)。
 

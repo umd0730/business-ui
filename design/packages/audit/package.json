@@ -2,7 +2,7 @@
   "name": "@business-ui/audit",
   "version": "0.1.0",
   "private": true,
-  "description": "AIが作った業務画面を、ソースコードと実際の画面の両方から調べる監査",
+  "description": "AIが作った業務画面を、ソースコードと実際の画面の両方から調べる監査。別のAIによる独立レビューの関門も持つ",
   "license": "MIT",
   "type": "module",
   "bin": { "business-ui-audit": "bin/audit.mjs" },

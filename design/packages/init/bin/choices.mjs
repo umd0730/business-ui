@@ -131,7 +131,7 @@ function formatDecision(plan) {
   }
   if (plan.decide.length) out.push("AIが選んで、理由を残す（聞かない）:", ...plan.decide.map((q) => `  ${q.command}`))
   if (plan.provisional.length) out.push("いまは聞けないので仮決めにする。次に利用者と話せるときに確かめる:", ...plan.provisional.map((q) => `  ${q.command}`))
-  out.push("依存の追加と参考の部品の利用は、この選択とは別に利用者の承認が要る")
+  out.push("依存の追加は AI_GUIDE.md の選択モード別の条件に従う。参考の部品には利用者の承認が要る")
   return out.join("\n")
 }
 
@@ -234,7 +234,7 @@ export function runChoices(command, rest, values, { cwd, catalog }) {
       ...result.saved.map((id) => `保存した: ${id}=${result.data.choices[id].variant}`),
       ...result.unchanged.map((id) => `変更なし: ${id}=${result.data.choices[id].variant}`),
       ...picked.map((p) => `使う部品: ${p.components.map((c) => c.id).join("、")}（${p.topic}=${p.variant}）`),
-      ...(approval.length ? ["次は、この選択とは別に利用者の承認が要る:", ...new Set(approval)] : []),
+      ...(approval.length ? ["依存は AI_GUIDE.md の条件を確認。参考の部品には利用者の承認が要る:", ...new Set(approval)] : []),
     ].join("\n")
   }
   if (command === "choices") {

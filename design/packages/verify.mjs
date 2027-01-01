@@ -2,6 +2,7 @@
 // 使い方: npm run verify:packages        確認に使ったフォルダを残すときは KEEP=1
 import assert from "node:assert/strict"
 import { execFileSync, spawn } from "node:child_process"
+import { generateKeyPairSync } from "node:crypto"
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import { createServer } from "node:http"
 import { tmpdir } from "node:os"
@@ -11,8 +12,9 @@ import { checkClasses } from "./audit/src/classes.mjs"
 import { launch } from "./audit/src/launch.mjs"
 import { check as checkLicenses, installedProblems } from "./licenses.mjs"
 import { entries } from "./business/build.mjs"
+import { answer } from "./tests/review-answer.mjs"
 import { checkPreview, checkSaved } from "./preview-check.mjs"
-import { npm as runNpm } from "./npm.mjs"
+import { npm as runNpm, npmAsync } from "./npm.mjs"
 import { pack, PACKAGES } from "./pack.mjs"
 
 const root = fileURLToPath(new URL("../..", import.meta.url))
@@ -222,6 +224,12 @@ for (const file of ["business-ui-preview.html", "selection.json"]) rmSync(join(a
 // 保存済みの選択は、開いただけや、ほかの案を選んだだけでは変わらない。入れた命令で、画面の命令をそのまま実行する
 const kept = dir("kept")
 await checkSaved({ dir: kept, cli: (...args) => ok(kept, "--import", pathToFileURL(guard).href, bin(app, "@business-ui/init", "bin/business-ui.mjs"), ...args) })
+// 入れた先でも、主な作業に向く候補を探せる
+const showcase = JSON.parse(await offline("search", "--intent", "showcase", "--json"))
+assert.equal(showcase.intent.id, "showcase")
+assert.ok(showcase.effects.included && showcase.references.some((r) => r.purpose === "effect") && showcase.references.every((r) => r.status === "reference"))
+assert.ok(JSON.parse(await offline("search", "ボタン", "--intent", "input", "--json")).results[0].fitsIntent)
+assert.ok(existsSync(join(app, "node_modules/@business-ui/init/catalog/intents.json")))
 // 単発と一括は、全件への指定と各件の指定を重ねても同じ結果になる
 const one = JSON.parse(await offline("search", "ボタン", "--motion", "smooth", "--expression", "glass", "--json"))
 writeFileSync(join(app, "requests.json"), JSON.stringify([{ query: "ボタン", facets: { expression: ["glass"] } }]))
@@ -309,7 +317,67 @@ assert.notEqual(await background("dark"), await background("light"))
 await page.emulateMedia({ colorScheme: "dark" })
 assert.notEqual(await background("light"), await background(""))
 assert.deepEqual(errors, [])
-await browser.close(); server.closeAllConnections(); server.close()
+await browser.close()
+
+step("入れた先で、独立レビューを prepare、record、verify まで通す")
+// init が書いた設定と命令を、そのまま使う
+const config = join(app, "business-ui.audit.config.mjs"), written = readFileSync(config, "utf8")
+assert.match(written, /review: \{ mode: "agent" \}/)
+writeFileSync(config, written.replace("screen: { pages: [], states: {} }", `screen: { pages: [{ id: "charts", url: "${url}" }, { id: "andon", url: "${url}#andon" }, { id: "dialog", url: "${url}#dialog" }], states: { dialog: { "詳細": (page) => page.getByRole("button", { name: "Radixの窓" }).click() } } }`))
+const npmRun = async (...args) => {
+  try { return (await npmAsync(app, ["run", "-s", ...args])).stdout } catch (e) { throw new Error(`npm run ${args.join(" ")}\n${e.stdout}${e.stderr}`) }
+}
+const unreviewed = await run(app, audit, "verify")
+assert.equal(unreviewed.status, 1, unreviewed.out)
+assert.match(unreviewed.out, /審査していない/)
+assert.match(await npmRun("audit:review:prepare", "--", "--author-session", "verify-author-0001"), /画面3、撮影10/)
+// 構造、目的、部品の利用が、撮影と一緒に資料に入る。目的は指定していないので不明
+const material = (name) => JSON.parse(readFileSync(join(app, ".business-ui-review", name), "utf8"))
+const reviewContext = material("context.json")
+assert.equal(material("criteria.json").criteria.length, 8)
+assert.equal(reviewContext.screens[0].purpose, "不明")
+assert.ok(reviewContext.parts.imports.some((i) => i.from === "@business-ui/react/timeline" && i.names.includes("Timeline")))
+for (const c of material("manifest.json").captures) assert.equal(typeof material(c.structure).fields.total, "number", c.id)
+const result = join(app, ".business-ui-review/result.json")
+writeFileSync(result, JSON.stringify(answer(app, { low: "information" })))
+const rejected = await run(app, audit, "review", "record")
+assert.equal(rejected.status, 1, rejected.out)
+assert.match(rejected.out, /不合格（1回目/)
+// 指摘を受けて、画面を直す
+const entry = join(app, "src/main.tsx")
+writeFileSync(entry, readFileSync(entry, "utf8").replace("次の点検 {", "次の点検日 {"))
+await ok(app, bin(app, "vite", "bin/vite.js"), "build")
+await npmRun("audit:review:prepare", "--", "--author-session", "verify-author-0001")
+const previous = JSON.parse(readFileSync(join(app, ".business-ui-review/previous.json"), "utf8")).findings
+writeFileSync(result, JSON.stringify(answer(app, { previous: previous.map((f) => ({ id: f.id, status: "fixed", note: "直した画面を見て、読み取れることを確かめた" })) })))
+assert.match(await npmRun("audit:review:record"), /合格（2回目）/)
+// 別のプロセスで撮り直しても、画像と文言が一致する
+assert.match(await npmRun("audit:verify"), /独立レビュー: 合格[\s\S]*verify: 合格/)
+// 設定は agent のまま、README のCIの手順（すべて strict）で署名した記録を作る。実装した会話のIDは渡らない
+const sessions = ["BUSINESS_UI_AUTHOR_SESSION", "CLAUDE_CODE_SESSION_ID", "CODEX_THREAD_ID"]
+const authorEnv = Object.fromEntries(sessions.map((n) => [n, process.env[n]]))
+for (const n of sessions) delete process.env[n]
+rmSync(join(app, "business-ui/review.json"))
+const { publicKey, privateKey } = generateKeyPairSync("ed25519", { publicKeyEncoding: { type: "spki", format: "pem" }, privateKeyEncoding: { type: "pkcs8", format: "pem" } })
+process.env.BUSINESS_UI_REVIEW_MODE = "strict"
+await ok(app, audit, "review", "prepare")
+writeFileSync(result, JSON.stringify(answer(app)))
+process.env.BUSINESS_UI_REVIEW_PRIVATE_KEY = privateKey
+await ok(app, audit, "review", "sign")
+delete process.env.BUSINESS_UI_REVIEW_PRIVATE_KEY
+process.env.BUSINESS_UI_REVIEW_PUBLIC_KEY = publicKey
+await ok(app, audit, "review", "record", ".business-ui-review/result.signed.json")
+assert.match(await ok(app, audit, "verify"), /独立レビュー: 合格（strict/)
+delete process.env.BUSINESS_UI_REVIEW_MODE
+delete process.env.BUSINESS_UI_REVIEW_PUBLIC_KEY
+assert.match(await ok(app, audit, "verify"), /署名はここでは確かめていない[\s\S]*verify: 合格/)
+for (const [n, value] of Object.entries(authorEnv)) if (value !== undefined) process.env[n] = value
+writeFileSync(entry, readFileSync(entry, "utf8").replace("圧入ユニット", "組立ユニット"))
+await ok(app, bin(app, "vite", "bin/vite.js"), "build")
+const stale = await run(app, audit, "verify")
+assert.equal(stale.status, 1, stale.out)
+assert.match(stale.out, /ソースが変わった: src\/main\.tsx[\s\S]*画面の文言が変わった: charts\/light/)
+server.closeAllConnections(); server.close()
 
 step("React のないプロジェクトで、入力の関数と CSS変数を使う（Tailwind CSS v3）")
 const typed = dir("typed")

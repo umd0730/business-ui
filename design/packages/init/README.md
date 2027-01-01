@@ -15,7 +15,7 @@ cd app && npm install
 
 | 機能 | 足すもの |
 |---|---|
-| `audit` | `@business-ui/audit`、`business-ui.audit.config.mjs`、`audit:ui` と `audit:screen` |
+| `audit` | `@business-ui/audit`、`business-ui.audit.config.mjs`（新しく作るときは `review.mode: "agent"`）、`audit:ui`、`audit:screen`、`audit:review:prepare`、`audit:review:record`、`audit:verify` |
 | `tokens` | `@business-ui/tokens`、`tailwindcss`、`business-ui.css`（Tailwind CSS v4） |
 | `variables` | `@business-ui/tokens`、`business-ui.css`（CSS変数だけ。Tailwind CSS v3 や、Tailwind を使わないアプリ） |
 | `andon` | `@business-ui/react`、React。`tokens` も入る |
@@ -23,12 +23,13 @@ cd app && npm install
 | `input` | `@business-ui/input`（依存なし。React は要らない） |
 | `guide` | `business-ui/` にAI実装ガイド、部品の分類、推奨OSS一覧。`@business-ui/init`（部品の検索。開発の依存）と `business-ui` の命令。`AGENTS.md` に読み込みと検索の指示 |
 
+- `audit` を入れると、画面を作ったAIとは別のAIの審査まで通す命令が入る。`screen.pages` に手元のデモの画面を書き、手順は [`@business-ui/audit` の README](../audit/README.md) の「独立レビュー」
 - 後から機能を足すときは、同じように実行する。入っている機能は `package.json` の `businessUiFeatures` に残る
 - `andon` と `charts` は React 19、`tokens` は Tailwind CSS v4 が要る。古い版が入っているプロジェクトでは、何も書かずに止まる
 - `tokens` を入れると、`variables` の内容は `tokens` に含まれる
 - 自分で書いた内容は上書きしない。`business-ui:start` と `business-ui:end` の間だけを書き直す。印を消したファイルは、以後は書き直さない
 - 監査の組を減らすときは、`business-ui.audit.config.mjs` の範囲の外で除く（例: `presets: presets.filter((p) => p !== "tokens")`）
-- パッケージはまだ公開していないので、`--from` の tgz を `business-ui/vendor/` に写し、`file:` で参照する。レジストリからは取らない。第三者のライブラリ（検索の `minisearch` など）は npm から取る
+- パッケージはまだ公開していないので、`--from` の tgz を `business-ui/vendor/` に写し、`file:` で参照する。レジストリからは取らない。第三者のライブラリ（検索の `minisearch` など）は npm から取る。もう一度実行したときに `--from` の tgz と写した tgz の中身が違えば、入れ直す命令を知らせる（書き換えない）
 
 ## 部品を探す
 
@@ -49,6 +50,7 @@ npm run -s business-ui -- list --category table        # 分類ごとの一覧
 | `--impression`、`--motion`、`--expression`、`--usage`、`--density` | 見た目の5軸（下の表） |
 | `--all` | 参考と禁止も出す。指定がなければ出さない |
 | `--effects` | 演出も候補に入れる。指定がなければ出さない（下の「実用と演出」） |
+| `--intent <意図>` | `showcase`、`monitor`、`input`、`browse`。画面の主な作業に向く候補を先に出す（下の「主な作業から探す」） |
 | `--family <系統>`、`--group` | 系統で絞る。系統ごとにもまとめて出す |
 | `--limit <件>`、`--json` | 件数と、機械で読む出力 |
 
@@ -58,6 +60,27 @@ npm run -s business-ui -- list --category table        # 分類ごとの一覧
 `design/ui` を持つプロジェクト（business-ui と `npm run new` のアプリ）では、配布パッケージの代わりに手元の部品を指す。`shadcn add` はこの構成の別名を解決できないので、案内しない。
 
 **`npx business-ui` は使わない。** 入っていないプロジェクトで実行すると、レジストリにある同じ名前の別のパッケージを取るおそれがある。
+
+## 主な作業から探す
+
+```bash
+npm run -s business-ui -- search "グラフ" --intent monitor
+npm run -s business-ui -- search --intent showcase       # 言葉を省くと、向く候補の一覧
+npm run -s business-ui -- list --intent input
+```
+
+| 意図 | 向く候補 |
+|---|---|
+| `showcase` 紹介・体験を見せる | 端末の枠、図解、動く数値、画像の見比べ、背景や文字の演出。演出の部品も候補に入る |
+| `monitor` 状態を見張る | 現場表示、時間軸、指標、グラフ、状態と通知 |
+| `input` 入力する | 入力欄、選択、並べ替え、確定と取り消し |
+| `browse` 探して比べる | 表、一覧、移動、詳しい内容の参照 |
+
+- 言葉を付けると、合う候補を先にして、合わない候補も後ろに残す。言葉を省くと、合う候補だけを、系統が偏らないように並べる
+- `showcase` は `--effects` と同じく演出も検索する。API と `batch` は `"effects": false` で外せる
+- 参考の外部部品は、これまでどおり別の枠に出る。使う前に利用者に確認する。使う数の決まりはない
+- `--json` には `intent` と、候補ごとの `fitsIntent`、`intents`、`display`（`always` 常時、`conditional` 条件付き、`reference` 参照時、`first` 初回）が入る。`batch` と `createSearcher` では `intent` を指定する
+- 用途の意図と表示方法は `catalog/intents.json` に、系統ごとの目安と部品ごとの上書きで持つ。分類からの判断で、画面で確かめたものではない
 
 ## 見た目で探す
 

@@ -11,7 +11,7 @@ import { CHOICES_FILE, MODES, emptyStore, validateStore } from "./choices.mjs"
 const own = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"))
 
 export const FEATURES = {
-  audit: { label: "監査（ソースコードと実際の画面）" },
+  audit: { label: "監査（ソースコードと実際の画面）と、別のAIによる独立レビュー" },
   tokens: { label: "デザイントークン（Tailwind CSS v4 とCSS変数）" },
   variables: { label: "デザイントークンのCSS変数だけ（Tailwind CSS v3 や、Tailwind を使わないアプリ）" },
   andon: { label: "現場表示の部品（React）", needs: ["tokens"] },
@@ -85,9 +85,15 @@ export function plan(target, requested, { from, choiceMode } = {}) {
   const declared = (name) => ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"].some((k) => pkg[k]?.[name])
   const depend = (kind, name, version) => { if (!declared(name)) pkg[kind] = { ...pkg[kind], [name]: version } }
   const ours = (kind, name) => {
-    if (declared(name)) return
     // 未公開の名前をレジストリから取ると、他人が同じ名前で出したものが入るおそれがある。手元の tgz だけを使う
     const file = `${name.slice(1).replace("/", "-")}-${own.version}.tgz`
+    if (declared(name)) {
+      // 版の番号が同じまま中身が変わる。利用者の依存は書き換えず、古いことを知らせる
+      const vendored = `business-ui/vendor/${file}`, latest = from && join(from, file)
+      if (latest && existsSync(latest) && existsSync(at(vendored)) && !readFileSync(at(vendored)).equals(readFileSync(latest)))
+        notes.push(`${vendored} が --from のものと違う。新しい tgz をそこへ写し、「npm install ${pkg.devDependencies?.[name] ? "--save-dev " : ""}./${vendored}」を実行する`)
+      return
+    }
     if (!from) throw new Error(`${name} はまだ公開していない。npm pack で作った tgz のあるフォルダを --from で指定する`)
     if (!existsSync(join(from, file))) throw new Error(`--from のフォルダに ${file} がない`)
     const to = `business-ui/vendor/${file}`
@@ -99,7 +105,14 @@ export function plan(target, requested, { from, choiceMode } = {}) {
     else if (pkg.scripts[name] !== command) notes.push(`package.json の scripts.${name} は変えていない。必要なら「${command}」を足す`)
   }
 
-  if (has("audit")) { ours("devDependencies", "@business-ui/audit"); script("audit:ui", "business-ui-audit code"); script("audit:screen", "business-ui-audit screen") }
+  if (has("audit")) {
+    ours("devDependencies", "@business-ui/audit")
+    script("audit:ui", "business-ui-audit code")
+    script("audit:screen", "business-ui-audit screen")
+    script("audit:review:prepare", "business-ui-audit review prepare")
+    script("audit:review:record", "business-ui-audit review record")
+    script("audit:verify", "business-ui-audit verify")
+  }
   if (has("tokens") || has("variables")) ours("dependencies", "@business-ui/tokens")
   if (has("tokens")) depend("devDependencies", "tailwindcss", "^4.3.0")
   if (has("input")) ours("dependencies", "@business-ui/input")
@@ -152,12 +165,24 @@ export default {
   // 使わない組は、上の範囲は直さず、ここで除く。例: presets: presets.filter((p) => p !== "tokens")
   code: { include: ${JSON.stringify(include)}, presets },
   // pages に { id, url }、states に開いて初めて見える面の開き方を書く。データが変わる操作は書かない
+  // 架空のデータを使う手元のデモを指定する。画面の画像と文言が、審査の資料になる
   screen: { pages: [], states: {} },
+  // 独立レビュー。agent は別の会話のAIが審査する（別の会話かは自己申告）。strict は信頼するCIの署名が要る。off は機械の監査だけ
+  // 画面の目的と主な作業は、利用者の要件を書いた文書があれば引用で指定する。なければ指定しない（不明のまま審査する）
+  // 例: review: { mode: "agent", screens: { orders: { task: { file: "docs/requirements.md", quote: "文書の文をそのまま写す" } } } }
+  review: { mode: "agent" },
 }
 `)
+    const current = read("business-ui.audit.config.mjs")
+    if (current === null) notes.push("business-ui.audit.config.mjs の screen.pages に手元のデモの画面を書く。書くまで audit:verify は通らない。終える前に audit:review:prepare、別のAIの審査、audit:review:record、audit:verify（手順は node_modules/@business-ui/audit/README.md の「独立レビュー」）")
+    else if (!/\breview\s*:/.test(current)) notes.push("business-ui.audit.config.mjs に review がないので、独立レビューは agent として扱う。機械の監査だけにするなら review: { mode: \"off\" } を足す")
     if (!dirs.length) notes.push("監査は src を調べる。コードの場所が違えば business-ui.audit.config.mjs の include を直す。場所がないと監査は失敗する")
   }
   if (has("guide")) {
+    const guide = read("business-ui/AI_GUIDE.md")
+    // 残した古いガイドには審査の手順がないので、取り直し方を知らせる
+    if (has("audit") && guide !== null && !guide.includes("別のAIに審査してもらう")) notes.push("business-ui/AI_GUIDE.md に独立レビューの手順がない。自分で足した内容を控えてから消し、もう一度 business-ui-init を実行すると新しいものが入る")
+    else if (guide !== null && !guide.includes("段階的開示")) notes.push("business-ui/AI_GUIDE.md が前の版で、段階的開示と --intent の手順がない。自分で足した内容を控えてから消し、もう一度 business-ui-init を実行すると新しいものが入る")
     for (const [source, file] of guideFiles) {
       const content = readFileSync(new URL(`../${source}`, import.meta.url), "utf8"), now = read(file)
       if (now === null) writes.push({ file, content })
@@ -175,8 +200,10 @@ export default {
       "npm run -s business-ui -- show <id>                   # 避ける用途、ライセンス、導入、公式の文書、実装例",
       "```",
       "",
+      "- 作る前に、画面や領域ごとの主な作業（見張る、探して比べる、入力する、紹介する）と、常時、条件付き、参照時、初回に見せるものを決める。異常、安全、単位は隠さない。部品は `--intent monitor|browse|input|showcase` でも探せる。アプリの種類は聞かない",
       "- 見た目の言葉（おしゃれ、高級感、ガラス、動きのある）でも探せる。「参考の外部部品」の枠に出るものは、使う前に利用者に確認する",
-      "- 装飾や過剰な演出は、既定では出ない。利用者が演出を求めたときだけ `--effects` を付ける",
+      ...(has("audit") ? ["- 画面を作った、直した後は、`npm run audit:review:prepare` で資料を作り、実装していない別の会話か別のAIに審査を頼む。`npm run audit:review:record` で記録し、`npm run audit:verify` が通ってから終える。自分で採点しない。手順は `business-ui/AI_GUIDE.md`"] : []),
+      "- 装飾や過剰な演出は、既定では出ない。利用者が演出を求めたときと、紹介する画面を `--intent showcase` で探すときに候補にする。紹介では、製品を使う体験を見せるリッチな表現を積極的に検討する",
       "- 削除、保存、数量の入力、並べ替えなどを作る前に `npm run -s business-ui -- decide <テーマ…> --screen <画面名>` を実行し、出力に従う（テーマは `topics`）。聞くときは `preview` で動く見本を見せてまとめて聞き、答えは `select` で残す。決まっている案は聞き直さない。詳しくは `business-ui/AI_GUIDE.md`",
       "- 命令が動かないときは `npm install` をする。`npx business-ui` は使わない。レジストリにある同じ名前の別のパッケージが入るおそれがある",
       "- 部品の分類は `business-ui/parts.json`、ライブラリは `business-ui/oss.json`",

@@ -1,5 +1,6 @@
 // 実際の画面をブラウザで開き、AIが作ったように見える作りを探す。開くURLと、開いた状態の作り方は、呼び出す側が渡す
 import { detect, options } from "./detect.mjs"
+import { guard } from "./guard.mjs"
 
 /** 位置を持つ要素の場所。マウスを重ねる前後で比べる */
 const places = () => [...document.querySelectorAll(document.querySelector("main") ? "main *, aside *" : "body *")].filter((e) => !(e instanceof SVGElement) && !["absolute", "fixed"].includes(getComputedStyle(e).position)).map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join() })
@@ -7,8 +8,9 @@ const places = () => [...document.querySelectorAll(document.querySelector("main"
 /**
  * pages は [{ id, url }]。states は { id: { 状態の名前: (page) => 開く操作 } }。データが変わる操作は書かない。
  * ignoreRules は、指摘しない規則の名前（"緑の点" など）。不適合は1件ずつ log に出し、件数と意図した表現を返す。
+ * allowed(url) を渡すと、それ以外の画面への移動を、送る前に止めて不適合にする。
  */
-export async function auditScreens({ browser, pages, states = {}, ignoreRules = [], log = console.log, concurrency = 4 }) {
+export async function auditScreens({ browser, pages, states = {}, ignoreRules = [], log = console.log, concurrency = 4, allowed }) {
   if (!pages.length) throw new Error("調べる画面がない")
   let failures = 0
   const ignored = new Set(ignoreRules)
@@ -16,20 +18,30 @@ export async function auditScreens({ browser, pages, states = {}, ignoreRules = 
   const report = (id, rule, message, where = "") => { if (ignored.has(rule)) return; const key = `${id}  ${rule}: ${message}${where && `  ${where}`}`; if (!seen.has(key)) { seen.add(key); failures++; log(`NG  ${key}`) } }
   // 初回の読み込みで、開発用の部品の準備を済ませる
   // 通信が止まらない画面（SSE、頻繁な問い合わせ）があるので、静かになるのは少しだけ待つ
-  const warm = await browser.newPage(); await warm.goto(pages[0].url, { waitUntil: "load" }); await warm.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {}); await warm.close()
+  const warming = await browser.newContext()
+  const warm = await warming.newPage()
+  const warmAway = allowed ? await guard(warming, warm, allowed) : () => undefined
+  try { await warm.goto(pages[0].url, { waitUntil: "load" }); await warm.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {}) } catch (e) { if (!warmAway()) throw e }
+  await warming.close()
   for (const colorScheme of ["light", "dark"]) {
     const queue = [...pages]
     const work = async () => { for (let next = queue.shift(); next; next = queue.shift()) {
       const { id, url } = next
       const context = await browser.newContext({ viewport: { width: 1536, height: 864 }, locale: "ja-JP", colorScheme })
       const page = await context.newPage()
+      const away = allowed ? await guard(context, page, allowed) : () => undefined
+      const left = () => { const to = away(); if (to) report(id, "開けない", `手元の画面ではない所へ移ろうとした: ${to}`); return !!to }
+      const visit = async () => {
+        try { return { response: await page.goto(url, { waitUntil: "load" }), ok: true } } catch (e) { if (!away()) throw e; return { ok: false } }
+      }
       page.on("pageerror", (e) => report(id, "動作の警告", e.message.split("\n")[0].slice(0, 160)))
       page.on("console", (m) => { if (["error", "warning"].includes(m.type())) report(id, "動作の警告", m.text().split("\n")[0].slice(0, 160)) })
       await page.addInitScript(() => { window.__shift = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value }).observe({ type: "layout-shift", buffered: true }) })
-      const response = await page.goto(url, { waitUntil: "load" })
+      const { response, ok } = await visit()
       // 開けていない画面を適合にしない
       if (response && !response.ok()) report(id, "開けない", `HTTP ${response.status()}`)
-      await page.waitForTimeout(900)
+      if (ok) await page.waitForTimeout(900)
+      if (left()) { await context.close(); continue }
       const result = await page.evaluate(detect, options)
       for (const f of result.found) report(id, f.rule, f.message, f.where)
       for (const o of result.originals) originals.add(`${id}  ${o}`)
@@ -51,13 +63,17 @@ export async function auditScreens({ browser, pages, states = {}, ignoreRules = 
       // 詳細、ダイアログ、メニューを開いた状態。開き方は、呼び出す側が渡したものだけを使う
       for (const [name, open] of Object.entries(states[id] ?? {})) {
         // data: の画面などは記憶の場所がなく、触ると例外になる
-        await page.evaluate(() => { try { localStorage.clear(); sessionStorage.clear() } catch {} }); await page.goto("about:blank"); await page.goto(url, { waitUntil: "load" }); await page.waitForTimeout(500)
-        try { await open(page) } catch (e) { report(id, "開いた状態", `「${name}」を開けない: ${e.message.split("\n")[0].slice(0, 120)}`); continue }
+        await page.evaluate(() => { try { localStorage.clear(); sessionStorage.clear() } catch {} }); await page.goto("about:blank"); await visit(); await page.waitForTimeout(500)
+        if (left()) break
+        try { await open(page) } catch (e) { if (left()) break; report(id, "開いた状態", `「${name}」を開けない: ${e.message.split("\n")[0].slice(0, 120)}`); continue }
         await page.waitForTimeout(300)
+        if (left()) break
         const opened = await page.evaluate(detect, options)
         for (const f of opened.found) report(`${id}（${name}）`, f.rule, f.message, f.where)
         for (const o of opened.originals) originals.add(`${id}  ${o}`)
       }
+      // 調べている間に、画面が自分で移ろうとした分
+      left()
       await context.close()
     } }
     await Promise.all(Array.from({ length: concurrency }, work))
