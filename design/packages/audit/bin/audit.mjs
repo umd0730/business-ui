@@ -10,7 +10,7 @@ import { auditScreens, checkChoices, checkClasses, checkComponents, checkContras
 const usage = `使い方:
   business-ui-audit code [場所…]      ソースコードを調べる
   business-ui-audit screen [URL…]     起動中の画面を開いて調べる
-  business-ui-audit contrast <CSS>    @business-ui/tokens の色名を使うCSSのコントラスト比を調べる
+  business-ui-audit contrast <CSS>    @yumd/business-ui-tokens の色名を使うCSSのコントラスト比を調べる
   business-ui-audit self-test         検査そのものが働くかを確かめる
   business-ui-audit review prepare    別のAIに審査してもらう資料を作る
   business-ui-audit review record [結果.json]   審査の結果を検証して記録する

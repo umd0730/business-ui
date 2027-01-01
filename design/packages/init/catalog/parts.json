@@ -17,7 +17,7 @@
         "andonButton"
       ],
       "class": "keep",
-      "package": "@business-ui/react/andon",
+      "package": "@yumd/business-ui-react/andon",
       "reason": "現場に掲示する画面の色、文字の大きさ、点滅の条件は業務の取り決めで、汎用のOSSにない"
     },
     {
@@ -27,7 +27,7 @@
         "useTimeView"
       ],
       "class": "keep",
-      "package": "@business-ui/react/timeline",
+      "package": "@yumd/business-ui-react/timeline",
       "reason": "設備の状態を同じ時間軸に並べ、時刻に吸い付き、現在を追う操作をまとめている"
     },
     {
@@ -37,7 +37,7 @@
         "SIGNAL_HEIGHT"
       ],
       "class": "keep",
-      "package": "@business-ui/react/signal-chart",
+      "package": "@yumd/business-ui-react/signal-chart",
       "reason": "間引いても異常が消えない描き方と、管理値の範囲の見せ方が業務に固有"
     },
     {
@@ -46,7 +46,7 @@
         "RangeMeter"
       ],
       "class": "keep",
-      "package": "@business-ui/react/range-meter",
+      "package": "@yumd/business-ui-react/range-meter",
       "reason": "SignalChart と同じ管理値の見せ方"
     },
     {
@@ -55,7 +55,7 @@
         "RangeChart"
       ],
       "class": "keep",
-      "package": "@business-ui/react/range-chart",
+      "package": "@yumd/business-ui-react/range-chart",
       "reason": "月ごとの実績と比較対象を見比べ、期間を選ぶ操作が業務に固有"
     },
     {
@@ -71,7 +71,7 @@
         "fromTsv"
       ],
       "class": "keep",
-      "package": "@business-ui/input",
+      "package": "@yumd/business-ui-input",
       "reason": "日本語入力、全角、省略した日付と時刻、Excelとのやり取りの受け方"
     },
     {
@@ -144,7 +144,7 @@
         "react-aria-components"
       ],
       "recipe": [
-        "全角と半角を区別せずに探す（@business-ui/input の toHalfWidth）",
+        "全角と半角を区別せずに探す（@yumd/business-ui-input の toHalfWidth）",
         "変換中の Enter と Esc は無視する（isComposing）",
         "選ばずに離れたら前の値に戻す"
       ]

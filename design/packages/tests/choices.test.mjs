@@ -131,7 +131,7 @@ test("命令で、プレビューの書き出しを取り込み、依存と参�
 
 test("init は、非対話で smart を作り、保存した内容を上書きしない", () => {
   const from = temp()
-  writeFileSync(join(from, "business-ui-init-0.1.0.tgz"), "init")
+  writeFileSync(join(from, "yumd-business-ui-init-0.1.0.tgz"), "init")
   const dir = temp()
   const first = plan(dir, ["guide"], { from })
   apply(dir, first.writes)

@@ -107,7 +107,7 @@ test("init が利用先に足す第三者のパッケージは、配る依存と
   }
   const { writes } = plan(app, Object.keys(FEATURES), { from })
   const written = JSON.parse(writes.find((w) => w.file === "package.json").content)
-  const added = Object.keys({ ...written.dependencies, ...written.devDependencies }).filter((n) => !n.startsWith("@business-ui/"))
+  const added = Object.keys({ ...written.dependencies, ...written.devDependencies }).filter((n) => !n.startsWith("@yumd/business-ui-"))
   assert.deepEqual(Object.fromEntries(added.map((n) => [n, written.dependencies?.[n] ?? written.devDependencies[n]])), INIT_ADDS)
 })
 

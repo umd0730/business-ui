@@ -267,14 +267,14 @@
         "design/ui/andon/andon.tsx#andonSurface"
       ],
       "docs": [
-        "node_modules/@business-ui/react/README.md"
+        "node_modules/@yumd/business-ui-react/README.md"
       ],
       "install": [
         "npx --no-install business-ui-init . --features andon",
         "npm install"
       ],
       "example": [
-        "import { AndonScreen, AndonTile } from \"@business-ui/react/andon\"",
+        "import { AndonScreen, AndonTile } from \"@yumd/business-ui-react/andon\"",
         "",
         "export function Board() {",
         "  return (",
@@ -331,14 +331,14 @@
         "design/ui/andon/andon.tsx#AndonTile"
       ],
       "docs": [
-        "node_modules/@business-ui/react/README.md"
+        "node_modules/@yumd/business-ui-react/README.md"
       ],
       "install": [
         "npx --no-install business-ui-init . --features andon",
         "npm install"
       ],
       "example": [
-        "import { AndonTile } from \"@business-ui/react/andon\"",
+        "import { AndonTile } from \"@yumd/business-ui-react/andon\"",
         "",
         "export function Press() {",
         "  return <AndonTile kind=\"call\" name=\"圧入2\" word=\"呼出\" minutes={3} waiting overdue />",
@@ -394,14 +394,14 @@
         "design/ui/andon/andon.tsx#andonButton"
       ],
       "docs": [
-        "node_modules/@business-ui/react/README.md"
+        "node_modules/@yumd/business-ui-react/README.md"
       ],
       "install": [
         "npx --no-install business-ui-init . --features andon",
         "npm install"
       ],
       "example": [
-        "import { AndonButton } from \"@business-ui/react/andon\"",
+        "import { AndonButton } from \"@yumd/business-ui-react/andon\"",
         "",
         "export function Call({ onCall }: { onCall: () => void }) {",
         "  return <AndonButton kind=\"call\" onClick={onCall}>班長を呼ぶ</AndonButton>",
@@ -457,7 +457,7 @@
         "design/ui/chart/timeline.tsx#useTimeView"
       ],
       "docs": [
-        "node_modules/@business-ui/react/README.md"
+        "node_modules/@yumd/business-ui-react/README.md"
       ],
       "install": [
         "npx --no-install business-ui-init . --features charts",
@@ -465,7 +465,7 @@
       ],
       "example": [
         "import { useState } from \"react\"",
-        "import { Timeline, useTimeView } from \"@business-ui/react/timeline\"",
+        "import { Timeline, useTimeView } from \"@yumd/business-ui-react/timeline\"",
         "",
         "export function Downtime({ now }: { now: number }) {",
         "  const view = useTimeView({ clock: now, start: now - 86_400_000, initial: 28_800_000, min: 3_600_000 })",
@@ -530,14 +530,14 @@
         "design/ui/chart/signal.tsx#SIGNAL_HEIGHT"
       ],
       "docs": [
-        "node_modules/@business-ui/react/README.md"
+        "node_modules/@yumd/business-ui-react/README.md"
       ],
       "install": [
         "npx --no-install business-ui-init . --features charts",
         "npm install"
       ],
       "example": [
-        "import { SignalChart } from \"@business-ui/react/signal-chart\"",
+        "import { SignalChart } from \"@yumd/business-ui-react/signal-chart\"",
         "",
         "export function Force({ from, to }: { from: number; to: number }) {",
         "  return <SignalChart name=\"加圧力\" from={from} to={to} width={640} sample={(t) => 10 + Math.sin(t / 200_000)} low={9} high={10.8} labels={80} />",
@@ -591,14 +591,14 @@
         "design/ui/chart/range-meter.tsx#RangeMeter"
       ],
       "docs": [
-        "node_modules/@business-ui/react/README.md"
+        "node_modules/@yumd/business-ui-react/README.md"
       ],
       "install": [
         "npx --no-install business-ui-init . --features charts",
         "npm install"
       ],
       "example": [
-        "import { RangeMeter } from \"@business-ui/react/range-meter\"",
+        "import { RangeMeter } from \"@yumd/business-ui-react/range-meter\"",
         "",
         "export function Temperature() {",
         "  return <RangeMeter label=\"油温\" value={42} low={20} high={60} unit=\"度\" />",
@@ -654,7 +654,7 @@
         "design/ui/chart/range-chart.tsx#RangeChart"
       ],
       "docs": [
-        "node_modules/@business-ui/react/README.md"
+        "node_modules/@yumd/business-ui-react/README.md"
       ],
       "install": [
         "npx --no-install business-ui-init . --features charts",
@@ -662,7 +662,7 @@
       ],
       "example": [
         "import { useState } from \"react\"",
-        "import { RangeChart, type Range } from \"@business-ui/react/range-chart\"",
+        "import { RangeChart, type Range } from \"@yumd/business-ui-react/range-chart\"",
         "",
         "export function Output() {",
         "  const [range, setRange] = useState<Range>([0, 1])",
@@ -734,14 +734,14 @@
         "design/ui/lib/input.ts#fromTsv"
       ],
       "docs": [
-        "node_modules/@business-ui/input/README.md"
+        "node_modules/@yumd/business-ui-input/README.md"
       ],
       "install": [
         "npx --no-install business-ui-init . --features input",
         "npm install"
       ],
       "example": [
-        "import { isComposing, parseNumber } from \"@business-ui/input\"",
+        "import { isComposing, parseNumber } from \"@yumd/business-ui-input\"",
         "",
         "export function onEnter(e: KeyboardEvent, text: string, submit: (value: number) => void) {",
         "  if (isComposing(e) || e.key !== \"Enter\") return",
@@ -812,7 +812,7 @@
       "example": [
         "// business-ui のリポジトリと npm run new のアプリでは design/catalog/samples/grid.tsx を写す。",
         "// それ以外では TanStack Table を土台にし、編集、貼り付け（fromTsv）、取り消しを作る",
-        "import { fromTsv } from \"@business-ui/input\"",
+        "import { fromTsv } from \"@yumd/business-ui-input\"",
         "",
         "export const pasted = (text: string) => fromTsv(text)"
       ],
@@ -4087,7 +4087,7 @@
       ],
       "example": [
         "import { useState } from \"react\"",
-        "import { isComposing, parseNumber } from \"@business-ui/input\"",
+        "import { isComposing, parseNumber } from \"@yumd/business-ui-input\"",
         "",
         "export function NumberInput({ label, onCommit }: { label: string; onCommit: (value: number) => void }) {",
         "  const [text, setText] = useState(\"\")",
@@ -4333,7 +4333,7 @@
         "npm install"
       ],
       "example": [
-        "import { matches } from \"@business-ui/input\"",
+        "import { matches } from \"@yumd/business-ui-input\"",
         "",
         "export function Search({ query, onChange, names }: { query: string; onChange: (v: string) => void; names: string[] }) {",
         "  return (",
@@ -4397,7 +4397,7 @@
         "npm install"
       ],
       "example": [
-        "import { isComposing } from \"@business-ui/input\"",
+        "import { isComposing } from \"@yumd/business-ui-input\"",
         "",
         "export function TagInput({ tags, onChange }: { tags: string[]; onChange: (t: string[]) => void }) {",
         "  return (",
@@ -4460,7 +4460,7 @@
       ],
       "example": [
         "import { useState } from \"react\"",
-        "import { isComposing } from \"@business-ui/input\"",
+        "import { isComposing } from \"@yumd/business-ui-input\"",
         "",
         "export function InlineEdit({ value, onSave }: { value: string; onSave: (v: string) => void }) {",
         "  const [draft, setDraft] = useState<string | null>(null)",
@@ -4774,7 +4774,7 @@
       ],
       "example": [
         "import { useState } from \"react\"",
-        "import { parseDate } from \"@business-ui/input\"",
+        "import { parseDate } from \"@yumd/business-ui-input\"",
         "",
         "export function DateField({ label, onCommit }: { label: string; onCommit: (date: string) => void }) {",
         "  const [text, setText] = useState(\"\")",
@@ -20982,7 +20982,7 @@
       ],
       "use": "Recharts の図に、色の名前、凡例、指したときの値をそろえる",
       "avoid": [
-        "業務の時系列は @business-ui/react を先に検討する"
+        "業務の時系列は @yumd/business-ui-react を先に検討する"
       ],
       "oss": [
         "shadcn",

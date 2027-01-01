@@ -185,14 +185,14 @@ test("画面の目的と主な作業は、文書の引用だけを渡し、文�
 
 test("部品の利用は、ソースの読み込みと利用者が選んだ案だけを渡す", () => {
   const dir = tempDir("bui-parts-")
-  writeFileSync(join(dir, "package.json"), '{ "dependencies": { "@business-ui/react": "1", "recharts": "1", "react": "19" } }')
+  writeFileSync(join(dir, "package.json"), '{ "dependencies": { "@yumd/business-ui-react": "1", "recharts": "1", "react": "19" } }')
   mkdirSync(join(dir, "src"))
-  writeFileSync(join(dir, "src/a.tsx"), 'import { useState } from "react"\n// import x from "recharts/commented"\nimport { Timeline, useTimeView as view } from "@business-ui/react/timeline"\nimport * as Charts from "recharts"\nimport local from "./local"\nconst lazy = () => import("@business-ui/react/andon")\nimport "unknown-package"\n')
+  writeFileSync(join(dir, "src/a.tsx"), 'import { useState } from "react"\n// import x from "recharts/commented"\nimport { Timeline, useTimeView as view } from "@yumd/business-ui-react/timeline"\nimport * as Charts from "recharts"\nimport local from "./local"\nconst lazy = () => import("@yumd/business-ui-react/andon")\nimport "unknown-package"\n')
   writeFileSync(join(dir, "business-ui.choices.json"), JSON.stringify({ choices: { "confirm-delete": { variant: "hold", by: "user", screen: "受付" }, quantity: { variant: "stepper", by: "ai", reason: "AIの言い分" } } }))
   const parts = partsUsed(dir, { "src/a.tsx": "x" })
   assert.deepEqual(parts.imports, [
-    { from: "@business-ui/react/andon", names: [] },
-    { from: "@business-ui/react/timeline", names: ["Timeline", "useTimeView"] },
+    { from: "@yumd/business-ui-react/andon", names: [] },
+    { from: "@yumd/business-ui-react/timeline", names: ["Timeline", "useTimeView"] },
     { from: "recharts", names: [] },
   ])
   assert.deepEqual(parts.chosenByUser, [{ topic: "confirm-delete", variant: "hold", screen: "受付" }])

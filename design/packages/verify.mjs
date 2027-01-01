@@ -42,14 +42,20 @@ assert.deepEqual(checkLicenses().problems, [])
 step("pack")
 const out = dir("tarballs"), tarballs = pack(out)
 const releaseVersion = JSON.parse(readFileSync(join(root, "design/packages/init/package.json"), "utf8")).version
-assert.equal(tarballs.length, PACKAGES.length)
+const releases = new Map(PACKAGES.map((folder) => {
+  const name = `business-ui-${folder === "business" ? "react" : folder}`
+  return [`yumd-${name}-${releaseVersion}.tgz`, { name: `@yumd/${name}`, folder }]
+}))
+assert.deepEqual(tarballs.map((file) => basename(file)).sort(), [...releases.keys()].sort())
 for (const file of tarballs) {
+  const { name, folder } = releases.get(basename(file))
   const list = tar(file, "-tzf").split(/\r?\n/).filter(Boolean)
   for (const name of ["LICENSE", "README.md", "THIRD_PARTY_NOTICES.md"]) assert.ok(list.includes(`package/${name}`), `${file} に ${name} がない`)
   console.log(`  ${basename(file)}  ${list.length}ファイル`)
   // 配布物は自分のコードと文書だけ。第三者のコード、フォント、画像を同梱しない
   assert.deepEqual(list.filter((f) => /(^|\/)node_modules\/|\.(woff2?|ttf|otf|png|jpe?g|gif|webp|mp4|webm|tgz)$/i.test(f)), [], `${file} に同梱してはいけないファイルがある`)
   const manifest = JSON.parse(tar(file, "-xOzf", "package/package.json"))
+  assert.equal(manifest.name, name, file)
   assert.equal(manifest.license, "MIT", file)
   assert.equal(tar(file, "-xOzf", "package/LICENSE"), readFileSync(join(root, "LICENSE"), "utf8"), file)
   assert.equal(manifest.version, releaseVersion, file)
@@ -57,9 +63,8 @@ for (const file of tarballs) {
   assert.equal(manifest.publishConfig?.access, "public", file)
   assert.ok(!manifest.bundleDependencies && !manifest.bundledDependencies, `${file} が依存を同梱している`)
   // 第三者表示は、記録から作ったものがそのまま入る
-  const folder = manifest.name === "@business-ui/react" ? "business" : manifest.name.split("/")[1]
   assert.equal(tar(file, "-xOzf", "package/THIRD_PARTY_NOTICES.md"), readFileSync(join(root, "design/packages", folder, "THIRD_PARTY_NOTICES.md"), "utf8"), `${file} の第三者表示が違う`)
-  if (!file.includes("business-ui-react")) continue
+  if (folder !== "business") continue
   // 業務部品の配布物に、汎用の部品とそのライブラリが入っていないこと
   const code = list.filter((f) => f.endsWith(".js")).map((f) => tar(file, "-xOzf", f)).join("\n")
   assert.doesNotMatch(code, /radix|class-variance-authority|number-flow|design\/ui\/(?:button|tooltip|grid|input|dialog)\.tsx/)
@@ -68,8 +73,8 @@ for (const file of tarballs) {
 step("init を、空のフォルダから使う")
 const tool = dir("tool"), app = dir("新しい アプリ")
 writeFileSync(join(tool, "package.json"), '{ "private": true }\n')
-npm(tool, "install", join(out, `business-ui-init-${releaseVersion}.tgz`))
-const init = bin(tool, "@business-ui/init", "bin/init.mjs")
+npm(tool, "install", join(out, `yumd-business-ui-init-${releaseVersion}.tgz`))
+const init = bin(tool, "@yumd/business-ui-init", "bin/init.mjs")
 const features = "audit,tokens,andon,charts,input,guide"
 assert.ok(existsSync(join(tool, "node_modules/.bin", windows ? "business-ui-init.cmd" : "business-ui-init")))
 await ok(work, init, app, "--features", features, "--from", out)
@@ -80,7 +85,7 @@ step("init が足した依存のライセンス（この後で足す確認用の
 const licenses = installedProblems(app)
 assert.deepEqual(licenses.problems, [])
 // 開発の依存と、引き込まれる依存まで調べていること
-for (const name of ["@business-ui/init", "@business-ui/audit", "minisearch", "playwright-core", "tailwindcss", "@types/react", "@types/react-dom", "csstype", "scheduler"]) assert.ok(licenses.checked.some((id) => id.startsWith(`${name}@`)), `${name} を調べていない`)
+for (const name of ["@yumd/business-ui-init", "@yumd/business-ui-audit", "minisearch", "playwright-core", "tailwindcss", "@types/react", "@types/react-dom", "csstype", "scheduler"]) assert.ok(licenses.checked.some((id) => id.startsWith(`${name}@`)), `${name} を調べていない`)
 console.log(`  ${licenses.checked.length}件: 適合`)
 
 step("足したパッケージを、型検査してビルドする")
@@ -96,12 +101,12 @@ import type { KeyboardEvent as ReactKeyboardEvent } from "react"
 import { useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
 import { Dialog } from "radix-ui"
-import { isComposing, parseDate } from "@business-ui/input"
-import { AndonScreen, AndonTile } from "@business-ui/react/andon"
-import { RangeChart } from "@business-ui/react/range-chart"
-import { RangeMeter } from "@business-ui/react/range-meter"
-import { SignalChart } from "@business-ui/react/signal-chart"
-import { Timeline, useTimeView } from "@business-ui/react/timeline"
+import { isComposing, parseDate } from "@yumd/business-ui-input"
+import { AndonScreen, AndonTile } from "@yumd/business-ui-react/andon"
+import { RangeChart } from "@yumd/business-ui-react/range-chart"
+import { RangeMeter } from "@yumd/business-ui-react/range-meter"
+import { SignalChart } from "@yumd/business-ui-react/signal-chart"
+import { Timeline, useTimeView } from "@yumd/business-ui-react/timeline"
 
 const now = new Date(2027, 0, 22, 10).getTime(), hour = 3_600_000
 
@@ -193,9 +198,9 @@ assert.match(search("show", "excel-grid"), /^【参考】/)
 // 検索は開発の依存だけに入る
 assert.ok(!existsSync(join(app, "node_modules/design")))
 const production = JSON.parse(runNpm(app, ["ls", "--omit=dev", "--all", "--json"], ["ignore", "pipe", "inherit"]).toString())
-assert.doesNotMatch(JSON.stringify(production), /minisearch|@business-ui\/init/)
+assert.doesNotMatch(JSON.stringify(production), /minisearch|@yumd\/business-ui-init/)
 // 配る部品の実装例は、入れたパッケージだけで型検査が通る
-const { items } = JSON.parse(readFileSync(join(app, "node_modules/@business-ui/init/catalog/components.json"), "utf8"))
+const { items } = JSON.parse(readFileSync(join(app, "node_modules/@yumd/business-ui-init/catalog/components.json"), "utf8"))
 mkdirSync(join(app, "src/examples"))
 for (const item of items.filter((i) => i.kind === "package")) writeFileSync(join(app, `src/examples/${item.id}.tsx`), `${item.example.join("\n")}\n`)
 await ok(app, bin(app, "typescript", "bin/tsc"), "-p", "tsconfig.json")
@@ -205,12 +210,12 @@ step("入れた先で、案をブラウザで比べ、選択を保存して使�
 // 接続と名前解決を失敗にした Node で、入れた命令をそのまま動かす
 const guard = join(work, "no-network.mjs")
 writeFileSync(guard, 'import dns from "node:dns"\nimport net from "node:net"\nconst deny = () => { throw new Error("通信した") }\nnet.Socket.prototype.connect = deny\ndns.lookup = deny\nglobalThis.fetch = deny\n')
-const offline = (...args) => ok(app, "--import", pathToFileURL(guard).href, bin(app, "@business-ui/init", "bin/business-ui.mjs"), ...args)
+const offline = (...args) => ok(app, "--import", pathToFileURL(guard).href, bin(app, "@yumd/business-ui-init", "bin/business-ui.mjs"), ...args)
 const choices = () => JSON.parse(readFileSync(join(app, "business-ui.choices.json"), "utf8"))
 assert.deepEqual(choices(), { version: 1, mode: "smart", animation: "standard", choices: {} })
 const batch = JSON.parse(await offline("batch", "稼働率", "異常履歴"))
 assert.deepEqual(batch.results.map((r) => r.results[0].id), ["operating-rate", "anomaly-history"])
-writeFileSync(join(app, "search-api.mjs"), 'import { createSearcher } from "@business-ui/init/search"\nprocess.stdout.write(createSearcher().search({ query: "稼働率" }).results[0].id)\n')
+writeFileSync(join(app, "search-api.mjs"), 'import { createSearcher } from "@yumd/business-ui-init/search"\nprocess.stdout.write(createSearcher().search({ query: "稼働率" }).results[0].id)\n')
 assert.equal(await ok(app, "search-api.mjs"), "operating-rate")
 rmSync(join(app, "search-api.mjs"))
 assert.match(await offline("preview", "--text"), /confirm-delete: /)
@@ -228,7 +233,7 @@ assert.match(readFileSync(preview, "utf8"), /保存済みの選択/)
 for (const file of ["business-ui-preview.html", "selection.json"]) rmSync(join(app, file))
 // 保存済みの選択は、開いただけや、ほかの案を選んだだけでは変わらない。入れた命令で、画面の命令をそのまま実行する
 const kept = dir("kept")
-await checkSaved({ dir: kept, cli: (...args) => ok(kept, "--import", pathToFileURL(guard).href, bin(app, "@business-ui/init", "bin/business-ui.mjs"), ...args) })
+await checkSaved({ dir: kept, cli: (...args) => ok(kept, "--import", pathToFileURL(guard).href, bin(app, "@yumd/business-ui-init", "bin/business-ui.mjs"), ...args) })
 // 入れた先でも、主な作業に向く候補を探せる
 const showcase = JSON.parse(await offline("search", "--intent", "showcase", "--json"))
 assert.equal(showcase.intent.id, "showcase")
@@ -252,7 +257,7 @@ assert.equal(JSON.parse(await offline("list", "--source", "magic-ui", "--with-ef
 assert.match(await offline("preview", "magicui-dotted-map", "--text"), /magicui-dotted-map/)
 assert.equal(Object.keys(choices().choices).length, 8)
 assert.ok(JSON.parse(await offline("search", "ボタン", "--intent", "input", "--json")).results[0].fitsIntent)
-assert.ok(existsSync(join(app, "node_modules/@business-ui/init/catalog/intents.json")))
+assert.ok(existsSync(join(app, "node_modules/@yumd/business-ui-init/catalog/intents.json")))
 // 単発と一括は、全件への指定と各件の指定を重ねても同じ結果になる
 const one = JSON.parse(await offline("search", "ボタン", "--motion", "smooth", "--expression", "glass", "--json"))
 writeFileSync(join(app, "requests.json"), JSON.stringify([{ query: "ボタン", facets: { expression: ["glass"] } }]))
@@ -261,7 +266,7 @@ assert.deepEqual(many, one)
 rmSync(join(app, "requests.json"))
 
 step("足した監査で調べる")
-const audit = bin(app, "@business-ui/audit", "bin/audit.mjs")
+const audit = bin(app, "@yumd/business-ui-audit", "bin/audit.mjs")
 console.log((await ok(app, audit, "code")).trim())
 writeFileSync(join(app, "src/bad.tsx"), 'export const Bad = () => <div className="p-5">可視化</div>\n')
 const bad = await run(app, audit, "code")
@@ -269,7 +274,7 @@ assert.equal(bad.status, 1, bad.out)
 assert.match(bad.out, /src\/bad\.tsx:1 {2}7段階にない余白/)
 assert.match(bad.out, /空虚な語/)
 rmSync(join(app, "src/bad.tsx"))
-await ok(app, audit, "contrast", "node_modules/@business-ui/tokens/dist/tokens.css")
+await ok(app, audit, "contrast", "node_modules/@yumd/business-ui-tokens/dist/tokens.css")
 await ok(app, audit, "self-test")
 
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2" }
@@ -333,7 +338,7 @@ await button("常設の中").focus()
 assert.equal(await press("-"), home, "ダイアログの中にいる間は動かない")
 
 // Tailwind を使わなくても、data-theme で明暗を固定できる
-const variables = readFileSync(join(app, "node_modules/@business-ui/tokens/dist/variables.css"), "utf8")
+const variables = readFileSync(join(app, "node_modules/@yumd/business-ui-tokens/dist/variables.css"), "utf8")
 await page.emulateMedia({ colorScheme: "light" })
 const background = async (theme) => { await page.setContent(`<html data-theme="${theme}"><style>${variables} body { background: var(--color-bg) }</style><body></body></html>`); return page.evaluate(() => getComputedStyle(document.body).backgroundColor) }
 assert.notEqual(await background("dark"), await background("light"))
@@ -359,7 +364,7 @@ const material = (name) => JSON.parse(readFileSync(join(app, ".business-ui-revie
 const reviewContext = material("context.json")
 assert.equal(material("criteria.json").criteria.length, 8)
 assert.equal(reviewContext.screens[0].purpose, "不明")
-assert.ok(reviewContext.parts.imports.some((i) => i.from === "@business-ui/react/timeline" && i.names.includes("Timeline")))
+assert.ok(reviewContext.parts.imports.some((i) => i.from === "@yumd/business-ui-react/timeline" && i.names.includes("Timeline")))
 for (const c of material("manifest.json").captures) assert.equal(typeof material(c.structure).fields.total, "number", c.id)
 const result = join(app, ".business-ui-review/result.json")
 writeFileSync(result, JSON.stringify(answer(app, { low: "information" })))
@@ -410,14 +415,14 @@ npm(typed, "install")
 npm(typed, "install", "--save-dev", `typescript@${own.devDependencies.typescript}`)
 for (const name of ["react", "@types/react", "lucide-react"]) assert.ok(!existsSync(join(typed, "node_modules", name)), `${name} が入った`)
 const strict = { target: "es2023", module: "nodenext", strict: true, noEmit: true, types: [] }
-writeFileSync(join(typed, "server.ts"), 'import { isComposing, parseNumber } from "@business-ui/input"\nexport const a: boolean = isComposing({ keyCode: 13, isComposing: false })\nexport const b: number | null | undefined = parseNumber("1")\n')
-writeFileSync(join(typed, "browser.ts"), 'import { isComposing } from "@business-ui/input"\nexport const c = (e: KeyboardEvent) => isComposing(e)\n')
+writeFileSync(join(typed, "server.ts"), 'import { isComposing, parseNumber } from "@yumd/business-ui-input"\nexport const a: boolean = isComposing({ keyCode: 13, isComposing: false })\nexport const b: number | null | undefined = parseNumber("1")\n')
+writeFileSync(join(typed, "browser.ts"), 'import { isComposing } from "@yumd/business-ui-input"\nexport const c = (e: KeyboardEvent) => isComposing(e)\n')
 // skipLibCheck を付けず、配布する型の定義そのものも調べる。DOM の型がない構成とある構成の両方で通ること
 for (const [file, lib] of [["server.ts", ["es2023"]], ["browser.ts", ["es2023", "dom"]]]) {
   writeFileSync(join(typed, "tsconfig.json"), JSON.stringify({ compilerOptions: { ...strict, lib }, files: [file] }))
   await ok(typed, bin(typed, "typescript", "bin/tsc"), "-p", "tsconfig.json")
 }
-await ok(typed, "-e", 'import("@business-ui/input").then((m) => { if (m.parseNumber("１，２００") !== 1200 || m.parseTime("930") !== "09:30") process.exit(1) })')
+await ok(typed, "-e", 'import("@yumd/business-ui-input").then((m) => { if (m.parseNumber("１，２００") !== 1200 || m.parseTime("930") !== "09:30") process.exit(1) })')
 // Tailwind CSS v3 の CLI（postcss-import）でも、変数が読み込める
 writeFileSync(join(typed, "tailwind.config.js"), 'export default { content: ["./server.ts"] }\n')
 await ok(typed, bin(typed, "tailwindcss", "lib/cli.js"), "-i", "business-ui.css", "-o", "out.css")
@@ -431,7 +436,7 @@ await ok(work, init, plain, "--features", "audit", "--from", out)
 npm(plain, "install")
 assert.ok(!existsSync(join(plain, "node_modules/react")))
 writeFileSync(join(plain, "business-ui.audit.config.mjs"), readFileSync(join(plain, "business-ui.audit.config.mjs"), "utf8").replace('include: ["src"]', 'include: ["web"]'))
-console.log((await ok(plain, bin(plain, "@business-ui/audit", "bin/audit.mjs"), "code")).trim())
+console.log((await ok(plain, bin(plain, "@yumd/business-ui-audit", "bin/audit.mjs"), "code")).trim())
 
 step("検索とガイドだけを入れたプロジェクトで、AI_GUIDE.md の手順で監査を足す")
 const later = dir("later")
@@ -439,7 +444,7 @@ mkdirSync(join(later, "src"))
 writeFileSync(join(later, "src/app.js"), 'document.body.textContent = "見積を依頼"\n')
 await ok(work, init, later, "--features", "guide", "--from", out)
 npm(later, "install")
-assert.ok(!existsSync(join(later, "node_modules/@business-ui/audit")))
+assert.ok(!existsSync(join(later, "node_modules/@yumd/business-ui-audit")))
 const [, add] = /`npx --no-install (business-ui-init [^`]+ --from <tgzのフォルダ>)`/.exec(readFileSync(join(later, "business-ui/AI_GUIDE.md"), "utf8"))
 runNpm(later, ["exec", "--offline", "--no", "--", ...add.split(" ").map((w) => (w === "<tgzのフォルダ>" ? out : w))], ["ignore", "ignore", "inherit"])
 npm(later, "install")

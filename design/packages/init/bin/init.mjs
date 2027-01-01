@@ -69,6 +69,10 @@ export function plan(target, requested, { from, choiceMode } = {}) {
   let pkg
   try { pkg = json === null ? { name: basename(target).toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^[-._]+|-+$/g, "") || "app", version: "0.0.0", private: true, type: "module" } : JSON.parse(json) }
   catch (e) { throw new Error(`package.json を読めない: ${e.message}`) }
+  const declared = (name) => ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"].some((k) => pkg[k]?.[name])
+  // パッケージ名が替わってもコマンド名は同じ。両方の版が入る前に、依存の移行を案内する
+  const legacy = ["audit", "tokens", "react", "input", "init"].map((name) => `@business-ui/${name}`).filter(declared)
+  if (legacy.length) throw new Error(`package.json に旧名の依存がある（${legacy.join("、")}）。旧名の依存を削除し、アプリの import を @yumd/business-ui-<名前> に直してから、もう一度 business-ui-init を実行する`)
   const features = resolveFeatures([...(pkg.businessUiFeatures ?? []), ...requested])
   const has = (f) => features.includes(f)
   if (choiceMode !== undefined && !has("guide")) throw new Error("--choice-mode は、guide の機能と一緒に指定する")
@@ -83,7 +87,6 @@ export function plan(target, requested, { from, choiceMode } = {}) {
   if (has("tokens")) requireMajor("tailwindcss", 4, "tokens（Tailwind CSS v3 のアプリは variables）")
 
   /* ---------- package.json ---------- */
-  const declared = (name) => ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"].some((k) => pkg[k]?.[name])
   const depend = (kind, name, version) => { if (!declared(name)) pkg[kind] = { ...pkg[kind], [name]: version } }
   const ours = (kind, name) => {
     if (!from) {
@@ -108,20 +111,20 @@ export function plan(target, requested, { from, choiceMode } = {}) {
   }
 
   if (has("audit")) {
-    ours("devDependencies", "@business-ui/audit")
+    ours("devDependencies", "@yumd/business-ui-audit")
     script("audit:ui", "business-ui-audit code")
     script("audit:screen", "business-ui-audit screen")
     script("audit:review:prepare", "business-ui-audit review prepare")
     script("audit:review:record", "business-ui-audit review record")
     script("audit:verify", "business-ui-audit verify")
   }
-  if (has("tokens") || has("variables")) ours("dependencies", "@business-ui/tokens")
+  if (has("tokens") || has("variables")) ours("dependencies", "@yumd/business-ui-tokens")
   if (has("tokens")) depend("devDependencies", "tailwindcss", "^4.3.0")
-  if (has("input")) ours("dependencies", "@business-ui/input")
+  if (has("input")) ours("dependencies", "@yumd/business-ui-input")
   // 部品の検索は、このパッケージ自身を開発の依存に入れて手元で動かす。アプリの実行時の依存にはしない
   if (has("guide")) { ours("devDependencies", own.name); script("business-ui", "business-ui") }
   if (has("andon") || has("charts")) {
-    ours("dependencies", "@business-ui/react")
+    ours("dependencies", "@yumd/business-ui-react")
     for (const name of ["react", "react-dom"]) depend("dependencies", name, "^19.0.0")
     for (const name of ["@types/react", "@types/react-dom"]) depend("devDependencies", name, "^19.0.0")
   }
@@ -149,11 +152,11 @@ export function plan(target, requested, { from, choiceMode } = {}) {
   }
 
   if (has("tokens")) {
-    stylesheet(['@import "tailwindcss";', '@import "@business-ui/tokens/tokens.css";', '@import "@business-ui/tokens/base.css";', ...(has("andon") || has("charts") ? ['@import "@business-ui/react/styles.css";'] : [])])
+    stylesheet(['@import "tailwindcss";', '@import "@yumd/business-ui-tokens/tokens.css";', '@import "@yumd/business-ui-tokens/base.css";', ...(has("andon") || has("charts") ? ['@import "@yumd/business-ui-react/styles.css";'] : [])])
     notes.push("business-ui.css をアプリの入口で読み込み、ビルドに Tailwind CSS v4 のプラグイン（@tailwindcss/vite か @tailwindcss/postcss）を設定する")
     notes.push("tokens.css は Tailwind 標準の色、余白、文字サイズを無効にする。標準のクラスを使い続けるアプリは、tokens ではなく variables を選ぶ")
   } else if (has("variables")) {
-    stylesheet(['@import "@business-ui/tokens/variables.css";'])
+    stylesheet(['@import "@yumd/business-ui-tokens/variables.css";'])
     notes.push("business-ui.css をアプリの入口で読み込み、var(--color-brand) などの変数を使う")
   }
   if (has("audit")) {
@@ -176,7 +179,7 @@ export default {
 }
 `)
     const current = read("business-ui.audit.config.mjs")
-    if (current === null) notes.push("business-ui.audit.config.mjs の screen.pages に手元のデモの画面を書く。書くまで audit:verify は通らない。終える前に audit:review:prepare、別のAIの審査、audit:review:record、audit:verify（手順は node_modules/@business-ui/audit/README.md の「独立レビュー」）")
+    if (current === null) notes.push("business-ui.audit.config.mjs の screen.pages に手元のデモの画面を書く。書くまで audit:verify は通らない。終える前に audit:review:prepare、別のAIの審査、audit:review:record、audit:verify（手順は node_modules/@yumd/business-ui-audit/README.md の「独立レビュー」）")
     else if (!/\breview\s*:/.test(current)) notes.push("business-ui.audit.config.mjs に review がないので、独立レビューは agent として扱う。機械の監査だけにするなら review: { mode: \"off\" } を足す")
     if (!dirs.length) notes.push("監査は src を調べる。コードの場所が違えば business-ui.audit.config.mjs の include を直す。場所がないと監査は失敗する")
   }
@@ -254,7 +257,7 @@ export function apply(target, writes) {
 const list = () => Object.entries(FEATURES).map(([name, f], i) => `  ${i + 1}. ${name.padEnd(10)}${f.label}${f.needs ? `（${f.needs.join("、")} も入る）` : ""}`).join("\n")
 const usage = () => `使い方: business-ui-init [フォルダ] --features <機能,機能> [--from <tgzのフォルダ>] [--choice-mode smart|ask|auto] [--dry-run]
 
---from を省くと、@business-ui の依存に init と同じ版（${own.version}）を指定する。npm install でレジストリから取得する
+--from を省くと、@yumd/business-ui-* の依存に init と同じ版（${own.version}）を指定する。npm install でレジストリから取得する
 --from を指定すると、同じ版の tgz を business-ui/vendor/ に写して使う
 
 --choice-mode は、操作の案の決め方（guide と一緒に使う。既定は smart。非対話でも聞かない）:

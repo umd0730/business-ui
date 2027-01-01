@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs"
 import { join, relative, resolve } from "node:path"
 import { buttonWords, wordRules } from "./words.mjs"
 
-/** 規則の組。wording=日本語の文言、input=日本語入力、visual=見た目の作り、tokens=@business-ui/tokens の使い方、components=共通部品の使い方 */
+/** 規則の組。wording=日本語の文言、input=日本語入力、visual=見た目の作り、tokens=@yumd/business-ui-tokens の使い方、components=共通部品の使い方 */
 export const PRESETS = ["wording", "input", "visual", "tokens", "components"]
 /** どのアプリでも使える組。tokens と components は、その仕組みを入れたアプリだけで使う */
 export const DEFAULT_PRESETS = ["wording", "input", "visual"]

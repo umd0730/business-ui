@@ -1,5 +1,5 @@
 {
-  "name": "@business-ui/init",
+  "name": "@yumd/business-ui-init",
   "version": "0.1.0",
   "publishConfig": { "access": "public" },
   "description": "業務アプリに、監査、トークン、業務部品、AI実装ガイド、部品の検索を組み合わせて足す",

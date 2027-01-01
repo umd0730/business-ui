@@ -22,11 +22,11 @@
 
 | パッケージ | 正本 | 配り方 |
 |---|---|---|
-| `@business-ui/audit` | `design/packages/audit`（`design/scripts` はここを呼ぶ） | そのまま |
-| `@business-ui/tokens` | `design/ui/styles` | `npm pack` のときに生成 |
-| `@business-ui/react` | `design/ui` の業務部品 | `npm pack` のときにビルド |
-| `@business-ui/input` | `design/ui/lib/input.ts` | `npm pack` のときにビルド |
-| `@business-ui/init` | `design/packages/init` | そのまま |
+| `@yumd/business-ui-audit` | `design/packages/audit`（`design/scripts` はここを呼ぶ） | そのまま |
+| `@yumd/business-ui-tokens` | `design/ui/styles` | `npm pack` のときに生成 |
+| `@yumd/business-ui-react` | `design/ui` の業務部品 | `npm pack` のときにビルド |
+| `@yumd/business-ui-input` | `design/ui/lib/input.ts` | `npm pack` のときにビルド |
+| `@yumd/business-ui-init` | `design/packages/init` | そのまま |
 
 `design/ui`、`design/catalog`、`src` のコードは変えていない。今の見本、参考例、`npm run new` は、そのまま使える。
 
@@ -110,12 +110,12 @@ Motion-Primitives と Tremor Raw は、下の外部の参考部品として持�
 
 | ファイル | 名前 | 配る場所と理由 |
 |---|---|---|
-| `andon/andon.tsx` | `AndonScreen` `AndonTile` `AndonButton` `andonSurface` `andonButton` | `@business-ui/react/andon`。現場に掲示する画面の色、文字の大きさ、点滅の条件は業務の取り決めで、汎用のOSSにない |
-| `chart/timeline.tsx` | `Timeline` `useTimeView` | `@business-ui/react/timeline`。設備の状態を同じ時間軸に並べ、時刻に吸い付き、現在を追う操作をまとめている |
-| `chart/signal.tsx` | `SignalChart` `SIGNAL_HEIGHT` | `@business-ui/react/signal-chart`。間引いても異常が消えない描き方と、管理値の範囲の見せ方が業務に固有 |
-| `chart/range-meter.tsx` | `RangeMeter` | `@business-ui/react/range-meter`。SignalChart と同じ管理値の見せ方 |
-| `chart/range-chart.tsx` | `RangeChart` | `@business-ui/react/range-chart`。月ごとの実績と比較対象を見比べ、期間を選ぶ操作が業務に固有 |
-| `lib/input.ts` | `isComposing` `toHalfWidth` `matches` `parseNumber` `parseDate` `parseTime` `toTsv` `fromTsv` | `@business-ui/input`。日本語入力、全角、省略した日付と時刻、Excelとのやり取りの受け方 |
+| `andon/andon.tsx` | `AndonScreen` `AndonTile` `AndonButton` `andonSurface` `andonButton` | `@yumd/business-ui-react/andon`。現場に掲示する画面の色、文字の大きさ、点滅の条件は業務の取り決めで、汎用のOSSにない |
+| `chart/timeline.tsx` | `Timeline` `useTimeView` | `@yumd/business-ui-react/timeline`。設備の状態を同じ時間軸に並べ、時刻に吸い付き、現在を追う操作をまとめている |
+| `chart/signal.tsx` | `SignalChart` `SIGNAL_HEIGHT` | `@yumd/business-ui-react/signal-chart`。間引いても異常が消えない描き方と、管理値の範囲の見せ方が業務に固有 |
+| `chart/range-meter.tsx` | `RangeMeter` | `@yumd/business-ui-react/range-meter`。SignalChart と同じ管理値の見せ方 |
+| `chart/range-chart.tsx` | `RangeChart` | `@yumd/business-ui-react/range-chart`。月ごとの実績と比較対象を見比べ、期間を選ぶ操作が業務に固有 |
+| `lib/input.ts` | `isComposing` `toHalfWidth` `matches` `parseNumber` `parseDate` `parseTime` `toTsv` `fromTsv` | `@yumd/business-ui-input`。日本語入力、全角、省略した日付と時刻、Excelとのやり取りの受け方 |
 | `grid.tsx` | `Grid` `openGroups` | **未パッケージ**。日本語変換を保ったままExcelと同じ操作ができる表。汎用部品（Button、Calendar、Checkbox、ErrorMessage、motion）に依存し、そのまま束ねると丸ごとの複製になるため、まだパッケージにしていない |
 
 ### OSSで代替（32件）

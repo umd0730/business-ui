@@ -1,5 +1,5 @@
 // 保存した操作の案（business-ui.choices.json）が、後で使い回せる形かを調べる。
-// テーマと案の名前は @business-ui/init が持つので、ここでは形だけを見る。名前は `business-ui choices --check` が調べる
+// テーマと案の名前は @yumd/business-ui-init が持つので、ここでは形だけを見る。名前は `business-ui choices --check` が調べる
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
@@ -9,7 +9,7 @@ const MODES = ["smart", "ask", "auto"], ANIMATIONS = ["standard", "reduced", "no
 const KEYS = ["variant", "by", "reason", "animation", "provisional", "screen", "decidedAt"]
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v)
 
-/** fail(場所, 内容) を呼ぶ。返り値は仮決めの件数。ファイルがなければ何もしない。形の条件は、@business-ui/init の読み込みと同じにする */
+/** fail(場所, 内容) を呼ぶ。返り値は仮決めの件数。ファイルがなければ何もしない。形の条件は、@yumd/business-ui-init の読み込みと同じにする */
 export function checkChoices(root, { fail }) {
   const file = join(root, CHOICES_FILE)
   if (!existsSync(file)) return 0

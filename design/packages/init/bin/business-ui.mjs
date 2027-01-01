@@ -125,7 +125,7 @@ function localize(item, { cwd, samples, parts, shadcn, libraries }) {
     if (item.kind === "package") {
       // 配布パッケージは design/ui から作っているので、読み込み先を替えるだけで同じに使える
       const modules = new Map(parts.filter((p) => p.package).map((p) => [p.package, moduleName(p.module)]))
-      example = item.example.map((line) => line.replace(/"(@business-ui\/[^"]+)"/, (_, from) => `"${modules.get(from)}"`))
+      example = item.example.map((line) => line.replace(/"(@yumd\/business-ui-[^"]+)"/, (_, from) => `"${modules.get(from)}"`))
     } else {
       const byModule = Map.groupBy(item.parts, (p) => p.split("#")[0]) // モジュールごとに1行
       example = [

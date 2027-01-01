@@ -1,5 +1,5 @@
 {
-  "name": "@business-ui/react",
+  "name": "@yumd/business-ui-react",
   "version": "0.1.0",
   "publishConfig": { "access": "public" },
   "description": "製造業の業務に特化した部品。現場表示（アンドン）、時間軸、管理値の図",
@@ -25,11 +25,11 @@
     "tailwind-merge": "^3.7.3"
   },
   "peerDependencies": {
-    "@business-ui/tokens": "^0.1.0",
+    "@yumd/business-ui-tokens": "^0.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "peerDependenciesMeta": {
-    "@business-ui/tokens": { "optional": true }
+    "@yumd/business-ui-tokens": { "optional": true }
   }
 }

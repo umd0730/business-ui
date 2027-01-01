@@ -1,9 +1,9 @@
-# @business-ui/tokens
+# @yumd/business-ui-tokens
 
 製造業の業務アプリ向けのデザイントークン。部品やフレームワークに依存しない。
 
 ```bash
-npm install --save-exact @business-ui/tokens@0.1.0
+npm install --save-exact @yumd/business-ui-tokens@0.1.0
 ```
 
 | ファイル | 内容 | 使う場面 |
@@ -15,8 +15,8 @@ npm install --save-exact @business-ui/tokens@0.1.0
 
 ```css
 @import "tailwindcss";
-@import "@business-ui/tokens/tokens.css";
-@import "@business-ui/tokens/base.css";
+@import "@yumd/business-ui-tokens/tokens.css";
+@import "@yumd/business-ui-tokens/base.css";
 ```
 
 **`tokens.css` は Tailwind 標準の色、余白、影、文字サイズをすべて無効にする。** 範囲外のクラス（`p-5`、`text-sm`、`bg-red-500` など）は生成されない。
@@ -27,6 +27,6 @@ npm install --save-exact @business-ui/tokens@0.1.0
 - 色は `oklch()` と `light-dark()` で書いている。Chrome、Edge 123以降、Firefox 120以降、Safari 17.5以降
 - フォントは同梱しない。`Inter` と `BIZ UDPGothic` を想定する。必要なら `@fontsource/inter` と `@fontsource/biz-udpgothic`（SIL OFL 1.1）を入れる
 
-色を変えたら `npx --no-install business-ui-audit contrast <CSS>` でコントラスト比を確かめる（`@business-ui/audit` を入れたプロジェクトで）。
+色を変えたら `npx --no-install business-ui-audit contrast <CSS>` でコントラスト比を確かめる（`@yumd/business-ui-audit` を入れたプロジェクトで）。
 
 このパッケージの中身は、[business-ui](https://github.com/umd0730/business-ui) の `design/ui/styles` から作る。

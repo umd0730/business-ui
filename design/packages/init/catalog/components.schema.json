@@ -142,7 +142,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "pattern": "^(https://|node_modules/@business-ui/)"
+              "pattern": "^(https://|node_modules/@yumd/business-ui-)"
             }
           },
           "install": {

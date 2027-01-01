@@ -1,2 +1,2 @@
-/* tailwindcss、@business-ui/tokens の tokens.css と base.css の後に読み込む。部品が使うクラスを Tailwind に作らせる */
+/* tailwindcss、@yumd/business-ui-tokens の tokens.css と base.css の後に読み込む。部品が使うクラスを Tailwind に作らせる */
 @source "./";

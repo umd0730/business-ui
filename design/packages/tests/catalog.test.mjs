@@ -43,7 +43,7 @@ test("配る業務部品は、独自維持の分類と一致する", () => {
   const packaged = parts.filter((p) => p.package)
   assert.ok(packaged.every((p) => p.class === "keep"))
   // 日本語の入力は React に依存しないので、別のパッケージで配る
-  const modules = { ...Object.fromEntries(Object.entries(entries).map(([e, file]) => [`@business-ui/react/${e}`, file])), "@business-ui/input": "lib/input.ts" }
+  const modules = { ...Object.fromEntries(Object.entries(entries).map(([e, file]) => [`@yumd/business-ui-react/${e}`, file])), "@yumd/business-ui-input": "lib/input.ts" }
   assert.deepEqual(packaged.map((p) => p.package).sort(), Object.keys(modules).sort())
   for (const p of packaged) assert.equal(p.module, `design/ui/${modules[p.package]}`)
   assert.deepEqual(Object.keys(json("design/packages/business/package.json").exports).filter((k) => !/json|css/.test(k)).sort(), Object.keys(entries).map((e) => `./${e}`).sort())
@@ -85,15 +85,18 @@ test("依存はすべて、権利表示に載っている", () => {
 test("各パッケージに MIT のライセンス文があり、配布物に入る", () => {
   const license = readFileSync(join(root, "LICENSE"), "utf8")
   assert.equal(json("package.json").private, true)
-  for (const name of PACKAGES) {
-    const dir = `design/packages/${name}`, pkg = json(`${dir}/package.json`)
+  const manifests = PACKAGES.map((folder) => json(`design/packages/${folder}/package.json`))
+  for (const [index, name] of PACKAGES.entries()) {
+    const dir = `design/packages/${name}`, pkg = manifests[index]
+    assert.equal(pkg.name, `@yumd/business-ui-${name === "business" ? "react" : name}`)
     assert.equal(readFileSync(join(root, dir, "LICENSE"), "utf8"), license, name)
     assert.equal(pkg.license, "MIT")
     assert.ok(pkg.files.includes("LICENSE"))
     assert.ok(pkg.files.includes("THIRD_PARTY_NOTICES.md"), name)
     const notices = readFileSync(join(root, dir, "THIRD_PARTY_NOTICES.md"), "utf8")
-    // 同じ組織の自分のパッケージは、第三者ではない
-    for (const d of Object.keys({ ...pkg.dependencies, ...pkg.peerDependencies })) if (!d.startsWith("@business-ui/")) assert.ok(notices.includes(d), `${name}: ${d}`)
+    // このリポジトリから配るパッケージ以外は第三者表示に載せる
+    for (const d of Object.keys({ ...pkg.dependencies, ...pkg.peerDependencies }))
+      if (!manifests.some((manifest) => manifest.name === d)) assert.ok(notices.includes(d), `${name}: ${d}`)
     assert.ok(existsSync(join(root, dir, "README.md")))
     assert.notEqual(pkg.private, true, name)
     assert.equal(pkg.publishConfig?.access, "public", name)

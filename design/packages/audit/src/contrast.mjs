@@ -1,4 +1,4 @@
-// @business-ui/tokens の色名を使ったトークンCSSの、コントラスト比と色の近さを調べる
+// @yumd/business-ui-tokens の色名を使ったトークンCSSの、コントラスト比と色の近さを調べる
 
 const parse = (s) => s.match(/oklch\(([\d.]+) ([\d.]+) ([\d.]+)/).slice(1).map(Number)
 /** 色の名前と値の組。ほかの色を指すものは、指す先の名前を入れる */

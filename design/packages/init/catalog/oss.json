@@ -43,7 +43,7 @@
       "caveats": [
         "npm の shadcn はコピー用の道具で、部品のライブラリではない",
         "components.json と @/ の別名が先に要る。shadcn init は CSS を書き換えるので、business-ui.css とは別のファイルを指定する",
-        "@business-ui/tokens と監査を入れたアプリでは、取り込んだままのコードは監査に不適合になる（色の名前、余白、影、文字の太さ、任意値）。直す量が合わないときは radix-ui などを直接使う"
+        "@yumd/business-ui-tokens と監査を入れたアプリでは、取り込んだままのコードは監査に不適合になる（色の名前、余白、影、文字の太さ、任意値）。直す量が合わないときは radix-ui などを直接使う"
       ],
       "version": "4.24.1",
       "checkedAt": "2026-12-31"
@@ -124,7 +124,7 @@
       "status": "recommended",
       "distribution": "npm",
       "purpose": "スタイル",
-      "usage": "@business-ui/tokens の tokens.css を読み込む",
+      "usage": "@yumd/business-ui-tokens の tokens.css を読み込む",
       "rules": [
         "tokens.css は標準の値を無効にする。既存のアプリでは variables.css を使う"
       ],
@@ -394,7 +394,7 @@
       "purpose": "図",
       "usage": "一般的な棒と折れ線の図",
       "rules": [
-        "業務の図は @business-ui/react を先に検討する",
+        "業務の図は @yumd/business-ui-react を先に検討する",
         "色はトークンを使う"
       ],
       "caveats": [],
@@ -940,7 +940,7 @@
       "purpose": "工程と予定",
       "usage": "行ごとの予定を時間軸で動かす",
       "rules": [
-        "状態の表示だけなら @business-ui/react の Timeline を使う"
+        "状態の表示だけなら @yumd/business-ui-react の Timeline を使う"
       ],
       "caveats": [
         "React の部品ではない。vis-data などの peer が要る"

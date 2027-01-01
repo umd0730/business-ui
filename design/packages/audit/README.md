@@ -1,11 +1,11 @@
-# @business-ui/audit
+# @yumd/business-ui-audit
 
 AIが作った業務画面を、ソースコードと実際の画面の両方から調べる監査。アプリの構成、フレームワーク、部品を問わない。指摘の文は日本語。
 
 公開後、アプリのフォルダで監査パッケージを入れる。`business-ui-init --features audit` を使うと、設定のひな形と npm スクリプトも入る。
 
 ```bash
-npm install --save-dev --save-exact @business-ui/audit@0.1.0
+npm install --save-dev --save-exact @yumd/business-ui-audit@0.1.0
 ```
 
 `--no-install` を付けて、アプリに入れたコマンドを実行する。
@@ -29,12 +29,12 @@ npx --no-install business-ui-audit verify      # 機械の監査と、独立レ�
 | `wording` | 日本語の文言。用語の揺れ、空虚な語、設計用語、全角英数字 | 画面の文言が日本語 |
 | `input` | `Enter` を扱うファイルで、日本語変換中の判定があるか | どのアプリでも |
 | `visual` | 左端の色線、グラデーション、重なったダイアログ | どのアプリでも |
-| `tokens` | `@business-ui/tokens` にない色、余白、影、動き | トークンを入れたアプリだけ |
+| `tokens` | `@yumd/business-ui-tokens` にない色、余白、影、動き | トークンを入れたアプリだけ |
 | `components` | 読み込みと動きを、画面ごとに作っていないか | 共通部品があるアプリ |
 
 行に `audit-ignore` と書くと、その行は調べない（文字列の規則だけ）。
 
-`code` は、プロジェクトに `business-ui.choices.json`（`@business-ui/init` の操作の案の選択）があれば、組の指定に関係なく、形と、AIが選んだ理由の有無も調べる。仮決めは件数を知らせる。
+`code` は、プロジェクトに `business-ui.choices.json`（`@yumd/business-ui-init` の操作の案の選択）があれば、組の指定に関係なく、形と、AIが選んだ理由の有無も調べる。仮決めは件数を知らせる。
 
 ## 設定
 
@@ -48,7 +48,7 @@ export default {
     presets: ["wording", "input", "visual"],
     exclude: ["tokens.css"],
     extraRules: [[/旧システム/, "使わない呼び名"]],
-    contrast: undefined,        // @business-ui/tokens の色名を使うCSS
+    contrast: undefined,        // @yumd/business-ui-tokens の色名を使うCSS
     builtCss: undefined,        // ビルドしたCSSのフォルダ。指定すると、.tsx .jsx .vue .svelte に書いたクラスがCSSにあるかを調べる
     // 共通部品があるのに画面で自作した場所を調べる
     components: { instead: { button: "自分の Button" }, describe: (use) => `${use} を使う` },
@@ -140,17 +140,19 @@ review: {
 
 ### 道具を入れ替えるとき
 
+旧名で導入したアプリは、[init の README](../init/README.md#旧名から移行する) の手順でパッケージ名を移行する。
+
 npm から導入した場合は、監査と `init` を使う版にそろえる。たとえば両方を `0.1.0` にそろえる場合は次のように実行する。
 
 ```bash
-npm install --save-dev --save-exact @business-ui/audit@0.1.0 @business-ui/init@0.1.0
+npm install --save-dev --save-exact @yumd/business-ui-audit@0.1.0 @yumd/business-ui-init@0.1.0
 ```
 
 手元で同じ版の tgz を詰め直したときは、`business-ui-init` を `--from` で実行すると、写した tgz との違いを知らせる。新しい tgz を `business-ui/vendor/` に写してから入れ直す。
 
 ```bash
-cp <tgzのフォルダ>/business-ui-{audit,init}-0.1.0.tgz business-ui/vendor/
-npm install --save-dev ./business-ui/vendor/business-ui-audit-0.1.0.tgz ./business-ui/vendor/business-ui-init-0.1.0.tgz
+cp <tgzのフォルダ>/yumd-business-ui-{audit,init}-0.1.0.tgz business-ui/vendor/
+npm install --save-dev ./business-ui/vendor/yumd-business-ui-audit-0.1.0.tgz ./business-ui/vendor/yumd-business-ui-init-0.1.0.tgz
 ```
 
 指示や基準が変われば、前の記録は古くなる。`prepare` から審査し直す。未解決の指摘と実装した会話のIDは引き継ぐので、`business-ui/review.json` は消さない。前の版で作った `.business-ui-review/` には入力した値が残っていることがあるので、`prepare` で作り直すか消す。

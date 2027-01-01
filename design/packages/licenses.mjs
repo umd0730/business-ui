@@ -22,7 +22,6 @@ const START = "<!-- licenses:start（npm run licenses -- update で作る。手�
 const END = "<!-- licenses:end -->"
 
 const json = (base, file) => JSON.parse(readFileSync(join(base, file), "utf8"))
-const own = (name) => name.startsWith("@business-ui/")
 
 export function load(base = root) {
   return {
@@ -84,12 +83,12 @@ export function closure(packages, names) {
 }
 
 /** 配るパッケージが直接入れる第三者のパッケージと版の指定 */
-const rangesOf = (pkg) => [pkg.peerDependencies, pkg.dependencies, pkg.optionalDependencies]
-  .flatMap((group) => Object.entries(group ?? {})).filter(([n]) => !own(n))
-const runtimeOf = (pkg) => rangesOf(pkg).map(([n]) => n)
+const rangesOf = (data, pkg) => [pkg.peerDependencies, pkg.dependencies, pkg.optionalDependencies]
+  .flatMap((group) => Object.entries(group ?? {}))
+  .filter(([name]) => !Object.values(data.packages).some((packaged) => packaged.name === name))
 /** 配る側の指定の全件。[どこの指定か, 名前, 範囲] */
 const shippedRanges = (data) => [
-  ...Object.entries(data.packages).flatMap(([folder, pkg]) => rangesOf(pkg).map(([n, range]) => [`packages/${folder}`, n, range])),
+  ...Object.entries(data.packages).flatMap(([folder, pkg]) => rangesOf(data, pkg).map(([n, range]) => [`packages/${folder}`, n, range])),
   ...Object.entries(INIT_ADDS).map(([n, range]) => ["business-ui-init", n, range]),
 ]
 /** 配る側が入れる第三者のパッケージ（全パッケージの依存と、init が足すもの） */
@@ -334,7 +333,7 @@ function blocks(data) {
     ].join("\n"),
   }
   for (const [name, pkg] of Object.entries(data.packages)) {
-    const entries = entriesOf(data, closure(data.rootLock, runtimeOf(pkg)).keys)
+    const entries = entriesOf(data, closure(data.rootLock, rangesOf(data, pkg).map(([dependency]) => dependency)).keys)
     const parts = entries.length
       ? ["このパッケージは第三者のコードを含まず、次を npm の依存として取得する。", "", dependencyTable(data, entries)]
       : ["このパッケージは第三者のコードを含まず、第三者の実行時の依存もない。"]

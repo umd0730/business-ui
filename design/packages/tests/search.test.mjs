@@ -185,7 +185,7 @@ test("business-ui の機能で入る第三者のライブラリは、パッケ�
 test("実装例が読み込むものは、導入の命令で入る", () => {
   // react と react-dom は、どのアプリにもある。型だけのパッケージは数えない
   const base = ["react", "react-dom"]
-  const feature = { "@business-ui/input": "input", "@business-ui/react": "charts|andon" }
+  const feature = { "@yumd/business-ui-input": "input", "@yumd/business-ui-react": "charts|andon" }
   for (const item of catalog.items) {
     const install = (item.install ?? []).join("\n")
     for (const [, specifier] of item.example.join("\n").matchAll(/^import (?:[^"]*? from )?"([^"]+)"/gm)) {
@@ -297,7 +297,7 @@ test("design/ui のあるプロジェクトには、そこで実行できる導�
   assert.ok(replaced.length > 80)
   for (const r of localRecords) {
     const text = [...r.example, ...(r.install ?? []), ...r.docs].join("\n")
-    assert.doesNotMatch(text, /business-ui-init|shadcn@|@business-ui\/|node_modules|["']@\//, r.id)
+    assert.doesNotMatch(text, /business-ui-init|shadcn@|@yumd\/business-ui-|node_modules|["']@\//, r.id)
     for (const command of r.install ?? []) assert.match(command, /^npm install /, r.id)
     for (const path of [...r.docs.filter((d) => d.startsWith("design/")), ...(r.parts ?? []).map((p) => p.split("#")[0])]) assert.ok(existsSync(join(root, path)), `${r.id}: ${path}`)
   }
@@ -319,7 +319,7 @@ test("design/ui のあるプロジェクトに出す実装例が、型検査を�
 test("未公開の名前を、レジストリから実行する書き方で案内しない", () => {
   const files = (folder) => readdirSync(folder, { withFileTypes: true }).flatMap((e) => (["node_modules", "dist", "tests"].includes(e.name) ? [] : e.isDirectory() ? files(join(folder, e.name)) : /\.(md|mjs|json)$/.test(e.name) ? [join(folder, e.name)] : []))
   const targets = [...files(join(root, "design/packages")), ...files(join(root, "design/starter")), join(root, "README.md"), join(root, "AGENTS.md")]
-  const found = targets.flatMap((f) => readFileSync(f, "utf8").split("\n").flatMap((line, n) => (/\bnpx\s+(?!--no-install\s)(?:-\S+\s+)*@?business-ui/.test(line) && !/使わない|おそれ/.test(line) ? [`${relative(root, f)}:${n + 1}  ${line.trim()}`] : [])))
+  const found = targets.flatMap((f) => readFileSync(f, "utf8").split("\n").flatMap((line, n) => (/\bnpx\s+(?!--no-install\s)(?:-\S+\s+)*(?:business-ui|@yumd\/business-ui-)/.test(line) && !/使わない|おそれ/.test(line) ? [`${relative(root, f)}:${n + 1}  ${line.trim()}`] : [])))
   assert.deepEqual(found, [])
 })
 

@@ -10,7 +10,7 @@ import { build as vite } from "vite"
 const here = fileURLToPath(new URL(".", import.meta.url))
 const ui = join(here, "../../ui")
 
-/** 配る入口。名前がそのまま @business-ui/react/<名前> になる */
+/** 配る入口。名前がそのまま @yumd/business-ui-react/<名前> になる */
 export const entries = {
   andon: "andon/andon.tsx",
   timeline: "chart/timeline.tsx",

@@ -1,30 +1,30 @@
-# @business-ui/react
+# @yumd/business-ui-react
 
-製造業の業務に特化した部品だけを配る。ボタン、入力欄、ダイアログなどの汎用の部品は含まない。汎用の部品は、OSSの一覧（`@business-ui/init` の `catalog/oss.json`）から選ぶ。
+製造業の業務に特化した部品だけを配る。ボタン、入力欄、ダイアログなどの汎用の部品は含まない。汎用の部品は、OSSの一覧（`@yumd/business-ui-init` の `catalog/oss.json`）から選ぶ。
 
 | 読み込み | 内容 |
 |---|---|
-| `@business-ui/react/andon` | `AndonScreen`、`AndonTile`、`AndonButton`、`andonButton`、`andonSurface`。現場に掲示する画面 |
-| `@business-ui/react/timeline` | `Timeline`、`useTimeView`。設備の状態を同じ時間軸に並べる |
-| `@business-ui/react/signal-chart` | `SignalChart`、`SIGNAL_HEIGHT`。測定値と管理値の範囲 |
-| `@business-ui/react/range-meter` | `RangeMeter`。今の値が管理値のどこか |
-| `@business-ui/react/range-chart` | `RangeChart`。月ごとの実績と比較対象、期間の選択 |
+| `@yumd/business-ui-react/andon` | `AndonScreen`、`AndonTile`、`AndonButton`、`andonButton`、`andonSurface`。現場に掲示する画面 |
+| `@yumd/business-ui-react/timeline` | `Timeline`、`useTimeView`。設備の状態を同じ時間軸に並べる |
+| `@yumd/business-ui-react/signal-chart` | `SignalChart`、`SIGNAL_HEIGHT`。測定値と管理値の範囲 |
+| `@yumd/business-ui-react/range-meter` | `RangeMeter`。今の値が管理値のどこか |
+| `@yumd/business-ui-react/range-chart` | `RangeChart`。月ごとの実績と比較対象、期間の選択 |
 
-React 19、Tailwind CSS v4、`@business-ui/tokens` が要る。日本語の入力を受ける関数は、React に依存しない [`@business-ui/input`](../input/README.md) に分けている。
+React 19、Tailwind CSS v4、`@yumd/business-ui-tokens` が要る。日本語の入力を受ける関数は、React に依存しない [`@yumd/business-ui-input`](../input/README.md) に分けている。
 
 ```bash
-npm install --save-exact @business-ui/react@0.1.0 @business-ui/tokens@0.1.0
+npm install --save-exact @yumd/business-ui-react@0.1.0 @yumd/business-ui-tokens@0.1.0
 ```
 
 ```css
 @import "tailwindcss";
-@import "@business-ui/tokens/tokens.css";
-@import "@business-ui/tokens/base.css";
-@import "@business-ui/react/styles.css";
+@import "@yumd/business-ui-tokens/tokens.css";
+@import "@yumd/business-ui-tokens/base.css";
+@import "@yumd/business-ui-react/styles.css";
 ```
 
 ```tsx
-import { AndonScreen, AndonTile } from "@business-ui/react/andon"
+import { AndonScreen, AndonTile } from "@yumd/business-ui-react/andon"
 
 <AndonScreen title="設備アンドン" back="status">
   <AndonTile kind="stop" name="圧入1" word="停止" minutes={12} waiting />

@@ -1,14 +1,14 @@
-# @business-ui/init
+# @yumd/business-ui-init
 
 今あるプロジェクトか空のフォルダに、選んだ機能だけを足す。**アプリの種類は聞かない。** 画面、画面の枠、ビルドの設定は作らない。
 部品を探すコマンド `business-ui` も、このパッケージに入っている。
 
 ### npm公開後に入れる
 
-Node.js 20 以降で、スコープと版を指定して実行する。新しく足す `@business-ui` の依存は、`init` と同じ固定版になる。
+Node.js 20 以降で、スコープと版を指定して実行する。新しく足す `@yumd/business-ui-*` の依存は、`init` と同じ固定版になる。
 
 ```bash
-npm exec --package=@business-ui/init@0.1.0 -- business-ui-init ./app --features audit,tokens,andon
+npm exec --package=@yumd/business-ui-init@0.1.0 -- business-ui-init ./app --features audit,tokens,andon
 cd app && npm install
 ```
 
@@ -17,10 +17,19 @@ cd app && npm install
 公開前の版を試すときは、同じ版の tgz をそろえ、`--from` にそのフォルダを渡す。次の例では、アプリの外の道具用フォルダに `init` を入れて実行する。
 
 ```bash
-npm install --prefix ./init-tool ./tarballs/business-ui-init-0.1.0.tgz
+npm install --prefix ./init-tool ./tarballs/yumd-business-ui-init-0.1.0.tgz
 ./init-tool/node_modules/.bin/business-ui-init ./app --features audit,tokens,andon --from ./tarballs
 cd app && npm install
 ```
+
+### 旧名から移行する
+
+旧名の `@business-ui/<名前>` を使うアプリは、パッケージ名を `@yumd/business-ui-<名前>` に移す。コマンド名は `business-ui`、`business-ui-init`、`business-ui-audit` のまま使える。
+
+1. アプリの `package.json` から、旧名の `audit`、`tokens`、`react`、`input`、`init` の依存宣言を取り除く。`businessUiFeatures` は残す。
+2. アプリのソースや設定に自分で書いた `import`、`@import`、`node_modules` への参照を新しいパッケージ名に直す。`/andon` や `/tokens.css` など、名前に続くパスはそのまま使う。
+3. 上の手順で新しい `business-ui-init` を実行する。`businessUiFeatures` にない機能は `--features` で指定する。手元の tgz で移行するときは、新しい5件を置いたフォルダを `--from` に指定する。管理対象の `business-ui.css` はこの実行で更新される。
+4. `guide` を入れている場合は、残った `business-ui/AI_GUIDE.md`、`business-ui/parts.json`、`business-ui/oss.json` の旧名も直す。アプリで `npm install` を実行し、ビルドと、設定済みの監査を確認する。
 
 ### 機能を選ぶ
 
@@ -28,21 +37,21 @@ cd app && npm install
 
 | 機能 | 足すもの |
 |---|---|
-| `audit` | `@business-ui/audit`、`business-ui.audit.config.mjs`（新しく作るときは `review.mode: "agent"`）、`audit:ui`、`audit:screen`、`audit:review:prepare`、`audit:review:record`、`audit:verify` |
-| `tokens` | `@business-ui/tokens`、`tailwindcss`、`business-ui.css`（Tailwind CSS v4） |
-| `variables` | `@business-ui/tokens`、`business-ui.css`（CSS変数だけ。Tailwind CSS v3 や、Tailwind を使わないアプリ） |
-| `andon` | `@business-ui/react`、React。`tokens` も入る |
-| `charts` | `@business-ui/react`、React。`tokens` も入る |
-| `input` | `@business-ui/input`（依存なし。React は要らない） |
-| `guide` | `business-ui/` にAI実装ガイド、部品の分類、推奨OSS一覧。`@business-ui/init`（部品の検索。開発の依存）と `business-ui` の命令。`AGENTS.md` に読み込みと検索の指示 |
+| `audit` | `@yumd/business-ui-audit`、`business-ui.audit.config.mjs`（新しく作るときは `review.mode: "agent"`）、`audit:ui`、`audit:screen`、`audit:review:prepare`、`audit:review:record`、`audit:verify` |
+| `tokens` | `@yumd/business-ui-tokens`、`tailwindcss`、`business-ui.css`（Tailwind CSS v4） |
+| `variables` | `@yumd/business-ui-tokens`、`business-ui.css`（CSS変数だけ。Tailwind CSS v3 や、Tailwind を使わないアプリ） |
+| `andon` | `@yumd/business-ui-react`、React。`tokens` も入る |
+| `charts` | `@yumd/business-ui-react`、React。`tokens` も入る |
+| `input` | `@yumd/business-ui-input`（依存なし。React は要らない） |
+| `guide` | `business-ui/` にAI実装ガイド、部品の分類、推奨OSS一覧。`@yumd/business-ui-init`（部品の検索。開発の依存）と `business-ui` の命令。`AGENTS.md` に読み込みと検索の指示 |
 
-- `audit` を入れると、画面を作ったAIとは別のAIの審査まで通す命令が入る。`screen.pages` に手元のデモの画面を書き、手順は [`@business-ui/audit` の README](../audit/README.md) の「独立レビュー」
+- `audit` を入れると、画面を作ったAIとは別のAIの審査まで通す命令が入る。`screen.pages` に手元のデモの画面を書き、手順は [`@yumd/business-ui-audit` の README](../audit/README.md) の「独立レビュー」
 - 後から機能を足すときも、導入時と同じ方法で実行する。入っている機能は `package.json` の `businessUiFeatures` に残り、既存の依存宣言は保持される
 - `andon` と `charts` は React 19、`tokens` は Tailwind CSS v4 が要る。古い版が入っているプロジェクトでは、何も書かずに止まる
 - `tokens` を入れると、`variables` の内容は `tokens` に含まれる
 - 自分で書いた内容は上書きしない。`business-ui:start` と `business-ui:end` の間だけを書き直す。印を消したファイルは、以後は書き直さない
 - 監査の組を減らすときは、`business-ui.audit.config.mjs` の範囲の外で除く（例: `presets: presets.filter((p) => p !== "tokens")`）
-- `--from` を指定すると、新しく足す `@business-ui` の tgz を `business-ui/vendor/` に写し、`file:` で参照する。再実行で写した tgz との違いを見つけたときは、入れ直す命令を表示する
+- `--from` を指定すると、新しく足す `@yumd/business-ui-*` の tgz を `business-ui/vendor/` に写し、`file:` で参照する。再実行で写した tgz との違いを見つけたときは、入れ直す命令を表示する
 - どちらの方法でも、検索の `minisearch` などの第三者のライブラリは `npm install` で取得する
 
 ## 部品を探す
@@ -195,7 +204,7 @@ npm run -s business-ui -- choices --check
 - 選択は、プロジェクトの `business-ui.choices.json` に残り、次から `decide` が返す。利用者の選択は AI が上書きできない。変えるには `--replace`
 - 進め方は `smart`（既定）、`ask`、`auto`。`business-ui-init --choice-mode` か `choices --mode` で決める
 - `decide` と `preview` は、テーマの代わりに部品の id も受ける。案を持たない部品は、`decide` が「聞かない」と返す
-- `@business-ui/audit` の `code` は、このファイルの形（`business-ui` が読める条件と同じ。テーマと案の名前は除く）と、AIが選んだ理由の有無を調べる。名前は `choices --check` が調べる（`--mode`、`--animation` とは一緒に使えない）
+- `@yumd/business-ui-audit` の `code` は、このファイルの形（`business-ui` が読める条件と同じ。テーマと案の名前は除く）と、AIが選んだ理由の有無を調べる。名前は `choices --check` が調べる（`--mode`、`--animation` とは一緒に使えない）
 
 ## まとめて検索する
 
@@ -213,7 +222,7 @@ echo '[{"query":"稼働率"},{"query":"紙吹雪","effects":true},{"query":"利�
 プログラムからは、読み込みと索引を使い回す。
 
 ```js
-import { createSearcher } from "@business-ui/init/search"
+import { createSearcher } from "@yumd/business-ui-init/search"
 const searcher = createSearcher()
 searcher.search({ query: "稼働率" })
 searcher.batch(["異常履歴", { query: "紙吹雪", effects: true }])

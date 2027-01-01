@@ -35,7 +35,7 @@ npm run dev     # 参考例のアプリを開く
 npm run check   # 型、ビルド、色と文言、部品の使用、AIスロップを調べる（Chrome か Edge を使う）
 ```
 
-通常検索は Standard と Enhanced が対象。数値の桁送り、並べ替え、状態遷移なども探せる。`--effects` は強い動きや独創的な装飾を持つ Expressive に絞る。以前の `--effects` と同じく全段階を対象にするときは `--with-effects` を使う。主要な操作（削除の確かめ方など）は、`preview` で比べて選んだ案を `business-ui.choices.json` に残し、次から聞き直さない。指定の一覧は [`@business-ui/init` の README](design/packages/init/README.md)。
+通常検索は Standard と Enhanced が対象。数値の桁送り、並べ替え、状態遷移なども探せる。`--effects` は強い動きや独創的な装飾を持つ Expressive に絞る。以前の `--effects` と同じく全段階を対象にするときは `--with-effects` を使う。主要な操作（削除の確かめ方など）は、`preview` で比べて選んだ案を `business-ui.choices.json` に残し、次から聞き直さない。指定の一覧は [`@yumd/business-ui-init` の README](design/packages/init/README.md)。
 
 ## AIに確認まで任せる
 
@@ -61,36 +61,36 @@ AIが画面を作る → 機械の検査 → 画面を撮る → 別のAIが審�
 
 | パッケージ | 内容 |
 |---|---|
-| [`@business-ui/audit`](design/packages/audit/README.md) | 画面の監査と、別のAIによる独立レビュー。構成や部品を問わない |
-| [`@business-ui/tokens`](design/packages/tokens/README.md) | デザイントークン |
-| [`@business-ui/react`](design/packages/business/README.md) | 業務に特化した部品（現場表示、時間軸、管理値の図） |
-| [`@business-ui/input`](design/packages/input/README.md) | 日本語の入力と、Excelとのやり取りを受ける関数。React がなくても使える |
-| [`@business-ui/init`](design/packages/init/README.md) | 選んだ機能を足す。AI実装ガイド、部品の検索、部品の分類、推奨OSS一覧 |
+| [`@yumd/business-ui-audit`](design/packages/audit/README.md) | 画面の監査と、別のAIによる独立レビュー。構成や部品を問わない |
+| [`@yumd/business-ui-tokens`](design/packages/tokens/README.md) | デザイントークン |
+| [`@yumd/business-ui-react`](design/packages/business/README.md) | 業務に特化した部品（現場表示、時間軸、管理値の図） |
+| [`@yumd/business-ui-input`](design/packages/input/README.md) | 日本語の入力と、Excelとのやり取りを受ける関数。React がなくても使える |
+| [`@yumd/business-ui-init`](design/packages/init/README.md) | 選んだ機能を足す。AI実装ガイド、部品の検索、部品の分類、推奨OSS一覧 |
 
 ### npm公開後に入れる
 
-Node.js 20 以降で、必要な機能を指定する。新しく足す `@business-ui` の依存は、指定した `init` と同じ固定版になる。
+Node.js 20 以降で、必要な機能を指定する。新しく足す `@yumd/business-ui-*` の依存は、指定した `init` と同じ固定版になる。
 
 ```bash
-npm exec --package=@business-ui/init@0.1.0 -- business-ui-init ../既存アプリ --features audit,guide
+npm exec --package=@yumd/business-ui-init@0.1.0 -- business-ui-init ../既存アプリ --features audit,guide
 cd ../既存アプリ
 npm install
 ```
 
 ### 手元の tgz から入れる
 
-公開前の版を試すときは、5つの tgz を作り、`--from` にそのフォルダを渡す。新しく足す `@business-ui` の依存は、プロジェクトに写した tgz を参照する。
+公開前の版を試すときは、5つの tgz を作り、`--from` にそのフォルダを渡す。新しく足す `@yumd/business-ui-*` の依存は、プロジェクトに写した tgz を参照する。
 
 ```bash
 npm ci
 npm run pack:packages -- ../business-ui-packages
-npm install --prefix ../init-tool ../business-ui-packages/business-ui-init-0.1.0.tgz
+npm install --prefix ../init-tool ../business-ui-packages/yumd-business-ui-init-0.1.0.tgz
 ../init-tool/node_modules/.bin/business-ui-init ../既存アプリ --features audit,guide --from ../business-ui-packages
 cd ../既存アプリ
 npm install
 ```
 
-どちらの方法でも、既存の依存宣言は保持される。tgz を使うアプリに後から機能を足す場合も `--from` を指定する。
+どちらの方法でも、既存の依存宣言は保持される。tgz を使うアプリに後から機能を足す場合も `--from` を指定する。旧名で導入済みのアプリは [init の移行手順](design/packages/init/README.md#旧名から移行する) を参照する。
 
 `audit` を入れたアプリは、`audit:review:prepare`（全画面と開いた状態の画像、全文言、採点の基準を作る）→ 別のAIが審査 → `audit:review:record` → `audit:verify` の順で、作ったAIとは別の目を通してから終える。審査は `off`、`agent`（新しいアプリの既定）、`strict`（信頼するCIの署名）の3段。基準は、文章、見た目、情報設計、操作性に、段階的開示、目的に応じた表現、認知負荷・作業分離を加えた8つ。詳しくは [監査の README](design/packages/audit/README.md#独立レビュー)。
 
@@ -102,7 +102,7 @@ npm install
 
 ```bash
 npm create vite@latest app -- --template react-ts --no-interactive
-npm exec --package=@business-ui/init@0.1.0 -- business-ui-init ./app --features audit,tokens,guide,input,andon,charts
+npm exec --package=@yumd/business-ui-init@0.1.0 -- business-ui-init ./app --features audit,tokens,guide,input,andon,charts
 cd app
 npm install
 npm install --save-dev @tailwindcss/vite@^4

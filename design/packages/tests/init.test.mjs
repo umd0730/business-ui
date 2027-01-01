@@ -10,7 +10,7 @@ import { tempDir } from "./temp.mjs"
 const cli = fileURLToPath(new URL("../init/bin/init.mjs", import.meta.url))
 const temp = () => tempDir("bui-init-")
 const from = temp()
-for (const name of ["audit", "tokens", "react", "input", "init"]) writeFileSync(join(from, `business-ui-${name}-0.1.0.tgz`), name)
+for (const name of ["audit", "tokens", "react", "input", "init"]) writeFileSync(join(from, `yumd-business-ui-${name}-0.1.0.tgz`), name)
 const run = (dir, features) => { const p = plan(dir, features, { from }); apply(dir, p.writes); return p }
 const read = (dir, f) => readFileSync(join(dir, f), "utf8")
 const pkg = (dir) => JSON.parse(read(dir, "package.json"))
@@ -24,8 +24,8 @@ test("部品を選ぶと、必要なトークンも入る", () => {
 test("空のフォルダに足し、もう一度実行しても何も変わらない", () => {
   const dir = temp()
   run(dir, ["audit", "andon", "guide"])
-  assert.equal(pkg(dir).devDependencies["@business-ui/audit"], "file:business-ui/vendor/business-ui-audit-0.1.0.tgz")
-  assert.ok(existsSync(join(dir, "business-ui/vendor/business-ui-react-0.1.0.tgz")))
+  assert.equal(pkg(dir).devDependencies["@yumd/business-ui-audit"], "file:business-ui/vendor/yumd-business-ui-audit-0.1.0.tgz")
+  assert.ok(existsSync(join(dir, "business-ui/vendor/yumd-business-ui-react-0.1.0.tgz")))
   assert.ok(existsSync(join(dir, "business-ui/oss.json")))
   // 画面も構成も作らない
   assert.deepEqual(readdirSync(dir).sort(), ["AGENTS.md", "CLAUDE.md", "business-ui", "business-ui.audit.config.mjs", "business-ui.choices.json", "business-ui.css", "package.json"])
@@ -37,10 +37,33 @@ test("--from を省くと、レジストリから取る依存に init と同じ�
   const first = spawnSync(process.execPath, args, { encoding: "utf8" })
   assert.equal(first.status, 0, first.stderr)
   const { dependencies, devDependencies } = pkg(dir)
-  for (const name of ["tokens", "react", "input"]) assert.equal(dependencies[`@business-ui/${name}`], version)
-  for (const name of ["audit", "init"]) assert.equal(devDependencies[`@business-ui/${name}`], version)
+  for (const name of ["tokens", "react", "input"]) assert.equal(dependencies[`@yumd/business-ui-${name}`], version)
+  for (const name of ["audit", "init"]) assert.equal(devDependencies[`@yumd/business-ui-${name}`], version)
   assert.ok(!existsSync(join(dir, "business-ui/vendor")))
   assert.deepEqual(plan(dir, ["audit", "charts", "input", "guide"]).writes, [])
+})
+
+test("旧名の依存があると、新旧の CLI を混在させずに止まる。旧名を外すと機能を引き継げる", () => {
+  const dir = temp(), manifest = { devDependencies: { "@business-ui/audit": "0.1.0" }, businessUiFeatures: ["audit", "tokens"] }
+  const css = "/* business-ui:start */\n@import \"@business-ui/tokens/tokens.css\";\n/* business-ui:end */\nbody {}\n"
+  writeFileSync(join(dir, "package.json"), JSON.stringify(manifest))
+  writeFileSync(join(dir, "business-ui.css"), css)
+  const args = [cli, dir, "--features", "input", "--from", from]
+  const stopped = spawnSync(process.execPath, args, { encoding: "utf8" })
+  assert.equal(stopped.status, 2, stopped.stderr)
+  assert.match(stopped.stderr, /旧名の依存.*@business-ui\/audit/)
+  assert.deepEqual(pkg(dir), manifest)
+  assert.equal(read(dir, "business-ui.css"), css)
+  assert.deepEqual(readdirSync(dir).sort(), ["business-ui.css", "package.json"])
+
+  delete manifest.devDependencies["@business-ui/audit"]
+  writeFileSync(join(dir, "package.json"), JSON.stringify(manifest))
+  const migrated = spawnSync(process.execPath, args, { encoding: "utf8" })
+  assert.equal(migrated.status, 0, migrated.stderr)
+  assert.deepEqual(pkg(dir).businessUiFeatures, ["audit", "tokens", "input"])
+  assert.equal(pkg(dir).devDependencies["@yumd/business-ui-audit"], "file:business-ui/vendor/yumd-business-ui-audit-0.1.0.tgz")
+  assert.match(read(dir, "business-ui.css"), /@yumd\/business-ui-tokens\/tokens\.css/)
+  assert.match(read(dir, "business-ui.css"), /body \{\}/)
 })
 
 test("途中で取得元を変えても、既存の依存の取得元と版は維持する", () => {
@@ -48,12 +71,12 @@ test("途中で取得元を変えても、既存の依存の取得元と版は�
   run(dir, ["guide"])
   apply(dir, plan(dir, ["input"]).writes)
   run(dir, ["audit"])
-  assert.deepEqual(pkg(dir).dependencies, { "@business-ui/input": version })
+  assert.deepEqual(pkg(dir).dependencies, { "@yumd/business-ui-input": version })
   assert.deepEqual(pkg(dir).devDependencies, {
-    "@business-ui/init": "file:business-ui/vendor/business-ui-init-0.1.0.tgz",
-    "@business-ui/audit": "file:business-ui/vendor/business-ui-audit-0.1.0.tgz",
+    "@yumd/business-ui-init": "file:business-ui/vendor/yumd-business-ui-init-0.1.0.tgz",
+    "@yumd/business-ui-audit": "file:business-ui/vendor/yumd-business-ui-audit-0.1.0.tgz",
   })
-  assert.deepEqual(readdirSync(join(dir, "business-ui/vendor")).sort(), ["business-ui-audit-0.1.0.tgz", "business-ui-init-0.1.0.tgz"])
+  assert.deepEqual(readdirSync(join(dir, "business-ui/vendor")).sort(), ["yumd-business-ui-audit-0.1.0.tgz", "yumd-business-ui-init-0.1.0.tgz"])
 })
 
 test("後から機能を足すと組み合わさり、手で書いた内容は残る", () => {
@@ -125,10 +148,10 @@ test("日本語の入力は、React の版に関係なく、React を足さず�
   const react18 = temp()
   writeFileSync(join(react18, "package.json"), '{ "dependencies": { "react": "^18.2.0" } }')
   run(react18, ["input"])
-  assert.deepEqual(pkg(react18).dependencies, { react: "^18.2.0", "@business-ui/input": "file:business-ui/vendor/business-ui-input-0.1.0.tgz" })
+  assert.deepEqual(pkg(react18).dependencies, { react: "^18.2.0", "@yumd/business-ui-input": "file:business-ui/vendor/yumd-business-ui-input-0.1.0.tgz" })
   const empty = temp()
   run(empty, ["input"])
-  assert.deepEqual(Object.keys(pkg(empty).dependencies), ["@business-ui/input"])
+  assert.deepEqual(Object.keys(pkg(empty).dependencies), ["@yumd/business-ui-input"])
   assert.equal(pkg(empty).devDependencies, undefined)
 })
 
@@ -203,7 +226,7 @@ test("リンク先のないリンクがあれば、何も書かない", { skip: 
 test("guide を入れると、部品の検索が開発の依存に入り、AGENTS.md から使い方がわかる", () => {
   const dir = temp()
   run(dir, ["guide"])
-  assert.deepEqual(pkg(dir).devDependencies, { "@business-ui/init": "file:business-ui/vendor/business-ui-init-0.1.0.tgz" })
+  assert.deepEqual(pkg(dir).devDependencies, { "@yumd/business-ui-init": "file:business-ui/vendor/yumd-business-ui-init-0.1.0.tgz" })
   assert.equal(pkg(dir).dependencies, undefined)
   assert.equal(pkg(dir).scripts["business-ui"], "business-ui")
   assert.match(read(dir, "AGENTS.md"), /npm run -s business-ui -- search/)
@@ -216,11 +239,11 @@ test("前に写した tgz が --from のものと違えば、どのパッケー�
   run(dir, ["audit", "guide", "input"])
   const stale = () => run(dir, ["audit", "guide", "input"]).notes.filter((n) => n.includes("--from のものと違う"))
   assert.deepEqual(stale(), [])
-  for (const name of ["audit", "init", "input"]) writeFileSync(join(dir, `business-ui/vendor/business-ui-${name}-0.1.0.tgz`), "old")
+  for (const name of ["audit", "init", "input"]) writeFileSync(join(dir, `business-ui/vendor/yumd-business-ui-${name}-0.1.0.tgz`), "old")
   const notes = stale()
   assert.equal(notes.length, 3)
-  for (const [name, command] of [["audit", "npm install --save-dev ./"], ["init", "npm install --save-dev ./"], ["input", "npm install ./"]]) assert.ok(notes.some((n) => n.includes(`${command}business-ui/vendor/business-ui-${name}-0.1.0.tgz`)), name)
-  assert.equal(read(dir, "business-ui/vendor/business-ui-init-0.1.0.tgz"), "old")
+  for (const [name, command] of [["audit", "npm install --save-dev ./"], ["init", "npm install --save-dev ./"], ["input", "npm install ./"]]) assert.ok(notes.some((n) => n.includes(`${command}business-ui/vendor/yumd-business-ui-${name}-0.1.0.tgz`)), name)
+  assert.equal(read(dir, "business-ui/vendor/yumd-business-ui-init-0.1.0.tgz"), "old")
 })
 
 test("--dry-run は書かない", () => {
@@ -257,14 +280,14 @@ test("audit を入れると、独立レビューの命令と agent の設定が�
 
 test("今あるアプリの設定、古いガイド、古い監査は書き換えず、知らせる", () => {
   const dir = temp()
-  writeFileSync(join(dir, "package.json"), '{ "devDependencies": { "@business-ui/audit": "file:business-ui/vendor/business-ui-audit-0.1.0.tgz" } }')
+  writeFileSync(join(dir, "package.json"), '{ "devDependencies": { "@yumd/business-ui-audit": "file:business-ui/vendor/yumd-business-ui-audit-0.1.0.tgz" } }')
   mkdirSync(join(dir, "business-ui/vendor"), { recursive: true })
-  writeFileSync(join(dir, "business-ui/vendor/business-ui-audit-0.1.0.tgz"), "old")
+  writeFileSync(join(dir, "business-ui/vendor/yumd-business-ui-audit-0.1.0.tgz"), "old")
   writeFileSync(join(dir, "business-ui/AI_GUIDE.md"), "# 前のガイド\n")
   writeFileSync(join(dir, "business-ui.audit.config.mjs"), 'export default { code: { include: ["web"] } }\n')
   const { notes } = run(dir, ["audit", "guide"])
   assert.equal(read(dir, "business-ui.audit.config.mjs"), 'export default { code: { include: ["web"] } }\n')
-  assert.equal(read(dir, "business-ui/vendor/business-ui-audit-0.1.0.tgz"), "old")
+  assert.equal(read(dir, "business-ui/vendor/yumd-business-ui-audit-0.1.0.tgz"), "old")
   assert.equal(read(dir, "business-ui/AI_GUIDE.md"), "# 前のガイド\n")
   for (const word of ["review がないので", "--from のものと違う", "独立レビューの手順がない"]) assert.ok(notes.some((n) => n.includes(word)), word)
   // 審査の手順はあるが、段階的開示のない版のガイド

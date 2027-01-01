@@ -94,7 +94,7 @@ npm run -s business-ui -- list --expression glass --source affectui
 
 | 順 | 使うもの | 見る所 |
 |---|---|---|
-| 1 | 業務に特化した部品 `@business-ui/react`、日本語の入力 `@business-ui/input` | `parts.json` の `class` が `keep` で `package` があるもの |
+| 1 | 業務に特化した部品 `@yumd/business-ui-react`、日本語の入力 `@yumd/business-ui-input` | `parts.json` の `class` が `keep` で `package` があるもの |
 | 2 | OSS | `parts.json` の `class` が `oss`。`oss` に挙げた id を `oss.json` で引く |
 | 3 | 実装レシピ | `parts.json` の `class` が `recipe`。`recipe` の振る舞いを満たすように作る |
 | 4 | 自作 | 既存候補が要件を満たせないとき |
@@ -169,7 +169,7 @@ npm run -s business-ui -- decide confirm-delete quantity --screen 出荷入力  
 
 審査の基準は、文章の必要性、AIくさい冗長さ、見た目、情報設計、操作性、段階的開示、目的に応じた表現、認知負荷・作業分離の8つ。すべて4点以上で合格する。以前の5基準の合格は使えないので、審査し直す。
 
-利用者の要件を書いた文書があれば、画面の目的と主な作業を `review.screens` に引用で指定する（書き方は `node_modules/@business-ui/audit/README.md`）。なければ指定せず、不明のまま審査に出す。画面の作りを正当化する文章を、そのために書かない。
+利用者の要件を書いた文書があれば、画面の目的と主な作業を `review.screens` に引用で指定する（書き方は `node_modules/@yumd/business-ui-audit/README.md`）。なければ指定せず、不明のまま審査に出す。画面の作りを正当化する文章を、そのために書かない。
 
 1. 架空のデータを使う手元のデモを起動し、`screen.pages` に全画面、`screen.states` に開いて初めて見える面（詳細、ダイアログ、メニュー、入力の誤り、0件）の開き方を書く。データが変わる操作は書かない
 2. `npm run audit:review:prepare` で資料を作る。会話のIDが環境にない道具では `npm run audit:review:prepare -- --author-session <この会話のID>`
