@@ -23,6 +23,8 @@
     "./external-inventory.schema.json": "./catalog/external-inventory.schema.json",
     "./facets.json": "./catalog/facets.json",
     "./families.json": "./catalog/families.json",
+    "./intents.json": "./catalog/intents.json",
+    "./intents.schema.json": "./catalog/intents.schema.json",
     "./samples.json": "./catalog/samples.json",
     "./topics.json": "./catalog/topics.json",
     "./search": "./bin/business-ui.mjs"
