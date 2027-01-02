@@ -75,8 +75,8 @@
   --color-andon-dark: oklch(0.18 0.01 92); /* 黄の上の文字 */
 
   /* ---------- 文字 ---------- */
-  --font-sans: "Inter", "BIZ UDPGothic", "Noto Sans JP", "Hiragino Sans", sans-serif;
-  --default-mono-font-family: Consolas, "BIZ UDGothic", ui-monospace, monospace; /* 見本のコードだけに使う */
+  --font-sans: "Geist Variable", "Geist", "Noto Sans JP Variable", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo UI", "Noto Sans CJK JP", sans-serif;
+  --default-mono-font-family: "Geist Mono Variable", "Geist Mono", "Noto Sans JP Variable", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo UI", "Noto Sans CJK JP", monospace; /* 見本のコードだけに使う */
   --text-axis: 0.75rem; /* 12px グラフの目盛り専用 */
   --text-axis--line-height: 1.4;
   --text-body: 0.875rem; /* 14px 本文、表、操作部品 */
@@ -97,7 +97,7 @@
   --text-andon-number--line-height: 1;
   --text-andon-hero: min(36cqh, 20cqw); /* 画面の主題。1画面に1つ。1080pxで389px */
   --text-andon-hero--line-height: 1;
-  /* BIZ UDPGothicは2種類の太さしかない */
+  /* 太さは標準と太字の2種類だけ */
   --font-weight-normal: 400;
   --font-weight-bold: 700;
 

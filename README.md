@@ -30,6 +30,7 @@ npm run -s business-ui -- search --intent showcase # 第一印象と製品体験
 npm run -s business-ui -- batch "担当者を並べ替える" "稼働率" # まとめて探す（起動は1回）
 npm run -s business-ui -- preview confirm-delete # 操作の案を動かして比べるHTMLを作る
 npm run -s business-ui -- decide confirm-delete # 保存済みの案、聞く案、AIが選ぶ案を返す
+npm run -s business-ui -- design colors --color violet # フォント、色、寸法、動きの仕様を引く（design だけで概要）
 npm run licenses # 登録と依存のライセンスを調べる（条件は design/LICENSE_POLICY.md）
 npm run dev     # 参考例のアプリを開く
 npm run check   # 型、ビルド、色と文言、部品の使用、AIスロップを調べる（Chrome か Edge を使う）
@@ -62,17 +63,17 @@ AIが画面を作る → 機械の検査 → 画面を撮る → 別のAIが審�
 | パッケージ | 内容 |
 |---|---|
 | [`@yumd/business-ui-audit`](design/packages/audit/README.md) | 画面の監査と、別のAIによる独立レビュー。構成や部品を問わない |
-| [`@yumd/business-ui-tokens`](design/packages/tokens/README.md) | デザイントークン |
+| [`@yumd/business-ui-tokens`](design/packages/tokens/README.md) | デザイントークンと、AIや道具が読むデザイン仕様 |
 | [`@yumd/business-ui-react`](design/packages/business/README.md) | 業務に特化した部品（現場表示、時間軸、管理値の図） |
 | [`@yumd/business-ui-input`](design/packages/input/README.md) | 日本語の入力と、Excelとのやり取りを受ける関数。React がなくても使える |
-| [`@yumd/business-ui-init`](design/packages/init/README.md) | 選んだ機能を足す。AI実装ガイド、部品の検索、部品の分類、推奨OSS一覧 |
+| [`@yumd/business-ui-init`](design/packages/init/README.md) | 選んだ機能を足す。AI実装ガイド、デザイン仕様、フォントの導入、部品の検索、部品の分類、推奨OSS一覧 |
 
 ### npm公開後に入れる
 
 Node.js 20 以降で、必要な機能を指定する。新しく足す `@yumd/business-ui-*` の依存は、指定した `init` と同じ固定版になる。
 
 ```bash
-npm exec --package=@yumd/business-ui-init@0.1.0 -- business-ui-init ../既存アプリ --features audit,guide
+npm exec --package=@yumd/business-ui-init@0.2.0 -- business-ui-init ../既存アプリ --features audit,guide
 cd ../既存アプリ
 npm install
 ```
@@ -84,7 +85,7 @@ npm install
 ```bash
 npm ci
 npm run pack:packages -- ../business-ui-packages
-npm install --prefix ../init-tool ../business-ui-packages/yumd-business-ui-init-0.1.0.tgz
+npm install --prefix ../init-tool ../business-ui-packages/yumd-business-ui-init-0.2.0.tgz
 ../init-tool/node_modules/.bin/business-ui-init ../既存アプリ --features audit,guide --from ../business-ui-packages
 cd ../既存アプリ
 npm install
@@ -102,7 +103,7 @@ npm install
 
 ```bash
 npm create vite@latest app -- --template react-ts --no-interactive
-npm exec --package=@yumd/business-ui-init@0.1.0 -- business-ui-init ./app --features audit,tokens,guide,input,andon,charts
+npm exec --package=@yumd/business-ui-init@0.2.0 -- business-ui-init ./app --features audit,tokens,fonts,guide,input,andon,charts
 cd app
 npm install
 npm install --save-dev @tailwindcss/vite@^4
@@ -114,7 +115,7 @@ npm install --save-dev @tailwindcss/vite@^4
 2. `src/main.tsx` の `import './index.css'` を `import '../business-ui.css'` に替える。`src/index.css`、`src/App.css`、`src/assets` と `src/App.tsx` の見本は消して書き直す（残すと監査が不適合になる）
 3. `npm run build`、`npm run audit:ui` が通ることを確かめる
 
-AI は `AGENTS.md` から部品の検索を使う（`npm run -s business-ui -- search "<したいこと>"`）。
+AI は `AGENTS.md` から、デザイン仕様の参照（`npm run -s business-ui -- design`）と部品の検索（`npm run -s business-ui -- search "<したいこと>"`）を使う。
 
 shadcn/ui の部品を写すときは、先に `@/` の別名（`tsconfig.json`、`tsconfig.app.json`、`vite.config.ts`）と `components.json` を用意する。`css` には `business-ui.css` ではない空のファイルを指定する。取り込んだままのコードは、`tokens` と監査を入れたアプリでは不適合になるので、色、余白、影、文字の太さを直す。
 

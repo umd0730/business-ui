@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
+import { designSpec } from "./design-spec.mjs"
 
 const here = fileURLToPath(new URL(".", import.meta.url))
 const source = join(here, "../../ui/styles")
@@ -69,6 +70,14 @@ export function toBase(globals) {
   return `/* tailwindcss と tokens.css の後に読み込む。下地、フォーカス、部品が使うCSSクラス */\n${css.replace(/\n{3,}/g, "\n\n").trimStart()}`
 }
 
+/** 正本の3ファイルから、フォント、色、寸法、動き、設計原則を1つの JSON にする。init も同じ関数で作る */
+export function toDesignSpec(tokensCss, globalsCss, indexTs) {
+  return designSpec({ css: tokensCss, ...toJson(tokensCss), base: toBase(globalsCss).replaceAll("\r\n", "\n"), index: indexTs })
+}
+
+/** 配る design-spec.json の中身 */
+export const designSpecJson = () => `${JSON.stringify(toDesignSpec(...["tokens.css", "globals.css", "index.ts"].map((f) => readFileSync(join(source, f), "utf8"))), null, 2)}\n`
+
 export function build(out = join(here, "dist")) {
   const tokens = readFileSync(join(source, "tokens.css"), "utf8")
   const globals = readFileSync(join(source, "globals.css"), "utf8")
@@ -77,6 +86,7 @@ export function build(out = join(here, "dist")) {
   writeFileSync(join(out, "base.css"), toBase(globals))
   writeFileSync(join(out, "variables.css"), toVariables(tokens))
   writeFileSync(join(out, "tokens.json"), `${JSON.stringify(toJson(tokens), null, 2)}\n`)
+  writeFileSync(join(out, "design-spec.json"), designSpecJson())
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) build()

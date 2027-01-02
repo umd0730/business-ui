@@ -1,14 +1,14 @@
 # @yumd/business-ui-init
 
 今あるプロジェクトか空のフォルダに、選んだ機能だけを足す。**アプリの種類は聞かない。** 画面、画面の枠、ビルドの設定は作らない。
-部品を探すコマンド `business-ui` も、このパッケージに入っている。
+部品を探し、デザイン仕様を引くコマンド `business-ui` も、このパッケージに入っている。
 
 ### npm公開後に入れる
 
 Node.js 20 以降で、スコープと版を指定して実行する。新しく足す `@yumd/business-ui-*` の依存は、`init` と同じ固定版になる。
 
 ```bash
-npm exec --package=@yumd/business-ui-init@0.1.0 -- business-ui-init ./app --features audit,tokens,andon
+npm exec --package=@yumd/business-ui-init@0.2.0 -- business-ui-init ./app --features audit,tokens,andon
 cd app && npm install
 ```
 
@@ -17,7 +17,7 @@ cd app && npm install
 公開前の版を試すときは、同じ版の tgz をそろえ、`--from` にそのフォルダを渡す。次の例では、アプリの外の道具用フォルダに `init` を入れて実行する。
 
 ```bash
-npm install --prefix ./init-tool ./tarballs/yumd-business-ui-init-0.1.0.tgz
+npm install --prefix ./init-tool ./tarballs/yumd-business-ui-init-0.2.0.tgz
 ./init-tool/node_modules/.bin/business-ui-init ./app --features audit,tokens,andon --from ./tarballs
 cd app && npm install
 ```
@@ -40,19 +40,46 @@ cd app && npm install
 | `audit` | `@yumd/business-ui-audit`、`business-ui.audit.config.mjs`（新しく作るときは `review.mode: "agent"`）、`audit:ui`、`audit:screen`、`audit:review:prepare`、`audit:review:record`、`audit:verify` |
 | `tokens` | `@yumd/business-ui-tokens`、`tailwindcss`、`business-ui.css`（Tailwind CSS v4） |
 | `variables` | `@yumd/business-ui-tokens`、`business-ui.css`（CSS変数だけ。Tailwind CSS v3 や、Tailwind を使わないアプリ） |
+| `fonts` | `@fontsource-variable/geist`、`@fontsource-variable/geist-mono`、`@fontsource-variable/noto-sans-jp`（OFL-1.1。npm から取得する）、`business-ui.css` の先頭に読み込み。単独でも、`tokens` や `variables` とも組み合わせられる |
 | `andon` | `@yumd/business-ui-react`、React。`tokens` も入る |
 | `charts` | `@yumd/business-ui-react`、React。`tokens` も入る |
 | `input` | `@yumd/business-ui-input`（依存なし。React は要らない） |
-| `guide` | `business-ui/` にAI実装ガイド、部品の分類、推奨OSS一覧。`@yumd/business-ui-init`（部品の検索。開発の依存）と `business-ui` の命令。`AGENTS.md` に読み込みと検索の指示 |
+| `guide` | `business-ui/` にAI実装ガイド、デザイン仕様（`DESIGN_SPEC.md`）、部品の分類、推奨OSS一覧。`@yumd/business-ui-init`（部品の検索。開発の依存）と `business-ui` の命令。`AGENTS.md` に読み込み、検索、デザイン仕様の参照の指示 |
 
 - `audit` を入れると、画面を作ったAIとは別のAIの審査まで通す命令が入る。`screen.pages` に手元のデモの画面を書き、手順は [`@yumd/business-ui-audit` の README](../audit/README.md) の「独立レビュー」
 - 後から機能を足すときも、導入時と同じ方法で実行する。入っている機能は `package.json` の `businessUiFeatures` に残り、既存の依存宣言は保持される
 - `andon` と `charts` は React 19、`tokens` は Tailwind CSS v4 が要る。古い版が入っているプロジェクトでは、何も書かずに止まる
 - `tokens` を入れると、`variables` の内容は `tokens` に含まれる
+- `fonts` は `tokens` がないと書体を当てない。`body` に `font-family` を指定する（実行後の案内に値が出る）。フォントを含むアプリを配るときは、両パッケージの `LICENSE` を添える
+- 前の版のガイドが残っているアプリでは、更新のしかたを知らせる。`DESIGN_SPEC.md` は、再実行すると足される
 - 自分で書いた内容は上書きしない。`business-ui:start` と `business-ui:end` の間だけを書き直す。印を消したファイルは、以後は書き直さない
 - 監査の組を減らすときは、`business-ui.audit.config.mjs` の範囲の外で除く（例: `presets: presets.filter((p) => p !== "tokens")`）
 - `--from` を指定すると、新しく足す `@yumd/business-ui-*` の tgz を `business-ui/vendor/` に写し、`file:` で参照する。再実行で写した tgz との違いを見つけたときは、入れ直す命令を表示する
 - どちらの方法でも、検索の `minisearch` などの第三者のライブラリは `npm install` で取得する
+
+## デザイン仕様を引く
+
+フォント、色、基礎の値と設計原則を、作る前に確かめる。手元で動き、通信しない。`design/ui` を持つプロジェクトでも同じ。
+
+```bash
+npm run -s business-ui -- design                          # 概要、アプリの色6色、参照して作る手順
+npm run -s business-ui -- design fonts                    # フォント、大きさ、行間、導入、ライセンス表示
+npm run -s business-ui -- design colors --color violet    # アプリの色1つの、全部の役割の値
+npm run -s business-ui -- design layout --json            # 機械で読む
+```
+
+| 項目 | 内容 |
+|---|---|
+| `fonts` | 書体の並び、太さ2種、`@fontsource` の導入と読み込み、文字の大きさと行間、和文に使わない書体指定、OFL-1.1 の表示 |
+| `colors` | 面、線、文字、アプリの色6色、状態、時間軸、現場表示、shadcn の色名の対応、コントラスト比。`--color <blue\|violet\|wisteria\|white\|azure\|slate>` で1色に絞る |
+| `layout` | 余白7段階、寸法、角丸、影、重なり順、画面幅の区切り |
+| `motion` | 200msの上限と例外、加減速、長さ、アニメーション、5つの意味、動きを減らす設定 |
+| `andon` | 現場表示の色、文字の大きさと読める距離、点滅、画面の約束 |
+| `principles` | 引き算、操作の約束、ことば |
+
+- 無指定の `--json` は仕様の全体を返す。知らない項目や色、`colors` 以外での `--color` は終了コード2
+- 全項目をまとめた文書は `business-ui/DESIGN_SPEC.md`。パッケージからは `@yumd/business-ui-init/design-spec.json` と `/design-spec.md` で読める
+- どれも `design/ui/styles` から `build-design-spec.mjs` が作る。`catalog/design-spec.json` と `guide/DESIGN_SPEC.md` は直接直さず、`npm run build:packages` で作り直す
 
 ## 部品を探す
 

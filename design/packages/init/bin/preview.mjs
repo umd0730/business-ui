@@ -36,7 +36,7 @@ const CSS = `
 :root{--bg:#f6f7f9;--card:#fff;--ink:#17202a;--sub:#526070;--line:#d3d9e0;--brand:#1c5fb8;--brand-ink:#fff;--soft:#e8f0fb;--danger:#b3261e;--ok:#146c43;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#11151a;--card:#1a2027;--ink:#e8edf2;--sub:#a3b0bf;--line:#333d48;--brand:#8ab8f5;--brand-ink:#0b1a2e;--soft:#22324a;--danger:#ffb4ab;--ok:#7fd8a6;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"BIZ UDPGothic","Noto Sans JP",sans-serif;padding-bottom:190px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Geist Variable","Geist","Noto Sans JP Variable","BIZ UDPGothic","Yu Gothic UI","Meiryo UI","Noto Sans CJK JP",sans-serif;padding-bottom:190px}
 header,main{max-width:1180px;margin:0 auto;padding:16px}
 h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 4px}h3{font-size:15px;margin:0}
 p{margin:4px 0}.sub{color:var(--sub);font-size:13px}

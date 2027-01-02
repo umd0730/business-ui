@@ -1,0 +1,2193 @@
+{
+  "$comment": "正本のCSSから作る。直接直さない",
+  "sources": [
+    "design/ui/styles/tokens.css",
+    "design/ui/styles/globals.css",
+    "design/ui/styles/index.ts"
+  ],
+  "usage": {
+    "tailwind": "tokens.css を読み込むと、トークン名がクラスになる。例: bg-surface、text-text-muted、border-border-control、p-4、h-control、rounded-control、shadow-surface、z-menu",
+    "variables": "variables.css を読み込むと、CSS変数になる。例: var(--color-surface)、var(--spacing-4)",
+    "none": "トークンを入れないプロジェクトでは、ここにある値をプロジェクトの変数に写す"
+  },
+  "fonts": {
+    "families": {
+      "sans": {
+        "token": "--font-sans",
+        "value": "\"Geist Variable\", \"Geist\", \"Noto Sans JP Variable\", \"BIZ UDPGothic\", \"Yu Gothic UI\", \"Meiryo UI\", \"Noto Sans CJK JP\", sans-serif",
+        "usage": "画面の全部の文字"
+      },
+      "mono": {
+        "token": "--default-mono-font-family",
+        "value": "\"Geist Mono Variable\", \"Geist Mono\", \"Noto Sans JP Variable\", \"BIZ UDPGothic\", \"Yu Gothic UI\", \"Meiryo UI\", \"Noto Sans CJK JP\", monospace",
+        "usage": "見本のコードだけに使う。画面の数値には使わない"
+      }
+    },
+    "packages": [
+      {
+        "name": "@fontsource-variable/geist",
+        "family": "Geist Variable",
+        "range": "^6.0.0",
+        "license": "OFL-1.1",
+        "covers": "英数字、記号（本文）",
+        "variable": true,
+        "weights": [
+          400,
+          700
+        ],
+        "imports": [
+          "@fontsource-variable/geist/index.css"
+        ],
+        "notice": "フォントのファイルを含むアプリを配るときは、node_modules/@fontsource-variable/geist/LICENSE（著作権表示と OFL-1.1 の全文）を添える。フォントだけを売らない"
+      },
+      {
+        "name": "@fontsource-variable/geist-mono",
+        "family": "Geist Mono Variable",
+        "range": "^6.0.0",
+        "license": "OFL-1.1",
+        "covers": "英数字、記号（コード見本）",
+        "variable": true,
+        "weights": [
+          400,
+          700
+        ],
+        "imports": [
+          "@fontsource-variable/geist-mono/index.css"
+        ],
+        "notice": "フォントのファイルを含むアプリを配るときは、node_modules/@fontsource-variable/geist-mono/LICENSE（著作権表示と OFL-1.1 の全文）を添える。フォントだけを売らない"
+      },
+      {
+        "name": "@fontsource-variable/noto-sans-jp",
+        "family": "Noto Sans JP Variable",
+        "range": "^6.0.0",
+        "license": "OFL-1.1",
+        "covers": "和文",
+        "variable": true,
+        "weights": [
+          400,
+          700
+        ],
+        "imports": [
+          "@fontsource-variable/noto-sans-jp/index.css"
+        ],
+        "notice": "フォントのファイルを含むアプリを配るときは、node_modules/@fontsource-variable/noto-sans-jp/LICENSE（著作権表示と OFL-1.1 の全文）を添える。フォントだけを売らない"
+      }
+    ],
+    "weights": {
+      "values": [
+        {
+          "name": "normal",
+          "token": "--font-weight-normal",
+          "value": 400,
+          "class": "font-normal"
+        },
+        {
+          "name": "bold",
+          "token": "--font-weight-bold",
+          "value": 700,
+          "class": "font-bold"
+        }
+      ],
+      "reason": "太さは標準（400）と太字（700）の2種類に絞る。可変フォントでも中間の太さは使わず、見出しと本文の差をそろえる"
+    },
+    "forbiddenInJapanese": {
+      "classes": [
+        "italic",
+        "uppercase",
+        "tracking-*",
+        "font-thin",
+        "font-light",
+        "font-medium",
+        "font-semibold",
+        "font-extrabold",
+        "font-black"
+      ],
+      "reason": "和文には斜体と大文字がなく、字間を変えると読みにくい。太さは2種類だけ。主題の数値の字間は text-figure が持つ"
+    },
+    "typography": [
+      {
+        "name": "axis",
+        "token": "--text-axis",
+        "class": "text-axis",
+        "size": "0.75rem",
+        "px": 12,
+        "lineHeight": 1.4,
+        "usage": "12px グラフの目盛り専用"
+      },
+      {
+        "name": "body",
+        "token": "--text-body",
+        "class": "text-body",
+        "size": "0.875rem",
+        "px": 14,
+        "lineHeight": 1.65,
+        "usage": "14px 本文、表、操作部品"
+      },
+      {
+        "name": "heading",
+        "token": "--text-heading",
+        "class": "text-heading",
+        "size": "1rem",
+        "px": 16,
+        "lineHeight": 1.4,
+        "usage": "16px 画面名、領域の見出し"
+      },
+      {
+        "name": "figure",
+        "token": "--text-figure",
+        "class": "text-figure",
+        "size": "2rem",
+        "px": 32,
+        "lineHeight": 1.2,
+        "letterSpacing": "-0.02em",
+        "usage": "32px 画面の主題となる数値"
+      },
+      {
+        "name": "touch",
+        "token": "--text-touch",
+        "class": "text-touch",
+        "size": "2rem",
+        "px": 32,
+        "lineHeight": 1.3,
+        "usage": "32px 現場の操作画面だけ"
+      },
+      {
+        "name": "andon-name",
+        "token": "--text-andon-name",
+        "class": "text-andon-name",
+        "size": "min(6cqh, 3.4cqw)",
+        "lineHeight": 1.2,
+        "usage": "設備名、状態。1080pxで65px",
+        "heightPercent": 6,
+        "readableDistance": "画面の高さ × 13"
+      },
+      {
+        "name": "andon-number",
+        "token": "--text-andon-number",
+        "class": "text-andon-number",
+        "size": "min(12cqh, 9cqw)",
+        "lineHeight": 1,
+        "usage": "経過時間、計画、実績。1080pxで130px",
+        "heightPercent": 12,
+        "readableDistance": "画面の高さ × 29"
+      },
+      {
+        "name": "andon-hero",
+        "token": "--text-andon-hero",
+        "class": "text-andon-hero",
+        "size": "min(36cqh, 20cqw)",
+        "lineHeight": 1,
+        "usage": "画面の主題。1画面に1つ。1080pxで389px",
+        "heightPercent": 36,
+        "readableDistance": "画面の高さ × 87"
+      }
+    ],
+    "rules": [
+      {
+        "property": "font-variant-numeric",
+        "value": "tabular-nums",
+        "target": "全体",
+        "reason": "数字の桁をそろえる"
+      },
+      {
+        "property": "letter-spacing",
+        "value": "0",
+        "target": "全体",
+        "reason": "和文の字間を変えない"
+      },
+      {
+        "property": "line-break",
+        "value": "strict",
+        "target": "全体",
+        "reason": "禁則を厳しくする"
+      },
+      {
+        "property": "overflow-wrap",
+        "value": "anywhere",
+        "target": "全体",
+        "reason": "長い型番が枠からはみ出さない"
+      },
+      {
+        "property": "word-break",
+        "value": "auto-phrase",
+        "target": "見出し（h1、h2、h3、th）",
+        "reason": "文節の途中で改行しない。未対応のブラウザでは通常の改行になる"
+      }
+    ]
+  },
+  "colors": {
+    "principles": {
+      "rules": [
+        "画面の約9割は、わずかに青い無彩色。面、線、文字と、主ボタン以外のボタンに使う",
+        "色は、アプリの色1つと、状態の色だけを使う。赤、黄、緑は状態のために分け、アプリの色と混ぜない",
+        "主ボタンの塗りは1画面に1つ",
+        "色だけで伝えず、形か言葉を併用する",
+        "値は oklch() で書き、light-dark(ライト, ダーク) で明暗の両方を1か所に決める",
+        "明暗は端末の設定に従う。固定するときは <html data-theme=\"light\"> か <html data-theme=\"dark\">"
+      ],
+      "contrast": [
+        {
+          "target": "文字と背景",
+          "ratio": 4.5
+        },
+        {
+          "target": "入力欄の枠と背景",
+          "ratio": 3
+        },
+        {
+          "target": "現場表示の黄の上の文字",
+          "ratio": 7
+        }
+      ],
+      "check": "npx --no-install business-ui-audit contrast <CSS>"
+    },
+    "surfaces": [
+      {
+        "name": "bg",
+        "token": "--color-bg",
+        "light": "oklch(0.955 0.004 255)",
+        "dark": "oklch(0.145 0.006 260)",
+        "usage": "外枠、ナビ"
+      },
+      {
+        "name": "surface",
+        "token": "--color-surface",
+        "light": "oklch(1 0 0)",
+        "dark": "oklch(0.19 0.007 260)",
+        "usage": "作業領域"
+      },
+      {
+        "name": "raised",
+        "token": "--color-raised",
+        "light": "oklch(1 0 0)",
+        "dark": "oklch(0.285 0.01 260)",
+        "usage": "メニュー、ダイアログ、つまみ"
+      },
+      {
+        "name": "knob",
+        "token": "--color-knob",
+        "light": "oklch(1 0 0)",
+        "dark": "oklch(0.9 0.005 260)",
+        "usage": "量を動かすつまみ"
+      },
+      {
+        "name": "hover",
+        "token": "--color-hover",
+        "light": "oklch(0.962 0.004 255)",
+        "dark": "oklch(0.235 0.008 260)",
+        "usage": "ホバー、切り替えの溝"
+      },
+      {
+        "name": "trace",
+        "token": "--color-trace",
+        "light": "oklch(0.62 0.15 254 / 0.24)",
+        "dark": "oklch(0.7 0.13 254 / 0.34)",
+        "usage": "取り消しで戻った場所"
+      },
+      {
+        "name": "scrim",
+        "token": "--color-scrim",
+        "light": "oklch(0.2 0.01 260 / 0.24)",
+        "dark": "oklch(0.08 0.01 260 / 0.6)",
+        "usage": "モーダルの背後"
+      }
+    ],
+    "borders": [
+      {
+        "name": "border",
+        "token": "--color-border",
+        "light": "oklch(0.935 0.004 255)",
+        "dark": "oklch(0.265 0.008 260)",
+        "usage": "罫線、領域の境界"
+      },
+      {
+        "name": "border-strong",
+        "token": "--color-border-strong",
+        "light": "oklch(0.875 0.008 258)",
+        "dark": "oklch(0.36 0.012 260)",
+        "usage": "ボタン、浮いた面、見出しの下"
+      },
+      {
+        "name": "border-control",
+        "token": "--color-border-control",
+        "light": "oklch(0.62 0.018 258)",
+        "dark": "oklch(0.58 0.018 258)",
+        "usage": "入力欄の枠。背景と3:1以上"
+      }
+    ],
+    "text": [
+      {
+        "name": "text",
+        "token": "--color-text",
+        "light": "oklch(0.21 0.012 260)",
+        "dark": "oklch(0.945 0.002 90)",
+        "usage": "本文、値、見出し"
+      },
+      {
+        "name": "text-muted",
+        "token": "--color-text-muted",
+        "light": "oklch(0.5 0.014 258)",
+        "dark": "oklch(0.72 0.014 258)",
+        "usage": "見出し、単位、目盛り、選んでいない選択肢"
+      },
+      {
+        "name": "text-disabled",
+        "token": "--color-text-disabled",
+        "light": "oklch(0.64 0.003 90)",
+        "dark": "oklch(0.55 0.003 90)",
+        "usage": "押せない部品の文字"
+      }
+    ],
+    "status": [
+      {
+        "name": "danger",
+        "token": "--color-danger",
+        "light": "oklch(0.52 0.19 27)",
+        "dark": "oklch(0.77 0.125 27)",
+        "usage": "停止、削除、入力エラー"
+      },
+      {
+        "name": "danger-subtle",
+        "token": "--color-danger-subtle",
+        "light": "oklch(0.962 0.017 27)",
+        "dark": "oklch(0.29 0.05 27)",
+        "usage": "危険を伝える淡い面。入力エラーの背景"
+      },
+      {
+        "name": "warning",
+        "token": "--color-warning",
+        "light": "oklch(0.49 0.1 65)",
+        "dark": "oklch(0.82 0.115 80)",
+        "usage": "注意、期限超過"
+      },
+      {
+        "name": "range",
+        "token": "--color-range",
+        "light": "oklch(0.955 0.025 165)",
+        "dark": "oklch(0.285 0.03 168)",
+        "usage": "管理値の範囲。測定値がこの帯の中にあれば正常"
+      }
+    ],
+    "states": [
+      {
+        "name": "state-run",
+        "token": "--color-state-run",
+        "light": "oklch(0.93 0.04 168)",
+        "dark": "oklch(0.32 0.045 170)",
+        "usage": "運転の帯"
+      },
+      {
+        "name": "state-stop",
+        "token": "--color-state-stop",
+        "light": "oklch(0.57 0.195 29)",
+        "dark": "oklch(0.58 0.19 29)",
+        "usage": "停止の帯"
+      },
+      {
+        "name": "state-call",
+        "token": "--color-state-call",
+        "light": "oklch(0.86 0.14 90)",
+        "dark": "oklch(0.8 0.14 90)",
+        "usage": "呼び出しの帯"
+      },
+      {
+        "name": "state-setup",
+        "token": "--color-state-setup",
+        "light": "oklch(0.72 0.085 258)",
+        "dark": "oklch(0.5 0.1 256)",
+        "usage": "段取りの帯。縦の線の模様を重ねる"
+      },
+      {
+        "name": "state-off",
+        "token": "--color-state-off",
+        "light": "oklch(0.93 0.005 260)",
+        "dark": "oklch(0.27 0.008 260)",
+        "usage": "稼働予定なしの帯"
+      },
+      {
+        "name": "on-stop",
+        "token": "--color-on-stop",
+        "light": "oklch(1 0 0)",
+        "dark": "oklch(1 0 0)",
+        "usage": "停止の帯の上の文字"
+      },
+      {
+        "name": "on-call",
+        "token": "--color-on-call",
+        "light": "oklch(0.22 0.01 90)",
+        "dark": "oklch(0.2 0.01 90)",
+        "usage": "呼び出しの帯の上の文字"
+      }
+    ],
+    "appColors": [
+      {
+        "id": "blue",
+        "name": "青",
+        "description": "初期値",
+        "audience": "迷ったとき",
+        "default": true,
+        "html": "<html data-color=\"blue\">",
+        "apply": "初期値なので data-color は省略できる。明示するなら <html data-color=\"blue\">",
+        "tokens": [
+          {
+            "name": "brand",
+            "token": "--color-brand",
+            "light": "oklch(0.525 0.168 254)",
+            "dark": "oklch(0.77 0.118 254)",
+            "usage": "線、文字、選んだ印"
+          },
+          {
+            "name": "brand-hover",
+            "token": "--color-brand-hover",
+            "light": "oklch(0.475 0.152 254)",
+            "dark": "oklch(0.83 0.086 254)",
+            "usage": "brand のホバー"
+          },
+          {
+            "name": "brand-active",
+            "token": "--color-brand-active",
+            "light": "oklch(0.425 0.136 254)",
+            "dark": "oklch(0.71 0.136 254)",
+            "usage": "brand を押した瞬間"
+          },
+          {
+            "name": "selected",
+            "token": "--color-selected",
+            "light": "oklch(0.95 0.023 254)",
+            "dark": "oklch(0.29 0.045 254)",
+            "usage": "選択中のセル、行の淡い面"
+          },
+          {
+            "name": "primary",
+            "token": "--color-primary",
+            "light": "oklch(0.525 0.168 254)",
+            "dark": "oklch(0.77 0.118 254)",
+            "usage": "主ボタンの塗り"
+          },
+          {
+            "name": "primary-hover",
+            "token": "--color-primary-hover",
+            "light": "oklch(0.475 0.152 254)",
+            "dark": "oklch(0.83 0.086 254)",
+            "usage": "主ボタンのホバー"
+          },
+          {
+            "name": "primary-active",
+            "token": "--color-primary-active",
+            "light": "oklch(0.425 0.136 254)",
+            "dark": "oklch(0.71 0.136 254)",
+            "usage": "主ボタンを押した瞬間"
+          },
+          {
+            "name": "primary-border",
+            "token": "--color-primary-border",
+            "light": "transparent",
+            "dark": "transparent",
+            "usage": "主ボタンの枠。淡い塗りの縁を見せる"
+          },
+          {
+            "name": "on-primary",
+            "token": "--color-on-primary",
+            "light": "oklch(1 0 0)",
+            "dark": "oklch(0.2 0.002 90)",
+            "usage": "主ボタンの文字"
+          },
+          {
+            "name": "check",
+            "token": "--color-check",
+            "light": "oklch(0.525 0.168 254)",
+            "dark": "oklch(0.77 0.118 254)",
+            "usage": "チェック、入と切、選んだ日の塗り"
+          },
+          {
+            "name": "check-border",
+            "token": "--color-check-border",
+            "light": "transparent",
+            "dark": "transparent",
+            "usage": "チェックの枠"
+          },
+          {
+            "name": "on-check",
+            "token": "--color-on-check",
+            "light": "oklch(1 0 0)",
+            "dark": "oklch(0.2 0.002 90)",
+            "usage": "チェックの印"
+          },
+          {
+            "name": "focus",
+            "token": "--color-focus",
+            "light": "oklch(0.525 0.168 254)",
+            "dark": "oklch(0.77 0.118 254)",
+            "usage": "キーボードフォーカスの枠"
+          }
+        ]
+      },
+      {
+        "id": "violet",
+        "name": "菫",
+        "description": "青みの紫",
+        "audience": "青のアプリと見分けたいとき",
+        "default": false,
+        "html": "<html data-color=\"violet\">",
+        "apply": "<html data-color=\"violet\">",
+        "tokens": [
+          {
+            "name": "brand",
+            "token": "--color-brand",
+            "light": "oklch(0.54 0.18 288)",
+            "dark": "oklch(0.77 0.124 288)",
+            "usage": "線、文字、選んだ印"
+          },
+          {
+            "name": "brand-hover",
+            "token": "--color-brand-hover",
+            "light": "oklch(0.49 0.18 288)",
+            "dark": "oklch(0.83 0.088 288)",
+            "usage": "brand のホバー"
+          },
+          {
+            "name": "brand-active",
+            "token": "--color-brand-active",
+            "light": "oklch(0.44 0.18 288)",
+            "dark": "oklch(0.71 0.144 288)",
+            "usage": "brand を押した瞬間"
+          },
+          {
+            "name": "selected",
+            "token": "--color-selected",
+            "light": "oklch(0.95 0.025 288)",
+            "dark": "oklch(0.29 0.045 288)",
+            "usage": "選択中のセル、行の淡い面"
+          },
+          {
+            "name": "primary",
+            "token": "--color-primary",
+            "light": "oklch(0.54 0.18 288)",
+            "dark": "oklch(0.77 0.124 288)",
+            "usage": "主ボタンの塗り"
+          },
+          {
+            "name": "primary-hover",
+            "token": "--color-primary-hover",
+            "light": "oklch(0.49 0.18 288)",
+            "dark": "oklch(0.83 0.088 288)",
+            "usage": "主ボタンのホバー"
+          },
+          {
+            "name": "primary-active",
+            "token": "--color-primary-active",
+            "light": "oklch(0.44 0.18 288)",
+            "dark": "oklch(0.71 0.144 288)",
+            "usage": "主ボタンを押した瞬間"
+          },
+          {
+            "name": "primary-border",
+            "token": "--color-primary-border",
+            "light": "transparent",
+            "dark": "transparent",
+            "usage": "主ボタンの枠。淡い塗りの縁を見せる"
+          },
+          {
+            "name": "on-primary",
+            "token": "--color-on-primary",
+            "light": "oklch(1 0 0)",
+            "dark": "oklch(0.2 0.002 90)",
+            "usage": "主ボタンの文字"
+          },
+          {
+            "name": "check",
+            "token": "--color-check",
+            "light": "oklch(0.54 0.18 288)",
+            "dark": "oklch(0.77 0.124 288)",
+            "usage": "チェック、入と切、選んだ日の塗り"
+          },
+          {
+            "name": "check-border",
+            "token": "--color-check-border",
+            "light": "transparent",
+            "dark": "transparent",
+            "usage": "チェックの枠"
+          },
+          {
+            "name": "on-check",
+            "token": "--color-on-check",
+            "light": "oklch(1 0 0)",
+            "dark": "oklch(0.2 0.002 90)",
+            "usage": "チェックの印"
+          },
+          {
+            "name": "focus",
+            "token": "--color-focus",
+            "light": "oklch(0.54 0.18 288)",
+            "dark": "oklch(0.77 0.124 288)",
+            "usage": "キーボードフォーカスの枠"
+          }
+        ]
+      },
+      {
+        "id": "wisteria",
+        "name": "藤色",
+        "description": "淡い塗りに濃い文字。枠で縁を見せる",
+        "audience": "やわらかい印象にしたいとき",
+        "default": false,
+        "html": "<html data-color=\"wisteria\">",
+        "apply": "<html data-color=\"wisteria\">",
+        "tokens": [
+          {
+            "name": "brand",
+            "token": "--color-brand",
+            "light": "oklch(0.53 0.1 290)",
+            "dark": "oklch(0.77 0.09 290)",
+            "usage": "線、文字、選んだ印"
+          },
+          {
+            "name": "brand-hover",
+            "token": "--color-brand-hover",
+            "light": "oklch(0.475 0.152 254)",
+            "dark": "oklch(0.83 0.086 254)",
+            "usage": "brand のホバー"
+          },
+          {
+            "name": "brand-active",
+            "token": "--color-brand-active",
+            "light": "oklch(0.425 0.136 254)",
+            "dark": "oklch(0.71 0.136 254)",
+            "usage": "brand を押した瞬間"
+          },
+          {
+            "name": "selected",
+            "token": "--color-selected",
+            "light": "oklch(0.95 0.025 290)",
+            "dark": "oklch(0.29 0.045 290)",
+            "usage": "選択中のセル、行の淡い面"
+          },
+          {
+            "name": "primary",
+            "token": "--color-primary",
+            "light": "oklch(0.81 0.09 290)",
+            "dark": "oklch(0.85 0.078 290)",
+            "usage": "主ボタンの塗り"
+          },
+          {
+            "name": "primary-hover",
+            "token": "--color-primary-hover",
+            "light": "oklch(0.77 0.09 290)",
+            "dark": "oklch(0.9 0.051 290)",
+            "usage": "主ボタンのホバー"
+          },
+          {
+            "name": "primary-active",
+            "token": "--color-primary-active",
+            "light": "oklch(0.73 0.09 290)",
+            "dark": "oklch(0.78 0.09 290)",
+            "usage": "主ボタンを押した瞬間"
+          },
+          {
+            "name": "primary-border",
+            "token": "--color-primary-border",
+            "light": "oklch(0.65 0.09 290)",
+            "dark": "oklch(0.85 0.078 290)",
+            "usage": "主ボタンの枠。淡い塗りの縁を見せる"
+          },
+          {
+            "name": "on-primary",
+            "token": "--color-on-primary",
+            "light": "oklch(0.27 0.05 290)",
+            "dark": "oklch(0.2 0.002 90)",
+            "usage": "主ボタンの文字"
+          },
+          {
+            "name": "check",
+            "token": "--color-check",
+            "light": "oklch(0.81 0.09 290)",
+            "dark": "oklch(0.85 0.078 290)",
+            "usage": "チェック、入と切、選んだ日の塗り"
+          },
+          {
+            "name": "check-border",
+            "token": "--color-check-border",
+            "light": "oklch(0.65 0.09 290)",
+            "dark": "oklch(0.85 0.078 290)",
+            "usage": "チェックの枠"
+          },
+          {
+            "name": "on-check",
+            "token": "--color-on-check",
+            "light": "oklch(0.27 0.05 290)",
+            "dark": "oklch(0.2 0.002 90)",
+            "usage": "チェックの印"
+          },
+          {
+            "name": "focus",
+            "token": "--color-focus",
+            "light": "oklch(0.53 0.1 290)",
+            "dark": "oklch(0.77 0.09 290)",
+            "usage": "キーボードフォーカスの枠"
+          }
+        ]
+      },
+      {
+        "id": "white",
+        "name": "白",
+        "description": "白い塗りに、青の枠と文字。選んだ印は青で塗る",
+        "audience": "画面をできるだけ軽くしたいとき。主ボタンは控えめになる",
+        "default": false,
+        "html": "<html data-color=\"white\">",
+        "apply": "<html data-color=\"white\">",
+        "tokens": [
+          {
+            "name": "brand",
+            "token": "--color-brand",
+            "light": "oklch(0.525 0.147 250)",
+            "dark": "oklch(0.77 0.12 250)",
+            "usage": "線、文字、選んだ印"
+          },
+          {
+            "name": "brand-hover",
+            "token": "--color-brand-hover",
+            "light": "oklch(0.475 0.152 254)",
+            "dark": "oklch(0.83 0.086 254)",
+            "usage": "brand のホバー"
+          },
+          {
+            "name": "brand-active",
+            "token": "--color-brand-active",
+            "light": "oklch(0.425 0.136 254)",
+            "dark": "oklch(0.71 0.136 254)",
+            "usage": "brand を押した瞬間"
+          },
+          {
+            "name": "selected",
+            "token": "--color-selected",
+            "light": "oklch(0.95 0.023 250)",
+            "dark": "oklch(0.29 0.045 250)",
+            "usage": "選択中のセル、行の淡い面"
+          },
+          {
+            "name": "primary",
+            "token": "--color-primary",
+            "light": "oklch(1 0 0)",
+            "dark": "oklch(0.96 0.01 250)",
+            "usage": "主ボタンの塗り"
+          },
+          {
+            "name": "primary-hover",
+            "token": "--color-primary-hover",
+            "light": "oklch(0.975 0.012 250)",
+            "dark": "oklch(1 0 0)",
+            "usage": "主ボタンのホバー"
+          },
+          {
+            "name": "primary-active",
+            "token": "--color-primary-active",
+            "light": "oklch(0.955 0.02 250)",
+            "dark": "oklch(0.88 0.02 250)",
+            "usage": "主ボタンを押した瞬間"
+          },
+          {
+            "name": "primary-border",
+            "token": "--color-primary-border",
+            "light": "oklch(0.525 0.147 250)",
+            "dark": "oklch(0.96 0.01 250)",
+            "usage": "主ボタンの枠。淡い塗りの縁を見せる"
+          },
+          {
+            "name": "on-primary",
+            "token": "--color-on-primary",
+            "light": "oklch(0.525 0.147 250)",
+            "dark": "oklch(0.36 0.09 250)",
+            "usage": "主ボタンの文字"
+          },
+          {
+            "name": "check",
+            "token": "--color-check",
+            "light": "oklch(0.525 0.147 250)",
+            "dark": "oklch(0.77 0.12 250)",
+            "usage": "チェック、入と切、選んだ日の塗り"
+          },
+          {
+            "name": "check-border",
+            "token": "--color-check-border",
+            "light": "transparent",
+            "dark": "transparent",
+            "usage": "チェックの枠"
+          },
+          {
+            "name": "on-check",
+            "token": "--color-on-check",
+            "light": "oklch(1 0 0)",
+            "dark": "oklch(0.2 0.002 90)",
+            "usage": "チェックの印"
+          },
+          {
+            "name": "focus",
+            "token": "--color-focus",
+            "light": "oklch(0.525 0.147 250)",
+            "dark": "oklch(0.77 0.12 250)",
+            "usage": "キーボードフォーカスの枠"
+          }
+        ]
+      },
+      {
+        "id": "azure",
+        "name": "縹（はなだ）",
+        "description": "落ち着いた青",
+        "audience": "落ち着いた青にしたいとき",
+        "default": false,
+        "html": "<html data-color=\"azure\">",
+        "apply": "<html data-color=\"azure\">",
+        "tokens": [
+          {
+            "name": "brand",
+            "token": "--color-brand",
+            "light": "oklch(0.48 0.1 242)",
+            "dark": "oklch(0.75 0.085 242)",
+            "usage": "線、文字、選んだ印"
+          },
+          {
+            "name": "brand-hover",
+            "token": "--color-brand-hover",
+            "light": "oklch(0.42 0.09 242)",
+            "dark": "oklch(0.81 0.068 242)",
+            "usage": "brand のホバー"
+          },
+          {
+            "name": "brand-active",
+            "token": "--color-brand-active",
+            "light": "oklch(0.37 0.08 242)",
+            "dark": "oklch(0.69 0.085 242)",
+            "usage": "brand を押した瞬間"
+          },
+          {
+            "name": "selected",
+            "token": "--color-selected",
+            "light": "oklch(0.95 0.02 242)",
+            "dark": "oklch(0.29 0.045 242)",
+            "usage": "選択中のセル、行の淡い面"
+          },
+          {
+            "name": "primary",
+            "token": "--color-primary",
+            "light": "oklch(0.48 0.1 242)",
+            "dark": "oklch(0.75 0.085 242)",
+            "usage": "主ボタンの塗り"
+          },
+          {
+            "name": "primary-hover",
+            "token": "--color-primary-hover",
+            "light": "oklch(0.42 0.09 242)",
+            "dark": "oklch(0.81 0.068 242)",
+            "usage": "主ボタンのホバー"
+          },
+          {
+            "name": "primary-active",
+            "token": "--color-primary-active",
+            "light": "oklch(0.37 0.08 242)",
+            "dark": "oklch(0.69 0.085 242)",
+            "usage": "主ボタンを押した瞬間"
+          },
+          {
+            "name": "primary-border",
+            "token": "--color-primary-border",
+            "light": "transparent",
+            "dark": "transparent",
+            "usage": "主ボタンの枠。淡い塗りの縁を見せる"
+          },
+          {
+            "name": "on-primary",
+            "token": "--color-on-primary",
+            "light": "oklch(1 0 0)",
+            "dark": "oklch(0.2 0.002 90)",
+            "usage": "主ボタンの文字"
+          },
+          {
+            "name": "check",
+            "token": "--color-check",
+            "light": "oklch(0.48 0.1 242)",
+            "dark": "oklch(0.75 0.085 242)",
+            "usage": "チェック、入と切、選んだ日の塗り"
+          },
+          {
+            "name": "check-border",
+            "token": "--color-check-border",
+            "light": "transparent",
+            "dark": "transparent",
+            "usage": "チェックの枠"
+          },
+          {
+            "name": "on-check",
+            "token": "--color-on-check",
+            "light": "oklch(1 0 0)",
+            "dark": "oklch(0.2 0.002 90)",
+            "usage": "チェックの印"
+          },
+          {
+            "name": "focus",
+            "token": "--color-focus",
+            "light": "oklch(0.48 0.1 242)",
+            "dark": "oklch(0.75 0.085 242)",
+            "usage": "キーボードフォーカスの枠"
+          }
+        ]
+      },
+      {
+        "id": "slate",
+        "name": "藍鼠（あいねず）",
+        "description": "灰色に近い青",
+        "audience": "図やグラフの色を主役にしたいとき",
+        "default": false,
+        "html": "<html data-color=\"slate\">",
+        "apply": "<html data-color=\"slate\">",
+        "tokens": [
+          {
+            "name": "brand",
+            "token": "--color-brand",
+            "light": "oklch(0.45 0.05 250)",
+            "dark": "oklch(0.75 0.043 250)",
+            "usage": "線、文字、選んだ印"
+          },
+          {
+            "name": "brand-hover",
+            "token": "--color-brand-hover",
+            "light": "oklch(0.39 0.045 250)",
+            "dark": "oklch(0.81 0.034 250)",
+            "usage": "brand のホバー"
+          },
+          {
+            "name": "brand-active",
+            "token": "--color-brand-active",
+            "light": "oklch(0.34 0.04 250)",
+            "dark": "oklch(0.69 0.043 250)",
+            "usage": "brand を押した瞬間"
+          },
+          {
+            "name": "selected",
+            "token": "--color-selected",
+            "light": "oklch(0.95 0.01 250)",
+            "dark": "oklch(0.29 0.023 250)",
+            "usage": "選択中のセル、行の淡い面"
+          },
+          {
+            "name": "primary",
+            "token": "--color-primary",
+            "light": "oklch(0.45 0.05 250)",
+            "dark": "oklch(0.75 0.043 250)",
+            "usage": "主ボタンの塗り"
+          },
+          {
+            "name": "primary-hover",
+            "token": "--color-primary-hover",
+            "light": "oklch(0.39 0.045 250)",
+            "dark": "oklch(0.81 0.034 250)",
+            "usage": "主ボタンのホバー"
+          },
+          {
+            "name": "primary-active",
+            "token": "--color-primary-active",
+            "light": "oklch(0.34 0.04 250)",
+            "dark": "oklch(0.69 0.043 250)",
+            "usage": "主ボタンを押した瞬間"
+          },
+          {
+            "name": "primary-border",
+            "token": "--color-primary-border",
+            "light": "transparent",
+            "dark": "transparent",
+            "usage": "主ボタンの枠。淡い塗りの縁を見せる"
+          },
+          {
+            "name": "on-primary",
+            "token": "--color-on-primary",
+            "light": "oklch(1 0 0)",
+            "dark": "oklch(0.2 0.002 90)",
+            "usage": "主ボタンの文字"
+          },
+          {
+            "name": "check",
+            "token": "--color-check",
+            "light": "oklch(0.45 0.05 250)",
+            "dark": "oklch(0.75 0.043 250)",
+            "usage": "チェック、入と切、選んだ日の塗り"
+          },
+          {
+            "name": "check-border",
+            "token": "--color-check-border",
+            "light": "transparent",
+            "dark": "transparent",
+            "usage": "チェックの枠"
+          },
+          {
+            "name": "on-check",
+            "token": "--color-on-check",
+            "light": "oklch(1 0 0)",
+            "dark": "oklch(0.2 0.002 90)",
+            "usage": "チェックの印"
+          },
+          {
+            "name": "focus",
+            "token": "--color-focus",
+            "light": "oklch(0.45 0.05 250)",
+            "dark": "oklch(0.75 0.043 250)",
+            "usage": "キーボードフォーカスの枠"
+          }
+        ]
+      }
+    ],
+    "andon": {
+      "followsTheme": false,
+      "tokens": [
+        {
+          "name": "andon-base",
+          "token": "--color-andon-base",
+          "value": "oklch(0.13 0.003 240)",
+          "usage": "区画の隙間、通信断"
+        },
+        {
+          "name": "andon-stop",
+          "token": "--color-andon-stop",
+          "value": "oklch(0.58 0.19 31)",
+          "usage": "停止"
+        },
+        {
+          "name": "andon-stop-dim",
+          "token": "--color-andon-stop-dim",
+          "value": "oklch(0.4 0.13 31)",
+          "usage": "未対応の停止を点滅させるときの暗い側"
+        },
+        {
+          "name": "andon-call",
+          "token": "--color-andon-call",
+          "value": "oklch(0.86 0.17 92)",
+          "usage": "呼び出し、計画からの遅れ"
+        },
+        {
+          "name": "andon-run",
+          "token": "--color-andon-run",
+          "value": "oklch(0.38 0.07 168)",
+          "usage": "運転。広い面積になるため最も抑える"
+        },
+        {
+          "name": "andon-setup",
+          "token": "--color-andon-setup",
+          "value": "oklch(0.52 0.13 256)",
+          "usage": "段取り"
+        },
+        {
+          "name": "andon-off",
+          "token": "--color-andon-off",
+          "value": "oklch(0.22 0.004 240)",
+          "usage": "稼働予定なし"
+        },
+        {
+          "name": "andon-light",
+          "token": "--color-andon-light",
+          "value": "oklch(1 0 0)",
+          "usage": "赤、緑、青、灰の上の文字"
+        },
+        {
+          "name": "andon-dark",
+          "token": "--color-andon-dark",
+          "value": "oklch(0.18 0.01 92)",
+          "usage": "黄の上の文字"
+        }
+      ],
+      "rules": [
+        "明暗の設定に従わない。いつ見ても同じ色が同じ意味になる",
+        "6色は明るさと色みを組で離してある。1型、2型、3型の色覚の見え方でも、最も近い組の差が ΔE 9 以上。1色だけを変えない",
+        "点滅は未対応の停止だけ。1.4秒周期（1秒に0.7回）。1秒に3回以上の点滅は発作を起こすおそれがあるため、速くしない",
+        "色の割り当てに統一規格はない。導入前に、現場の信号灯や既存のアンドンの割り当てと合わせる"
+      ]
+    },
+    "shadcnMapping": {
+      "rule": "shadcn add で取り込んだ部品がその場で動くための対応表。自作コードと取り込んだコードでは、業務UIの名前に置き換える。primary と border は同じ名前なので、そのまま使う",
+      "mapping": [
+        {
+          "shadcn": "background",
+          "use": "bg",
+          "token": "--color-background",
+          "useToken": "--color-bg"
+        },
+        {
+          "shadcn": "foreground",
+          "use": "text",
+          "token": "--color-foreground",
+          "useToken": "--color-text"
+        },
+        {
+          "shadcn": "card",
+          "use": "surface",
+          "token": "--color-card",
+          "useToken": "--color-surface"
+        },
+        {
+          "shadcn": "card-foreground",
+          "use": "text",
+          "token": "--color-card-foreground",
+          "useToken": "--color-text"
+        },
+        {
+          "shadcn": "popover",
+          "use": "raised",
+          "token": "--color-popover",
+          "useToken": "--color-raised"
+        },
+        {
+          "shadcn": "popover-foreground",
+          "use": "text",
+          "token": "--color-popover-foreground",
+          "useToken": "--color-text"
+        },
+        {
+          "shadcn": "primary-foreground",
+          "use": "on-primary",
+          "token": "--color-primary-foreground",
+          "useToken": "--color-on-primary"
+        },
+        {
+          "shadcn": "secondary",
+          "use": "hover",
+          "token": "--color-secondary",
+          "useToken": "--color-hover"
+        },
+        {
+          "shadcn": "secondary-foreground",
+          "use": "text",
+          "token": "--color-secondary-foreground",
+          "useToken": "--color-text"
+        },
+        {
+          "shadcn": "muted",
+          "use": "hover",
+          "token": "--color-muted",
+          "useToken": "--color-hover"
+        },
+        {
+          "shadcn": "muted-foreground",
+          "use": "text-muted",
+          "token": "--color-muted-foreground",
+          "useToken": "--color-text-muted"
+        },
+        {
+          "shadcn": "accent",
+          "use": "hover",
+          "token": "--color-accent",
+          "useToken": "--color-hover"
+        },
+        {
+          "shadcn": "accent-foreground",
+          "use": "text",
+          "token": "--color-accent-foreground",
+          "useToken": "--color-text"
+        },
+        {
+          "shadcn": "destructive",
+          "use": "danger",
+          "token": "--color-destructive",
+          "useToken": "--color-danger"
+        },
+        {
+          "shadcn": "input",
+          "use": "border-control",
+          "token": "--color-input",
+          "useToken": "--color-border-control"
+        },
+        {
+          "shadcn": "ring",
+          "use": "focus",
+          "token": "--color-ring",
+          "useToken": "--color-focus"
+        }
+      ]
+    }
+  },
+  "spacing": {
+    "rule": "近いものほど関係が深い。4 / 8 / 12 / 16 / 24 / 32 / 48px の7段階から選ぶ。0 と 1px は段階に数えない",
+    "steps": [
+      {
+        "name": "0",
+        "token": "--spacing-0",
+        "value": "0",
+        "px": 0,
+        "usage": "余白なし",
+        "step": false
+      },
+      {
+        "name": "px",
+        "token": "--spacing-px",
+        "value": "1px",
+        "px": 1,
+        "usage": "1pxの線のずらし",
+        "step": false
+      },
+      {
+        "name": "1",
+        "token": "--spacing-1",
+        "value": "0.25rem",
+        "px": 4,
+        "usage": "4px  アイコンと文字、項目名と入力欄",
+        "step": true
+      },
+      {
+        "name": "2",
+        "token": "--spacing-2",
+        "value": "0.5rem",
+        "px": 8,
+        "usage": "8px  部品どうし、セル内",
+        "step": true
+      },
+      {
+        "name": "3",
+        "token": "--spacing-3",
+        "value": "0.75rem",
+        "px": 12,
+        "usage": "12px ボタンの左右",
+        "step": true
+      },
+      {
+        "name": "4",
+        "token": "--spacing-4",
+        "value": "1rem",
+        "px": 16,
+        "usage": "16px 入力項目どうし、ペインの内側",
+        "step": true
+      },
+      {
+        "name": "6",
+        "token": "--spacing-6",
+        "value": "1.5rem",
+        "px": 24,
+        "usage": "24px 領域の間、画面の外周",
+        "step": true
+      },
+      {
+        "name": "8",
+        "token": "--spacing-8",
+        "value": "2rem",
+        "px": 32,
+        "usage": "32px 話題の切れ目",
+        "step": true
+      },
+      {
+        "name": "12",
+        "token": "--spacing-12",
+        "value": "3rem",
+        "px": 48,
+        "usage": "48px 空の状態の上下",
+        "step": true
+      }
+    ],
+    "relations": [
+      {
+        "relation": "アイコンと文字、項目名と入力欄",
+        "px": 4
+      },
+      {
+        "relation": "部品どうし、セルの中",
+        "px": 8
+      },
+      {
+        "relation": "項目どうし、ペインの内側",
+        "px": 16
+      },
+      {
+        "relation": "領域の間、画面の外周",
+        "px": 24
+      },
+      {
+        "relation": "話題の切れ目",
+        "px": 32
+      }
+    ]
+  },
+  "sizing": {
+    "rule": "余白には使わない。中身が変わっても寸法を変えない。エラー文、読み込みの印、完了の表示は、出る前から場所を取っておく",
+    "tokens": [
+      {
+        "name": "control",
+        "token": "--height-control",
+        "class": "h-control",
+        "value": "2rem",
+        "px": 32,
+        "usage": "32px ボタン、入力欄"
+      },
+      {
+        "name": "row",
+        "token": "--height-row",
+        "class": "h-row",
+        "value": "2.25rem",
+        "px": 36,
+        "usage": "36px 表と時間軸の行"
+      },
+      {
+        "name": "bar",
+        "token": "--height-bar",
+        "class": "h-bar",
+        "value": "3rem",
+        "px": 48,
+        "usage": "48px 画面の見出しの帯、道具の帯"
+      },
+      {
+        "name": "touch",
+        "token": "--height-touch",
+        "class": "h-touch",
+        "value": "8rem",
+        "px": 128,
+        "usage": "128px 手袋で押すボタン。現場の操作画面だけ"
+      },
+      {
+        "name": "palette",
+        "token": "--height-palette",
+        "class": "h-palette",
+        "value": "25rem",
+        "px": 400,
+        "usage": "400px 横断検索の結果"
+      },
+      {
+        "name": "code",
+        "token": "--height-code",
+        "class": "h-code",
+        "value": "30rem",
+        "px": 480,
+        "usage": "480px 見本の下に開くコード"
+      },
+      {
+        "name": "button",
+        "token": "--min-width-button",
+        "class": "min-w-button",
+        "value": "4.5rem",
+        "px": 72,
+        "usage": "72px 日本語2文字でも押しやすい幅"
+      },
+      {
+        "name": "menu",
+        "token": "--min-width-menu",
+        "class": "min-w-menu",
+        "value": "14rem",
+        "px": 224,
+        "usage": "メニューの最小の幅"
+      },
+      {
+        "name": "field-sm",
+        "token": "--min-width-field-sm",
+        "class": "min-w-field-sm",
+        "value": "7.5rem",
+        "px": 120,
+        "usage": "数値、日付の欄の最小の幅"
+      },
+      {
+        "name": "field-md",
+        "token": "--min-width-field-md",
+        "class": "min-w-field-md",
+        "value": "12.5rem",
+        "px": 200,
+        "usage": "名称、選択の欄の最小の幅"
+      },
+      {
+        "name": "field-lg",
+        "token": "--min-width-field-lg",
+        "class": "min-w-field-lg",
+        "value": "20rem",
+        "px": 320,
+        "usage": "検索、長い名称の欄の最小の幅"
+      },
+      {
+        "name": "field-sm",
+        "token": "--max-width-field-sm",
+        "class": "max-w-field-sm",
+        "value": "7.5rem",
+        "px": 120,
+        "usage": "数値、日付の欄の最大の幅"
+      },
+      {
+        "name": "field-lg",
+        "token": "--max-width-field-lg",
+        "class": "max-w-field-lg",
+        "value": "20rem",
+        "px": 320,
+        "usage": "検索、長い名称の欄の最大の幅"
+      },
+      {
+        "name": "dialog",
+        "token": "--max-width-dialog",
+        "class": "max-w-dialog",
+        "value": "30rem",
+        "px": 480,
+        "usage": "ダイアログの最大の幅"
+      },
+      {
+        "name": "prose",
+        "token": "--max-width-prose",
+        "class": "max-w-prose",
+        "value": "40rem",
+        "px": 640,
+        "usage": "1行およそ45文字"
+      },
+      {
+        "name": "switch",
+        "token": "--width-switch",
+        "class": "w-switch",
+        "value": "2.25rem",
+        "px": 36,
+        "usage": "36px 切り替えのつまみの溝"
+      },
+      {
+        "name": "control",
+        "token": "--width-control",
+        "class": "w-control",
+        "value": "2rem",
+        "px": 32,
+        "usage": "アイコンだけのボタン"
+      },
+      {
+        "name": "nav",
+        "token": "--width-nav",
+        "class": "w-nav",
+        "value": "14rem",
+        "px": 224,
+        "usage": "224px"
+      },
+      {
+        "name": "rail",
+        "token": "--width-rail",
+        "class": "w-rail",
+        "value": "3rem",
+        "px": 48,
+        "usage": "48px 折りたたんだナビ"
+      },
+      {
+        "name": "menu",
+        "token": "--width-menu",
+        "class": "w-menu",
+        "value": "14rem",
+        "px": 224,
+        "usage": "224px メニュー、絞り込みの選択肢"
+      },
+      {
+        "name": "pane",
+        "token": "--width-pane",
+        "class": "w-pane",
+        "value": "20rem",
+        "px": 320,
+        "usage": "320px 入力や計算の列、帯を押して開く面"
+      },
+      {
+        "name": "dialog",
+        "token": "--width-dialog",
+        "class": "w-dialog",
+        "value": "30rem",
+        "px": 480,
+        "usage": "480px"
+      },
+      {
+        "name": "palette",
+        "token": "--width-palette",
+        "class": "w-palette",
+        "value": "37.5rem",
+        "px": 600,
+        "usage": "600px 横断検索"
+      },
+      {
+        "name": "field-sm",
+        "token": "--width-field-sm",
+        "class": "w-field-sm",
+        "value": "7.5rem",
+        "px": 120,
+        "usage": "120px 数値、日付"
+      },
+      {
+        "name": "field-md",
+        "token": "--width-field-md",
+        "class": "w-field-md",
+        "value": "12.5rem",
+        "px": 200,
+        "usage": "200px 名称、選択"
+      },
+      {
+        "name": "field-lg",
+        "token": "--width-field-lg",
+        "class": "w-field-lg",
+        "value": "20rem",
+        "px": 320,
+        "usage": "320px 検索、長い名称"
+      },
+      {
+        "name": "field-md",
+        "token": "--flex-basis-field-md",
+        "class": "basis-field-md",
+        "value": "12.5rem",
+        "px": 200,
+        "usage": "並べて伸び縮みさせる、名称、選択の欄"
+      },
+      {
+        "name": "field-lg",
+        "token": "--flex-basis-field-lg",
+        "class": "basis-field-lg",
+        "value": "20rem",
+        "px": 320,
+        "usage": "並べて伸び縮みさせる、検索、長い名称の欄"
+      },
+      {
+        "name": "check",
+        "token": "--size-check",
+        "class": "size-check",
+        "value": "1.25rem",
+        "px": 20,
+        "usage": "20px 丸いチェック"
+      }
+    ]
+  },
+  "radius": {
+    "rule": "4段階だけ。内側の角丸は、外側の角丸から余白を引く",
+    "tokens": [
+      {
+        "name": "mark",
+        "token": "--radius-mark",
+        "class": "rounded-mark",
+        "value": "0.25rem",
+        "px": 4,
+        "usage": "4px 小さな印、帯、棒"
+      },
+      {
+        "name": "control",
+        "token": "--radius-control",
+        "class": "rounded-control",
+        "value": "0.5rem",
+        "px": 8,
+        "usage": "8px 操作部品"
+      },
+      {
+        "name": "inner",
+        "token": "--radius-inner",
+        "class": "rounded-inner",
+        "value": "0.625rem",
+        "px": 10,
+        "usage": "10px 溝の中で滑る大きな面。外側の14px − 余白4px"
+      },
+      {
+        "name": "overlay",
+        "token": "--radius-overlay",
+        "class": "rounded-overlay",
+        "value": "0.875rem",
+        "px": 14,
+        "usage": "14px 浮いた面、作業領域"
+      }
+    ]
+  },
+  "shadows": {
+    "rule": "影は1pxの輪郭を含む。枠線を別に引かない。線は、値や行を分ける所だけに引く",
+    "tokens": [
+      {
+        "name": "control",
+        "token": "--shadow-control",
+        "class": "shadow-control",
+        "value": "0 0 0 1px light-dark(oklch(0.2 0.02 260 / 0.09), oklch(1 0 0 / 0.08)), 0 1px 2px light-dark(oklch(0.2 0.02 260 / 0.1), oklch(0 0 0 / 0.4)), 0 2px 8px -2px light-dark(oklch(0.2 0.02 260 / 0.07), oklch(0 0 0 / 0.3)), inset 0 1px 0 light-dark(transparent, oklch(1 0 0 / 0.07))",
+        "usage": "押せるもの、つまみ、選んだ面",
+        "light": "0 0 0 1px oklch(0.2 0.02 260 / 0.09), 0 1px 2px oklch(0.2 0.02 260 / 0.1), 0 2px 8px -2px oklch(0.2 0.02 260 / 0.07), inset 0 1px 0 transparent",
+        "dark": "0 0 0 1px oklch(1 0 0 / 0.08), 0 1px 2px oklch(0 0 0 / 0.4), 0 2px 8px -2px oklch(0 0 0 / 0.3), inset 0 1px 0 oklch(1 0 0 / 0.07)"
+      },
+      {
+        "name": "surface",
+        "token": "--shadow-surface",
+        "class": "shadow-surface",
+        "value": "0 0 0 1px light-dark(oklch(0.2 0.02 260 / 0.06), oklch(1 0 0 / 0.06)), 0 1px 2px light-dark(oklch(0.2 0.02 260 / 0.04), oklch(0 0 0 / 0.3)), 0 16px 40px -20px light-dark(oklch(0.2 0.02 260 / 0.16), oklch(0 0 0 / 0.6)), inset 0 1px 0 light-dark(transparent, oklch(1 0 0 / 0.05))",
+        "usage": "作業領域",
+        "light": "0 0 0 1px oklch(0.2 0.02 260 / 0.06), 0 1px 2px oklch(0.2 0.02 260 / 0.04), 0 16px 40px -20px oklch(0.2 0.02 260 / 0.16), inset 0 1px 0 transparent",
+        "dark": "0 0 0 1px oklch(1 0 0 / 0.06), 0 1px 2px oklch(0 0 0 / 0.3), 0 16px 40px -20px oklch(0 0 0 / 0.6), inset 0 1px 0 oklch(1 0 0 / 0.05)"
+      },
+      {
+        "name": "overlay",
+        "token": "--shadow-overlay",
+        "class": "shadow-overlay",
+        "value": "0 0 0 1px light-dark(oklch(0.2 0.02 260 / 0.07), oklch(1 0 0 / 0.09)), 0 24px 56px -12px light-dark(oklch(0.2 0.02 260 / 0.24), oklch(0 0 0 / 0.7)), 0 6px 16px -6px light-dark(oklch(0.2 0.02 260 / 0.1), oklch(0 0 0 / 0.4)), inset 0 1px 0 light-dark(transparent, oklch(1 0 0 / 0.07))",
+        "usage": "浮いた面。メニュー、ダイアログ、通知",
+        "light": "0 0 0 1px oklch(0.2 0.02 260 / 0.07), 0 24px 56px -12px oklch(0.2 0.02 260 / 0.24), 0 6px 16px -6px oklch(0.2 0.02 260 / 0.1), inset 0 1px 0 transparent",
+        "dark": "0 0 0 1px oklch(1 0 0 / 0.09), 0 24px 56px -12px oklch(0 0 0 / 0.7), 0 6px 16px -6px oklch(0 0 0 / 0.4), inset 0 1px 0 oklch(1 0 0 / 0.07)"
+      },
+      {
+        "name": "edge-x",
+        "token": "--shadow-edge-x",
+        "class": "shadow-edge-x",
+        "value": "6px 0 10px -6px light-dark(oklch(0.2 0.02 260 / 0.2), oklch(0 0 0 / 0.7))",
+        "usage": "左に固定した列の端。右に続きが隠れているとき",
+        "light": "6px 0 10px -6px oklch(0.2 0.02 260 / 0.2)",
+        "dark": "6px 0 10px -6px oklch(0 0 0 / 0.7)"
+      },
+      {
+        "name": "edge-y",
+        "token": "--shadow-edge-y",
+        "class": "shadow-edge-y",
+        "value": "0 6px 10px -6px light-dark(oklch(0.2 0.02 260 / 0.2), oklch(0 0 0 / 0.7))",
+        "usage": "表の見出しの下端。上に続きが隠れているとき",
+        "light": "0 6px 10px -6px oklch(0.2 0.02 260 / 0.2)",
+        "dark": "0 6px 10px -6px oklch(0 0 0 / 0.7)"
+      },
+      {
+        "name": "knob",
+        "token": "--shadow-knob",
+        "class": "shadow-knob",
+        "value": "0 0 0 1px oklch(0.2 0.02 260 / 0.28), 0 1px 3px oklch(0.2 0.02 260 / 0.24)",
+        "usage": "量を動かすつまみ",
+        "light": "0 0 0 1px oklch(0.2 0.02 260 / 0.28), 0 1px 3px oklch(0.2 0.02 260 / 0.24)",
+        "dark": "0 0 0 1px oklch(0.2 0.02 260 / 0.28), 0 1px 3px oklch(0.2 0.02 260 / 0.24)"
+      },
+      {
+        "name": "knob-held",
+        "token": "--shadow-knob-held",
+        "class": "shadow-knob-held",
+        "value": "0 0 0 1.5px var(--color-brand), 0 3px 8px -1px oklch(0.2 0.02 260 / 0.3)",
+        "usage": "指した、つかんだつまみ",
+        "light": "0 0 0 1.5px var(--color-brand), 0 3px 8px -1px oklch(0.2 0.02 260 / 0.3)",
+        "dark": "0 0 0 1.5px var(--color-brand), 0 3px 8px -1px oklch(0.2 0.02 260 / 0.3)"
+      }
+    ]
+  },
+  "zIndex": {
+    "rule": "数字を直接書かず、名前で選ぶ",
+    "tokens": [
+      {
+        "name": "cell",
+        "token": "--z-index-cell",
+        "class": "z-cell",
+        "value": 1,
+        "usage": "表のカーソル"
+      },
+      {
+        "name": "pin",
+        "token": "--z-index-pin",
+        "class": "z-pin",
+        "value": 2,
+        "usage": "左に固定した列"
+      },
+      {
+        "name": "cursor",
+        "token": "--z-index-cursor",
+        "class": "z-cursor",
+        "value": 3,
+        "usage": "固定した列の上のカーソル"
+      },
+      {
+        "name": "sticky",
+        "token": "--z-index-sticky",
+        "class": "z-sticky",
+        "value": 10,
+        "usage": "表の見出し"
+      },
+      {
+        "name": "drawer",
+        "token": "--z-index-drawer",
+        "class": "z-drawer",
+        "value": 20,
+        "usage": "横から出る詳細"
+      },
+      {
+        "name": "dialog",
+        "token": "--z-index-dialog",
+        "class": "z-dialog",
+        "value": 30,
+        "usage": "ダイアログ"
+      },
+      {
+        "name": "menu",
+        "token": "--z-index-menu",
+        "class": "z-menu",
+        "value": 40,
+        "usage": "選択肢、メニュー、ツールチップ"
+      },
+      {
+        "name": "toast",
+        "token": "--z-index-toast",
+        "class": "z-toast",
+        "value": 50,
+        "usage": "結果の通知"
+      }
+    ]
+  },
+  "motion": {
+    "limit": {
+      "ms": 200,
+      "rule": "押した瞬間に反応し、200ms以内に終わる。画面を開いただけでは何も動かない。例外は exception に理由があるものだけ"
+    },
+    "default": {
+      "duration": "100ms",
+      "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "usage": "色の変化"
+    },
+    "easings": [
+      {
+        "name": "move",
+        "token": "--ease-move",
+        "class": "ease-move",
+        "value": "linear(0, 0.173, 0.4574, 0.6915, 0.8448, 0.9317, 0.9754, 0.9946, 1.0015, 1)",
+        "usage": "位置と大きさの変化。わずかに行き過ぎて止まる"
+      },
+      {
+        "name": "roll",
+        "token": "--ease-roll",
+        "class": "ease-roll",
+        "value": "cubic-bezier(0.25, 0.6, 0.3, 1)",
+        "usage": "数字の桁送り。向きが見えるように、出だしを --ease-move より緩める"
+      },
+      {
+        "name": "return",
+        "token": "--ease-return",
+        "class": "ease-return",
+        "value": "cubic-bezier(0.2, 0.9, 0.34, 1.16)",
+        "usage": "押下からの戻り。わずかに行き過ぎる"
+      }
+    ],
+    "durations": [
+      {
+        "name": "press",
+        "token": "--transition-duration-press",
+        "class": "duration-press",
+        "value": "45ms",
+        "usage": "押した瞬間",
+        "ms": 45
+      },
+      {
+        "name": "return",
+        "token": "--transition-duration-return",
+        "class": "duration-return",
+        "value": "130ms",
+        "usage": "離したとき",
+        "ms": 130
+      },
+      {
+        "name": "move",
+        "token": "--transition-duration-move",
+        "class": "duration-move",
+        "value": "200ms",
+        "usage": "位置と大きさの変化",
+        "ms": 200
+      },
+      {
+        "name": "trace",
+        "token": "--transition-duration-trace",
+        "class": "duration-trace",
+        "value": "900ms",
+        "usage": "取り消しで戻った場所の光。位置は動かさず、色だけが消える",
+        "ms": 900,
+        "exception": "戻った場所を見つける時間が要る。位置は動かさず、色だけが消える"
+      },
+      {
+        "name": "hold",
+        "token": "--transition-duration-hold",
+        "class": "duration-hold",
+        "value": "800ms",
+        "usage": "長押しが成立するまでの時間。進み具合の表示であり、待たせる演出ではない",
+        "ms": 800,
+        "exception": "長押しの確定を待つ時間。進み具合を示す"
+      }
+    ],
+    "animations": [
+      {
+        "name": "open",
+        "token": "--animate-open",
+        "class": "animate-open",
+        "value": "ui-open 200ms var(--ease-move)",
+        "usage": "その場に開く",
+        "ms": 200,
+        "keyframes": "ui-open",
+        "css": "@keyframes ui-open { from { opacity: 0; scale: 0.96; translate: 0 -4px; } }"
+      },
+      {
+        "name": "close",
+        "token": "--animate-close",
+        "class": "animate-close",
+        "value": "ui-close 100ms ease-in forwards",
+        "usage": "閉じる",
+        "ms": 100,
+        "keyframes": "ui-close",
+        "css": "@keyframes ui-close { to { opacity: 0; } }"
+      },
+      {
+        "name": "slide-right",
+        "token": "--animate-slide-right",
+        "class": "animate-slide-right",
+        "value": "ui-slide-right 200ms var(--ease-move)",
+        "usage": "右端の詳細",
+        "ms": 200,
+        "keyframes": "ui-slide-right",
+        "css": "@keyframes ui-slide-right { from { opacity: 0; translate: 16px 0; } }"
+      },
+      {
+        "name": "sink",
+        "token": "--animate-sink",
+        "class": "animate-sink",
+        "value": "ui-sink 150ms ease-in forwards",
+        "usage": "結果の通知が下へ消える",
+        "ms": 150,
+        "keyframes": "ui-sink",
+        "css": "@keyframes ui-sink { to { opacity: 0; translate: 0 12px; } }"
+      },
+      {
+        "name": "unfold",
+        "token": "--animate-unfold",
+        "class": "animate-unfold",
+        "value": "ui-unfold 200ms var(--ease-move)",
+        "usage": "たたんだ内容を開く",
+        "ms": 200,
+        "keyframes": "ui-unfold",
+        "css": "@keyframes ui-unfold { from { height: 0; opacity: 0; } to { height: var(--radix-collapsible-content-height); } }"
+      },
+      {
+        "name": "fold",
+        "token": "--animate-fold",
+        "class": "animate-fold",
+        "value": "ui-fold 150ms ease-out",
+        "usage": "開いた内容をたたむ",
+        "ms": 150,
+        "keyframes": "ui-fold",
+        "css": "@keyframes ui-fold { from { height: var(--radix-collapsible-content-height); } to { height: 0; opacity: 0; } }"
+      },
+      {
+        "name": "fuse",
+        "token": "--animate-fuse",
+        "class": "animate-fuse",
+        "value": "ui-fuse 8000ms linear forwards",
+        "usage": "通知の残り時間。縮みきると閉じる",
+        "ms": 8000,
+        "keyframes": "ui-fuse",
+        "css": "@keyframes ui-fuse { to { scale: 0 1; } }",
+        "exception": "通知を読む時間。残り時間を示す"
+      },
+      {
+        "name": "rise",
+        "token": "--animate-rise",
+        "class": "animate-rise",
+        "value": "ui-rise 150ms var(--ease-move)",
+        "usage": "結果の通知",
+        "ms": 150,
+        "keyframes": "ui-rise",
+        "css": "@keyframes ui-rise { from { opacity: 0; translate: 0 8px; } }"
+      },
+      {
+        "name": "draw",
+        "token": "--animate-draw",
+        "class": "animate-draw",
+        "value": "ui-draw 130ms var(--ease-move)",
+        "usage": "チェックを描く",
+        "ms": 130,
+        "keyframes": "ui-draw",
+        "css": "@keyframes ui-draw { from { stroke-dashoffset: 1; } }"
+      },
+      {
+        "name": "nudge",
+        "token": "--animate-nudge",
+        "class": "animate-nudge",
+        "value": "ui-nudge 150ms ease-out",
+        "usage": "直す場所を示す",
+        "ms": 150,
+        "keyframes": "ui-nudge",
+        "css": "@keyframes ui-nudge { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }"
+      },
+      {
+        "name": "flash",
+        "token": "--animate-flash",
+        "class": "animate-flash",
+        "value": "ui-flash 1500ms linear",
+        "usage": "追加、変化した行に色を付け、最後の150msで消す",
+        "ms": 1500,
+        "keyframes": "ui-flash",
+        "css": "@keyframes ui-flash { 0%, 90% { background-color: var(--color-selected); } }",
+        "exception": "変わった行を見つける時間が要る。色だけが変わる"
+      },
+      {
+        "name": "spin",
+        "token": "--animate-spin",
+        "class": "animate-spin",
+        "value": "ui-spin 800ms linear infinite",
+        "usage": "読み込み中だけ",
+        "ms": 800,
+        "keyframes": "ui-spin",
+        "css": "@keyframes ui-spin { to { transform: rotate(360deg); } }",
+        "exception": "読み込みが続く間だけ回る"
+      },
+      {
+        "name": "andon-blink",
+        "token": "--animate-andon-blink",
+        "class": "animate-andon-blink",
+        "value": "ui-andon-blink 1400ms steps(1) infinite",
+        "usage": "未対応の停止だけ。1秒に0.7回",
+        "ms": 1400,
+        "keyframes": "ui-andon-blink",
+        "css": "@keyframes ui-andon-blink { 50% { background-color: var(--color-andon-stop-dim); } }",
+        "exception": "未対応の停止を離れた場所へ知らせる。現場表示だけ"
+      }
+    ],
+    "meanings": [
+      {
+        "meaning": "触れられる",
+        "example": "淡い面がポインタを追う、図の帯が伸びる"
+      },
+      {
+        "meaning": "ぴったり合った",
+        "example": "つまみが計画の線に、時刻の線が帯の端に吸い付く"
+      },
+      {
+        "meaning": "受け付けた",
+        "example": "ボタンが沈む、チェックが描かれる"
+      },
+      {
+        "meaning": "ここへ動いた",
+        "example": "選択の背景と並べ替えた行が滑る、元に戻した場所が光る、数値の変わった桁が動く"
+      },
+      {
+        "meaning": "終わった",
+        "example": "コピーや長押しのボタンが、結果の文言とチェックに変わる"
+      }
+    ],
+    "reducedMotion": {
+      "rule": "端末の「動きを減らす」設定では、動きを止めて結果だけを出す。読み込み中の回転は遅くする。長押しの進み具合は残す。アンドンは点滅せず、白枠と経過時間で示す",
+      "css": "@media (prefers-reduced-motion: reduce) {\n  *, ::before, ::after { transition-duration: 0ms !important; }\n  .animate-open, .animate-close, .animate-slide-right, .animate-rise, .animate-draw, .animate-nudge, .animate-andon-blink,\n  [data-state][class*=\"animate-open\"], [data-state][class*=\"animate-close\"], [data-state][class*=\"animate-fold\"] { animation: none !important; }\n  .animate-sink { animation-duration: 1ms !important; }\n  .animate-spin { animation-duration: 2400ms !important; }\n}"
+    }
+  },
+  "breakpoints": [
+    {
+      "name": "md",
+      "token": "--breakpoint-md",
+      "value": "75rem",
+      "px": 1200,
+      "usage": "1200px ナビを広げて表示し、詳細を横に並べる",
+      "variant": "md:"
+    }
+  ],
+  "andon": {
+    "blink": {
+      "token": "--animate-andon-blink",
+      "periodMs": 1400,
+      "hz": 0.7,
+      "after": "停止のまま未対応で、規定時間（初期値10分）を過ぎたとき"
+    },
+    "states": [
+      {
+        "kind": "stop",
+        "background": "andon-stop",
+        "text": "andon-light",
+        "word": "停止",
+        "action": "すぐ行く"
+      },
+      {
+        "kind": "call",
+        "background": "andon-call",
+        "text": "andon-dark",
+        "word": "呼出",
+        "action": "手が空き次第行く"
+      },
+      {
+        "kind": "setup",
+        "background": "andon-setup",
+        "text": "andon-light",
+        "word": "段取り",
+        "action": "行かなくてよい"
+      },
+      {
+        "kind": "run",
+        "background": "andon-run",
+        "text": "andon-light",
+        "word": "運転",
+        "action": "なし"
+      },
+      {
+        "kind": "off",
+        "background": "andon-off",
+        "text": "andon-light",
+        "word": "計画外",
+        "action": "なし"
+      },
+      {
+        "kind": "lost",
+        "background": "andon-base",
+        "text": "andon-light",
+        "word": "通信断",
+        "action": "通信を確認する。白の破線の枠で囲む"
+      }
+    ],
+    "screens": [
+      {
+        "size": "43型",
+        "heightMeters": 0.54,
+        "nameMeters": 7,
+        "numberMeters": 15
+      },
+      {
+        "size": "55型",
+        "heightMeters": 0.69,
+        "nameMeters": 9,
+        "numberMeters": 20
+      },
+      {
+        "size": "65型",
+        "heightMeters": 0.81,
+        "nameMeters": 10,
+        "numberMeters": 23
+      },
+      {
+        "size": "75型",
+        "heightMeters": 0.93,
+        "nameMeters": 12,
+        "numberMeters": 27
+      }
+    ],
+    "note": "読める距離は下限。暗い場所、斜めから見る場所、保護めがねを使う場所では、掲示する前に実物で確かめる"
+  },
+  "principles": {
+    "subtraction": [
+      {
+        "name": "引く",
+        "rule": "言葉と飾りは、なくして困るものだけ残す",
+        "example": "見出しは1つ。ボタンや項目名でわかることは、説明文で繰り返さない"
+      },
+      {
+        "name": "例外だけ目立たせる",
+        "rule": "色、印、動きには必ず意味がある",
+        "example": "予定どおりの行には何も付けず、遅れた行だけに「6日」と出す"
+      },
+      {
+        "name": "そのまま書く",
+        "rule": "押すと何が起きるか、値が何かを書く",
+        "example": "「見積を依頼」「変更を保存」。数字は、画面のデータから計算したものだけ"
+      },
+      {
+        "name": "動かさない、重ねない",
+        "rule": "見ていたものは同じ場所にあり続ける",
+        "example": "読み込みや完了の前後で寸法が同じ。ダイアログは1枚"
+      },
+      {
+        "name": "同じ役割は同じ形",
+        "rule": "1回覚えれば、次も使える",
+        "example": "入と切、読み込み、一覧の行の押し方をそろえる。文字の大きさは役割ごとに1つ"
+      }
+    ],
+    "operation": {
+      "keys": [
+        {
+          "keys": "Enter、欄の外を押す",
+          "meaning": "確定"
+        },
+        {
+          "keys": "Esc",
+          "meaning": "取り消し。ドラッグ中も、始める前に戻る"
+        },
+        {
+          "keys": "Ctrl+Z / Ctrl+Shift+Z",
+          "meaning": "元に戻す / やり直す。ドラッグ1回は1回分"
+        },
+        {
+          "keys": "Ctrl+K",
+          "meaning": "画面、対象、操作を探して実行"
+        },
+        {
+          "keys": "/",
+          "meaning": "検索"
+        },
+        {
+          "keys": "F",
+          "meaning": "絞り込み"
+        },
+        {
+          "keys": "?",
+          "meaning": "キーの一覧"
+        },
+        {
+          "keys": "矢印キー",
+          "meaning": "ドラッグでできることは、矢印キーでもできる。Shift で10倍"
+        },
+        {
+          "keys": "長押し",
+          "meaning": "周りに影響する操作の確定"
+        }
+      ],
+      "rules": [
+        "日本語の変換を確定する Enter は、操作の Enter と区別する（isComposing）",
+        "入力は寛く受け、表示はそろえる。全角、3/5、930 で打っても、2027/03/05、09:30 になる",
+        "先に実行して、元に戻せるようにする。戻せない操作だけ確認する",
+        "選んだ表示、絞り込み、列幅は、次に開いたときも同じにする。保存前の入力も残す",
+        "出入りするボタンは、並びの端に置く。押した場所に、続けて別の操作を出さない"
+      ]
+    },
+    "wording": [
+      {
+        "target": "操作",
+        "rule": "動作を書く。対象が見えていなければ対象も書く",
+        "examples": [
+          "追加",
+          "編集",
+          "削除",
+          "保存",
+          "キャンセル",
+          "閉じる",
+          "元に戻す",
+          "見積を依頼"
+        ]
+      },
+      {
+        "target": "結果",
+        "rule": "何が終わったかを書く",
+        "examples": [
+          "保存しました"
+        ]
+      },
+      {
+        "target": "失敗",
+        "rule": "失敗したことを書き、再試行を添える",
+        "examples": [
+          "読み込みに失敗しました",
+          "再試行"
+        ]
+      },
+      {
+        "target": "入力エラー",
+        "rule": "入れるべき値を書く",
+        "examples": [
+          "5〜2,000 mm",
+          "依頼先を選択"
+        ]
+      },
+      {
+        "target": "日付",
+        "rule": "年/月/日。月と日は2桁",
+        "examples": [
+          "2027/03/05"
+        ]
+      },
+      {
+        "target": "時刻",
+        "rule": "24時間。時と分は2桁",
+        "examples": [
+          "14:02"
+        ]
+      },
+      {
+        "target": "数値",
+        "rule": "3桁で区切り、増減に符号を付ける。表では単位を見出しに書く",
+        "examples": [
+          "1,200",
+          "+12",
+          "−12",
+          "12件"
+        ]
+      },
+      {
+        "target": "値がない",
+        "rule": "理由を書く",
+        "examples": [
+          "未定",
+          "見積前"
+        ]
+      }
+    ],
+    "andon": [
+      "1画面で答える問いは1つ。設備の状態と生産の進捗を混ぜず、画面を自動で切り替えない",
+      "1画面に12台まで（横4 × 縦3）。多ければ画面を分ける",
+      "並びは工場の配置に合わせて固定する。異常の順に並べ替えない",
+      "設備名は6文字以内。現場で呼んでいる名前にする",
+      "状態は背景の色と1語で示す。未対応の停止は太い白枠、通信断は破線の枠で、形も変える",
+      "通信が切れたら、最後の状態を出し続けず通信断にする",
+      "経過時間は、人の対応が関わる状態だけに出す",
+      "呼び出しは1回押すだけ。運転に戻す操作は0.8秒の長押し",
+      "ナビ、見出し、スクロール、文章、凡例を置かない",
+      "区画の間は黒で8pxあける。角丸と影は付けない"
+    ]
+  }
+}

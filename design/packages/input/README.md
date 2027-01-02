@@ -3,7 +3,7 @@
 日本語の入力と、Excelとのやり取りを受ける関数。依存はなく、React がないプロジェクトでも使える。
 
 ```bash
-npm install --save-exact @yumd/business-ui-input@0.1.0
+npm install --save-exact @yumd/business-ui-input@0.2.0
 ```
 
 | 名前 | 内容 |
