@@ -6,3 +6,6 @@ dist
 
 # 操作の案を比べるHTML（business-ui preview が作る）
 business-ui-preview.html
+
+# 作業記録は git 管理しない
+design/tasks/

@@ -75,7 +75,7 @@ const tool = dir("tool"), app = dir("新しい アプリ")
 writeFileSync(join(tool, "package.json"), '{ "private": true }\n')
 npm(tool, "install", join(out, `yumd-business-ui-init-${releaseVersion}.tgz`))
 const init = bin(tool, "@yumd/business-ui-init", "bin/init.mjs")
-const features = "audit,tokens,andon,charts,input,guide"
+const features = "audit,tokens,fonts,andon,charts,input,guide"
 assert.ok(existsSync(join(tool, "node_modules/.bin", windows ? "business-ui-init.cmd" : "business-ui-init")))
 await ok(work, init, app, "--features", features, "--from", out)
 assert.match(await ok(work, init, app, "--features", features, "--from", out), /書いた: なし/)
@@ -85,7 +85,7 @@ step("init が足した依存のライセンス（この後で足す確認用の
 const licenses = installedProblems(app)
 assert.deepEqual(licenses.problems, [])
 // 開発の依存と、引き込まれる依存まで調べていること
-for (const name of ["@yumd/business-ui-init", "@yumd/business-ui-audit", "minisearch", "playwright-core", "tailwindcss", "@types/react", "@types/react-dom", "csstype", "scheduler"]) assert.ok(licenses.checked.some((id) => id.startsWith(`${name}@`)), `${name} を調べていない`)
+for (const name of ["@yumd/business-ui-init", "@yumd/business-ui-audit", "minisearch", "playwright-core", "tailwindcss", "@fontsource-variable/geist", "@fontsource-variable/geist-mono", "@fontsource-variable/noto-sans-jp", "@types/react", "@types/react-dom", "csstype", "scheduler"]) assert.ok(licenses.checked.some((id) => id.startsWith(`${name}@`)), `${name} を調べていない`)
 console.log(`  ${licenses.checked.length}件: 適合`)
 
 step("足したパッケージを、型検査してビルドする")
@@ -178,10 +178,14 @@ assert.doesNotMatch(css, /data-preview/)
 // Tailwind の hover: は、指せる機器だけで効く
 assert.match(css, /@media \(hover: ?hover\)/)
 
+// フォントは npm から入れたものがビルドに入り、読み込みの @import は残らない
+for (const family of ["Geist Variable", "Geist Mono Variable", "Noto Sans JP Variable"]) assert.match(css, new RegExp(`@font-face ?\\{[^}]*font-family: ?["']?${family}["']?;[^}]*font-weight: ?100 900`), family)
+assert.ok(readdirSync(join(app, "dist/assets")).some((f) => /^noto-sans-jp-.*\.woff2$/.test(f)))
+assert.doesNotMatch(css, /@import/)
+
 step("入れた先で、AGENTS.md に書いた命令のまま部品を探す")
 const commands = readFileSync(join(app, "AGENTS.md"), "utf8").split("\n").filter((l) => l.startsWith("npm run -s business-ui -- "))
-assert.equal(commands.length, 2)
-assert.match(commands[0], / search /)
+assert.deepEqual(commands.map((c) => c.split(" ")[5]), ["search", "show", "design"])
 const search = (...args) => runNpm(app, ["run", "-s", "business-ui", "--", ...args], ["ignore", "pipe", "inherit"]).toString()
 for (const [text, id] of [["担当者を並べ替える", "sortable-list"], ["稼働率", "operating-rate"], ["異常履歴", "anomaly-history"], ["表 並べ替え", "data-table"], ["KPI", "kpi-card"]]) {
   const { results } = JSON.parse(search("search", text, "--json"))
@@ -218,6 +222,16 @@ assert.deepEqual(batch.results.map((r) => r.results[0].id), ["operating-rate", "
 writeFileSync(join(app, "search-api.mjs"), 'import { createSearcher } from "@yumd/business-ui-init/search"\nprocess.stdout.write(createSearcher().search({ query: "稼働率" }).results[0].id)\n')
 assert.equal(await ok(app, "search-api.mjs"), "operating-rate")
 rmSync(join(app, "search-api.mjs"))
+// デザイン仕様も、通信せずに引ける
+assert.match(await offline("design"), /# デザイン仕様[\s\S]*business-ui\/DESIGN_SPEC\.md[\s\S]*wisteria/)
+assert.match(await offline("design", "fonts"), /@fontsource-variable\/noto-sans-jp[\s\S]*OFL-1\.1/)
+assert.equal(JSON.parse(await offline("design", "colors", "--color", "violet", "--json")).tokens.length, 13)
+const installedSpec = (pkg, path) => readFileSync(join(app, "node_modules/@yumd", pkg, path), "utf8")
+assert.equal(installedSpec("business-ui-init", "catalog/design-spec.json"), installedSpec("business-ui-tokens", "dist/design-spec.json"))
+assert.equal(readFileSync(join(app, "business-ui/DESIGN_SPEC.md"), "utf8"), installedSpec("business-ui-init", "guide/DESIGN_SPEC.md"))
+writeFileSync(join(app, "spec.mjs"), 'import { createRequire } from "node:module"\nconst require = createRequire(import.meta.url)\nprocess.stdout.write([require("@yumd/business-ui-tokens/design-spec.json"), require("@yumd/business-ui-init/design-spec.json")].map((s) => s.colors.appColors.length).join())\n')
+assert.equal(await ok(app, "spec.mjs"), "6,6")
+rmSync(join(app, "spec.mjs"))
 assert.match(await offline("preview", "--text"), /confirm-delete: /)
 assert.match(await offline("preview"), /作った: /)
 const preview = join(app, "business-ui-preview.html")
@@ -437,6 +451,16 @@ npm(plain, "install")
 assert.ok(!existsSync(join(plain, "node_modules/react")))
 writeFileSync(join(plain, "business-ui.audit.config.mjs"), readFileSync(join(plain, "business-ui.audit.config.mjs"), "utf8").replace('include: ["src"]', 'include: ["web"]'))
 console.log((await ok(plain, bin(plain, "@yumd/business-ui-audit", "bin/audit.mjs"), "code")).trim())
+
+step("Tailwind のないプロジェクトで、CSS変数とフォントをビルドする")
+const light = dir("light")
+writeFileSync(join(light, "index.html"), '<!doctype html><html lang="ja"><head><meta charset="UTF-8"><title>確認</title><link rel="stylesheet" href="/business-ui.css"></head><body></body></html>\n')
+await ok(work, init, light, "--features", "variables,fonts", "--from", out)
+npm(light, "install", "--save-dev", `vite@${own.devDependencies.vite}`)
+await ok(light, bin(light, "vite", "bin/vite.js"), "build")
+const lightCss = readdirSync(join(light, "dist/assets")).filter((f) => f.endsWith(".css")).map((f) => readFileSync(join(light, "dist/assets", f), "utf8")).join("")
+assert.match(lightCss, /@font-face[\s\S]*Noto Sans JP Variable[\s\S]*--color-brand:/)
+assert.doesNotMatch(lightCss, /@import/)
 
 step("検索とガイドだけを入れたプロジェクトで、AI_GUIDE.md の手順で監査を足す")
 const later = dir("later")

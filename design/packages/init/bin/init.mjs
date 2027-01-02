@@ -7,6 +7,7 @@ import { createInterface } from "node:readline/promises"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { parseArgs } from "node:util"
 import { CHOICES_FILE, MODES, emptyStore, validateStore } from "./choices.mjs"
+import { designSpec } from "./design.mjs"
 
 const own = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"))
 
@@ -14,12 +15,13 @@ export const FEATURES = {
   audit: { label: "監査（ソースコードと実際の画面）と、別のAIによる独立レビュー" },
   tokens: { label: "デザイントークン（Tailwind CSS v4 とCSS変数）" },
   variables: { label: "デザイントークンのCSS変数だけ（Tailwind CSS v3 や、Tailwind を使わないアプリ）" },
+  fonts: { label: "フォント（Geist、Geist Mono、Noto Sans JP。@fontsource-variable を npm から入れる）" },
   andon: { label: "現場表示の部品（React）", needs: ["tokens"] },
   charts: { label: "時間軸と管理値の図の部品（React）", needs: ["tokens"] },
   input: { label: "日本語の入力を受ける関数" },
-  guide: { label: "AI実装ガイド、部品の検索、部品の分類、推奨OSS一覧" },
+  guide: { label: "AI実装ガイド、デザイン仕様、部品の検索、部品の分類、推奨OSS一覧" },
 }
-const guideFiles = [["guide/AI_GUIDE.md", "business-ui/AI_GUIDE.md"], ...["parts.json", "oss.json", "oss.schema.json"].map((f) => [`catalog/${f}`, `business-ui/${f}`])]
+const guideFiles = [["guide/AI_GUIDE.md", "business-ui/AI_GUIDE.md"], ["guide/DESIGN_SPEC.md", "business-ui/DESIGN_SPEC.md"], ...["parts.json", "oss.json", "oss.schema.json"].map((f) => [`catalog/${f}`, `business-ui/${f}`])]
 // 印は、コメントの先頭に書いたものだけ。本文で名前に触れた行を、範囲の端と取り違えない
 const START = /^\s*(?:\/\*|\/\/|<!--)\s*business-ui:start\b/, END = /^\s*(?:\/\*|\/\/|<!--)\s*business-ui:end\b/
 const marks = (name) => `business-ui:${name}`
@@ -120,6 +122,9 @@ export function plan(target, requested, { from, choiceMode } = {}) {
   }
   if (has("tokens") || has("variables")) ours("dependencies", "@yumd/business-ui-tokens")
   if (has("tokens")) depend("devDependencies", "tailwindcss", "^4.3.0")
+  // フォントの種類、版、読み込みは、デザイン仕様（正本の index.ts から作る）に合わせる
+  const { families, packages: fontPackages } = designSpec().fonts
+  if (has("fonts")) for (const { name, range } of fontPackages) depend("dependencies", name, range)
   if (has("input")) ours("dependencies", "@yumd/business-ui-input")
   // 部品の検索は、このパッケージ自身を開発の依存に入れて手元で動かす。アプリの実行時の依存にはしない
   if (has("guide")) { ours("devDependencies", own.name); script("business-ui", "business-ui") }
@@ -151,13 +156,20 @@ export function plan(target, requested, { from, choiceMode } = {}) {
     managed("business-ui.css", css, `${css}\n`)
   }
 
+  // @import は、ほかの規則より前に置く決まり。この範囲は @import だけにし、フォント、トークンの順に並べる
+  const fontImports = has("fonts") ? fontPackages.flatMap((p) => p.imports.map((file) => `@import "${file}";`)) : []
   if (has("tokens")) {
-    stylesheet(['@import "tailwindcss";', '@import "@yumd/business-ui-tokens/tokens.css";', '@import "@yumd/business-ui-tokens/base.css";', ...(has("andon") || has("charts") ? ['@import "@yumd/business-ui-react/styles.css";'] : [])])
+    stylesheet([...fontImports, '@import "tailwindcss";', '@import "@yumd/business-ui-tokens/tokens.css";', '@import "@yumd/business-ui-tokens/base.css";', ...(has("andon") || has("charts") ? ['@import "@yumd/business-ui-react/styles.css";'] : [])])
     notes.push("business-ui.css をアプリの入口で読み込み、ビルドに Tailwind CSS v4 のプラグイン（@tailwindcss/vite か @tailwindcss/postcss）を設定する")
     notes.push("tokens.css は Tailwind 標準の色、余白、文字サイズを無効にする。標準のクラスを使い続けるアプリは、tokens ではなく variables を選ぶ")
   } else if (has("variables")) {
-    stylesheet(['@import "@yumd/business-ui-tokens/variables.css";'])
+    stylesheet([...fontImports, '@import "@yumd/business-ui-tokens/variables.css";'])
     notes.push("business-ui.css をアプリの入口で読み込み、var(--color-brand) などの変数を使う")
+  } else if (has("fonts")) stylesheet(fontImports)
+  if (has("fonts")) {
+    // base.css は body に書体を指定する。ほかの組み合わせでは、アプリが指定する
+    if (!has("tokens")) notes.push(`business-ui.css をアプリの入口で読み込み、body に font-family: ${has("variables") ? "var(--font-sans)" : families.sans.value} を指定する`)
+    notes.push(`フォントのファイルを含むアプリを配るときは、OFL-1.1 の著作権表示とライセンス文を添える（${fontPackages.map((p) => `node_modules/${p.name}/LICENSE`).join("、")}）`)
   }
   if (has("audit")) {
     const presets = ["wording", "input", "visual", ...(has("tokens") ? ["tokens"] : [])]
@@ -189,6 +201,7 @@ export default {
     if (has("audit") && guide !== null && !guide.includes("別のAIに審査してもらう")) notes.push("business-ui/AI_GUIDE.md に独立レビューの手順がない。自分で足した内容を控えてから消し、もう一度 business-ui-init を実行すると新しいものが入る")
     else if (guide !== null && !guide.includes("段階的開示")) notes.push("business-ui/AI_GUIDE.md が前の版で、段階的開示と --intent の手順がない。自分で足した内容を控えてから消し、もう一度 business-ui-init を実行すると新しいものが入る")
     else if (guide !== null && !guide.includes("--focus first-impression")) notes.push("business-ui/AI_GUIDE.md の紹介画面と --effects の手順が前の版。加筆を控えてから消し、business-ui-init を再実行すると更新できる")
+    else if (guide !== null && !guide.includes("デザイン仕様を参照する")) notes.push("business-ui/AI_GUIDE.md が前の版で、デザイン仕様（フォント、色、基礎の値）を参照する手順がない。加筆を控えてから消し、business-ui-init を再実行すると更新できる")
     for (const [source, file] of guideFiles) {
       const content = readFileSync(new URL(`../${source}`, import.meta.url), "utf8"), now = read(file)
       if (now === null) writes.push({ file, content })
@@ -204,9 +217,11 @@ export default {
       "```bash",
       'npm run -s business-ui -- search "担当者を並べ替える"  # 日本語、英語、複数の言葉。--json も使える',
       "npm run -s business-ui -- show <id>                   # 避ける用途、ライセンス、導入、公式の文書、実装例",
+      "npm run -s business-ui -- design                      # フォント、色、寸法、動きの仕様。後ろに fonts、colors、layout、motion、andon、principles を付けると詳細",
       "```",
       "",
       "- 作る前に、画面や領域ごとの主な作業（見張る、探して比べる、入力する、紹介する）と、常時、条件付き、参照時、初回に見せるものを決める。異常、安全、単位は隠さない。部品は `--intent monitor|browse|input|showcase` でも探せる。アプリの種類は聞かない",
+      "- 見た目を書く前に、`business-ui/DESIGN_SPEC.md` か `npm run -s business-ui -- design` で、フォント、アプリの色（6色から1つ）、余白、寸法、角丸、影、動きを確かめ、その値で作る。`--json` も使える。手順は `business-ui/AI_GUIDE.md` の「デザイン仕様を参照する」",
       "- 見た目の言葉（おしゃれ、高級感、ガラス、動きのある）でも探せる。「参考の外部部品」の枠に出るものは、使う前に利用者に確認する",
       ...(has("audit") ? ["- 画面を作った、直した後は、`npm run audit:review:prepare` で資料を作り、実装していない別の会話か別のAIに審査を頼む。`npm run audit:review:record` で記録し、`npm run audit:verify` が通ってから終える。自分で採点しない。手順は `business-ui/AI_GUIDE.md`"] : []),
       "- 紹介画面では、第一印象（`--intent showcase --focus first-impression`）、製品体験（`--intent showcase --focus experience`）、機能の操作（検索語と `--intent input` など）を個別に探す。通常検索には実用的な動きも含む。`--effects` は印象を作る演出だけを探す",

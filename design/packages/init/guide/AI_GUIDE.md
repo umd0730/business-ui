@@ -8,6 +8,37 @@
 2. 画面や領域ごとに、主な作業を決める。見張る、探して比べる、入力する、紹介する。アプリの種類は聞かず、アプリ全体を1つの型に決めない
 3. 構成を2つ以上考え、主な作業と知りたいことに一番早く答えるものを選ぶ。よくある管理画面の形から始めない
 4. すでに入っている部品とライブラリを調べる。あるものは、そのまま使う
+5. 次の「デザイン仕様を参照する」で、フォント、色、基礎の値を決める
+
+## デザイン仕様を参照する（フォント・カラーパレット・基礎トークン）
+
+見た目の値は、思い出しや好みで決めず、仕様から取る。`business-ui/DESIGN_SPEC.md` に全部あり、項目ごとに命令でも引ける。通信はしない。
+
+```bash
+npm run -s business-ui -- design                          # 概要、アプリの色6色、この手順
+npm run -s business-ui -- design fonts                    # colors、layout、motion、andon、principles も同じ
+npm run -s business-ui -- design colors --color violet    # 1色の全部の値
+npm run -s business-ui -- design layout --json            # 機械で読む
+```
+
+1. **仕様を確かめる。** 実装の前に、`fonts`、`colors`、`layout`、`motion` を読む。現場に掲示する画面は `andon`、操作とことばは `principles` も読む
+2. **フォントを当てる。** `Geist`（英数字・記号）、`Geist Mono`（コード見本）、`Noto Sans JP`（和文、`BIZ UDPGothic` / `Yu Gothic UI` / `Meiryo UI` / `Noto Sans CJK JP` へフォールバック）の順にし、太さは標準（400）と太字（700）だけを使う
+   - `package.json` に `@fontsource-variable/geist`、`@fontsource-variable/geist-mono`、`@fontsource-variable/noto-sans-jp` があるかを調べる。なければ `npx --no-install business-ui-init . --features fonts`（tgz から導入したアプリは `--from <tgzのフォルダ>` も）か、`design fonts` にある手動の導入を使う。アプリに決まった書体があるときは、利用者に確かめる
+   - 和文に `italic`、`uppercase`、`tracking-*`、`font-medium` や `font-semibold` などの中間の太さを使わない
+   - フォントのファイルを含むアプリを配るときは、各パッケージの `LICENSE`（OFL-1.1）を添える
+3. **色を当てる。** 面、線、文字は無彩色にし、色はアプリの色1つと状態の色だけにする
+   - アプリの色を `blue`、`violet`、`wisteria`、`white`、`azure`、`slate` から1つ選び、`<html data-color="…">` に付ける。`blue` は省略できる。明暗は端末の設定に従い、固定するときだけ `<html data-theme="light">` か `"dark"`
+   - 主ボタンの塗りは1画面に1つ。状態の色（`danger`、`warning`、`range`、`state-*`）と現場表示の色（`andon-*`）は、決まった意味だけに使い、飾りにしない
+   - shadcn/ui の部品を取り込んだら、`background`、`muted-foreground` などの色名を、`design colors` の対応表で業務UIの名前に置き換える
+4. **入っているものに合わせて書く。**
+
+   | 入っているもの（`package.json` の `businessUiFeatures`） | 書き方 |
+   |---|---|
+   | `tokens` | Tailwind のトークン名のクラス。`bg-surface`、`p-4`、`h-control`、`rounded-control` |
+   | `variables` | CSS変数。`var(--color-surface)`、`var(--spacing-4)` |
+   | どちらもない | `design --json` か `DESIGN_SPEC.md` の値を、プロジェクトの変数やテーマに写してから使う。画面に値を直接散らさない |
+
+5. **色を変えたら確かめる。** `npx --no-install business-ui-audit contrast <CSS>` でコントラスト比と色の近さを調べる（業務UIの色名を持つCSSが対象）。続けて `audit:ui`、`audit:screen`、独立レビュー、`audit:verify` へ進む（「終える前に」）
 
 ## いつ見せるかを決める（段階的開示）
 

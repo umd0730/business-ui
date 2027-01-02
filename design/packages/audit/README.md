@@ -5,7 +5,7 @@ AIが作った業務画面を、ソースコードと実際の画面の両方か
 公開後、アプリのフォルダで監査パッケージを入れる。`business-ui-init --features audit` を使うと、設定のひな形と npm スクリプトも入る。
 
 ```bash
-npm install --save-dev --save-exact @yumd/business-ui-audit@0.1.0
+npm install --save-dev --save-exact @yumd/business-ui-audit@0.2.0
 ```
 
 `--no-install` を付けて、アプリに入れたコマンドを実行する。
@@ -142,17 +142,17 @@ review: {
 
 旧名で導入したアプリは、[init の README](../init/README.md#旧名から移行する) の手順でパッケージ名を移行する。
 
-npm から導入した場合は、監査と `init` を使う版にそろえる。たとえば両方を `0.1.0` にそろえる場合は次のように実行する。
+npm から導入した場合は、監査と `init` を使う版にそろえる。たとえば両方を `0.2.0` にそろえる場合は次のように実行する。
 
 ```bash
-npm install --save-dev --save-exact @yumd/business-ui-audit@0.1.0 @yumd/business-ui-init@0.1.0
+npm install --save-dev --save-exact @yumd/business-ui-audit@0.2.0 @yumd/business-ui-init@0.2.0
 ```
 
 手元で同じ版の tgz を詰め直したときは、`business-ui-init` を `--from` で実行すると、写した tgz との違いを知らせる。新しい tgz を `business-ui/vendor/` に写してから入れ直す。
 
 ```bash
-cp <tgzのフォルダ>/yumd-business-ui-{audit,init}-0.1.0.tgz business-ui/vendor/
-npm install --save-dev ./business-ui/vendor/yumd-business-ui-audit-0.1.0.tgz ./business-ui/vendor/yumd-business-ui-init-0.1.0.tgz
+cp <tgzのフォルダ>/yumd-business-ui-{audit,init}-0.2.0.tgz business-ui/vendor/
+npm install --save-dev ./business-ui/vendor/yumd-business-ui-audit-0.2.0.tgz ./business-ui/vendor/yumd-business-ui-init-0.2.0.tgz
 ```
 
 指示や基準が変われば、前の記録は古くなる。`prepare` から審査し直す。未解決の指摘と実装した会話のIDは引き継ぐので、`business-ui/review.json` は消さない。前の版で作った `.business-ui-review/` には入力した値が残っていることがあるので、`prepare` で作り直すか消す。

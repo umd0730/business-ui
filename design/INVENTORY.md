@@ -26,7 +26,7 @@
 | `@yumd/business-ui-tokens` | `design/ui/styles` | `npm pack` のときに生成 |
 | `@yumd/business-ui-react` | `design/ui` の業務部品 | `npm pack` のときにビルド |
 | `@yumd/business-ui-input` | `design/ui/lib/input.ts` | `npm pack` のときにビルド |
-| `@yumd/business-ui-init` | `design/packages/init` | そのまま |
+| `@yumd/business-ui-init` | `design/packages/init` | デザイン仕様と検索の索引だけ、`npm pack` のときに生成 |
 
 `design/ui`、`design/catalog`、`src` のコードは変えていない。今の見本、参考例、`npm run new` は、そのまま使える。
 

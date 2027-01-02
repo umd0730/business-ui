@@ -13,7 +13,7 @@
 React 19、Tailwind CSS v4、`@yumd/business-ui-tokens` が要る。日本語の入力を受ける関数は、React に依存しない [`@yumd/business-ui-input`](../input/README.md) に分けている。
 
 ```bash
-npm install --save-exact @yumd/business-ui-react@0.1.0 @yumd/business-ui-tokens@0.1.0
+npm install --save-exact @yumd/business-ui-react@0.2.0 @yumd/business-ui-tokens@0.2.0
 ```
 
 ```css

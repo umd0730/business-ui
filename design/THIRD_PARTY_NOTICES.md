@@ -13,8 +13,9 @@ business-ui のコードと文書は MIT License（business-ui では一番上�
 | @floating-ui/dom | MIT | Copyright (c) 2021-present Floating UI contributors |
 | @floating-ui/react-dom | MIT | Copyright (c) 2021-present Floating UI contributors |
 | @floating-ui/utils | MIT | Copyright (c) 2021-present Floating UI contributors |
-| @fontsource/biz-udpgothic | OFL-1.1 | Copyright 2022 The BIZ UDGothic Project Authors (https://github.com/googlefonts/morisawa-biz-ud-mincho) |
-| @fontsource/inter | OFL-1.1 | Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter) |
+| @fontsource-variable/geist | OFL-1.1 | Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git) |
+| @fontsource-variable/geist-mono | OFL-1.1 | Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git) |
+| @fontsource-variable/noto-sans-jp | OFL-1.1 | Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source' |
 | @number-flow/react | MIT | Copyright (c) 2024 Maxwell Barvian |
 | @radix-ui/react-accessible-icon | MIT | Copyright (c) 2022 WorkOS |
 | @radix-ui/react-accordion | MIT | Copyright (c) 2022 WorkOS |

@@ -63,10 +63,11 @@ test("Windows の区切り文字でも、汎用の部品を差し替えて、混
 
 test("何も生成していない状態から build:packages を実行すると、配るファイルがすべてそろう", () => {
   const root = fileURLToPath(new URL("../../..", import.meta.url)), copy = tempDir("bui-clean-")
-  // このリポジトリの生成物は消さず、dist と検索の索引を除いた写しで作る
+  // このリポジトリの生成物は消さず、dist、検索の索引、デザイン仕様を除いた写しで作る
   const index = join("design", "packages", "init", "catalog", "index")
-  for (const name of ["package.json", "tsconfig.json", "design/ui", "design/packages"]) cpSync(join(root, name), join(copy, name), { recursive: true, filter: (from) => basename(from) !== "dist" && !from.endsWith(index) })
-  assert.ok(!existsSync(join(copy, index)))
+  const generated = [join("init", "catalog", "design-spec.json"), join("init", "guide", "DESIGN_SPEC.md")].map((f) => join("design", "packages", f))
+  for (const name of ["package.json", "tsconfig.json", "design/ui", "design/packages"]) cpSync(join(root, name), join(copy, name), { recursive: true, filter: (from) => basename(from) !== "dist" && !from.endsWith(index) && !generated.some((f) => from.endsWith(f)) })
+  for (const file of [index, ...generated]) assert.ok(!existsSync(join(copy, file)), file)
   // junction は Windows で権限がなくても作れる。ほかの OS では普通のリンクになる
   symlinkSync(join(root, "node_modules"), join(copy, "node_modules"), "junction")
   try {
@@ -76,6 +77,7 @@ test("何も生成していない状態から build:packages を実行すると�
       for (const target of Object.values(pkg.exports ?? {}).flatMap((e) => (typeof e === "string" ? [e] : Object.values(e))))
         assert.ok(existsSync(join(dir, target)), `${pkg.name} の ${target} がない`)
     }
+    for (const file of generated) assert.equal(readFileSync(join(copy, file), "utf8"), readFileSync(join(root, file), "utf8"), `${file} が古い。npm run build:packages を実行する`)
     const built = ["business", "external", "business-local", "external-local"].map((name) => join(copy, index, `${name}.json`))
     for (const file of built) assert.ok(existsSync(file), file)
     // 内容が同じ索引は、ICU の版が違っても書き換えない（pack と検証で、作業ツリーを汚さない）。内容が違えば作り直す

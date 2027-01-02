@@ -5,6 +5,7 @@ import { join, resolve } from "node:path"
 import { pathToFileURL } from "node:url"
 import { parseArgs } from "node:util"
 import { CHOICE_COMMANDS, runChoices, topicsFor } from "./choices.mjs"
+import { TOPICS, runDesign } from "./design.mjs"
 import { STATUS, ORDER, contains, createIndex, isExtra, normalize, segmenter, tokenize } from "./search-core.mjs"
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../catalog/${file}`, import.meta.url), "utf8"))
@@ -977,6 +978,8 @@ const usage = () => `使い方:
   ${COMMAND} decide <テーマか部品id…> 利用者に聞くか、前の選択を使うかを決める
   ${COMMAND} select <テーマ=案…> --by <user|ai> [--reason 理由]  選んだ案を保存する
   ${COMMAND} choices          保存した選択。--check は内容の検査
+  ${COMMAND} design [${Object.keys(TOPICS).join("|")}]
+      フォント、色、寸法、動き、現場表示、設計原則の仕様。省くと概要と、参照して作る手順
 
 指定:
   --category <分類>  --kind <${Object.keys(KIND).join("|")}>  --status <${ORDER.join("|")}>
@@ -994,6 +997,7 @@ ${AXES.map((axis) => `  --${axis} <${Object.entries(facets.axes[axis].values).ma
   --all        参考と禁止も出す
   --limit <件> 既定は8、参考の外部部品と補欠候補は5（list は全件）
   --json       JSONで出す
+  --color <blue|violet|wisteria|white|azure|slate>   design colors で、アプリの色1つの全部の値を出す
 選択の指定:
   --screen <画面名>  --non-interactive   decide で使う
   --by <user|ai>  --reason <理由>  --animation <standard|reduced|none>  --replace  --provisional  --from <file>
@@ -1003,10 +1007,12 @@ const CHOICE_OPTIONS = { screen: { type: "string" }, "non-interactive": { type: 
 
 export function run(argv, { cwd = process.cwd(), input } = {}) {
   const facetOptions = Object.fromEntries(AXES.map((axis) => [axis, { type: "string", multiple: true }]))
-  const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: { category: { type: "string" }, kind: { type: "string" }, status: { type: "string" }, source: { type: "string" }, family: { type: "string" }, group: { type: "boolean" }, effects: { type: "boolean" }, "with-effects": { type: "boolean" }, intent: { type: "string" }, focus: { type: "string" }, all: { type: "boolean" }, limit: { type: "string" }, json: { type: "boolean" }, help: { type: "boolean", short: "h" }, ...facetOptions, ...CHOICE_OPTIONS } })
+  const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: { category: { type: "string" }, kind: { type: "string" }, status: { type: "string" }, source: { type: "string" }, family: { type: "string" }, group: { type: "boolean" }, effects: { type: "boolean" }, "with-effects": { type: "boolean" }, intent: { type: "string" }, focus: { type: "string" }, all: { type: "boolean" }, limit: { type: "string" }, json: { type: "boolean" }, color: { type: "string" }, help: { type: "boolean", short: "h" }, ...facetOptions, ...CHOICE_OPTIONS } })
   const [command, ...rest] = positionals
   if (values.help || !command) return usage()
   const local = existsSync(join(cwd, "design/ui/grid.tsx"))
+  if (command === "design") return runDesign(rest, values, { local })
+  if (values.color !== undefined) throw new Error("--color は design colors と一緒に指定する")
   if (CHOICE_COMMANDS.includes(command)) return runChoices(command, rest, values, { cwd, catalog: () => load({ local, cwd }) })
   const catalog = load({ local, cwd })
   const { records, externals } = catalog

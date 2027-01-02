@@ -1,6 +1,6 @@
 {
   "name": "@yumd/business-ui-init",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publishConfig": { "access": "public" },
   "description": "業務アプリに、監査、トークン、業務部品、AI実装ガイド、部品の検索を組み合わせて足す",
   "license": "MIT",
@@ -16,6 +16,8 @@
     "./components.json": "./catalog/components.json",
     "./components.schema.json": "./catalog/components.schema.json",
     "./ai-guide.md": "./guide/AI_GUIDE.md",
+    "./design-spec.json": "./catalog/design-spec.json",
+    "./design-spec.md": "./guide/DESIGN_SPEC.md",
     "./package.json": "./package.json",
     "./external.json": "./catalog/external.json",
     "./external.schema.json": "./catalog/external.schema.json",
@@ -44,6 +46,6 @@
     "minisearch": "^7.3.0"
   },
   "scripts": {
-    "prepack": "node build-index.mjs --if-stale"
+    "prepack": "node build-design-spec.mjs && node build-index.mjs --if-stale"
   }
 }

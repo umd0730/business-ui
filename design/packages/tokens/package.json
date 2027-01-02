@@ -1,6 +1,6 @@
 {
   "name": "@yumd/business-ui-tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publishConfig": { "access": "public" },
   "description": "製造業の業務アプリ向けのデザイントークン。色、余白、文字、寸法、動き",
   "license": "MIT",
@@ -10,6 +10,7 @@
     "./base.css": "./dist/base.css",
     "./variables.css": "./dist/variables.css",
     "./tokens.json": "./dist/tokens.json",
+    "./design-spec.json": "./dist/design-spec.json",
     "./package.json": "./package.json"
   },
   "files": ["dist", "variables.css", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md"],

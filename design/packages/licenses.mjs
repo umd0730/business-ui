@@ -17,7 +17,7 @@ const CATALOG = "design/packages/init/catalog"
 const LOCK = "design/packages/licenses.lock.json"
 const REVIEWED = "design/packages/licenses.reviewed.json"
 /** business-ui-init が、利用する側の package.json に足す第三者のパッケージと版。配る側の依存と同じ扱いにする */
-export const INIT_ADDS = { tailwindcss: "^4.3.0", react: "^19.0.0", "react-dom": "^19.0.0", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0" }
+export const INIT_ADDS = { tailwindcss: "^4.3.0", "@fontsource-variable/geist": "^6.0.0", "@fontsource-variable/geist-mono": "^6.0.0", "@fontsource-variable/noto-sans-jp": "^6.0.0", react: "^19.0.0", "react-dom": "^19.0.0", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0" }
 const START = "<!-- licenses:start（npm run licenses -- update で作る。手で直さない） -->"
 const END = "<!-- licenses:end -->"
 

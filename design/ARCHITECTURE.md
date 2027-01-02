@@ -36,6 +36,25 @@ node design/packages/init/bin/business-ui.mjs search 並び替え --json
 | 選択 | [topics.json](packages/init/catalog/topics.json) の8テーマ24案を preview で比較。[samples.json](packages/init/catalog/samples.json) はリンク。選択は利用側の business-ui.choices.json |
 | 配布後 | node_modules/@yumd/business-ui-init/catalog/ に同梱。利用側が init を更新すると検索データも更新される。既存アプリに写した例は自動更新されない |
 
+## デザイン仕様の流れ
+
+フォント、色、寸法、動きの値は `design/ui/styles` だけに書く。配る仕様はそこから作るので、値を写し直さない。
+
+```mermaid
+flowchart TD
+ A["design/ui/styles の tokens.css・globals.css・index.ts"] --> G["tokens/build.mjs の toDesignSpec"]
+ M["tokens/design-spec.mjs 用途・設計原則"] --> G
+ G --> T["@yumd/business-ui-tokens/design-spec.json"]
+ G --> C["init/catalog/design-spec.json"]
+ C --> D["init/guide/DESIGN_SPEC.md → アプリの business-ui/DESIGN_SPEC.md"]
+ C --> E["business-ui design（--json）"]
+ C --> F["business-ui-init --features fonts の版と読み込み"]
+ D --> W["AIが値を決めて実装"]
+ E --> W
+```
+
+分類していないトークンや説明のないアプリの色があると、生成は失敗する。`init` の2ファイルは `npm run build:packages` と `npm pack` で作り直し、正本とのずれは `npm test` が見つける。
+
 ## npm への公開
 
 `@yumd` スコープの所有権と5件の公開権限を確認する。全パッケージを同じ版でそろえる。`init` は新しく登録する `@yumd/business-ui-*` の依存に自身と同じ版を指定し、`npm install` でその版を取得する。
@@ -47,7 +66,7 @@ npm ci
 npm run licenses
 npm test
 npm run verify:packages
-version=0.1.0
+version=0.2.0
 release_dir="$(mktemp -d)"
 npm run pack:packages -- "$release_dir"
 (

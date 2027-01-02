@@ -1,7 +1,7 @@
 {
   "name": "business-ui",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -21,7 +21,7 @@
     "prepare": "node design/scripts/setup-hooks.mjs",
     "new": "node design/scripts/new-app.mjs",
     "business-ui": "node design/packages/init/bin/business-ui.mjs",
-    "build:packages": "node design/packages/tokens/build.mjs && node design/packages/business/build.mjs && node design/packages/input/build.mjs && node design/packages/init/build-index.mjs --if-stale",
+    "build:packages": "node design/packages/tokens/build.mjs && node design/packages/business/build.mjs && node design/packages/input/build.mjs && node design/packages/init/build-design-spec.mjs && node design/packages/init/build-index.mjs --if-stale",
     "build:index": "node design/packages/init/build-index.mjs",
     "pack:packages": "node design/packages/pack.mjs",
     "test": "node --test design/packages/tests/*.test.mjs",
@@ -32,8 +32,9 @@
     "bench:search": "node design/bench/search-bench.mjs"
   },
   "dependencies": {
-    "@fontsource/biz-udpgothic": "^6.0.0",
-    "@fontsource/inter": "^6.0.0",
+    "@fontsource-variable/geist": "^6.0.0",
+    "@fontsource-variable/geist-mono": "^6.0.0",
+    "@fontsource-variable/noto-sans-jp": "^6.0.0",
     "@number-flow/react": "^0.6.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

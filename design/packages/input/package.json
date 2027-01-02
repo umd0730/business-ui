@@ -1,6 +1,6 @@
 {
   "name": "@yumd/business-ui-input",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publishConfig": { "access": "public" },
   "description": "日本語の入力と、Excelとのやり取りを受ける関数。依存なし",
   "license": "MIT",

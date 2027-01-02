@@ -494,25 +494,42 @@
       "checkedAt": "2026-12-30"
     },
     {
-      "id": "fontsource-inter",
-      "package": "@fontsource/inter",
+      "id": "fontsource-geist",
+      "package": "@fontsource-variable/geist",
       "repository": "https://github.com/fontsource/font-files",
       "license": "OFL-1.1",
       "licenseSource": "npm",
       "status": "recommended",
       "distribution": "npm",
       "purpose": "フォント",
-      "usage": "英数字",
+      "usage": "英数字・記号（本文）",
       "rules": [
         "フォントを配るときはライセンス文を添える"
       ],
       "caveats": [],
-      "version": "6.0.1",
-      "checkedAt": "2026-12-30"
+      "version": "6.0.2",
+      "checkedAt": "2027-01-02"
     },
     {
-      "id": "fontsource-biz-udpgothic",
-      "package": "@fontsource/biz-udpgothic",
+      "id": "fontsource-geist-mono",
+      "package": "@fontsource-variable/geist-mono",
+      "repository": "https://github.com/fontsource/font-files",
+      "license": "OFL-1.1",
+      "licenseSource": "npm",
+      "status": "recommended",
+      "distribution": "npm",
+      "purpose": "フォント",
+      "usage": "英数字・記号（コード見本）",
+      "rules": [
+        "フォントを配るときはライセンス文を添える"
+      ],
+      "caveats": [],
+      "version": "6.0.2",
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "id": "fontsource-noto-sans-jp",
+      "package": "@fontsource-variable/noto-sans-jp",
       "repository": "https://github.com/fontsource/font-files",
       "license": "OFL-1.1",
       "licenseSource": "npm",
@@ -524,8 +541,8 @@
         "フォントを配るときはライセンス文を添える"
       ],
       "caveats": [],
-      "version": "6.0.1",
-      "checkedAt": "2026-12-30"
+      "version": "6.0.2",
+      "checkedAt": "2027-01-02"
     },
     {
       "id": "affectui",
